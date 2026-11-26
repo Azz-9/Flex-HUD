@@ -40,16 +40,16 @@ public class ConfigIntSliderWidget<T> extends AbstractSliderButton implements Tr
 	}
 
 	@Override
-	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
 		if (this.active) {
 			if (this.isHovered()) graphics.requestCursor(Cursors.POINTING_HAND);
 
-			if (this.isHoveredOrFocused()) {
+			if (this.isHighlighted()) {
 				graphics.outline(getX() - 1, getY() - 1, getWidth() + 2, getHeight() + 2, 0xffffffff);
 			}
 		}
 
-		super.extractWidgetRenderState(graphics, mouseX, mouseY, deltaTicks);
+		super.extractWidgetRenderState(graphics);
 
 		if (!this.active) {
 			if (this.isHovered()) graphics.requestCursor(Cursors.NOT_ALLOWED);

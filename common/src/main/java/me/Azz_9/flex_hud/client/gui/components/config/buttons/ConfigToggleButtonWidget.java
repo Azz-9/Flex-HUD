@@ -4,12 +4,12 @@ import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 import static me.Azz_9.flex_hud.Constants.MOD_ID;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -69,19 +69,19 @@ public class ConfigToggleButtonWidget extends Button implements TrackableChange,
 	}
 
 	@Override
-	public void extractContents(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractContents(@NonNull GuiGraphicsExtractor graphics) {
 		if (this.active) {
 			if (this.isHovered()) graphics.requestCursor(Cursors.POINTING_HAND);
 
 			drawHover(graphics);
 
-			if (this.isHoveredOrFocused()) {
+			if (this.isHighlighted()) {
 				graphics.outline(getX() - 1, getY() - 1, getWidth() + 2, getHeight() + 2, 0xffffffff);
 			}
 		}
 
 		if (this.textures != null) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.textures.get(this.toggled, this.isHovered() && this.active), this.getX() + this.width - this.height, this.getY(), this.height, this.height);
+			graphics.blitSprite(GuiPipeline.TEXTURED, this.textures.get(this.toggled, this.isHovered() && this.active), this.getX() + this.width - this.height, this.getY(), this.height, this.height);
 		}
 
 		if (!this.active) {
@@ -181,11 +181,6 @@ public class ConfigToggleButtonWidget extends Button implements TrackableChange,
 	@Override
 	public Boolean getData() {
 		return variable.getValue();
-	}
-
-	@Override
-	public boolean isHoveredOrFocused() {
-		return this.isFocused();
 	}
 
 	@Override

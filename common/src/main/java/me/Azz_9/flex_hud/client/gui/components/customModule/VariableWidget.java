@@ -50,9 +50,9 @@ public class VariableWidget implements Renderable, LayoutElement {
 	}
 
 	@Override
-	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
 		boolean wasHovered = hovered;
-		hovered = getX() <= mouseX && mouseX <= getRight() && getY() <= mouseY && mouseY <= getBottom();
+		hovered = getX() <= graphics.mouseX() && graphics.mouseX() <= getRight() && getY() <= graphics.mouseY() && graphics.mouseY() <= getBottom();
 
 		if (!wasHovered && hovered) {
 			startHoverTime = System.currentTimeMillis();
@@ -62,7 +62,7 @@ public class VariableWidget implements Renderable, LayoutElement {
 			ScreenRectangle rect = graphics.scissorStack.peek();
 			graphics.disableScissor();
 
-			graphics.deferredTooltip = () -> renderDescription(graphics, mouseX, mouseY, deltaTicks);
+			graphics.deferredTooltip = () -> renderDescription(graphics);
 
 			if (rect != null) {
 				graphics.enableScissor(rect.left(), rect.top(), rect.right(), rect.bottom());
@@ -82,7 +82,7 @@ public class VariableWidget implements Renderable, LayoutElement {
 		);
 	}
 
-	private void renderDescription(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	private void renderDescription(GuiGraphicsExtractor graphics) {
 		int x = getRight() + DESCRIPTION_GAP;
 		int y = getY();
 		int innerWidth = Math.min(DESCRIPTION_MAX_INNER_WIDTH, MINECRAFT.font.width(variable.getDescription()));

@@ -89,10 +89,10 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		this.isHovered = (mouseX >= getX() && mouseY >= getY() && mouseX <= getRight() && mouseY <= getBottom()) || isScaleHandleHovered(mouseX, mouseY);
+	protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
+		this.isHovered = (graphics.mouseX() >= getX() && graphics.mouseY() >= getY() && graphics.mouseX() <= getRight() && graphics.mouseY() <= getBottom()) || isScaleHandleHovered(graphics.mouseX(), graphics.mouseY());
 		if (graphics.pendingCursor == CursorType.DEFAULT) {
-			if (this.isScaleHandleHovered(mouseX, mouseY) || isDraggingScaleHandle) {
+			if (this.isScaleHandleHovered(graphics.mouseX(), graphics.mouseY()) || isDraggingScaleHandle) {
 				graphics.requestCursor(
 						switch (handlePosition) {
 							case BOTTOM_RIGHT, TOP_LEFT -> Cursors.RESIZE_NWSE;

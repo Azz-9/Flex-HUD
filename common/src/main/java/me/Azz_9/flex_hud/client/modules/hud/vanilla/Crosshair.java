@@ -5,11 +5,11 @@ import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 import com.mojang.renderpearl.api.pipeline.BlendFactor;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant;
 import net.minecraft.network.chat.Component;
 
 import org.joml.Matrix3x2fStack;
@@ -26,7 +26,7 @@ import me.Azz_9.flex_hud.client.modules.Modules;
 
 public class Crosshair extends AbstractModule {
 
-	private static RenderPipeline crosshairPipeline;
+	private static GuiPipeline crosshairPipeline;
 
 	public int size = 15;
 	public final ConfigFloat scale = new ConfigFloat(1.0f);
@@ -63,11 +63,12 @@ public class Crosshair extends AbstractModule {
 
 	@Override
 	public void init() {
-		crosshairPipeline = RenderPipelines.register(RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
-				.withLocation("pipeline/crosshair_no_tex")
-				.withColorTargetState(new ColorTargetState(new BlendFunction(BlendFactor.ONE_MINUS_DST_COLOR, BlendFactor.ONE_MINUS_SRC_COLOR, BlendFactor.ONE, BlendFactor.ZERO)))
-				.build()
-		);
+		// Non-textured GUI variant with a custom inverting blend (vanilla CROSSHAIR is textured)
+		crosshairPipeline = GuiPipeline.of(new GuiRenderPipelineVariant(
+				"flex_hud_crosshair_no_tex",
+				false,
+				new ColorTargetState(new BlendFunction(BlendFactor.ONE_MINUS_DST_COLOR, BlendFactor.ONE_MINUS_SRC_COLOR, BlendFactor.ONE, BlendFactor.ZERO))
+		));
 	}
 
 	@Override

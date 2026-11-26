@@ -8,13 +8,11 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -64,7 +62,7 @@ public abstract class HudMixin {
 
 	// trigger variables frame update on hud render
 	@Inject(method = "extractRenderState", at = @At("HEAD"))
-	private void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void extractRenderState(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		Variables.frame();
 	}
 
@@ -80,7 +78,7 @@ public abstract class HudMixin {
 
 	// potion effect
 	@Inject(method = "extractEffects", at = @At("HEAD"), cancellable = true)
-	private void extractEffects(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void extractEffects(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (Modules.getInstance().isEnabled.getValue() && Modules.getInstance().potionEffect.enabled.getValue()) {
 			ci.cancel();
 		}
@@ -91,13 +89,13 @@ public abstract class HudMixin {
 			method = "extractCrosshair",
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
+					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
 					ordinal = 0
 			)
 	)
 	private void replaceCrosshair(
 			GuiGraphicsExtractor graphics,
-			RenderPipeline renderPipeline,
+			GuiPipeline guiPipeline,
 			Identifier location,
 			int x,
 			int y,
@@ -110,7 +108,7 @@ public abstract class HudMixin {
 		if (crosshair.shouldReplaceVanillaCrosshair()) {
 			crosshair.renderReplacement(graphics);
 		} else {
-			original.call(graphics, renderPipeline, location, x, y, width, height);
+			original.call(graphics, guiPipeline, location, x, y, width, height);
 		}
 	}
 
@@ -118,12 +116,12 @@ public abstract class HudMixin {
 			method = "extractCrosshair",
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
+					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
 					ordinal = 1
 			),
 			index = 0
 	)
-	private RenderPipeline modifyFullAttackIndicatorPipeline(RenderPipeline original) {
+	private GuiPipeline modifyFullAttackIndicatorPipeline(GuiPipeline original) {
 		return flex_hud$getAttackIndicatorPipeline(original);
 	}
 
@@ -131,12 +129,12 @@ public abstract class HudMixin {
 			method = "extractCrosshair",
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
+					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
 					ordinal = 2
 			),
 			index = 0
 	)
-	private RenderPipeline modifyAttackIndicatorBackgroundPipeline(RenderPipeline original) {
+	private GuiPipeline modifyAttackIndicatorBackgroundPipeline(GuiPipeline original) {
 		return flex_hud$getAttackIndicatorPipeline(original);
 	}
 
@@ -144,19 +142,19 @@ public abstract class HudMixin {
 			method = "extractCrosshair",
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V"
+					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V"
 			),
 			index = 0
 	)
-	private RenderPipeline modifyAttackIndicatorProgressPipeline(RenderPipeline original) {
+	private GuiPipeline modifyAttackIndicatorProgressPipeline(GuiPipeline original) {
 		return flex_hud$getAttackIndicatorPipeline(original);
 	}
 
 	@Unique
-	private static RenderPipeline flex_hud$getAttackIndicatorPipeline(RenderPipeline original) {
+	private static GuiPipeline flex_hud$getAttackIndicatorPipeline(GuiPipeline original) {
 		Crosshair crosshair = Modules.getInstance().crosshair;
 		if (crosshair.shouldReplaceVanillaCrosshair() && crosshair.disableBlending.getValue()) {
-			return RenderPipelines.GUI_TEXTURED;
+			return GuiPipeline.TEXTURED;
 		}
 
 		return original;
@@ -164,7 +162,7 @@ public abstract class HudMixin {
 
 	// ------------------- Scoreboard -------------------
 	@Inject(method = "extractScoreboardSidebar", at = @At("HEAD"), cancellable = true)
-	private void extractScoreboardSidebar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void extractScoreboardSidebar(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		Scoreboard scoreboard = Modules.getInstance().scoreboard;
 		if (Modules.getInstance().isEnabled.getValue()
 				&& scoreboard.enabled.getValue()
@@ -318,7 +316,7 @@ public abstract class HudMixin {
 					ordinal = 0
 			)
 	)
-	private void scaleAndTranslateTitle(Args args, GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	private void scaleAndTranslateTitle(Args args, GuiGraphicsExtractor graphics) {
 		Titles titles = Modules.getInstance().titles;
 
 		if (!Modules.getInstance().isEnabled.getValue() || !titles.enabled.getValue()) {
@@ -385,7 +383,7 @@ public abstract class HudMixin {
 					ordinal = 1
 			)
 	)
-	private void scaleAndTranslateSubtitle(Args args, GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	private void scaleAndTranslateSubtitle(Args args, GuiGraphicsExtractor graphics) {
 		Titles titles = Modules.getInstance().titles;
 
 		if (!Modules.getInstance().isEnabled.getValue() || !titles.enabled.getValue()) {
@@ -444,7 +442,7 @@ public abstract class HudMixin {
 
 	// placeholder
 	@Inject(method = "extractTitle", at = @At("HEAD"), cancellable = true)
-	private void beforeExtractTitle(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void beforeExtractTitle(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		Titles titles = Modules.getInstance().titles;
 		if (Modules.getInstance().isEnabled.getValue()
 				&& titles.enabled.getValue()
@@ -475,7 +473,7 @@ public abstract class HudMixin {
 	}
 
 	@Inject(method = "extractTitle", at = @At("RETURN"))
-	private void restoreRealTitle(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void restoreRealTitle(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (flex_hud$savedTitleState == null) {
 			return;
 		}

@@ -1,7 +1,6 @@
 package me.Azz_9.flex_hud.client.modules.hud.custom;
 
 import static java.util.Map.entry;
-
 import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 
 import net.minecraft.client.DeltaTracker;
@@ -237,7 +236,8 @@ public class BiomeDisplay extends AbstractTextModule {
 				entry(Biomes.END_BARRENS, 0xff6d00a3),
 				entry(Biomes.PALE_GARDEN, 0xff979f96),
 				entry(Biomes.SULFUR_CAVES, 0xffbdaf66),
-				entry(Biomes.DAPPLED_FOREST, 0xffe68e30)
+				entry(Biomes.DAPPLED_FOREST, 0xffe68e30),
+				entry(Biomes.ICE_CAVES, 0xff9dbcf0)
 		);
 	}
 }

@@ -172,26 +172,26 @@ public class CreateModuleScreen extends AbstractSavableScreen {
 	}
 
 	@Override
-	public void renderBeforePopup(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		variablesList.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-		searchBar.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+	public void renderBeforePopup(@NotNull GuiGraphicsExtractor graphics) {
+		variablesList.extractRenderState(graphics);
+		searchBar.extractRenderState(graphics);
 
-		moduleNameTextWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-		moduleNameField.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-		feedbackTextWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		moduleNameTextWidget.extractRenderState(graphics);
+		moduleNameField.extractRenderState(graphics);
+		feedbackTextWidget.extractRenderState(graphics);
 
-		moduleContentTextWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-		addConditionButton.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		moduleContentTextWidget.extractRenderState(graphics);
+		addConditionButton.extractRenderState(graphics);
 
-		previewTextWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		previewTextWidget.extractRenderState(graphics);
 
 		CustomModulePreview.renderPreview(
 				previewTextWidget.getX(), previewTextWidget.getBottom(),
-				graphics, deltaTicks
+				graphics, graphics.deltaTracker().getGameTimeDeltaPartialTick(true)
 		);
 
 		// render content field last so the popups are above everything
-		moduleContentField.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		moduleContentField.extractRenderState(graphics);
 	}
 
 	@Override

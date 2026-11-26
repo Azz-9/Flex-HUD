@@ -56,17 +56,17 @@ public class ColorPicker extends ColorUpdatable implements GuiEventListener, Ren
 	}
 
 	@Override
-	public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		if (this.isMouseOver(mouseX, mouseY)) {
+	public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+		if (this.isMouseOver(graphics.mouseX(), graphics.mouseY())) {
 			graphics.requestCursor(Cursors.DEFAULT);
 		}
 
 		int backgroundColor = 0xff1e1f22;
 		graphics.fill(getX(), getY(), getRight(), getBottom(), backgroundColor);
 
-		gradientWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-		hueWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-		colorFieldWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		gradientWidget.extractRenderState(graphics);
+		hueWidget.extractRenderState(graphics);
+		colorFieldWidget.extractRenderState(graphics);
 	}
 
 	public void updatePosition(int scrollableListTop) {

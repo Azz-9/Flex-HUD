@@ -6,9 +6,9 @@ import static me.Azz_9.flex_hud.Constants.MOD_ID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -66,7 +66,7 @@ public class WeatherDisplay extends AbstractBackgroundModule {
 
 			drawBackground(graphics);
 
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, getWeatherSprite(), 0, 0, SPRITE_SIZE, SPRITE_SIZE);
+			graphics.blitSprite(GuiPipeline.TEXTURED, getWeatherSprite(), 0, 0, SPRITE_SIZE, SPRITE_SIZE);
 
 			matrices.popMatrix();
 		}

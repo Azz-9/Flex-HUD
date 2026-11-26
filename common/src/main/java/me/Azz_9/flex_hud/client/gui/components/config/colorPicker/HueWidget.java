@@ -3,10 +3,10 @@ package me.Azz_9.flex_hud.client.gui.components.config.colorPicker;
 import static me.Azz_9.flex_hud.Constants.MOD_ID;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -35,7 +35,7 @@ public class HueWidget extends AbstractWidget.WithInactiveMessage {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
 		if (this.isActive() && this.isHovered()) {
 			graphics.requestCursor(Cursors.POINTING_HAND);
 		}
@@ -57,7 +57,7 @@ public class HueWidget extends AbstractWidget.WithInactiveMessage {
 		int cursorWidth = getWidth();
 		int cursorHeight = cursorWidth / 4;
 		graphics.blitSprite(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				CURSOR,
 				0, -2,
 				cursorWidth, cursorHeight

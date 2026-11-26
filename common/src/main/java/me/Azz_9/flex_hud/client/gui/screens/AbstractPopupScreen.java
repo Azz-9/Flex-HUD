@@ -34,26 +34,28 @@ public abstract class AbstractPopupScreen extends AbstractBackNavigableScreen {
 	}
 
 	@Override
-	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		// Suppress hover / tooltips on everything below the overlay
-		int mx = popupWidget != null ? -1 : mouseX;
-		int my = popupWidget != null ? -1 : mouseY;
-
-		renderBeforeOtherElements(graphics, mouseX, mouseY, deltaTicks);
-
-		super.extractRenderState(graphics, mx, my, deltaTicks);
-
-		renderBeforePopup(graphics, mx, my, deltaTicks);
+	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+		renderBeforeOtherElements(graphics);
 
 		if (popupWidget != null) {
-			popupWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+			graphics.extractWithoutMouse(() -> {
+				super.extractRenderState(graphics);
+				renderBeforePopup(graphics);
+			});
+		} else {
+			super.extractRenderState(graphics);
+			renderBeforePopup(graphics);
+		}
+
+		if (popupWidget != null) {
+			popupWidget.extractRenderState(graphics);
 		}
 	}
 
-	public void renderBeforePopup(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void renderBeforePopup(@NotNull GuiGraphicsExtractor graphics) {
 	}
 
-	public void renderBeforeOtherElements(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void renderBeforeOtherElements(@NotNull GuiGraphicsExtractor graphics) {
 	}
 
 	@Override

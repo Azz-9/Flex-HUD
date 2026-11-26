@@ -98,8 +98,8 @@ public class ScrollableConfigList extends AbstractSmoothScrollableList<Scrollabl
 		}
 
 		@Override
-		public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
-			this.resetButtonWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
+			this.resetButtonWidget.extractRenderState(graphics);
 			graphics.text(MINECRAFT.font, text, textX, textY, textColor, true);
 		}
 

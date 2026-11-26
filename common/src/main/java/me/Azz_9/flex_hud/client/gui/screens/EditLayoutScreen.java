@@ -75,14 +75,14 @@ public class EditLayoutScreen extends AbstractSavableScreen {
 	}
 
 	@Override
-	public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
 		if (this.minecraft.level == null) {
-			this.extractPanorama(graphics, a);
+			this.extractPanorama(graphics);
 		}
 	}
 
 	@Override
-	public void renderBeforeOtherElements(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void renderBeforeOtherElements(@NotNull GuiGraphicsExtractor graphics) {
 		if (MINECRAFT.level == null) {
 			Modules.getMovableModules().forEach(movableModule -> {
 				if (movableModule.shouldShowInEditLayoutScreen()) {

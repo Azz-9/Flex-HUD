@@ -2,7 +2,7 @@ package me.Azz_9.flex_hud.client.modules.hud.renderable;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 import org.jetbrains.annotations.NotNull;
@@ -21,6 +21,6 @@ public class RenderableImage extends Renderable {
 
 	@Override
 	public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, image, x, y, width, height);
+		graphics.blitSprite(GuiPipeline.TEXTURED, image, x, y, width, height);
 	}
 }

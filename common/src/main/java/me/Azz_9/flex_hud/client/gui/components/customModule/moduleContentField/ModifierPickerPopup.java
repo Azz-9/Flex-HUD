@@ -8,7 +8,6 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import org.jspecify.annotations.Nullable;
 
@@ -67,7 +66,7 @@ final class ModifierPickerPopup {
 	}
 
 	private void setScrollPosition(double scrollPosition) {
-		double clamped = Mth.clamp(scrollPosition, 0.0, maxScroll());
+		double clamped = Math.clamp(scrollPosition, 0.0, maxScroll());
 		currentScroll = clamped;
 		targetScroll = clamped;
 	}
@@ -108,8 +107,8 @@ final class ModifierPickerPopup {
 		}
 
 		bounds = new Bounds(host.clampX(preferredX, width), host.clampY(preferredY, totalHeight), width, totalHeight);
-		currentScroll = Mth.clamp(currentScroll, 0.0, maxScroll());
-		targetScroll = Mth.clamp(targetScroll, 0.0, maxScroll());
+		currentScroll = Math.clamp(currentScroll, 0.0, maxScroll());
+		targetScroll = Math.clamp(targetScroll, 0.0, maxScroll());
 		searchField.setPosition(bounds.x() + ModuleContentField.POPUP_PADDING, bounds.y() + ModuleContentField.POPUP_PADDING + titleHeight + ModuleContentField.POPUP_GAP);
 		searchField.setWidth(bounds.width() - ModuleContentField.POPUP_PADDING * 2 - (needsScrollbar() ? SCROLLBAR_WIDTH + SCROLLBAR_MARGIN : 0));
 
@@ -135,7 +134,7 @@ final class ModifierPickerPopup {
 		return bounds.y() + ModuleContentField.POPUP_PADDING + MINECRAFT.font.lineHeight + ModuleContentField.POPUP_GAP + SEARCH_FIELD_HEIGHT + ModuleContentField.POPUP_GAP;
 	}
 
-	void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	void render(GuiGraphicsExtractor graphics) {
 		updateScrollAnimation();
 
 		host.renderPanel(graphics, bounds);
@@ -147,7 +146,7 @@ final class ModifierPickerPopup {
 				ModuleContentField.TEXT_COLOR,
 				false
 		);
-		searchField.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		searchField.extractRenderState(graphics);
 
 		if (entries.isEmpty()) {
 			graphics.text(
@@ -175,14 +174,25 @@ final class ModifierPickerPopup {
 			if (screenY > vpOriginY + viewportHeight) break;
 
 			Bounds renderBounds = new Bounds(entry.bounds().x(), screenY, entry.bounds().width(), entry.bounds().height());
-			int background = renderBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND;
-			host.renderButton(graphics, renderBounds, entry.modifier().uiMetadata().getName(entry.modifier().key()), background, ModuleContentField.BUTTON_TEXT_COLOR, BUTTON_PADDING, mouseX, mouseY);
+			int background = renderBounds.contains(graphics.mouseX(), graphics.mouseY())
+					? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+					: ModuleContentField.BUTTON_BACKGROUND;
+			host.renderButton(
+					graphics,
+					renderBounds,
+					entry.modifier().uiMetadata().getName(entry.modifier().key()),
+					background,
+					ModuleContentField.BUTTON_TEXT_COLOR,
+					BUTTON_PADDING,
+					graphics.mouseX(),
+					graphics.mouseY()
+			);
 		}
 
 		graphics.disableScissor();
 
 		if (needsScrollbar()) {
-			renderScrollbar(graphics, vpOriginY, mouseX, mouseY);
+			renderScrollbar(graphics, vpOriginY, graphics.mouseX(), graphics.mouseY());
 		}
 	}
 
@@ -228,7 +238,7 @@ final class ModifierPickerPopup {
 
 	boolean mouseScrolled(double mouseX, double mouseY, double amount) {
 		if (!bounds.contains(mouseX, mouseY)) return false;
-		targetScroll = Mth.clamp(targetScroll - amount * scrollSpeed, 0.0, maxScroll());
+		targetScroll = Math.clamp(targetScroll - amount * scrollSpeed, 0.0, maxScroll());
 		return true;
 	}
 
@@ -330,7 +340,7 @@ final class ModifierPickerPopup {
 		if (Math.abs(targetScroll - currentScroll) < SCROLL_SNAP_DISTANCE) {
 			currentScroll = targetScroll;
 		}
-		currentScroll = Mth.clamp(currentScroll, 0.0, maxScroll());
+		currentScroll = Math.clamp(currentScroll, 0.0, maxScroll());
 	}
 
 	private List<Modifier<?, ?>> filterModifiers(List<Modifier<?, ?>> modifiers) {

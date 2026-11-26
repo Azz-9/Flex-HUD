@@ -5,6 +5,7 @@ import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -13,7 +14,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
@@ -147,12 +147,12 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
 		Identifier texture = SPRITES.get(this.isActive(), this.isFocused());
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, getX(), getY(), getWidth(), getHeight());
+		graphics.blitSprite(GuiPipeline.TEXTURED, texture, getX(), getY(), getWidth(), getHeight());
 
 		refreshOverlayLayout();
-		updateHover(mouseX, mouseY);
+		updateHover(graphics.mouseX(), graphics.mouseY());
 
 		int innerLeft = getX() + TEXT_PADDING_X;
 		int innerTop = getY() + TEXT_PADDING_Y;
@@ -173,18 +173,18 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		handleCursor(graphics);
 
 		if (renderOverlaysInline) {
-			renderOverlays(graphics, mouseX, mouseY, deltaTicks);
+			renderOverlays(graphics);
 		}
 	}
 
-	void renderOverlays(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		renderToolbar(graphics, mouseX, mouseY);
-		renderModifierPicker(graphics, mouseX, mouseY, deltaTicks);
-		renderModifierEditor(graphics, mouseX, mouseY, deltaTicks);
-		renderConditionEditor(graphics, mouseX, mouseY, deltaTicks);
-		renderColorPopup(graphics, mouseX, mouseY, deltaTicks);
-		renderGradientPopup(graphics, mouseX, mouseY, deltaTicks);
-		renderTooltip(graphics, mouseX, mouseY);
+	void renderOverlays(@NotNull GuiGraphicsExtractor graphics) {
+		renderToolbar(graphics);
+		renderModifierPicker(graphics);
+		renderModifierEditor(graphics);
+		renderConditionEditor(graphics);
+		renderColorPopup(graphics);
+		renderGradientPopup(graphics);
+		renderTooltip(graphics);
 	}
 
 	@Override
@@ -279,7 +279,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		graphics.fill(caretX, contentTextY - 1, caretX + 1, contentTextY + MINECRAFT.font.lineHeight + 1, CARET_COLOR);
 	}
 
-	private void renderTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	private void renderTooltip(GuiGraphicsExtractor graphics) {
 		if (hoveredTarget == null || System.currentTimeMillis() - hoverStartTime < DESCRIPTION_DELAY) {
 			return;
 		}
@@ -292,15 +292,15 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		int width = innerWidth + DESCRIPTION_PADDING * 2;
 		int height = MINECRAFT.font.wordWrapHeight(tooltip, innerWidth) + DESCRIPTION_PADDING * 2;
 
-		int x = mouseX + 8;
-		int y = mouseY + 8;
+		int x = graphics.mouseX() + 8;
+		int y = graphics.mouseY() + 8;
 		Screen screen = MINECRAFT.gui.screen();
 		if (screen != null) {
 			if (x + width > screen.width) {
-				x = mouseX - width - 8;
+				x = graphics.mouseX() - width - 8;
 			}
 			if (y + height > screen.height) {
-				y = mouseY - height - 8;
+				y = graphics.mouseY() - height - 8;
 			}
 		}
 
@@ -338,42 +338,50 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		return item instanceof VariableDisplayItem || item instanceof ConditionDisplayItem;
 	}
 
-	private void renderToolbar(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	private void renderToolbar(GuiGraphicsExtractor graphics) {
 		if (!styleToolbarEnabled) {
 			return;
 		}
 		for (ToolbarButton button : toolbarButtons) {
-			renderButtonCenterLabel(graphics, button.bounds(), button.label(), button.backgroundColor(mouseX, mouseY), BUTTON_TEXT_COLOR, mouseX, mouseY);
+			renderButtonCenterLabel(
+					graphics,
+					button.bounds(),
+					button.label(),
+					button.backgroundColor(graphics.mouseX(), graphics.mouseY()),
+					BUTTON_TEXT_COLOR,
+					graphics.mouseX(),
+					graphics.mouseY()
+			);
 		}
 	}
 
-	private void renderModifierPicker(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	private void renderModifierPicker(GuiGraphicsExtractor graphics) {
 		if (modifierPickerPopup != null) {
-			modifierPickerPopup.render(graphics, mouseX, mouseY, deltaTicks);
+			modifierPickerPopup.render(graphics);
 		}
 	}
 
-	private void renderModifierEditor(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	private void renderModifierEditor(GuiGraphicsExtractor graphics) {
 		if (modifierEditorPopup != null) {
-			modifierEditorPopup.render(graphics, mouseX, mouseY, deltaTicks);
+			modifierEditorPopup.render(graphics);
 		}
 	}
 
-	private void renderConditionEditor(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	private void renderConditionEditor(GuiGraphicsExtractor graphics) {
 		if (conditionEditorPopup != null) {
-			conditionEditorPopup.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+			conditionEditorPopup.extractRenderState(graphics);
 		}
 	}
 
-	private void renderColorPopup(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	private void renderColorPopup(GuiGraphicsExtractor graphics) {
 		if (colorPopup != null) {
-			colorPopup.render(graphics, mouseX, mouseY, deltaTicks);
+			colorPopup.render(graphics);
 		}
 	}
 
-	private void renderGradientPopup(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	private void renderGradientPopup(GuiGraphicsExtractor graphics) {
 		if (gradientPopup != null) {
-			gradientPopup.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+			gradientPopup.extractRenderState(graphics);
 		}
 	}
 

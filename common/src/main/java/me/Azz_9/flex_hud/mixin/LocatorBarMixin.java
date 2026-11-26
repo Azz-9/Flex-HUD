@@ -1,6 +1,5 @@
 package me.Azz_9.flex_hud.mixin;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.contextualbar.LocatorBar;
 
@@ -15,7 +14,7 @@ import me.Azz_9.flex_hud.client.modules.Modules;
 public abstract class LocatorBarMixin {
 
 	@Inject(method = "extractBackground", at = @At("HEAD"), cancellable = true)
-	private void extractBackground(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void extractBackground(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (Modules.getInstance().isEnabled.getValue() &&
 				Modules.getInstance().compass.enabled.getValue() &&
 				Modules.getInstance().compass.overrideLocatorBar.getValue()) {
@@ -24,7 +23,7 @@ public abstract class LocatorBarMixin {
 	}
 
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-	private void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void extractRenderState(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (Modules.getInstance().isEnabled.getValue() &&
 				Modules.getInstance().compass.enabled.getValue() &&
 				Modules.getInstance().compass.overrideLocatorBar.getValue()) {

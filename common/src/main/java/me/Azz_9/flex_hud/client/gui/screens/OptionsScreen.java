@@ -6,6 +6,7 @@ import static me.Azz_9.flex_hud.Constants.MOD_ID;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.SpriteIconButton;
@@ -13,7 +14,6 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Ease;
@@ -78,7 +78,7 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 				.build();
 
 		// edit layout button
-		SpriteIconButton editLayoutButton = SpriteIconButton.TextAndIcon.builder(
+		SpriteIconButton editLayoutButton = SpriteIconButton.builder(
 						Component.empty(),
 						(btn) -> {
 							MINECRAFT.gui.setScreen(new EditLayoutScreen(this));
@@ -113,7 +113,7 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 	}
 
 	@Override
-	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
 		float progress = Math.min((float) (System.currentTimeMillis() - initTimestamp) / ANIMATION_DURATION, 1.0f);
 		float easedProgress = Ease.outQuad(progress);
 
@@ -131,14 +131,14 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 			widget.setAlpha(easedProgress);
 		}
 
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+		super.extractRenderState(graphics);
 
 		Matrix3x2fStack matrices = graphics.pose();
 		matrices.pushMatrix();
 		matrices.translate((float) x, (float) y);
 
 		// Draw the icon
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LOGO_WITHOUT_BG, 0, 0, iconWidth, iconHeight, easedProgress);
+		graphics.blitSprite(GuiPipeline.TEXTURED, LOGO_WITHOUT_BG, 0, 0, iconWidth, iconHeight, easedProgress);
 
 		matrices.popMatrix();
 

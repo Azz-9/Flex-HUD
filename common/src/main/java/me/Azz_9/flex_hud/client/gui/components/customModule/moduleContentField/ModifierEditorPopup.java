@@ -190,7 +190,7 @@ final class ModifierEditorPopup {
 		cancelBounds = new Bounds(buttonX, buttonsY, cancelWidth, ModuleContentField.BUTTON_HEIGHT);
 	}
 
-	void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	void render(GuiGraphicsExtractor graphics) {
 		host.renderPanel(graphics, bounds);
 		graphics.text(MINECRAFT.font, modifier.uiMetadata().getName(modifier.key()), bounds.x() + ModuleContentField.POPUP_PADDING, bounds.y() + ModuleContentField.POPUP_PADDING, ModuleContentField.TEXT_COLOR, false);
 		int cursorY = bounds.y() + ModuleContentField.POPUP_PADDING + MINECRAFT.font.lineHeight + ModuleContentField.POPUP_GAP;
@@ -202,16 +202,26 @@ final class ModifierEditorPopup {
 				for (int i = 0; i < parameterFields.size(); i++) {
 					Modifier.ParameterDefinition parameter = modifier.uiMetadata().parameters().get(i);
 					graphics.text(MINECRAFT.font, parameter.getName(modifier.key()), bounds.x() + ModuleContentField.POPUP_PADDING, cursorY, ModuleContentField.TEXT_COLOR, false);
-					parameterFields.get(i).extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+					parameterFields.get(i).extractRenderState(graphics);
 					cursorY += MINECRAFT.font.lineHeight + LABEL_FIELD_GAP + FIELD_HEIGHT + ROW_GAP;
 				}
 			}
 			case CONDITIONAL_BRANCHES -> {
 				for (ConditionalBranchRow row : conditionalRows) {
-					row.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+					row.extractRenderState(graphics);
 				}
 				if (addConditionalBounds != null) {
-					host.renderButtonCenterLabel(graphics, addConditionalBounds, Component.literal("+"), addConditionalBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
+					host.renderButtonCenterLabel(
+							graphics,
+							addConditionalBounds,
+							Component.literal("+"),
+							addConditionalBounds.contains(graphics.mouseX(), graphics.mouseY())
+									? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+									: ModuleContentField.BUTTON_BACKGROUND,
+							ModuleContentField.BUTTON_TEXT_COLOR,
+							graphics.mouseX(),
+							graphics.mouseY()
+					);
 				}
 			}
 		}
@@ -223,10 +233,40 @@ final class ModifierEditorPopup {
 		}
 
 		if (deleteBounds != null) {
-			host.renderButtonCenterLabel(graphics, deleteBounds, Component.translatable("flex_hud.create_module_screen.editor.delete_modifier"), deleteBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
+			host.renderButtonCenterLabel(
+					graphics,
+					deleteBounds,
+					Component.translatable("flex_hud.create_module_screen.editor.delete_modifier"),
+					deleteBounds.contains(graphics.mouseX(), graphics.mouseY())
+							? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+							: ModuleContentField.BUTTON_BACKGROUND,
+					ModuleContentField.BUTTON_TEXT_COLOR,
+					graphics.mouseX(),
+					graphics.mouseY()
+			);
 		}
-		host.renderButtonCenterLabel(graphics, saveBounds, Component.translatable("flex_hud.create_module_screen.editor.apply"), saveBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
-		host.renderButtonCenterLabel(graphics, cancelBounds, Component.translatable("flex_hud.global.config.cancel"), cancelBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
+		host.renderButtonCenterLabel(
+				graphics,
+				saveBounds,
+				Component.translatable("flex_hud.create_module_screen.editor.apply"),
+				saveBounds.contains(graphics.mouseX(), graphics.mouseY())
+						? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+						: ModuleContentField.BUTTON_BACKGROUND,
+				ModuleContentField.BUTTON_TEXT_COLOR,
+				graphics.mouseX(),
+				graphics.mouseY()
+		);
+		host.renderButtonCenterLabel(
+				graphics,
+				cancelBounds,
+				Component.translatable("flex_hud.global.config.cancel"),
+				cancelBounds.contains(graphics.mouseX(), graphics.mouseY())
+						? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+						: ModuleContentField.BUTTON_BACKGROUND,
+				ModuleContentField.BUTTON_TEXT_COLOR,
+				graphics.mouseX(),
+				graphics.mouseY()
+		);
 	}
 
 	boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
@@ -503,11 +543,31 @@ final class ModifierEditorPopup {
 			removeBounds = new Bounds(x + width - CONDITIONAL_REMOVE_WIDTH, y, CONDITIONAL_REMOVE_WIDTH, FIELD_HEIGHT);
 		}
 
-		private void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-			host.renderButtonCenterLabel(graphics, operatorBounds, Component.literal(displayOperator()), operatorBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
-			thresholdField.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-			resultField.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-			host.renderButtonCenterLabel(graphics, removeBounds, Component.literal("x"), removeBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
+		private void extractRenderState(GuiGraphicsExtractor graphics) {
+			host.renderButtonCenterLabel(
+					graphics,
+					operatorBounds,
+					Component.literal(displayOperator()),
+					operatorBounds.contains(graphics.mouseX(), graphics.mouseY())
+							? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+							: ModuleContentField.BUTTON_BACKGROUND,
+					ModuleContentField.BUTTON_TEXT_COLOR,
+					graphics.mouseX(),
+					graphics.mouseY()
+			);
+			thresholdField.extractRenderState(graphics);
+			resultField.extractRenderState(graphics);
+			host.renderButtonCenterLabel(
+					graphics,
+					removeBounds,
+					Component.literal("x"),
+					removeBounds.contains(graphics.mouseX(), graphics.mouseY())
+							? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+							: ModuleContentField.BUTTON_BACKGROUND,
+					ModuleContentField.BUTTON_TEXT_COLOR,
+					graphics.mouseX(),
+					graphics.mouseY()
+			);
 		}
 
 		private boolean mouseClicked(MouseButtonEvent event, boolean doubled) {

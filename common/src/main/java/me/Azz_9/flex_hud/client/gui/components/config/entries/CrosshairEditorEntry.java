@@ -73,10 +73,10 @@ public class CrosshairEditorEntry extends ScrollableConfigList.AbstractConfigEnt
 	}
 
 	@Override
-	public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
-		super.extractContent(graphics, mouseX, mouseY, hovered, deltaTicks);
+	public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
+		super.extractContent(graphics, hovered);
 
-		crosshairButtonWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		crosshairButtonWidget.extractRenderState(graphics);
 	}
 
 	@Override

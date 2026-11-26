@@ -8,12 +8,13 @@ import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.packs.PackSelectionScreen;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -107,7 +108,7 @@ public class ResourcePack extends AbstractTextModule implements TickableModule {
 
 		if (selectedPackIcon != null) {
 			graphics.blit(
-					RenderPipelines.GUI_TEXTURED, selectedPackIcon,
+					GuiPipeline.TEXTURED, selectedPackIcon,
 					0, 0, 0, 0,
 					ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE
 			);
@@ -118,7 +119,7 @@ public class ResourcePack extends AbstractTextModule implements TickableModule {
 			if (!shadow.getValue()) component.withoutShadow();
 			selectedPackTitleWidget.setMessage(component);
 
-			selectedPackTitleWidget.extractWidgetRenderState(graphics, 0, 0, deltaTracker.getGameTimeDeltaTicks());
+			graphics.extractWithoutMouse(() -> selectedPackTitleWidget.extractWidgetRenderState(graphics));
 		}
 		if (showDescription.getValue() && selectedPackDescriptionWidget != null) {
 			MutableComponent component = selectedPackDescriptionWidget.getMessage().copy()
@@ -126,7 +127,7 @@ public class ResourcePack extends AbstractTextModule implements TickableModule {
 			if (!shadow.getValue()) component.withoutShadow();
 			selectedPackDescriptionWidget.setMessage(component);
 
-			selectedPackDescriptionWidget.extractWidgetRenderState(graphics, 0, 0, deltaTracker.getGameTimeDeltaTicks());
+			graphics.extractWithoutMouse(() -> selectedPackDescriptionWidget.extractWidgetRenderState(graphics));
 		}
 
 		matrices.popMatrix();
@@ -141,7 +142,7 @@ public class ResourcePack extends AbstractTextModule implements TickableModule {
 		try (PackMetadataResources packResources = pack.openMetadata()) {
 			IoSupplier<InputStream> resource = packResources.getRootResource("pack.png");
 			if (resource == null) {
-				return PackSelectionScreen.DEFAULT_ICON;
+				return PackSelectionScreen.DEFAULT_ICON.location();
 			}
 
 			String id = pack.getId();
@@ -151,12 +152,12 @@ public class ResourcePack extends AbstractTextModule implements TickableModule {
 
 			try (InputStream stream = resource.get()) {
 				NativeImage iconImage = NativeImage.read(stream);
-				MINECRAFT.getTextureManager().register(location, new DynamicTexture(location::toString, iconImage));
+				MINECRAFT.getTextureManager().registerProvider(location, new ExternalTextureProvider(TextureResources.from2dImage(location::toString, iconImage)));
 				return location;
 			}
 		} catch (Exception e) {
 			FlexHudLogger.warn("Failed to load icon from pack {}", pack.getId(), e);
-			return PackSelectionScreen.DEFAULT_ICON;
+			return PackSelectionScreen.DEFAULT_ICON.location();
 		}
 	}
 

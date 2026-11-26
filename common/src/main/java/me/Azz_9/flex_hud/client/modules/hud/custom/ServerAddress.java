@@ -5,8 +5,8 @@ import static me.Azz_9.flex_hud.Constants.MOD_ID;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -98,7 +98,7 @@ public class ServerAddress extends AbstractTextModule {
 			drawBackground(graphics);
 
 			if (icon != null) {
-				graphics.blit(RenderPipelines.GUI_TEXTURED, icon, 0, 0, 0, 0, faviconSize, faviconSize, faviconSize, faviconSize);
+				graphics.blit(GuiPipeline.TEXTURED, icon, 0, 0, 0, 0, faviconSize, faviconSize, faviconSize, faviconSize);
 			}
 			graphics.text(MINECRAFT.font, text, textX, textY, getColor(), this.shadow.getValue());
 

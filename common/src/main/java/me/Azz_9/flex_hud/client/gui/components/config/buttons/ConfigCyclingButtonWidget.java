@@ -45,7 +45,7 @@ public class ConfigCyclingButtonWidget<T, E extends Enum<E> & Translatable> exte
 	}
 
 	@Override
-	protected void extractContents(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void extractContents(@NonNull GuiGraphicsExtractor graphics) {
 		super.extractDefaultSprite(graphics);
 		super.extractDefaultLabel(graphics.textRenderer());
 

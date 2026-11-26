@@ -62,15 +62,45 @@ final class GradientPopup {
 		selector.setFocused(true);
 	}
 
-	void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	void extractRenderState(GuiGraphicsExtractor graphics) {
 		host.renderPanel(graphics, bounds);
-		host.renderButtonCenterLabel(graphics, startBounds, Component.translatable("flex_hud.create_module_screen.editor.gradient_start"), startBounds.contains(mouseX, mouseY) || editingStart ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
-		host.renderButtonCenterLabel(graphics, endBounds, Component.translatable("flex_hud.create_module_screen.editor.gradient_end"), endBounds.contains(mouseX, mouseY) || !editingStart ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
-		host.renderButtonCenterLabel(graphics, clearBounds, Component.translatable("flex_hud.create_module_screen.editor.no_color"), clearBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
+		host.renderButtonCenterLabel(
+				graphics,
+				startBounds,
+				Component.translatable("flex_hud.create_module_screen.editor.gradient_start"),
+				startBounds.contains(graphics.mouseX(), graphics.mouseY()) || editingStart
+						? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+						: ModuleContentField.BUTTON_BACKGROUND,
+				ModuleContentField.BUTTON_TEXT_COLOR,
+				graphics.mouseX(),
+				graphics.mouseY()
+		);
+		host.renderButtonCenterLabel(
+				graphics,
+				endBounds,
+				Component.translatable("flex_hud.create_module_screen.editor.gradient_end"),
+				endBounds.contains(graphics.mouseX(), graphics.mouseY()) || !editingStart
+						? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+						: ModuleContentField.BUTTON_BACKGROUND,
+				ModuleContentField.BUTTON_TEXT_COLOR,
+				graphics.mouseX(),
+				graphics.mouseY()
+		);
+		host.renderButtonCenterLabel(
+				graphics,
+				clearBounds,
+				Component.translatable("flex_hud.create_module_screen.editor.no_color"),
+				clearBounds.contains(graphics.mouseX(), graphics.mouseY())
+						? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+						: ModuleContentField.BUTTON_BACKGROUND,
+				ModuleContentField.BUTTON_TEXT_COLOR,
+				graphics.mouseX(),
+				graphics.mouseY()
+		);
 
 		extractColorPreview(graphics, startBounds, startColor);
 		extractColorPreview(graphics, endBounds, endColor);
-		selector.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		selector.extractRenderState(graphics);
 	}
 
 	private void extractColorPreview(GuiGraphicsExtractor graphics, Bounds bounds, int color) {

@@ -86,13 +86,13 @@ public class ConfigIntFieldWidget extends CustomEditBox implements TrackableChan
 	}
 
 	@Override
-	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
 		if (this.active) {
-			if (this.isHoveredOrFocused()) {
+			if (this.isHighlighted()) {
 				graphics.outline(getX() - 1, getY() - 1, getWidth() + 2, getHeight() + 2, Colors.WHITE);
 			}
 		}
-		super.extractWidgetRenderState(graphics, mouseX, mouseY, deltaTicks);
+		super.extractWidgetRenderState(graphics);
 		if (!this.active) {
 			graphics.fill(getX(), getY(), getRight(), getBottom(), 0xcf4e4e4e);
 		}

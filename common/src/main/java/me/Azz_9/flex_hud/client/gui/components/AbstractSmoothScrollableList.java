@@ -3,7 +3,6 @@ package me.Azz_9.flex_hud.client.gui.components;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
-import net.minecraft.util.Mth;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -33,14 +32,14 @@ public abstract class AbstractSmoothScrollableList<E extends ContainerObjectSele
 
 		// Update the target scroll position
 		targetScroll -= verticalAmount * SCROLL_SPEED;
-		targetScroll = Mth.clamp(targetScroll, 0.0F, this.maxScrollAmount() + 1);
+		targetScroll = Math.clamp(targetScroll, 0.0F, this.maxScrollAmount() + 1);
 		return true;
 	}
 
 	@Override
-	protected void extractListItems(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	protected void extractListItems(@NotNull GuiGraphicsExtractor graphics) {
 		if (externalSmoothDetected) {
-			super.extractListItems(graphics, mouseX, mouseY, delta);
+			super.extractListItems(graphics);
 			return;
 		}
 
@@ -54,10 +53,10 @@ public abstract class AbstractSmoothScrollableList<E extends ContainerObjectSele
 		if (Math.abs(targetScroll - currentScroll) < SCROLL_SNAP_DISTANCE) {
 			currentScroll = targetScroll;
 		}
-		currentScroll = Mth.clamp(currentScroll, 0.0, this.maxScrollAmount());
+		currentScroll = Math.clamp(currentScroll, 0.0, this.maxScrollAmount());
 
 		super.setScrollAmount(currentScroll);
-		super.extractListItems(graphics, mouseX, mouseY, delta);
+		super.extractListItems(graphics);
 	}
 
 	@Override

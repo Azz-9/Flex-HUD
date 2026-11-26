@@ -127,19 +127,30 @@ final class ConditionEditorPopup {
 		cancelBounds = new Bounds(buttonX, buttonsY, cancelWidth, ModuleContentField.BUTTON_HEIGHT);
 	}
 
-	void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	void extractRenderState(GuiGraphicsExtractor graphics) {
 		host.renderPanel(graphics, bounds);
 		graphics.text(MINECRAFT.font, Component.translatable("flex_hud.create_module_screen.editor.condition"), bounds.x() + ModuleContentField.POPUP_PADDING, bounds.y() + ModuleContentField.POPUP_PADDING, ModuleContentField.TEXT_COLOR, false);
 
 		for (ConditionRow row : rows) {
-			row.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+			row.extractRenderState(graphics);
 		}
 
-		host.renderButton(graphics, addBounds, Component.translatable("flex_hud.create_module_screen.editor.add_condition_clause"), addBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, ModuleContentField.BUTTON_HORIZONTAL_PADDING, mouseX, mouseY);
+		host.renderButton(
+				graphics,
+				addBounds,
+				Component.translatable("flex_hud.create_module_screen.editor.add_condition_clause"),
+				addBounds.contains(graphics.mouseX(), graphics.mouseY())
+						? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+						: ModuleContentField.BUTTON_BACKGROUND,
+				ModuleContentField.BUTTON_TEXT_COLOR,
+				ModuleContentField.BUTTON_HORIZONTAL_PADDING,
+				graphics.mouseX(),
+				graphics.mouseY()
+		);
 
 		int contentLabelY = contentField.getY() - MINECRAFT.font.lineHeight - LABEL_FIELD_GAP;
 		graphics.text(MINECRAFT.font, Component.translatable("flex_hud.create_module_screen.editor.condition_content"), contentField.getX(), contentLabelY, ModuleContentField.TEXT_COLOR, false);
-		contentField.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		contentField.extractRenderState(graphics);
 
 		if (!error.getString().isBlank()) {
 			int errorWidth = bounds.width() - ModuleContentField.POPUP_PADDING * 2;
@@ -147,14 +158,44 @@ final class ConditionEditorPopup {
 			graphics.textWithWordWrap(MINECRAFT.font, error, bounds.x() + ModuleContentField.POPUP_PADDING, saveBounds.y() - ModuleContentField.POPUP_GAP - errorHeight, errorWidth, ModuleContentField.POPUP_ERROR_COLOR, false);
 		}
 
-		host.renderButtonCenterLabel(graphics, deleteBounds, Component.translatable("flex_hud.create_module_screen.editor.delete_condition"), deleteBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
-		host.renderButtonCenterLabel(graphics, saveBounds, Component.translatable("flex_hud.create_module_screen.editor.apply"), saveBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
-		host.renderButtonCenterLabel(graphics, cancelBounds, Component.translatable("flex_hud.global.config.cancel"), cancelBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
+		host.renderButtonCenterLabel(
+				graphics,
+				deleteBounds,
+				Component.translatable("flex_hud.create_module_screen.editor.delete_condition"),
+				deleteBounds.contains(graphics.mouseX(), graphics.mouseY())
+						? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+						: ModuleContentField.BUTTON_BACKGROUND,
+				ModuleContentField.BUTTON_TEXT_COLOR,
+				graphics.mouseX(),
+				graphics.mouseY()
+		);
+		host.renderButtonCenterLabel(
+				graphics,
+				saveBounds,
+				Component.translatable("flex_hud.create_module_screen.editor.apply"),
+				saveBounds.contains(graphics.mouseX(), graphics.mouseY())
+						? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+						: ModuleContentField.BUTTON_BACKGROUND,
+				ModuleContentField.BUTTON_TEXT_COLOR,
+				graphics.mouseX(),
+				graphics.mouseY()
+		);
+		host.renderButtonCenterLabel(
+				graphics,
+				cancelBounds,
+				Component.translatable("flex_hud.global.config.cancel"),
+				cancelBounds.contains(graphics.mouseX(), graphics.mouseY())
+						? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+						: ModuleContentField.BUTTON_BACKGROUND,
+				ModuleContentField.BUTTON_TEXT_COLOR,
+				graphics.mouseX(),
+				graphics.mouseY()
+		);
 
 		for (ConditionRow row : rows) {
-			row.renderOverlays(graphics, mouseX, mouseY, deltaTicks);
+			row.renderOverlays(graphics);
 		}
-		contentField.renderOverlays(graphics, mouseX, mouseY, deltaTicks);
+		contentField.renderOverlays(graphics);
 	}
 
 	boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
@@ -416,18 +457,48 @@ final class ConditionEditorPopup {
 			removeBounds = new Bounds(x + width - REMOVE_WIDTH, y, REMOVE_WIDTH, FIELD_HEIGHT);
 		}
 
-		private void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+		private void extractRenderState(GuiGraphicsExtractor graphics) {
 			if (connectorBounds.width() > 0) {
-				host.renderButtonCenterLabel(graphics, connectorBounds, ModuleContentField.conditionConnectorLabel(connector), connectorBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
+				host.renderButtonCenterLabel(
+						graphics,
+						connectorBounds,
+						ModuleContentField.conditionConnectorLabel(connector),
+						connectorBounds.contains(graphics.mouseX(), graphics.mouseY())
+								? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+								: ModuleContentField.BUTTON_BACKGROUND,
+						ModuleContentField.BUTTON_TEXT_COLOR,
+						graphics.mouseX(),
+						graphics.mouseY()
+				);
 			}
-			variableField.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-			host.renderButtonCenterLabel(graphics, operatorBounds, Component.literal(operator.primarySymbol()), operatorBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
-			thresholdField.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-			host.renderButtonCenterLabel(graphics, removeBounds, Component.literal("x"), removeBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
+			variableField.extractRenderState(graphics);
+			host.renderButtonCenterLabel(
+					graphics,
+					operatorBounds,
+					Component.literal(operator.primarySymbol()),
+					operatorBounds.contains(graphics.mouseX(), graphics.mouseY())
+							? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+							: ModuleContentField.BUTTON_BACKGROUND,
+					ModuleContentField.BUTTON_TEXT_COLOR,
+					graphics.mouseX(),
+					graphics.mouseY()
+			);
+			thresholdField.extractRenderState(graphics);
+			host.renderButtonCenterLabel(
+					graphics,
+					removeBounds,
+					Component.literal("x"),
+					removeBounds.contains(graphics.mouseX(), graphics.mouseY())
+							? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+							: ModuleContentField.BUTTON_BACKGROUND,
+					ModuleContentField.BUTTON_TEXT_COLOR,
+					graphics.mouseX(),
+					graphics.mouseY()
+			);
 		}
 
-		private void renderOverlays(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-			variableField.renderOverlays(graphics, mouseX, mouseY, deltaTicks);
+		private void renderOverlays(GuiGraphicsExtractor graphics) {
+			variableField.renderOverlays(graphics);
 		}
 
 		private boolean mouseClicked(MouseButtonEvent event, boolean doubled) {

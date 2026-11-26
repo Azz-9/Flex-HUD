@@ -95,18 +95,18 @@ public class IntFieldEntry extends ScrollableConfigList.AbstractConfigEntry {
 	}
 
 	@Override
-	public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
-		super.extractContent(graphics, mouseX, mouseY, hovered, deltaTicks);
+	public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
+		super.extractContent(graphics, hovered);
 
-		increaseButton.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		increaseButton.extractRenderState(graphics);
 		if (!increaseButton.active) {
 			graphics.fill(increaseButton.getX(), increaseButton.getY(), increaseButton.getRight(), increaseButton.getBottom(), 0xcf4e4e4e);
 		}
-		decreaseButton.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		decreaseButton.extractRenderState(graphics);
 		if (!decreaseButton.active) {
 			graphics.fill(decreaseButton.getX(), decreaseButton.getY(), decreaseButton.getRight(), decreaseButton.getBottom(), 0xcf4e4e4e);
 		}
-		intFieldWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		intFieldWidget.extractRenderState(graphics);
 	}
 
 	@Override

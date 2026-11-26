@@ -29,13 +29,13 @@ public class ConfigResetButtonWidget extends ImageButton implements Observer {
 	}
 
 	@Override
-	public void extractContents(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractContents(graphics, mouseX, mouseY, delta);
+	public void extractContents(@NotNull GuiGraphicsExtractor graphics) {
+		super.extractContents(graphics);
 
 		if (!this.active) {
 			graphics.fill(getX(), getY(), getRight(), getBottom(), 0xcf4e4e4e);
 		} else {
-			if (this.isHoveredOrFocused()) {
+			if (this.isHighlighted()) {
 				graphics.outline(getX() - 1, getY() - 1, getWidth() + 2, getHeight() + 2, Colors.WHITE);
 			}
 		}

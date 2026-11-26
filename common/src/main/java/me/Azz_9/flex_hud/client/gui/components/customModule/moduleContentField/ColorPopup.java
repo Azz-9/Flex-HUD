@@ -51,12 +51,32 @@ final class ColorPopup {
 		selector.setFocused(true);
 	}
 
-	void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	void render(GuiGraphicsExtractor graphics) {
 		host.renderPanel(graphics, bounds);
-		host.renderButtonCenterLabel(graphics, noneBounds, Component.translatable("flex_hud.create_module_screen.editor.no_color"), noneBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
-		host.renderButtonCenterLabel(graphics, chromaBounds, Component.translatable("flex_hud.create_module_screen.editor.chroma"), chromaBounds.contains(mouseX, mouseY) ? ModuleContentField.BUTTON_HOVERED_BACKGROUND : ModuleContentField.BUTTON_BACKGROUND, ModuleContentField.BUTTON_TEXT_COLOR, mouseX, mouseY);
+		host.renderButtonCenterLabel(
+				graphics,
+				noneBounds,
+				Component.translatable("flex_hud.create_module_screen.editor.no_color"),
+				noneBounds.contains(graphics.mouseX(), graphics.mouseY())
+						? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+						: ModuleContentField.BUTTON_BACKGROUND,
+				ModuleContentField.BUTTON_TEXT_COLOR,
+				graphics.mouseX(),
+				graphics.mouseY()
+		);
+		host.renderButtonCenterLabel(
+				graphics,
+				chromaBounds,
+				Component.translatable("flex_hud.create_module_screen.editor.chroma"),
+				chromaBounds.contains(graphics.mouseX(), graphics.mouseY())
+						? ModuleContentField.BUTTON_HOVERED_BACKGROUND
+						: ModuleContentField.BUTTON_BACKGROUND,
+				ModuleContentField.BUTTON_TEXT_COLOR,
+				graphics.mouseX(),
+				graphics.mouseY()
+		);
 
-		selector.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		selector.extractRenderState(graphics);
 	}
 
 	boolean mouseClicked(MouseButtonEvent event, boolean doubled) {

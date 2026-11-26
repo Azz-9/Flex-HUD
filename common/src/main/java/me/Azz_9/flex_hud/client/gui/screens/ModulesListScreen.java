@@ -5,6 +5,7 @@ import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 import com.google.common.collect.ImmutableList;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.AbstractCycleButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.screens.Screen;
@@ -99,12 +100,12 @@ public class ModulesListScreen extends AbstractBackNavigableScreen {
 	}
 
 	@Override
-	public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+	public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 
 		graphics.centeredText(font, title, this.width / 2, 7, 0xffffffff);
 
-		this.modulesListWidget.extractRenderState(graphics, mouseX, mouseY, delta);
+		this.modulesListWidget.extractRenderState(graphics);
 	}
 
 	@Override
@@ -114,7 +115,7 @@ public class ModulesListScreen extends AbstractBackNavigableScreen {
 		super.onClose();
 	}
 
-	private void onColumnsUpdate(CycleButton<Integer> integerCyclingButtonWidget, Integer columns) {
+	private void onColumnsUpdate(AbstractCycleButton<Integer> integerCyclingButtonWidget, Integer columns) {
 		this.modulesListWidget.setColumns(columns);
 
 		this.modulesListWidget.clearEntries();

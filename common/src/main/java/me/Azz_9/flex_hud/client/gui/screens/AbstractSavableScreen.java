@@ -125,7 +125,7 @@ public abstract class AbstractSavableScreen extends AbstractPopupScreen {
 	protected abstract void initContent();
 
 	@Override
-	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
 		// Bottom-bar separator
 		graphics.fill(0, height - BOTTOM_BAR_HEIGHT, width, height - BOTTOM_BAR_HEIGHT + 1, Colors.GRAY);
 
@@ -133,7 +133,7 @@ public abstract class AbstractSavableScreen extends AbstractPopupScreen {
 			saveButton.active = canSave();
 		}
 
-		super.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		super.extractRenderState(graphics);
 	}
 
 	// -------------------------------------------------------------------------
@@ -286,12 +286,12 @@ public abstract class AbstractSavableScreen extends AbstractPopupScreen {
 
 	/**
 	 * Renders only the Cancel and Save buttons with the provided mouse coordinates.
-	 * Useful for subclasses that override {@link #extractRenderState(GuiGraphicsExtractor, int, int, float)} and need fine-grained
+	 * Useful for subclasses that override {@link #extractRenderState(GuiGraphicsExtractor)} and need fine-grained
 	 * control over which coord pair reaches the bottom bar (e.g. to suppress hover
 	 * while a foreground overlay is active).
 	 */
-	protected void renderBottomBarButtons(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		if (cancelButton != null) cancelButton.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-		if (saveButton != null) saveButton.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+	protected void renderBottomBarButtons(@NotNull GuiGraphicsExtractor graphics) {
+		if (cancelButton != null) cancelButton.extractRenderState(graphics);
+		if (saveButton != null) saveButton.extractRenderState(graphics);
 	}
 }

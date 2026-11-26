@@ -101,8 +101,8 @@ public class VariablesList extends AbstractSmoothScrollableList<VariablesList.En
 		}
 
 		@Override
-		public void extractContent(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
-			widget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		public void extractContent(@NotNull GuiGraphicsExtractor graphics, boolean hovered) {
+			widget.extractRenderState(graphics);
 		}
 
 		@Override

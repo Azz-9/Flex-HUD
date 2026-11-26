@@ -76,7 +76,7 @@ public class FabricPlatformHelper implements IPlatformHelper {
 		HudElementRegistry.attachElementBefore(
 				beforeThis,
 				identifier,
-				hudElement::accept
+				graphics -> hudElement.accept(graphics, graphics.deltaTracker())
 		);
 	}
 

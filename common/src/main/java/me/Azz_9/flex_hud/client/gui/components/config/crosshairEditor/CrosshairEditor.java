@@ -64,7 +64,7 @@ public class CrosshairEditor extends AbstractWidget implements Popup {
 	private boolean clicked = false;
 	private int[][] onClickTexture;
 
-	UndoManager undoManager = new UndoManager();
+	private final @NotNull UndoManager undoManager = new UndoManager();
 
 	public CrosshairEditor(CrosshairButtonWidget<?> crosshairButtonWidget) {
 		super(0, 0, 0, 0, Component.empty());
@@ -145,37 +145,37 @@ public class CrosshairEditor extends AbstractWidget implements Popup {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
 		//overlay
 		graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), Colors.BLACK_TRANSPARENT);
 
-		if (this.isMouseOver(mouseX, mouseY)) {
+		if (this.isMouseOver(graphics.mouseX(), graphics.mouseY())) {
 			graphics.requestCursor(Cursors.DEFAULT);
 		}
 
-		helpWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		helpWidget.extractRenderState(graphics);
 
 		graphics.fill(getX(), getY(), getRight(), getBottom(), 0xff4a4a4a);
 
 		for (int y = 0; y < pixels.length; y++) {
 			for (int x = 0; x < pixels[y].length; x++) {
-				pixels[y][x].extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+				pixels[y][x].extractRenderState(graphics);
 			}
 		}
 
-		colorText.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-		colorButton.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		colorText.extractRenderState(graphics);
+		colorButton.extractRenderState(graphics);
 
-		clearButton.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		clearButton.extractRenderState(graphics);
 
 		graphics.text(MINECRAFT.font, Component.translatable("flex_hud.crosshair_editor.presets"), crosshairPresetsList.getX(), crosshairPresetsList.getY() - MINECRAFT.font.lineHeight - 2, Colors.WHITE);
-		crosshairPresetsList.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		crosshairPresetsList.extractRenderState(graphics);
 
 		if (colorPicker.isFocused()) {
-			colorPicker.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+			colorPicker.extractRenderState(graphics);
 		}
 
-		done.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		done.extractRenderState(graphics);
 	}
 
 	public void onTextureChange(int x, int y) {

@@ -5,9 +5,9 @@ import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -95,7 +95,7 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 		matrices.scale(getScale(), getScale());
 
 		// only draw the side of the sign texture
-		graphics.blit(RenderPipelines.GUI_TEXTURED, data.texture, 0, 0,
+		graphics.blit(GuiPipeline.TEXTURED, data.texture, 0, 0,
 				offsetX, offsetY,
 				getWidth(), getHeight(),
 				textureWidth, textureHeight,
@@ -215,7 +215,7 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 				Component.literal(""),
 				Component.literal("")
 		);
-		data.textColor = DyeColor.BLACK.getTextColor();
+		data.textColor = AbstractSignRenderer.DARK_TEXT_COLORS.pick(DyeColor.BLACK);
 		data.isHangingSign = false;
 		return data;
 	}
@@ -273,8 +273,10 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 		SignText signText = signEntity.getText(data.facingSignTextSlot);
 
 		data.content = signText.getMessages(false);
-		data.textColor = signText.getColor().getTextColor();
-		data.glowColor = AbstractSignRenderer.getDarkColor(signText);
+		data.textColor = (signText.hasGlowingText()
+				? AbstractSignRenderer.BRIGHT_TEXT_COLORS
+				: AbstractSignRenderer.DARK_TEXT_COLORS).pick(signText.getColor());
+		data.glowColor = AbstractSignRenderer.DARK_TEXT_COLORS.pick(signText.getColor());
 		data.isGlowing = signText.hasGlowingText();
 		data.texture = data.isHangingSign
 				? getHangingSignTexture(woodType)
@@ -301,11 +303,9 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 		SignTextSlot facingSignTextSlot;
 		@NotNull
 		List<Component> content = new ArrayList<>();
-		int textColor = DyeColor.BLACK.getTextColor();
+		int textColor = AbstractSignRenderer.DARK_TEXT_COLORS.pick(DyeColor.BLACK);
 		boolean isGlowing;
-		int glowColor = AbstractSignRenderer.getDarkColor(
-				new SignText(List.of(), List.of(), DyeColor.BLACK, true)
-		);
+		int glowColor = AbstractSignRenderer.DARK_TEXT_COLORS.pick(DyeColor.BLACK);
 		boolean isHangingSign;
 	}
 }

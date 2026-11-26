@@ -24,7 +24,7 @@ public class ColorButton extends AbstractWidget.WithInactiveMessage implements C
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
 		if (this.isHovered()) {
 			graphics.requestCursor(Cursors.POINTING_HAND);
 			graphics.outline(getX(), getY(), getWidth(), getHeight(), 0xffd0d0d0);

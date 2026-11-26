@@ -1,8 +1,8 @@
 package me.Azz_9.flex_hud.client.gui.components;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -23,14 +23,14 @@ public class DynamicSpriteIconButton extends Button {
 	}
 
 	@Override
-	protected void extractContents(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	protected void extractContents(@NotNull GuiGraphicsExtractor graphics) {
 		super.extractDefaultSprite(graphics);
 
 		if (sprite == null) return;
 
 		int iconX = this.getX() + (this.width - spriteWidth) / 2;
 		int iconY = this.getY() + (this.height - spriteHeight) / 2;
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, iconX, iconY, spriteWidth, spriteHeight, alpha);
+		graphics.blitSprite(GuiPipeline.TEXTURED, sprite, iconX, iconY, spriteWidth, spriteHeight, alpha);
 	}
 
 	public void setSprite(@Nullable Identifier sprite) {

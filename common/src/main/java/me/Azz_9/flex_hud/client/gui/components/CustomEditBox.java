@@ -43,9 +43,9 @@ public class CustomEditBox extends EditBox {
 	}
 
 	@Override
-	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
 		if (this.isVisible()) {
-			super.extractWidgetRenderState(graphics, mouseX, mouseY, delta);
+			super.extractWidgetRenderState(graphics);
 
 			if (this.placeholderText != null && this.getValue().isEmpty()) {
 				int x = this.isBordered() ? this.getX() + 4 : this.getX();

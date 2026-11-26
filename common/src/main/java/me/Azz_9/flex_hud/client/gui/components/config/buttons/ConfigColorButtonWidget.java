@@ -57,14 +57,14 @@ public class ConfigColorButtonWidget extends AbstractWidget.WithInactiveMessage 
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
 
 		if (this.active) {
 			if (this.isHovered()) graphics.requestCursor(Cursors.POINTING_HAND);
 
 			drawHover(graphics);
 
-			if (this.isHoveredOrFocused()) {
+			if (this.isHighlighted()) {
 				graphics.outline(getX() - 1, getY() - 1, getWidth() + 2, getHeight() + 2, 0xffffffff);
 			}
 			graphics.outline(getRight() - getHeight(), getY(), getHeight(), getHeight(), (this.isHovered() ? 0xffd0d0d0 : 0xff404040));
@@ -152,7 +152,7 @@ public class ConfigColorButtonWidget extends AbstractWidget.WithInactiveMessage 
 	}
 
 	@Override
-	public boolean isHoveredOrFocused() {
+	public boolean isHighlighted() {
 		return this.isFocused();
 	}
 

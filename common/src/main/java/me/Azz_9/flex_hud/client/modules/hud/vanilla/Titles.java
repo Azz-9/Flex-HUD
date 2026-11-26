@@ -54,7 +54,7 @@ public class Titles extends AbstractTextModule {
 	public void render(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
 		// render is handled in HudMixin
 		if (MINECRAFT.level == null) {
-			MINECRAFT.gui.hud.extractTitle(graphics, tickCounter);
+			MINECRAFT.gui.hud.extractTitle(graphics);
 		}
 	}
 

@@ -54,8 +54,8 @@ public class ClickableVariableWidget extends AbstractWidget.WithInactiveMessage 
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		variableWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+	protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+		variableWidget.extractRenderState(graphics);
 		handleCursor(graphics);
 	}
 

@@ -64,10 +64,10 @@ public class StringFieldEntry extends ScrollableConfigList.AbstractConfigEntry {
 	}
 
 	@Override
-	public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
-		super.extractContent(graphics, mouseX, mouseY, hovered, deltaTicks);
+	public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
+		super.extractContent(graphics, hovered);
 
-		textFieldWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+		textFieldWidget.extractRenderState(graphics);
 	}
 
 	@Override

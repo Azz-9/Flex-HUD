@@ -82,7 +82,7 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 	}
 
 	@Override
-	public void renderBeforePopup(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void renderBeforePopup(@NotNull GuiGraphicsExtractor graphics) {
 		int textColor = Colors.WHITE;
 		int backgroundColor = Colors.BLACK_SEMI_TRANSPARENT;
 		int padding = 2;
@@ -92,7 +92,7 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 		if (colorPicker != null && colorPicker.isFocused()) {
 			colorPicker.updatePosition(configList.getY());
 			if (colorPicker.getY() >= configList.getY()) {
-				colorPicker.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+				colorPicker.extractRenderState(graphics);
 			} else {
 				colorPicker.setFocused(false);
 			}
@@ -100,9 +100,9 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 	}
 
 	@Override
-	public void extractBackground(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
+	public void extractBackground(@NonNull GuiGraphicsExtractor context) {
 		if (MINECRAFT.level == null) {
-			super.extractBackground(context, mouseX, mouseY, deltaTicks);
+			super.extractBackground(context);
 		}
 	}
 

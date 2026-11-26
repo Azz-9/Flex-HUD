@@ -56,7 +56,7 @@ public class CustomModuleElement extends ModuleElement {
 	}
 
 	private Button createEditButton() {
-		return SpriteIconButton.TextAndIcon.builder(
+		return SpriteIconButton.builder(
 						Component.translatable("flex_hud.configuration_screen.edit_module"),
 						(btn) -> {
 							CreateModuleScreen createModuleScreen = new CreateModuleScreen(parent, module);
@@ -72,7 +72,7 @@ public class CustomModuleElement extends ModuleElement {
 	}
 
 	private Button createDeleteButton() {
-		return SpriteIconButton.TextAndIcon.builder(
+		return SpriteIconButton.builder(
 						Component.translatable("flex_hud.configuration_screen.delete_module"),
 						(btn) -> onDelete.run(),
 						true
@@ -98,10 +98,10 @@ public class CustomModuleElement extends ModuleElement {
 	}
 
 	@Override
-	public void renderButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.renderButton(graphics, mouseX, mouseY, deltaTicks);
-		editButton.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-		deleteButton.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+	public void renderButton(GuiGraphicsExtractor graphics) {
+		super.renderButton(graphics);
+		editButton.extractRenderState(graphics);
+		deleteButton.extractRenderState(graphics);
 	}
 
 	@Override

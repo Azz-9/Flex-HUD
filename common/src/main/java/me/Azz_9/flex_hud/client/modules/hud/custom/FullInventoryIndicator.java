@@ -166,7 +166,7 @@ public class FullInventoryIndicator extends AbstractTextModule implements Tickab
 		}
 
 		if (!isInventoryFull && playSound.getValue()) {
-			MINECRAFT.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 1.0f, 2.0f));
+			MINECRAFT.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.ARMOR_EQUIP_LEATHER, 1.0f, 2.0f));
 		}
 
 		isInventoryFull = true;

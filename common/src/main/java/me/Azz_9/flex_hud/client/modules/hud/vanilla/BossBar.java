@@ -58,10 +58,11 @@ public class BossBar extends AbstractMovableModule {
 		setHeight(BOSS_BAR_GAP + MINECRAFT.font.lineHeight);
 	}
 
+	@Override
 	public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
 		// render is handled in BossHealthOverlayMixin
 		if (MINECRAFT.level == null) {
-			MINECRAFT.gui.hud.extractBossOverlay(graphics, deltaTracker);
+			MINECRAFT.gui.hud.extractBossOverlay(graphics);
 		}
 	}
 

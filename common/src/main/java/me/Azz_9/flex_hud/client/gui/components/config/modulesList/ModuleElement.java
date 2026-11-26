@@ -90,8 +90,8 @@ public class ModuleElement {
 		button.setY(y);
 	}
 
-	public void renderButton(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
-		button.extractRenderState(context, mouseX, mouseY, deltaTicks);
+	public void renderButton(GuiGraphicsExtractor context) {
+		button.extractRenderState(context);
 	}
 
 	public List<Button> buttons() {

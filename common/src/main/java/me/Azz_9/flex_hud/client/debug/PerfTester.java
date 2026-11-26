@@ -5,7 +5,6 @@ import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 
 import java.util.*;
 
@@ -163,7 +162,7 @@ public class PerfTester {
 	}
 
 	private static int getColor(double average, double max) {
-		float alpha = (float) Mth.clamp(average / max, 0, 1);
+		float alpha = (float) Math.clamp(average / max, 0, 1);
 		return ARGB.srgbLerp(alpha, Colors.GREEN, Colors.RED);
 	}
 

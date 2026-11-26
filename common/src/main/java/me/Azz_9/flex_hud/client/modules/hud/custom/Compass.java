@@ -6,11 +6,11 @@ import static me.Azz_9.flex_hud.Constants.MOD_ID;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.contextualbar.LocatorBar;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.WaypointStyle;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -365,7 +365,7 @@ public class Compass extends AbstractTextModule {
 				matrices.pushMatrix();
 				matrices.translate(positionX - ((iconWidth * scale) / 2.0f), y);
 				matrices.scale(scale, scale);
-				graphics.blit(RenderPipelines.GUI_TEXTURED, icon, 0, 0, 0, 0, iconWidth, iconHeight, iconWidth, iconHeight, ARGB.color(getAlpha(positionX), waypoint.getColor()));
+				graphics.blit(GuiPipeline.TEXTURED, icon, 0, 0, 0, 0, iconWidth, iconHeight, iconWidth, iconHeight, ARGB.color(getAlpha(positionX), waypoint.getColor()));
 				matrices.popMatrix();
 			}
 		}
@@ -439,7 +439,7 @@ public class Compass extends AbstractTextModule {
 					matrices.translate((float) (positionX - textureSize / 2.0), y);
 					matrices.scale(scale, scale);
 
-					graphics.blitSprite(RenderPipelines.GUI_TEXTURED, waypointIdentifier, 0, 0, textureSize, textureSize, ARGB.color(getAlpha((float) positionX), color));
+					graphics.blitSprite(GuiPipeline.TEXTURED, waypointIdentifier, 0, 0, textureSize, textureSize, ARGB.color(getAlpha((float) positionX), color));
 					TrackedWaypoint.PitchDirection pitch = waypoint.pitchDirectionToCamera(level, MINECRAFT.gameRenderer, partialTickSupplier);
 					if (pitch != TrackedWaypoint.PitchDirection.NONE) {
 						int offset;
@@ -453,7 +453,7 @@ public class Compass extends AbstractTextModule {
 						}
 
 						graphics.blitSprite(
-								RenderPipelines.GUI_TEXTURED,
+								GuiPipeline.TEXTURED,
 								arrowIdentifier,
 								1, offset,
 								7, 5,
@@ -501,7 +501,7 @@ public class Compass extends AbstractTextModule {
 				matrices.translate(positionX - (textureSize * scale) / 2.0f, y);
 				matrices.scale(scale, scale);
 
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, entity.texture(), 0, 0, textureSize, textureSize, ARGB.color(getAlpha(positionX), Colors.WHITE));
+				graphics.blitSprite(GuiPipeline.TEXTURED, entity.texture(), 0, 0, textureSize, textureSize, ARGB.color(getAlpha(positionX), Colors.WHITE));
 
 
 				TrackedWaypoint.PitchDirection pitch = getEntityPitch(entity.entity(), MINECRAFT);
@@ -518,7 +518,7 @@ public class Compass extends AbstractTextModule {
 					}
 
 					graphics.blitSprite(
-							RenderPipelines.GUI_TEXTURED,
+							GuiPipeline.TEXTURED,
 							arrowIdentifier,
 							1, offset,
 							7, 5,

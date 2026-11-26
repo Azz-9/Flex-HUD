@@ -5,10 +5,10 @@ import static me.Azz_9.flex_hud.Constants.MOD_ID;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -43,12 +43,12 @@ public class HelpWidget extends AbstractWidget.WithInactiveMessage {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
 		if (this.isHovered() && this.isActive()) {
 			graphics.requestCursor(Cursors.POINTING_HAND);
 		}
 
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SPRITE, getX(), getY(), getWidth(), getHeight());
+		graphics.blitSprite(GuiPipeline.TEXTURED, SPRITE, getX(), getY(), getWidth(), getHeight());
 
 		if (displayHelp || isFadingOut) {
 

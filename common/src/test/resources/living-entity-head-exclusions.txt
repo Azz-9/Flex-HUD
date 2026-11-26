@@ -115,3 +115,4 @@ zombie_villager/profession_level/iron.png
 zombie_villager/profession_level/stone.png
 zombie/drowned_outer_layer_baby.png
 zombie/drowned_outer_layer.png
+zombie/frostbite_outer_layer.png
