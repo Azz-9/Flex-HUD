@@ -7,7 +7,8 @@ param(
     "1.21.11-multiloader",
     "26.1-multiloader",
     "26.2-multiloader",
-    "26.3"
+    "26.3",
+    "26.4"
 ),
 
     [string] $ReleaseBranch,
