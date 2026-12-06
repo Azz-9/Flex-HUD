@@ -26,7 +26,8 @@ public abstract class BoxElementImplMixin {
 	)
 	private Rect2i modifyBossBarRect(Rect2i original) {
 		BossBar bossBar = Modules.getInstance().bossBar;
-		if (!Modules.getInstance().isEnabled.getValue() || !bossBar.enabled.getValue()) {
+		// Jade returns null when there is no boss bar on screen, keep it that way so Jade does not push down for nothing
+		if (original == null || !Modules.getInstance().isEnabled.getValue() || !bossBar.enabled.getValue()) {
 			return original;
 		}
 
