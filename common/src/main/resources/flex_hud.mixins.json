@@ -12,6 +12,7 @@
 		"ClientPacketListenerMixin",
 		"HudMixin",
 		"KeyboardHandlerMixin",
+		"LivingEntityMixin",
 		"LocatorBarMixin",
 		"MinecraftMixin",
 		"MouseHandlerMixin",
