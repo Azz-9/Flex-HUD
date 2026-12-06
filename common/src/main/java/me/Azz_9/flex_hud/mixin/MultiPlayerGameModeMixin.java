@@ -5,6 +5,7 @@ import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.component.PiercingWeapon;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -36,6 +37,18 @@ public abstract class MultiPlayerGameModeMixin {
 					ReachTickable.calculateReach(player, entity);
 				}
 			}
+		}
+	}
+
+	// spear jab: sent to the server as a STAB action, the client never knows the target
+	@Inject(method = "piercingAttack", at = @At("HEAD"))
+	private void onPiercingAttack(PiercingWeapon weapon, CallbackInfo ci) {
+		if (!Modules.getInstance().isEnabled.getValue() || !Modules.getInstance().reach.enabled.getValue()) {
+			return;
+		}
+
+		if (MINECRAFT.player != null) {
+			ReachTickable.calculateSpearReach(MINECRAFT.player);
 		}
 	}
 }

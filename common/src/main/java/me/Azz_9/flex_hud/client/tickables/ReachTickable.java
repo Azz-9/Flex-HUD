@@ -2,12 +2,21 @@ package me.Azz_9.flex_hud.client.tickables;
 
 import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 
+import com.mojang.datafixers.util.Either;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.item.component.PiercingWeapon;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.Collection;
 
 public class ReachTickable implements Tickable {
 	private static double reach = 0.0;
@@ -28,6 +37,43 @@ public class ReachTickable implements Tickable {
 
 			reach = MINECRAFT.hitResult.getLocation().distanceTo(cameraPos);
 
+			lastHitTime = System.currentTimeMillis();
+		}
+	}
+
+	/**
+	 * Spear attacks (jab and charge) are resolved server-side: the client never calls
+	 * MultiPlayerGameMode#attack nor knows the target, so we replay the server's hit scan locally
+	 * (same method as PiercingWeapon#attack / KineticWeapon#damageEntities) and keep the closest living entity.
+	 */
+	public static void calculateSpearReach(Player player) {
+		EntityHitResult closest = null;
+		double closestDistance = Double.MAX_VALUE;
+		Vec3 eyePos = player.getEyePosition();
+
+		Either<BlockHitResult, Collection<EntityHitResult>> result = ProjectileUtil.getHitEntitiesAlong(
+				player,
+				player.entityAttackRange(),
+				e -> PiercingWeapon.canHitEntity(player, e),
+				ClipContext.Block.COLLIDER
+		);
+		if (result.right().isEmpty()) {
+			return;
+		}
+
+		for (EntityHitResult hit : result.right().get()) {
+			if (!(hit.getEntity() instanceof LivingEntity)) {
+				continue;
+			}
+			double distance = eyePos.distanceToSqr(hit.getLocation());
+			if (distance < closestDistance) {
+				closestDistance = distance;
+				closest = hit;
+			}
+		}
+
+		if (closest != null) {
+			reach = Math.sqrt(closestDistance);
 			lastHitTime = System.currentTimeMillis();
 		}
 	}
