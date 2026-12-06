@@ -164,18 +164,24 @@ public class CommonClass {
 	}
 
 	private static void initHudElements() {
-		for (HudElement hudElement : Modules.getHudElements()) {
-			Services.PLATFORM.registerHudElement(
-					hudElement.getLayer(),
-					ResourceLocation.fromNamespaceAndPath(MOD_ID, hudElement.getID()),
-					DEBUG ? hudElement::renderWithPerfTest : hudElement::render
-			);
-		}
+		// All elements share a single layer: each layer adds 200 to the GUI z-depth (LayeredDraw.Z_SEPARATION) and
+		// the GUI projection only has ~10000 of depth on 1.21.4/1.21.5, so one layer per module pushed later layers
+		// (like Jade's overlay) past the far plane where they were clipped. Snapshot taken now so that custom modules,
+		// added later, are only rendered by the loop below.
+		List<HudElement> hudElements = List.copyOf(Modules.getHudElements());
 
 		Services.PLATFORM.registerHudElement(
 				Services.PLATFORM.getChatLocation(),
-				ResourceLocation.fromNamespaceAndPath(MOD_ID, "custom_modules"),
+				ResourceLocation.fromNamespaceAndPath(MOD_ID, "hud_elements"),
 				(graphics, deltaTracker) -> {
+					for (HudElement hudElement : hudElements) {
+						if (DEBUG) {
+							hudElement.renderWithPerfTest(graphics, deltaTracker);
+						} else {
+							hudElement.render(graphics, deltaTracker);
+						}
+					}
+
 					LivingEntityHeadClientAudit.runIfRequested(MINECRAFT);
 
 					for (CustomModule module : Modules.getCustomModules()) {
