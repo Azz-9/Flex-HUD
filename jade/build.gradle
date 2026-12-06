@@ -1,0 +1,38 @@
+// Jade compat shared by fabric and neoforge: the sources are compiled by each loader (see multiloader-loader.gradle),
+// this project only exists so that they live in a single place and are compiled/checked against Jade here too.
+plugins {
+	id 'multiloader-common'
+	id 'net.neoforged.moddev'
+}
+
+neoForge {
+	neoFormVersion = neo_form_version
+}
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+
+dependencies {
+	compileOnly(project(':common')) {
+		attributes {
+			attribute(loaderAttribute, 'common')
+		}
+	}
+
+	compileOnly("net.fabricmc:sponge-mixin:${mixin_version}")
+	compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${mixin_extras_version}"))
+
+	// Only used to compile against Jade's API (mojmap names): the fabric and neoforge builds are the ones that ship
+	// and run against their own Jade jar.
+	compileOnly "maven.modrinth:jade:${project.jade_version_neoforge}+neoforge"
+}
+
+configurations {
+	jadeJava {
+		canBeResolved = false
+		canBeConsumed = true
+	}
+}
+
+artifacts {
+	jadeJava sourceSets.main.java.sourceDirectories.singleFile
+}

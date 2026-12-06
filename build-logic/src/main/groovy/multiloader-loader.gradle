@@ -9,6 +9,10 @@ configurations {
 	commonResources {
 		canBeResolved = true
 	}
+	// sources of the :jade project, compiled with the loader like the common ones
+	jadeJava {
+		canBeResolved = true
+	}
 }
 
 dependencies {
@@ -20,11 +24,14 @@ dependencies {
 	}
 	commonJava(project(path: ':common', configuration: 'commonJava'))
 	commonResources(project(path: ':common', configuration: 'commonResources'))
+	jadeJava(project(path: ':jade', configuration: 'jadeJava'))
 }
 
 tasks.named('compileJava', JavaCompile) {
 	dependsOn(configurations.commonJava)
 	source(configurations.commonJava)
+	dependsOn(configurations.jadeJava)
+	source(configurations.jadeJava)
 }
 
 processResources {
@@ -35,6 +42,8 @@ processResources {
 tasks.named('javadoc', Javadoc).configure {
 	dependsOn(configurations.commonJava)
 	source(configurations.commonJava)
+	dependsOn(configurations.jadeJava)
+	source(configurations.jadeJava)
 }
 
 tasks.named('sourcesJar', Jar) {
@@ -42,4 +51,6 @@ tasks.named('sourcesJar', Jar) {
 	from(configurations.commonJava)
 	dependsOn(configurations.commonResources)
 	from(configurations.commonResources)
+	dependsOn(configurations.jadeJava)
+	from(configurations.jadeJava)
 }
