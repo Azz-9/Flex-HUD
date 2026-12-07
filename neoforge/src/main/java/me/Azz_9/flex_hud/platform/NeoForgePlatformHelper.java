@@ -1,5 +1,6 @@
 package me.Azz_9.flex_hud.platform;
 
+import static me.Azz_9.flex_hud.Constants.MOD_ID;
 import static me.Azz_9.flex_hud.Constants.NEOFORGE;
 
 import net.minecraft.client.DeltaTracker;
@@ -46,6 +47,12 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
 	@Override
 	public @NotNull Path getConfigDir() {
 		return FMLPaths.CONFIGDIR.get();
+	}
+
+	@Override
+	public @NotNull String getModVersion() {
+		return ModList.get().getModContainerById(MOD_ID).orElseThrow()
+				.getModInfo().getVersion().toString();
 	}
 
 	@Override

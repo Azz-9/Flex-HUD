@@ -1,6 +1,7 @@
 package me.Azz_9.flex_hud.platform;
 
 import static me.Azz_9.flex_hud.Constants.FABRIC;
+import static me.Azz_9.flex_hud.Constants.MOD_ID;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -48,6 +49,12 @@ public class FabricPlatformHelper implements IPlatformHelper {
 	@Override
 	public @NotNull Path getConfigDir() {
 		return FabricLoader.getInstance().getConfigDir();
+	}
+
+	@Override
+	public @NotNull String getModVersion() {
+		return FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow()
+				.getMetadata().getVersion().getFriendlyString();
 	}
 
 	@Override
