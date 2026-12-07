@@ -24,6 +24,7 @@
 	"flex_hud.options_screen.enable.tooltip": "Enable Flex HUD",
 	"flex_hud.options_screen.disable.tooltip": "Disable Flex HUD",
 	"flex_hud.options_screen.mod_is_disabled_warning": "⚠ The mod is disabled !",
+	"flex_hud.options_screen.update": "Update available",
 
 	"flex_hud.color_entry_widget": "Color entry",
 	"flex_hud.gradient_widget": "Color gradient",
