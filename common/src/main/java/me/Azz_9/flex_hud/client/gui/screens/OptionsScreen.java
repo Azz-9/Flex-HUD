@@ -81,7 +81,7 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 				.build();
 
 		// edit layout button
-		SpriteIconButton editLayoutButton = SpriteIconButton.TextAndIcon.builder(
+		SpriteIconButton editLayoutButton = SpriteIconButton.builder(
 						Component.empty(),
 						(btn) -> {
 							MINECRAFT.gui.setScreen(new EditLayoutScreen(this));
@@ -98,11 +98,17 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 		);
 
 		// update button, only shown when a newer version exists
-		updateButton = Button.builder(Component.translatable("flex_hud.options_screen.update"),
-						_ -> ConfirmLinkScreen.confirmLinkNow(this, UpdateChecker.MOD_PAGE)
+		updateButton = Button.builder(
+						Component.translatable("flex_hud.options_screen.update"),
+						_ -> {
+							if (UpdateChecker.isUpdateAvailable()) {
+								UpdateChecker.dismissUpdate();
+								ConfirmLinkScreen.confirmLinkNow(this, UpdateChecker.getLatestVersionPage());
+							}
+						}
 				).bounds((width - CENTRAL_BUTTON_WIDTH) / 2, height / 2 + 35, CENTRAL_BUTTON_WIDTH, SQUARE_BUTTONS_SIZE)
 				.build();
-		updateButton.visible = UpdateChecker.isUpdateAvailable();
+
 
 		widgets.add(updateButton);
 		this.addRenderableWidget(updateButton);
@@ -140,7 +146,7 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 		y -= 16 * easedProgress; // go up smoothly
 
 		// the check may finish while the screen is already open
-		updateButton.visible = UpdateChecker.isUpdateAvailable();
+		updateButton.visible = UpdateChecker.isUpdateAvailable() && !UpdateChecker.isUpdateDismissed();
 
 		for (AbstractWidget widget : widgets) {
 			widget.setAlpha(easedProgress);
