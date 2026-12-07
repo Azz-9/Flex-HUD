@@ -10,6 +10,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.SpriteIconButton;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -29,6 +30,7 @@ import me.Azz_9.flex_hud.client.gui.Colors;
 import me.Azz_9.flex_hud.client.gui.components.DynamicSpriteIconButton;
 import me.Azz_9.flex_hud.client.modules.Modules;
 import me.Azz_9.flex_hud.utils.Ease;
+import me.Azz_9.flex_hud.utils.UpdateChecker;
 
 public class OptionsScreen extends AbstractBackNavigableScreen {
 	private static final ResourceLocation ENABLED_SPRITE = ResourceLocation.fromNamespaceAndPath(MOD_ID, "icon/options_screen/enabled");
@@ -44,6 +46,7 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 
 	private long initTimestamp;
 	private DynamicSpriteIconButton enableModButton;
+	private Button updateButton;
 	private final List<AbstractWidget> widgets = new ArrayList<>();
 
 	public OptionsScreen() {
@@ -94,6 +97,15 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 				(height - SQUARE_BUTTONS_SIZE) / 2
 		);
 
+		// update button, only shown when a newer version exists
+		updateButton = Button.builder(Component.translatable("flex_hud.options_screen.update"),
+						button -> ConfirmLinkScreen.confirmLinkNow(this, UpdateChecker.MOD_PAGE)
+				).bounds((width - CENTRAL_BUTTON_WIDTH) / 2, height / 2 + 35, CENTRAL_BUTTON_WIDTH, SQUARE_BUTTONS_SIZE)
+				.build();
+		updateButton.visible = UpdateChecker.isUpdateAvailable();
+
+		widgets.add(updateButton);
+		this.addRenderableWidget(updateButton);
 		widgets.add(enableModButton);
 		widgets.add(modulesButton);
 		widgets.add(editLayoutButton);
@@ -126,6 +138,9 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 		// subtract 35 to make it a bit higher
 		double y = height / 2.0 - iconHeight / 2.0 - 35;
 		y -= 16 * easedProgress; // go up smoothly
+
+		// the check may finish while the screen is already open
+		updateButton.visible = UpdateChecker.isUpdateAvailable();
 
 		for (AbstractWidget widget : widgets) {
 			widget.setAlpha(easedProgress);
