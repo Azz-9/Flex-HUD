@@ -1,11 +1,13 @@
 package me.Azz_9.flex_hud.utils;
 
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import net.minecraft.SharedConstants;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.net.URI;
 import java.net.URLEncoder;
@@ -24,19 +26,38 @@ import me.Azz_9.flex_hud.platform.Services;
  * Asks Modrinth whether a newer version of the mod exists for the current loader and Minecraft version.
  */
 public final class UpdateChecker {
-	private static final String PROJECT_ID = "sJd4aIJv";
-	public static final URI MOD_PAGE = URI.create("https://modrinth.com/mod/" + PROJECT_ID + "/versions");
+	private static final @NotNull String PROJECT_SLUG = "flexhud";
+	private static final @NotNull String MOD_PAGE = "https://modrinth.com/mod/" + PROJECT_SLUG;
 
 	// never closed: HttpClient#close() blocks until pending requests complete
-	private static final HttpClient CLIENT = HttpClient.newHttpClient();
+	private static final @NotNull HttpClient CLIENT = HttpClient.newHttpClient();
 
-	private static volatile boolean updateAvailable = false;
+	// null until a newer version has been found
+	@SuppressWarnings("java:S3077")
+	private static volatile @Nullable URI latestVersionPage = null;
+	// not persisted: the update is offered again on the next launch if the mod is still outdated
+	private static boolean updateDismissed = false;
 
 	private UpdateChecker() {
 	}
 
 	public static boolean isUpdateAvailable() {
-		return updateAvailable;
+		return latestVersionPage != null;
+	}
+
+	public static boolean isUpdateDismissed() {
+		return updateDismissed;
+	}
+
+	public static void dismissUpdate() {
+		updateDismissed = true;
+	}
+
+	/**
+	 * Page of the latest version on Modrinth, or null if no update is available.
+	 */
+	public static @Nullable URI getLatestVersionPage() {
+		return latestVersionPage;
 	}
 
 	/**
@@ -48,7 +69,7 @@ public final class UpdateChecker {
 		String gameVersion = SharedConstants.getCurrentVersion().getId();
 
 		HttpRequest request = HttpRequest.newBuilder(URI.create(
-						"https://api.modrinth.com/v2/project/" + PROJECT_ID + "/version"
+						"https://api.modrinth.com/v2/project/" + PROJECT_SLUG + "/version"
 								+ "?loaders=" + toQueryArray(loader)
 								+ "&game_versions=" + toQueryArray(gameVersion)))
 				.header("User-Agent", "Azz-9/Flex-HUD/" + currentVersion)
@@ -58,16 +79,23 @@ public final class UpdateChecker {
 		CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofString())
 				.thenAccept(response -> {
 					if (response.statusCode() != 200) {
-						FlexHudLogger.info("Update check failed with HTTP status {}", response.statusCode());
+						FlexHudLogger.warn("Update check failed with HTTP status {}", response.statusCode());
 						return;
 					}
-					for (JsonElement version : JsonParser.parseString(response.body()).getAsJsonArray()) {
-						String versionNumber = version.getAsJsonObject().get("version_number").getAsString();
-						if (isNewer(versionNumber, currentVersion)) {
-							updateAvailable = true;
-							FlexHudLogger.info("A new version of Flex HUD is available: {}", versionNumber);
-							return;
+					String latestVersion = currentVersion;
+					String latestVersionId = null;
+					for (JsonElement element : JsonParser.parseString(response.body()).getAsJsonArray()) {
+						JsonObject version = element.getAsJsonObject();
+						String versionNumber = version.get("version_number").getAsString();
+						if (isNewer(versionNumber, latestVersion)) {
+							latestVersion = versionNumber;
+							latestVersionId = version.get("id").getAsString();
 						}
+					}
+					if (latestVersionId != null) {
+						// the id is used because a version number can be shared between loaders
+						latestVersionPage = URI.create(MOD_PAGE + "/version/" + latestVersionId);
+						FlexHudLogger.info("A new version of Flex HUD is available: {}", latestVersion);
 					}
 				})
 				.exceptionally(throwable -> {
@@ -76,7 +104,7 @@ public final class UpdateChecker {
 				});
 	}
 
-	private static String toQueryArray(@NotNull String value) {
+	private static @NotNull String toQueryArray(@NotNull String value) {
 		return URLEncoder.encode("[\"" + value + "\"]", StandardCharsets.UTF_8);
 	}
 
