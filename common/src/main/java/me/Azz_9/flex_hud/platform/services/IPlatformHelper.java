@@ -57,6 +57,11 @@ public interface IPlatformHelper {
 
 	@NotNull Path getConfigDir();
 
+	/**
+	 * @return The version of this mod, as declared in its metadata.
+	 */
+	@NotNull String getModVersion();
+
 	void registerClientStartEvent(@NotNull Runnable runnable);
 
 	void registerClientStopEvent(@NotNull Runnable runnable);
