@@ -18,7 +18,10 @@ dependencies {
 		}
 	}
 
-	compileOnly("net.fabricmc:sponge-mixin:${mixin_version}")
+	compileOnly("net.fabricmc:sponge-mixin:${mixin_version}") {
+		// Same as in common: older NeoForm versions pin ASM to 9.6, while this artifact declares ASM 9.8
+		transitive = false
+	}
 	compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${mixin_extras_version}"))
 
 	// Only used to compile against Jade's API (mojmap names): the fabric and neoforge builds are the ones that ship
