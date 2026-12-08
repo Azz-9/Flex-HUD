@@ -350,7 +350,7 @@
 
 	"flex_hud.server_address.hud.offline": "Hors ligne",
 
-	"flex_hud.playtime.hud.prefix": "Temps de jeu",
+	"flex_hud.playtime.hud.format": "Temps de jeu: %s",
 
 	"flex_hud.reach.hud.unit": "blocs",
 
