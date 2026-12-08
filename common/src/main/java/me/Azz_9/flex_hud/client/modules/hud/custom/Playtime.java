@@ -17,10 +17,13 @@ import me.Azz_9.flex_hud.client.gui.components.config.entries.ColorButtonEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.CyclingButtonEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.ToggleButtonEntry;
 import me.Azz_9.flex_hud.client.gui.screens.AbstractConfigurationScreen;
+import me.Azz_9.flex_hud.client.modules.TickableModule;
 import me.Azz_9.flex_hud.client.modules.hud.AbstractTextModule;
 
-public class Playtime extends AbstractTextModule {
+public class Playtime extends AbstractTextModule implements TickableModule {
 	public final ConfigBoolean showPrefix = new ConfigBoolean(true, "flex_hud.playtime.config.show_prefix");
+
+	private @NotNull String elapsedTime = "";
 
 	public Playtime(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
 		super("playtime", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
@@ -45,11 +48,6 @@ public class Playtime extends AbstractTextModule {
 			return;
 		}
 
-		String elapsedTime = getElapsedTime();
-		if (showPrefix.getValue()) {
-			elapsedTime = Component.translatable("flex_hud.playtime.hud.prefix").getString() + ": " + elapsedTime;
-		}
-
 		setWidth(elapsedTime);
 
 		Matrix3x2fStack matrices = graphics.pose();
@@ -64,7 +62,6 @@ public class Playtime extends AbstractTextModule {
 		matrices.popMatrix();
 	}
 
-	//TODO faire ça à chaque ticks et pas à chaque frame maybe
 	private String getElapsedTime() {
 		long elapsedMillis = System.currentTimeMillis() - CommonClass.getLaunchTime();
 
@@ -73,6 +70,15 @@ public class Playtime extends AbstractTextModule {
 		long hours = (elapsedMillis / (1000 * 60 * 60));
 
 		return String.format("%1d:%02d:%02d", hours, minutes, seconds);
+	}
+
+	@Override
+	public void tick() {
+		if (showPrefix.getValue()) {
+			elapsedTime = Component.translatable("flex_hud.playtime.hud.format", getElapsedTime()).getString();
+		} else {
+			elapsedTime = getElapsedTime();
+		}
 	}
 
 	@Override
