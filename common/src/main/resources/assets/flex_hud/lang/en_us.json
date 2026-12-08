@@ -350,7 +350,7 @@
 
 	"flex_hud.server_address.hud.offline": "Offline",
 
-	"flex_hud.playtime.hud.prefix": "Playtime",
+	"flex_hud.playtime.hud.format": "Playtime: %s",
 
 	"flex_hud.reach.hud.unit": "blocks",
 
