@@ -87,7 +87,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
 			@NotNull Identifier identifier,
 			@NotNull BiConsumer<GuiGraphicsExtractor, DeltaTracker> hudElement
 	) {
-		eventBus.addListener((RegisterGuiLayersEvent event) -> event.registerBelow(beforeThis, identifier, hudElement::accept));
+		eventBus.addListener((RegisterGuiLayersEvent event) -> event.registerBelow(beforeThis, identifier, graphics -> hudElement.accept(graphics, graphics.deltaTracker())));
 	}
 
 	@Override
