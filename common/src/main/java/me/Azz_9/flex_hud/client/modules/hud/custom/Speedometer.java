@@ -76,7 +76,7 @@ public class Speedometer extends AbstractTextModule implements TickableModule {
 
 		setWidth(formattedSpeed);
 
-		if (hideWhenNotMoving.getValue()) {
+		if (hideWhenNotMoving.getValue() && !CommonClass.isEditingLayout) {
 			long timeSinceLastMove = System.currentTimeMillis() - lastMoveTime;
 			boolean wasHidden = fadeAlpha <= 0.0f;
 			if (timeSinceLastMove <= HIDE_DELAY_MS) {
