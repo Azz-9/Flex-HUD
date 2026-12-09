@@ -14,6 +14,7 @@ import net.minecraft.client.gui.components.LerpingBossEvent;
 import net.minecraft.network.chat.Component;
 
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -29,9 +30,14 @@ import me.Azz_9.flex_hud.client.modules.hud.vanilla.BossBar;
 @Mixin(BossHealthOverlay.class)
 public abstract class BossHealthOverlayMixin {
 
+	@Unique
+	private int flex_hud$previousHeight;
+
 	@Inject(method = "render", at = @At("HEAD"), cancellable = true)
 	private void cancelRender(GuiGraphics graphics, CallbackInfo ci) {
 		BossBar bossBar = Modules.getInstance().bossBar;
+		// keep the previous frame's height: the position depends on it for center/end anchors
+		flex_hud$previousHeight = bossBar.getHeight();
 		bossBar.setHeight(0);
 		if (Modules.getInstance().isEnabled.getValue()
 				&& bossBar.enabled.getValue()
@@ -53,7 +59,10 @@ public abstract class BossHealthOverlayMixin {
 		if (Modules.getInstance().isEnabled.getValue() && bossBar.enabled.getValue()) {
 			PoseStack matrices = graphics.pose();
 			matrices.pushPose();
+			int currentHeight = bossBar.getHeight();
+			bossBar.setHeight(flex_hud$previousHeight);
 			matrices.translate(bossBar.getRoundedX(), bossBar.getRoundedY(), 0);
+			bossBar.setHeight(currentHeight);
 			matrices.scale(bossBar.getScale(), bossBar.getScale(), 1);
 		}
 	}
