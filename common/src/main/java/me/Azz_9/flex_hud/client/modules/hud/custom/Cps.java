@@ -63,7 +63,7 @@ public class Cps extends AbstractTextModule {
 			return;
 		}
 
-		if (hideWhenNotClicking.getValue()) {
+		if (hideWhenNotClicking.getValue() && !CommonClass.isEditingLayout) {
 			long currentClickTime;
 			if (showLeftClick.getValue() && showRightClick.getValue()) {
 				currentClickTime = Math.max(CpsUtils.getLastLeftClickTime(), CpsUtils.getLastRightClickTime());
