@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
+import org.joml.Matrix3x2f;
 import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.NonNull;
 import org.lwjgl.glfw.GLFW;
@@ -44,7 +45,7 @@ public class HueWidget extends AbstractWidget.WithInactiveMessage {
 		Matrix3x2fStack matrices = graphics.pose();
 		graphics.guiRenderState.submitGuiElement(
 				new ColorPickerHueRenderState(
-						matrices,
+						new Matrix3x2f(matrices),
 						getX(), getY(),
 						getRight(), getBottom(),
 						graphics.scissorStack.peek()
