@@ -10,6 +10,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
+import org.joml.Matrix3x2f;
 import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.NonNull;
 import org.lwjgl.sdl.SDLMouse;
@@ -43,7 +44,7 @@ public class HueWidget extends AbstractWidget.WithInactiveMessage {
 		Matrix3x2fStack matrices = graphics.pose();
 		graphics.guiRenderState.addGuiElement(
 				new ColorPickerHueRenderState(
-						matrices,
+						new Matrix3x2f(matrices),
 						getX(), getY(),
 						getRight(), getBottom(),
 						graphics.scissorStack.peek()
