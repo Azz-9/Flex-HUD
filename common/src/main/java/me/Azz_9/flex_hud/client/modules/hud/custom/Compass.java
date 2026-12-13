@@ -42,17 +42,17 @@ import me.Azz_9.flex_hud.client.Translatable;
 import me.Azz_9.flex_hud.client.config.ConfigRegistry;
 import me.Azz_9.flex_hud.client.config.option.ConfigBoolean;
 import me.Azz_9.flex_hud.client.config.option.ConfigEnum;
-import me.Azz_9.flex_hud.client.config.option.ConfigInteger;
 import me.Azz_9.flex_hud.client.gui.Colors;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.ColorButtonEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.CyclingButtonEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.IntFieldEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.ToggleButtonEntry;
 import me.Azz_9.flex_hud.client.gui.render.CachedLabel;
-import me.Azz_9.flex_hud.client.gui.render.CachedNumberLabel;
 import me.Azz_9.flex_hud.client.gui.render.QuadBatch;
 import me.Azz_9.flex_hud.client.gui.screens.AbstractConfigurationScreen;
 import me.Azz_9.flex_hud.client.modules.hud.AbstractTextModule;
+import me.Azz_9.flex_hud.client.modules.hud.AngleStrip;
+import me.Azz_9.flex_hud.client.modules.hud.DegreesOption;
 import me.Azz_9.flex_hud.client.tickables.LivingEntitiesTickable;
 import me.Azz_9.flex_hud.compat.CompatManager;
 
@@ -72,8 +72,7 @@ public class Compass extends AbstractTextModule {
 	private static final Map<Identifier, Boolean> existingResources = new HashMap<>();
 
 	private final ConfigBoolean showMarker = new ConfigBoolean(true, "flex_hud.compass.config.show_marker");
-	private final ConfigBoolean showDegrees = new ConfigBoolean(false, "flex_hud.compass.config.show_degrees");
-	private final ConfigInteger degreesDecimals = new ConfigInteger(0, "flex_hud.compass.config.degrees_decimals", 0, 14);
+	private final DegreesOption degrees;
 	private final ConfigBoolean showIntermediatePoint = new ConfigBoolean(true, "flex_hud.compass.config.show_intermediate_point");
 	public final ConfigBoolean showXaerosMapWaypoints = new ConfigBoolean(true, "flex_hud.compass.config.show_xaeros_map_waypoints");
 	public final ConfigBoolean showJourneyMapWaypoints = new ConfigBoolean(true, "flex_hud.compass.config.show_journey_map_waypoints");
@@ -89,7 +88,6 @@ public class Compass extends AbstractTextModule {
 	// reused every frame
 	private final QuadBatch shapes = new QuadBatch();
 	private final QuadBatch icons = new QuadBatch();
-	private final CachedNumberLabel degrees = new CachedNumberLabel();
 	private final Matrix4f projection = new Matrix4f();
 	private final Quaternionf cameraRotation = new Quaternionf();
 	private final Vector3f projected = new Vector3f();
@@ -99,8 +97,7 @@ public class Compass extends AbstractTextModule {
 		this.enabled.setConfigTextTranslationKey("flex_hud.compass.config.enable");
 
 		ConfigRegistry.register(getID(), "showMarker", showMarker);
-		ConfigRegistry.register(getID(), "showDegrees", showDegrees);
-		ConfigRegistry.register(getID(), "degreesDecimals", degreesDecimals);
+		degrees = new DegreesOption(getID());
 		ConfigRegistry.register(getID(), "showIntermediatePoint", showIntermediatePoint);
 		ConfigRegistry.register(getID(), "showXaerosMapWaypoints", showXaerosMapWaypoints);
 		ConfigRegistry.register(getID(), "showJourneyMapWaypoints", showJourneyMapWaypoints);
@@ -112,13 +109,13 @@ public class Compass extends AbstractTextModule {
 
 		setHeight(30);
 		setWidth(210);
-		if (showDegrees.getValue()) setHeight(getHeight() + 8);
+		if (degrees.isShown()) setHeight(getHeight() + 8);
 		switch (iconsSize.getValue()) {
 			case MEDIUM -> setHeight(getHeight() + 8);
 			case LARGE -> setHeight(getHeight() + 12);
 		}
 
-		showDegrees.setOnChange((value) -> {
+		degrees.show.setOnChange((value) -> {
 			if (value) setHeight(getHeight() + 8);
 			else setHeight(getHeight() - 8);
 		});
@@ -193,8 +190,8 @@ public class Compass extends AbstractTextModule {
 
 		graphics.disableScissor();
 
-		if (this.showDegrees.getValue()) {
-			CachedLabel label = degrees.get(yaw, this.degreesDecimals.getValue());
+		if (degrees.isShown()) {
+			CachedLabel label = degrees.label(yaw);
 
 			matrices.pushMatrix();
 			matrices.translate((getWidth() / 2.0f) - (label.width() / 2.0f) * 0.75f, 1);
@@ -213,7 +210,7 @@ public class Compass extends AbstractTextModule {
 
 	private void drawStrip(GuiGraphics graphics, Matrix3x2fStack matrices, float yaw) {
 		int y = 10;
-		if (showDegrees.getValue()) {
+		if (degrees.isShown()) {
 			y += 8;
 		}
 		switch (iconsSize.getValue()) {
@@ -230,12 +227,12 @@ public class Compass extends AbstractTextModule {
 			boolean cardinal = step % 3 == 0;
 			if (!cardinal && !showIntermediate) continue;
 
-			float angleDifference = (step * 15 - yaw + 540) % 360 - 180;
-			if (Math.abs(angleDifference) > 120) continue;
+			float angleDifference = AngleStrip.difference(step * 15, yaw);
+			if (!AngleStrip.isVisible(angleDifference)) continue;
 
 			// Calculer la position X de chaque point en fonction de l'angle
-			float positionX = calculatePositionX(angleDifference);
-			int color = ARGB.color(getAlpha(positionX), textColor);
+			float positionX = AngleStrip.position(angleDifference, getWidth());
+			int color = ARGB.color(AngleStrip.alpha(positionX, getWidth()), textColor);
 
 			if (cardinal) {
 				CachedLabel label = CARDINALS[step / 3];
@@ -267,7 +264,7 @@ public class Compass extends AbstractTextModule {
 	// same shape as the "▼" glyph scaled by (1, 0.5)
 	private void drawMarker(GuiGraphics graphics) {
 		float x = getWidth() / 2.0f - 3;
-		float y = this.showDegrees.getValue() ? 8f : 0f;
+		float y = degrees.isShown() ? 8f : 0f;
 		int color = getColor();
 		boolean shadow = this.shadow.getValue();
 
@@ -299,12 +296,8 @@ public class Compass extends AbstractTextModule {
 		return (float) -angleDegrees;
 	}
 
-	private float calculatePositionX(float angleDifference) {
-		return ((getWidth() / 2.0f) + (angleDifference * (getWidth() / 180.0f)));
-	}
-
 	private void drawXaerosMapWaypoints(GuiGraphics graphics, Matrix3x2fStack matrices, float yaw, Vec3 playerPos) {
-		float y = this.showDegrees.getValue() ? 10f : 2f;
+		float y = degrees.isShown() ? 10f : 2f;
 		float scale = 0.75f;
 		switch (iconsSize.getValue()) {
 			case MEDIUM -> {
@@ -325,17 +318,17 @@ public class Compass extends AbstractTextModule {
 
 			float angle = calculateAngle(playerPos.x(), playerPos.z(), x, z);
 
-			float angleDifference = (angle - yaw + 540) % 360 - 180;
-			if (Math.abs(angleDifference) <= 120) {
-				float positionX = calculatePositionX(angleDifference);
+			float angleDifference = AngleStrip.difference(angle, yaw);
+			if (AngleStrip.isVisible(angleDifference)) {
+				float positionX = AngleStrip.position(angleDifference, getWidth());
 
 				int color = waypoint.getColor();
-				int backgroundColor = ARGB.color(getAlpha(positionX) / 2, color);
+				int backgroundColor = ARGB.color(AngleStrip.alpha(positionX, getWidth()) / 2, color);
 
 				matrices.pushMatrix();
 				matrices.translate(positionX - (MINECRAFT.font.width(waypoint.getInitials()) / 2.0f), y);
 				matrices.scale(scale);
-				renderTextWithBackground(graphics, waypoint.getInitials(), 0, 0, backgroundColor, ARGB.color(getAlpha(positionX), Colors.WHITE));
+				renderTextWithBackground(graphics, waypoint.getInitials(), 0, 0, backgroundColor, ARGB.color(AngleStrip.alpha(positionX, getWidth()), Colors.WHITE));
 				matrices.popMatrix();
 			}
 		}
@@ -354,7 +347,7 @@ public class Compass extends AbstractTextModule {
 	}
 
 	private void drawJourneyMapWaypoints(GuiGraphics graphics, Matrix3x2fStack matrices, float yaw, Vec3 playerPos) {
-		float y = this.showDegrees.getValue() ? 10f : 2f;
+		float y = degrees.isShown() ? 10f : 2f;
 		float scale = 0.45f;
 		switch (iconsSize.getValue()) {
 			case MEDIUM -> {
@@ -375,9 +368,9 @@ public class Compass extends AbstractTextModule {
 
 			float angle = calculateAngle(playerPos.x(), playerPos.z(), x, z);
 
-			float angleDifference = (angle - yaw + 540) % 360 - 180;
-			if (Math.abs(angleDifference) <= 120) {
-				float positionX = calculatePositionX(angleDifference);
+			float angleDifference = AngleStrip.difference(angle, yaw);
+			if (AngleStrip.isVisible(angleDifference)) {
+				float positionX = AngleStrip.position(angleDifference, getWidth());
 
 				Identifier icon = waypoint.getIcon();
 				int iconWidth = waypoint.getIconWidth();
@@ -391,7 +384,7 @@ public class Compass extends AbstractTextModule {
 				matrices.pushMatrix();
 				matrices.translate(positionX - ((iconWidth * scale) / 2.0f), y);
 				matrices.scale(scale);
-				graphics.blit(RenderPipelines.GUI_TEXTURED, icon, 0, 0, 0, 0, iconWidth, iconHeight, iconWidth, iconHeight, ARGB.color(getAlpha(positionX), waypoint.getColor()));
+				graphics.blit(RenderPipelines.GUI_TEXTURED, icon, 0, 0, 0, 0, iconWidth, iconHeight, iconWidth, iconHeight, ARGB.color(AngleStrip.alpha(positionX, getWidth()), waypoint.getColor()));
 				matrices.popMatrix();
 			}
 		}
@@ -408,17 +401,6 @@ public class Compass extends AbstractTextModule {
 		existingResources.clear();
 	}
 
-	private int getAlpha(float centerXOfDrawing) {
-		double distanceFromCenter = Math.abs(centerXOfDrawing - getWidth() / 2.0);
-
-		int alpha = 0xff;
-		if (distanceFromCenter > getWidth() / 4.0) {
-			alpha = Math.max(0xff - (int) ((distanceFromCenter - getWidth() / 4.0) / (getWidth() / 4.0) * 0xff), 0);
-		}
-
-		return alpha;
-	}
-
 	private void addLocatorBarWaypoints(DeltaTracker deltaTracker) {
 		if (MINECRAFT.getCameraEntity() == null || MINECRAFT.player == null || MINECRAFT.level == null) {
 			return;
@@ -428,15 +410,15 @@ public class Compass extends AbstractTextModule {
 		float scale;
 		switch (iconsSize.getValue()) {
 			case SMALL -> {
-				y = showDegrees.getValue() ? 10.5f : 2.5f;
+				y = degrees.isShown() ? 10.5f : 2.5f;
 				scale = 0.70f;
 			}
 			case MEDIUM -> {
-				y = showDegrees.getValue() ? 13f : 5f;
+				y = degrees.isShown() ? 13f : 5f;
 				scale = 1f;
 			}
 			case LARGE -> {
-				y = showDegrees.getValue() ? 15f : 7f;
+				y = degrees.isShown() ? 15f : 7f;
 				scale = 1.25f;
 			}
 			default -> {
@@ -455,11 +437,11 @@ public class Compass extends AbstractTextModule {
 		MINECRAFT.player.connection.getWaypointManager().forEachWaypoint(cameraEntity, (waypoint) -> {
 			if (!waypoint.id().left().map((uuid) -> uuid.equals(cameraEntity.getUUID())).orElse(false)) {
 
-				double angleDifference = waypoint.yawAngleToCamera(level, MINECRAFT.gameRenderer.getMainCamera(), partialTickSupplier);
+				float angleDifference = (float) waypoint.yawAngleToCamera(level, MINECRAFT.gameRenderer.getMainCamera(), partialTickSupplier);
 
-				if (Math.abs(angleDifference) <= 120) {
+				if (AngleStrip.isVisible(angleDifference)) {
 					// Calculer la position X de chaque point cardinal en fonction de l'angle
-					float positionX = calculatePositionX((float) angleDifference);
+					float positionX = AngleStrip.position(angleDifference, getWidth());
 
 					Waypoint.Icon icon = waypoint.icon();
 					WaypointStyle style = MINECRAFT.getWaypointStyles().get(icon.style);
@@ -469,7 +451,7 @@ public class Compass extends AbstractTextModule {
 
 					int textureSize = 9;
 					float x = positionX - textureSize / 2.0f;
-					int alpha = getAlpha(positionX);
+					int alpha = AngleStrip.alpha(positionX, getWidth());
 
 					icons.sprite(atlas.getSprite(waypointIdentifier), x, y, textureSize * scale, textureSize * scale, ARGB.color(alpha, color));
 
@@ -483,7 +465,7 @@ public class Compass extends AbstractTextModule {
 	private void addMobs(List<LivingEntitiesTickable.EntityTexture> entityTextures, DeltaTracker deltaTracker, Vec3 playerPos, float yaw) {
 		if (entityTextures.isEmpty()) return;
 
-		int y = this.showDegrees.getValue() ? 10 : 2;
+		int y = degrees.isShown() ? 10 : 2;
 		switch (iconsSize.getValue()) {
 			case MEDIUM -> y += 3;
 			case LARGE -> y += 5;
@@ -508,12 +490,12 @@ public class Compass extends AbstractTextModule {
 		for (LivingEntitiesTickable.EntityTexture entity : entityTextures) {
 			Vec3 entityPos = entity.entity().getPosition(partialTick);
 			float angle = calculateAngle(playerPos.x(), playerPos.z(), entityPos.x(), entityPos.z());
-			float angleDifference = (angle - yaw + 540) % 360 - 180;
+			float angleDifference = AngleStrip.difference(angle, yaw);
 
-			if (Math.abs(angleDifference) <= 120) {
-				float positionX = calculatePositionX(angleDifference);
+			if (AngleStrip.isVisible(angleDifference)) {
+				float positionX = AngleStrip.position(angleDifference, getWidth());
 				float x = positionX - size / 2.0f;
-				int color = ARGB.color(getAlpha(positionX), Colors.WHITE);
+				int color = ARGB.color(AngleStrip.alpha(positionX, getWidth()), Colors.WHITE);
 
 				icons.sprite(atlas.getSprite(entity.texture()), x, y, size, size, color);
 				addPitchArrow(atlas, getPitchDirection(entityPos, cameraPos), x, y, scale, color);
@@ -636,14 +618,14 @@ public class Compass extends AbstractTextModule {
 								.build(),
 						new ToggleButtonEntry.Builder()
 								.setToggleButtonWidth(buttonWidth)
-								.setVariable(showDegrees)
+								.setVariable(degrees.show)
 								.addDependency(this.getConfigList().getFirstEntry(), false)
 								.build()
 				);
 				this.addAllEntries(
 						new IntFieldEntry.Builder()
 								.setIntFieldWidth(20)
-								.setVariable(degreesDecimals)
+								.setVariable(degrees.decimals)
 								.addDependency(this.getConfigList().getFirstEntry(), false)
 								.addDependency(this.getConfigList().getLastEntry(), false)
 								.build(),
