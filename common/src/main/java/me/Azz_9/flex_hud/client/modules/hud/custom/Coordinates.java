@@ -35,7 +35,7 @@ public class Coordinates extends AbstractTextModule {
 	private final ConfigBoolean showY = new ConfigBoolean(true, "flex_hud.coordinates.config.show_y");
 	private final ConfigInteger numberOfDigits = new ConfigInteger(0, "flex_hud.coordinates.config.number_of_digits", 0, 14);
 	private final ConfigBoolean showDirection = new ConfigBoolean(true, "flex_hud.coordinates.config.show_direction");
-	private final ConfigBoolean directionAbreviation = new ConfigBoolean(true, "flex_hud.coordinates.config.direction_abbreviation");
+	private final ConfigBoolean directionAbbreviation = new ConfigBoolean(true, "flex_hud.coordinates.config.direction_abbreviation");
 	private final ConfigEnum<DisplayMode> displayMode = new ConfigEnum<>(DisplayMode.class, DisplayMode.VERTICAL, "flex_hud.coordinates.config.orientation");
 
 	public Coordinates(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
@@ -45,7 +45,7 @@ public class Coordinates extends AbstractTextModule {
 		ConfigRegistry.register(getID(), "showY", showY);
 		ConfigRegistry.register(getID(), "numberOfDigits", numberOfDigits);
 		ConfigRegistry.register(getID(), "showDirection", showDirection);
-		ConfigRegistry.register(getID(), "directionAbreviation", directionAbreviation);
+		ConfigRegistry.register(getID(), "directionAbbreviation", directionAbbreviation);
 		ConfigRegistry.register(getID(), "displayMode", displayMode);
 	}
 
@@ -105,9 +105,9 @@ public class Coordinates extends AbstractTextModule {
 			setHeight(hudY + 10);
 
 			if (this.showDirection.getValue()) {
-				int widestCoords = Math.max(MINECRAFT.font.width(xCoords), MINECRAFT.font.width(yCoords));
+				int widestCoords = Math.max(MINECRAFT.font.width(xCoords), MINECRAFT.font.width(zCoords));
 				if (this.showY.getValue()) {
-					widestCoords = Math.max(widestCoords, MINECRAFT.font.width(zCoords));
+					widestCoords = Math.max(widestCoords, MINECRAFT.font.width(yCoords));
 				}
 				hudX = 24 + widestCoords;
 				hudY = 0;
@@ -116,7 +116,7 @@ public class Coordinates extends AbstractTextModule {
 				String axisX = direction[2];
 				String axisZ = direction[3];
 
-				if (this.directionAbreviation.getValue()) {
+				if (this.directionAbbreviation.getValue()) {
 					facing = direction[1];
 				} else {
 					facing = direction[0];
@@ -149,7 +149,7 @@ public class Coordinates extends AbstractTextModule {
 			text.append(")");
 			if (this.showDirection.getValue()) {
 				text.append(" ");
-				if (this.directionAbreviation.getValue()) {
+				if (this.directionAbbreviation.getValue()) {
 					text.append(getDirection(player)[1]);
 				} else {
 					text.append(getDirection(player)[0]);
@@ -285,7 +285,7 @@ public class Coordinates extends AbstractTextModule {
 				this.addAllEntries(
 						new ToggleButtonEntry.Builder()
 								.setToggleButtonWidth(buttonWidth)
-								.setVariable(directionAbreviation)
+								.setVariable(directionAbbreviation)
 								.addDependency(this.getConfigList().getFirstEntry(), false)
 								.addDependency(this.getConfigList().getLastEntry(), false)
 								.build(),
