@@ -15,7 +15,7 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.event.lifecycle.ClientStartedEvent;
 import net.neoforged.neoforge.client.event.lifecycle.ClientStoppingEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 
 import org.jetbrains.annotations.NotNull;
@@ -87,7 +87,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
 			@NotNull Identifier identifier,
 			@NotNull BiConsumer<GuiGraphicsExtractor, DeltaTracker> hudElement
 	) {
-		eventBus.addListener((RegisterGuiLayersEvent event) -> event.registerBelow(beforeThis, identifier, graphics -> hudElement.accept(graphics, graphics.deltaTracker())));
+		eventBus.addListener((RegisterHudLayersEvent event) -> event.registerBelow(beforeThis, identifier, graphics -> hudElement.accept(graphics, graphics.deltaTracker())));
 	}
 
 	@Override
@@ -97,7 +97,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
 
 	@Override
 	public @NonNull Identifier getChatIdentifier() {
-		return VanillaGuiLayers.CHAT;
+		return VanillaHudLayers.CHAT;
 	}
 
 	@Override
