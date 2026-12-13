@@ -27,9 +27,9 @@ import me.Azz_9.flex_hud.utils.ItemUtils;
 
 public class HeldItem extends AbstractTextModule {
 
-	private final ConfigEnum<ArmorStatus.DurabilityType> durabilityType = new ConfigEnum<>(ArmorStatus.DurabilityType.class, ArmorStatus.DurabilityType.PERCENTAGE, "flex_hud.held_item.config.show_durability");
+	private static final int ITEM_SIZE = 16;
 
-	private final int ITEM_SIZE = 16;
+	private final ConfigEnum<ArmorStatus.DurabilityType> durabilityType = new ConfigEnum<>(ArmorStatus.DurabilityType.class, ArmorStatus.DurabilityType.PERCENTAGE, "flex_hud.held_item.config.show_durability");
 
 	public HeldItem(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
 		super("held_item", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
@@ -111,7 +111,7 @@ public class HeldItem extends AbstractTextModule {
 		Font font = MINECRAFT.font;
 		if (MINECRAFT.level != null && stack != null) {
 			if (getAnchorX() == AnchorPosition.END) {
-				graphics.text(font, label, 0, 4, getColor(), this.shadow.getValue());
+				graphics.text(font, label, 0, 4, textColor, this.shadow.getValue());
 				graphics.item(stack, font.width(label) + gap, 0);
 			} else {
 				graphics.item(stack, 0, 0);
