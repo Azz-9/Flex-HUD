@@ -142,7 +142,7 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 			Matrix3x2fStack matrices = graphics.pose();
 			matrices.pushMatrix();
 			matrices.translate(valueX, valueY);
-			matrices.scale(0.75f, 0.75f);
+			matrices.scale(0.75f);
 
 			graphics.drawString(MINECRAFT.font, text, 0, 0, Colors.WHITE, true);
 
