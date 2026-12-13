@@ -192,14 +192,11 @@ public class PotionEffect extends AbstractTextModule {
 			return 255;
 		}
 
-		// Smooth fraction of current tick [0..1]; works on Fabric/Yarn
-		float tickDelta = MINECRAFT.getDeltaTracker().getGameTimeDeltaTicks();
-
-		// Add tickDelta to world time for smooth animation
-		float ticks = MINECRAFT.level.getOverworldClockTime() + tickDelta;
+		// the game time, not the day clock: that one stops when the daylight cycle is disabled
+		float partialTick = MINECRAFT.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 
 		// 20 ticks ~= 1 second at 20 TPS
-		float cycle = (ticks % 20.0f) / 20.0f;
+		float cycle = (MINECRAFT.level.getGameTime() % 20 + partialTick) / 20.0f;
 
 		// Sinus pulse between 0 and 1
 		float alpha01 = (float) (Math.sin(cycle * Math.PI * 2.0) * 0.5 + 0.5);
