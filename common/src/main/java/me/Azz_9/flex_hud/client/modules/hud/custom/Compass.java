@@ -3,14 +3,15 @@ package me.Azz_9.flex_hud.client.modules.hud.custom;
 import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 import static me.Azz_9.flex_hud.Constants.MOD_ID;
 
+import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.contextualbar.LocatorBar;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.WaypointStyle;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -24,9 +25,15 @@ import net.minecraft.world.waypoints.Waypoint;
 
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 import me.Azz_9.flex_hud.CommonClass;
 import me.Azz_9.flex_hud.client.Translatable;
@@ -39,12 +46,29 @@ import me.Azz_9.flex_hud.client.gui.components.config.entries.ColorButtonEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.CyclingButtonEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.IntFieldEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.ToggleButtonEntry;
+import me.Azz_9.flex_hud.client.gui.render.CachedLabel;
+import me.Azz_9.flex_hud.client.gui.render.CachedNumberLabel;
+import me.Azz_9.flex_hud.client.gui.render.QuadBatch;
 import me.Azz_9.flex_hud.client.gui.screens.AbstractConfigurationScreen;
 import me.Azz_9.flex_hud.client.modules.hud.AbstractTextModule;
 import me.Azz_9.flex_hud.client.tickables.LivingEntitiesTickable;
 import me.Azz_9.flex_hud.compat.CompatManager;
 
 public class Compass extends AbstractTextModule {
+	private static final Identifier JOURNEYMAP_DEFAULT_ICON =
+			Identifier.fromNamespaceAndPath(MOD_ID, "textures/gui/sprites/hud/journeymap_default_icon.png");
+
+	// indexed by angle / 45
+	private static final CachedLabel[] CARDINALS = Stream
+			.of("south", "south_west", "west", "north_west", "north", "north_east", "east", "south_east")
+			.map(direction -> new CachedLabel(Component.translatable("flex_hud.compass.hud.direction_abbr." + direction)))
+			.toArray(CachedLabel[]::new);
+	// indexed by angle / 15, the multiples of 45 are cardinal points and are not used
+	private static final CachedLabel[] INTERMEDIATE_ANGLES = IntStream.range(0, 24)
+			.mapToObj(step -> new CachedLabel(Component.literal(String.valueOf(step * 15))))
+			.toArray(CachedLabel[]::new);
+	private static final Map<Identifier, Boolean> existingResources = new HashMap<>();
+
 	private final ConfigBoolean showMarker = new ConfigBoolean(true, "flex_hud.compass.config.show_marker");
 	private final ConfigBoolean showDegrees = new ConfigBoolean(false, "flex_hud.compass.config.show_degrees");
 	private final ConfigInteger degreesDecimals = new ConfigInteger(0, "flex_hud.compass.config.degrees_decimals", 0, 14);
@@ -59,6 +83,13 @@ public class Compass extends AbstractTextModule {
 
 	private List<XaeroWaypoint> xaeroWaypoints = new ArrayList<>();
 	private List<JourneyMapWaypoint> journeyMapWaypoints = new ArrayList<>();
+
+	// reused every frame
+	private final QuadBatch shapes = new QuadBatch();
+	private final QuadBatch icons = new QuadBatch();
+	private final CachedNumberLabel degrees = new CachedNumberLabel();
+	private final Matrix4f projection = new Matrix4f();
+	private final Vector3f projected = new Vector3f();
 
 	public Compass(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
 		super("compass", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
@@ -127,128 +158,128 @@ public class Compass extends AbstractTextModule {
 
 		graphics.enableScissor(0, 0, getWidth(), getHeight());
 
-		int hudY = 10;
-		if (showDegrees.getValue()) {
-			hudY += 8;
-		}
-		switch (iconsSize.getValue()) {
-			case MEDIUM -> hudY += 8;
-			case LARGE -> hudY += 12;
-		}
-
-		// Affichage des points cardinaux
-		drawCompassPoint(graphics, matrices, Component.translatable("flex_hud.compass.hud.direction_abbr.south"), 0, yaw, hudY);
-		drawCompassPoint(graphics, matrices, Component.translatable("flex_hud.compass.hud.direction_abbr.south_west"), 45, yaw, hudY);
-		drawCompassPoint(graphics, matrices, Component.translatable("flex_hud.compass.hud.direction_abbr.west"), 90, yaw, hudY);
-		drawCompassPoint(graphics, matrices, Component.translatable("flex_hud.compass.hud.direction_abbr.north_west"), 135, yaw, hudY);
-		drawCompassPoint(graphics, matrices, Component.translatable("flex_hud.compass.hud.direction_abbr.north"), 180, yaw, hudY);
-		drawCompassPoint(graphics, matrices, Component.translatable("flex_hud.compass.hud.direction_abbr.north_east"), 225, yaw, hudY);
-		drawCompassPoint(graphics, matrices, Component.translatable("flex_hud.compass.hud.direction_abbr.east"), 270, yaw, hudY);
-		drawCompassPoint(graphics, matrices, Component.translatable("flex_hud.compass.hud.direction_abbr.south_east"), 315, yaw, hudY);
-
-		// Affichage des points intermediaires
-		if (this.showIntermediatePoint.getValue()) {
-			hudY += 2;
-
-			for (int i = 0; i < 8; i++) {
-				drawIntermediatePoint(graphics, matrices, 15 * i * 3 + 15, yaw, hudY);
-				drawIntermediatePoint(graphics, matrices, 15 * i * 3 + 30, yaw, hudY);
-			}
-		}
+		drawStrip(graphics, matrices, yaw);
 
 		if (!CommonClass.isEditingLayout) {
+			Vec3 playerPos = player.getPosition(deltaTracker.getGameTimeDeltaPartialTick(true));
+
 			if (showMobs.getValue()) {
-				renderAllMobs(graphics, deltaTracker, yaw, matrices);
+				addMobs(LivingEntitiesTickable.getMobEntities(), deltaTracker, playerPos, yaw);
 			} else if (showTamedEntitiesPoint.getValue()) {
-				if (showOnlyPets.getValue()) {
-					renderPetEntities(graphics, deltaTracker, yaw, matrices);
-				} else {
-					renderTamedEntityPoint(graphics, deltaTracker, yaw, matrices);
-				}
+				addMobs(showOnlyPets.getValue() ? LivingEntitiesTickable.getPetsEntities() : LivingEntitiesTickable.getTamedEntities(),
+						deltaTracker, playerPos, yaw);
 			}
 
 			// Override locator bar
 			if (overrideLocatorBar.getValue()) {
-				renderLocatorBarWaypoints(graphics, matrices, deltaTracker);
+				addLocatorBarWaypoints(deltaTracker);
 			}
+
+			// all the mob and locator bar icons are in the GUI atlas, they are drawn at once
+			icons.submitSprites(graphics);
 
 			// Affichage des waypoints Xaero's minimap
 			if (this.showXaerosMapWaypoints.getValue() && CompatManager.isXaeroMinimapLoaded()) {
-				drawXaerosMapWaypoints(graphics, matrices, yaw, deltaTracker);
+				drawXaerosMapWaypoints(graphics, matrices, yaw, playerPos);
 			}
 
 			if (this.showJourneyMapWaypoints.getValue() && CompatManager.isJourneyMapLoaded()) {
-				drawJourneyMapWaypoints(graphics, matrices, yaw, deltaTracker);
+				drawJourneyMapWaypoints(graphics, matrices, yaw, playerPos);
 			}
 		}
 
 		graphics.disableScissor();
 
 		if (this.showDegrees.getValue()) {
-			String format = "%." + this.degreesDecimals.getValue() + "f";
-			String degrees = String.format(format, yaw);
+			CachedLabel label = degrees.get(yaw, this.degreesDecimals.getValue());
 
 			matrices.pushMatrix();
-			matrices.translate((getWidth() / 2.0f) - (MINECRAFT.font.width(degrees) / 2.0f) * 0.75f, 1);
-			matrices.scale(0.75f, 0.75f);
-			graphics.text(MINECRAFT.font, degrees, 0, 0, getColor(), this.shadow.getValue());
+			matrices.translate((getWidth() / 2.0f) - (label.width() / 2.0f) * 0.75f, 1);
+			matrices.scale(0.75f);
+			label.draw(graphics, getColor(), this.shadow.getValue());
 			matrices.popMatrix();
 		}
 
 		// Affichage du marqueur de direction
 		if (this.showMarker.getValue()) {
-			String markerText = "▼";
-
-			matrices.pushMatrix();
-			matrices.translate((getWidth() / 2.0f) - (MINECRAFT.font.width(markerText) / 2.0f), this.showDegrees.getValue() ? 8 : 0);
-			matrices.scale(1.0f, 0.5f);
-			graphics.text(MINECRAFT.font, markerText, 0, 0, getColor(), this.shadow.getValue());
-			matrices.popMatrix();
+			drawMarker(graphics);
 		}
 
 		matrices.popMatrix();
 	}
 
-	private void drawCompassPoint(GuiGraphicsExtractor graphics, Matrix3x2fStack matrices, Component label, int angle, float yaw, int y) {
-		float angleDifference = (angle - yaw + 540) % 360 - 180;
-
-		if (Math.abs(angleDifference) <= 120) {
-			float scaleFactor = 1.25f;
-			// Calculer la position X de chaque point cardinal en fonction de l'angle
-			float positionX = calculatePositionX(angleDifference);
-			float pointWidth = MINECRAFT.font.width(label) * scaleFactor;
-
-			// Afficher le label des directions avec couleur et taille de texte ajustée
-			matrices.pushMatrix();
-			matrices.translate(positionX - pointWidth / 2.0f, y);
-			matrices.scale(scaleFactor, scaleFactor);
-			graphics.text(MINECRAFT.font, label, 0, 0, getColorWithFadeEffect(positionX), this.shadow.getValue());
-			matrices.popMatrix();
+	private void drawStrip(GuiGraphicsExtractor graphics, Matrix3x2fStack matrices, float yaw) {
+		int y = 10;
+		if (showDegrees.getValue()) {
+			y += 8;
 		}
+		switch (iconsSize.getValue()) {
+			case MEDIUM -> y += 8;
+			case LARGE -> y += 12;
+		}
+
+		int textColor = getColor();
+		boolean shadow = this.shadow.getValue();
+		boolean showIntermediate = this.showIntermediatePoint.getValue();
+
+		// one step every 15 degrees: a cardinal point every 45 degrees, intermediate points in between
+		for (int step = 0; step < 24; step++) {
+			boolean cardinal = step % 3 == 0;
+			if (!cardinal && !showIntermediate) continue;
+
+			float angleDifference = (step * 15 - yaw + 540) % 360 - 180;
+			if (Math.abs(angleDifference) > 120) continue;
+
+			// Calculer la position X de chaque point en fonction de l'angle
+			float positionX = calculatePositionX(angleDifference);
+			int color = ARGB.color(getAlpha(positionX), textColor);
+
+			if (cardinal) {
+				CachedLabel label = CARDINALS[step / 3];
+				float scaleFactor = 1.25f;
+
+				matrices.pushMatrix();
+				matrices.translate(positionX - (label.width() * scaleFactor) / 2.0f, y);
+				matrices.scale(scaleFactor);
+				label.draw(graphics, color, shadow);
+				matrices.popMatrix();
+			} else {
+				CachedLabel label = INTERMEDIATE_ANGLES[step];
+				int tickY = y + 2;
+
+				// same shape as the "|" glyph scaled by (1, 0.75)
+				shapes.rect(positionX - 1, tickY, positionX, tickY + 5.25f, color, shadow, 1, 0.75f);
+
+				matrices.pushMatrix();
+				matrices.translate(positionX - (label.width() / 4.0f), tickY + 8);
+				matrices.scale(0.5f); // 2 times smaller
+				label.draw(graphics, color, shadow);
+				matrices.popMatrix();
+			}
+		}
+
+		shapes.submitShapes(graphics);
 	}
 
-	private void drawIntermediatePoint(GuiGraphicsExtractor graphics, Matrix3x2fStack matrices, int angle, float yaw, int y) {
-		float angleDifference = (angle - yaw + 540) % 360 - 180;
+	// same shape as the "▼" glyph scaled by (1, 0.5)
+	private void drawMarker(GuiGraphicsExtractor graphics) {
+		float x = getWidth() / 2.0f - 3;
+		float y = this.showDegrees.getValue() ? 8f : 0f;
+		int color = getColor();
+		boolean shadow = this.shadow.getValue();
 
-		if (Math.abs(angleDifference) <= 120) {
-			// Calculer la position X de chaque point cardinal en fonction de l'angle
-			float positionX = calculatePositionX(angleDifference);
-
-			matrices.pushMatrix();
-			matrices.translate(positionX - (MINECRAFT.font.width("|") / 2.0f), y);
-			matrices.scale(1.0f, 0.75f); // slightly smaller
-			graphics.text(MINECRAFT.font, "|", 0, 0, getColorWithFadeEffect(positionX), this.shadow.getValue());
-			matrices.popMatrix();
-
-
-			matrices.pushMatrix();
-			matrices.translate(positionX - (MINECRAFT.font.width(String.valueOf(angle)) / 4.0f), y + 8);
-			matrices.scale(0.5f, 0.5f); // 2 times smaller
-			graphics.text(MINECRAFT.font, String.valueOf(angle), 0, 0, getColorWithFadeEffect(positionX), this.shadow.getValue());
-			matrices.popMatrix();
-
+		// all the shadows first, so they never cover a row of the marker
+		if (shadow) {
+			int shadowColor = ARGB.scaleRGB(color, 0.25f);
+			shapes.rect(x + 1, y + 0.5f, x + 6, y + 1.5f, shadowColor, false, 0, 0);
+			shapes.rect(x + 2, y + 1.5f, x + 5, y + 2.5f, shadowColor, false, 0, 0);
+			shapes.rect(x + 3, y + 2.5f, x + 4, y + 3.5f, shadowColor, false, 0, 0);
 		}
+		shapes.rect(x, y, x + 5, y + 1, color, false, 0, 0);
+		shapes.rect(x + 1, y + 1, x + 4, y + 2, color, false, 0, 0);
+		shapes.rect(x + 2, y + 2, x + 3, y + 3, color, false, 0, 0);
 
+		shapes.submitShapes(graphics);
 	}
 
 	private float calculateAngle(double playerX, double playerZ, double pointX, double pointZ) {
@@ -269,11 +300,8 @@ public class Compass extends AbstractTextModule {
 		return ((getWidth() / 2.0f) + (angleDifference * (getWidth() / 180.0f)));
 	}
 
-	private void drawXaerosMapWaypoints(GuiGraphicsExtractor graphics, Matrix3x2fStack matrices, float yaw, DeltaTracker deltaTracker) {
-		LocalPlayer player = MINECRAFT.player;
-		if (player == null) return;
-
-		float y = this.showDegrees.getValue() ? 10 : 2;
+	private void drawXaerosMapWaypoints(GuiGraphicsExtractor graphics, Matrix3x2fStack matrices, float yaw, Vec3 playerPos) {
+		float y = this.showDegrees.getValue() ? 10f : 2f;
 		float scale = 0.75f;
 		switch (iconsSize.getValue()) {
 			case MEDIUM -> {
@@ -292,8 +320,7 @@ public class Compass extends AbstractTextModule {
 			double x = waypoint.getX() + 0.5;
 			double z = waypoint.getZ() + 0.5;
 
-			Vec3 lerpedPosition = player.getPosition(deltaTracker.getGameTimeDeltaPartialTick(true));
-			float angle = calculateAngle(lerpedPosition.x(), lerpedPosition.z(), x, z);
+			float angle = calculateAngle(playerPos.x(), playerPos.z(), x, z);
 
 			float angleDifference = (angle - yaw + 540) % 360 - 180;
 			if (Math.abs(angleDifference) <= 120) {
@@ -304,7 +331,7 @@ public class Compass extends AbstractTextModule {
 
 				matrices.pushMatrix();
 				matrices.translate(positionX - (MINECRAFT.font.width(waypoint.getInitials()) / 2.0f), y);
-				matrices.scale(scale, scale);
+				matrices.scale(scale);
 				renderTextWithBackground(graphics, waypoint.getInitials(), 0, 0, backgroundColor, ARGB.color(getAlpha(positionX), Colors.WHITE));
 				matrices.popMatrix();
 			}
@@ -323,11 +350,8 @@ public class Compass extends AbstractTextModule {
 		graphics.text(MINECRAFT.font, text, x, y, textColor, this.shadow.getValue());
 	}
 
-	private void drawJourneyMapWaypoints(GuiGraphicsExtractor graphics, Matrix3x2fStack matrices, float yaw, DeltaTracker deltaTracker) {
-		LocalPlayer player = MINECRAFT.player;
-		if (player == null) return;
-
-		float y = this.showDegrees.getValue() ? 10 : 2;
+	private void drawJourneyMapWaypoints(GuiGraphicsExtractor graphics, Matrix3x2fStack matrices, float yaw, Vec3 playerPos) {
+		float y = this.showDegrees.getValue() ? 10f : 2f;
 		float scale = 0.45f;
 		switch (iconsSize.getValue()) {
 			case MEDIUM -> {
@@ -346,8 +370,7 @@ public class Compass extends AbstractTextModule {
 			double x = waypoint.getX() + 0.5;
 			double z = waypoint.getZ() + 0.5;
 
-			Vec3 lerpedPosition = player.getPosition(deltaTracker.getGameTimeDeltaPartialTick(true));
-			float angle = calculateAngle(lerpedPosition.x(), lerpedPosition.z(), x, z);
+			float angle = calculateAngle(playerPos.x(), playerPos.z(), x, z);
 
 			float angleDifference = (angle - yaw + 540) % 360 - 180;
 			if (Math.abs(angleDifference) <= 120) {
@@ -356,23 +379,34 @@ public class Compass extends AbstractTextModule {
 				Identifier icon = waypoint.getIcon();
 				int iconWidth = waypoint.getIconWidth();
 				int iconHeight = waypoint.getIconHeight();
-				if (icon == null || MINECRAFT.getResourceManager().getResource(icon).isEmpty()) {
-					icon = Identifier.fromNamespaceAndPath(MOD_ID, "hud/journeymap_default_icon");
+				if (icon == null || !resourceExists(icon)) {
+					icon = JOURNEYMAP_DEFAULT_ICON;
 					iconWidth = 13;
 					iconHeight = 13;
 				}
 
 				matrices.pushMatrix();
 				matrices.translate(positionX - ((iconWidth * scale) / 2.0f), y);
-				matrices.scale(scale, scale);
+				matrices.scale(scale);
 				graphics.blit(GuiPipeline.TEXTURED, icon, 0, 0, 0, 0, iconWidth, iconHeight, iconWidth, iconHeight, ARGB.color(getAlpha(positionX), waypoint.getColor()));
 				matrices.popMatrix();
 			}
 		}
 	}
 
-	private int getAlpha(float CenterXOfDrawing) {
-		double distanceFromCenter = Math.abs(CenterXOfDrawing - getWidth() / 2.0);
+	private static boolean resourceExists(Identifier resource) {
+		return existingResources.computeIfAbsent(resource, id -> MINECRAFT.getResourceManager().getResource(id).isPresent());
+	}
+
+	/**
+	 * Forgets what was read from the resource packs.
+	 */
+	public static void clearResourceCache() {
+		existingResources.clear();
+	}
+
+	private int getAlpha(float centerXOfDrawing) {
+		double distanceFromCenter = Math.abs(centerXOfDrawing - getWidth() / 2.0);
 
 		int alpha = 0xff;
 		if (distanceFromCenter > getWidth() / 4.0) {
@@ -382,11 +416,7 @@ public class Compass extends AbstractTextModule {
 		return alpha;
 	}
 
-	private int getColorWithFadeEffect(float CenterXOfDrawing) {
-		return ARGB.color(getAlpha(CenterXOfDrawing), getColor());
-	}
-
-	private void renderLocatorBarWaypoints(GuiGraphicsExtractor graphics, Matrix3x2fStack matrices, DeltaTracker deltaTracker) {
+	private void addLocatorBarWaypoints(DeltaTracker deltaTracker) {
 		if (MINECRAFT.getCameraEntity() == null || MINECRAFT.player == null || MINECRAFT.level == null) {
 			return;
 		}
@@ -414,6 +444,7 @@ public class Compass extends AbstractTextModule {
 
 		Entity cameraEntity = MINECRAFT.getCameraEntity();
 		Level level = cameraEntity.level();
+		TextureAtlas atlas = QuadBatch.guiAtlas();
 
 		// MC_COPY net.minecraft.client.gui.contextualbar.LocatorBarRenderer.extractRenderState
 		PartialTickSupplier partialTickSupplier = entity -> deltaTracker.getGameTimeDeltaPartialTick(!level.tickRateManager().isEntityFrozen(entity));
@@ -425,7 +456,7 @@ public class Compass extends AbstractTextModule {
 
 				if (Math.abs(angleDifference) <= 120) {
 					// Calculer la position X de chaque point cardinal en fonction de l'angle
-					double positionX = calculatePositionX((float) angleDifference);
+					float positionX = calculatePositionX((float) angleDifference);
 
 					Waypoint.Icon icon = waypoint.icon();
 					WaypointStyle style = MINECRAFT.gui.hud.getWaypointStyles().get(icon.style);
@@ -434,44 +465,20 @@ public class Compass extends AbstractTextModule {
 					int color = icon.color.orElseGet(() -> waypoint.id().map((uuid) -> ARGB.setBrightness(ARGB.color(255, uuid.hashCode()), 0.9F), (name) -> ARGB.setBrightness(ARGB.color(255, name.hashCode()), 0.9F)));
 
 					int textureSize = 9;
+					float x = positionX - textureSize / 2.0f;
+					int alpha = getAlpha(positionX);
 
-					matrices.pushMatrix();
-					matrices.translate((float) (positionX - textureSize / 2.0), y);
-					matrices.scale(scale, scale);
+					icons.sprite(atlas.getSprite(waypointIdentifier), x, y, textureSize * scale, textureSize * scale, ARGB.color(alpha, color));
 
-					graphics.blitSprite(GuiPipeline.TEXTURED, waypointIdentifier, 0, 0, textureSize, textureSize, ARGB.color(getAlpha((float) positionX), color));
 					TrackedWaypoint.PitchDirection pitch = waypoint.pitchDirectionToCamera(level, MINECRAFT.gameRenderer, partialTickSupplier);
-					if (pitch != TrackedWaypoint.PitchDirection.NONE) {
-						int offset;
-						Identifier arrowIdentifier;
-						if (pitch == TrackedWaypoint.PitchDirection.DOWN) {
-							offset = 8;
-							arrowIdentifier = LocatorBar.LOCATOR_BAR_ARROW_DOWN;
-						} else {
-							offset = -4;
-							arrowIdentifier = LocatorBar.LOCATOR_BAR_ARROW_UP;
-						}
-
-						graphics.blitSprite(
-								GuiPipeline.TEXTURED,
-								arrowIdentifier,
-								1, offset,
-								7, 5,
-								ARGB.color(getAlpha((float) positionX), 0xffffff)
-						);
-					}
-
-					matrices.popMatrix();
+					addPitchArrow(atlas, pitch, x, y, scale, ARGB.color(alpha, Colors.WHITE));
 				}
 			}
 		});
 	}
 
-	private void renderMobs(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, float yaw, Matrix3x2fStack matrices, List<LivingEntitiesTickable.EntityTexture> entityTextures) {
-		LocalPlayer player = MINECRAFT.player;
-		if (player == null) {
-			return;
-		}
+	private void addMobs(List<LivingEntitiesTickable.EntityTexture> entityTextures, DeltaTracker deltaTracker, Vec3 playerPos, float yaw) {
+		if (entityTextures.isEmpty()) return;
 
 		int y = this.showDegrees.getValue() ? 10 : 2;
 		switch (iconsSize.getValue()) {
@@ -484,79 +491,58 @@ public class Compass extends AbstractTextModule {
 			case MEDIUM -> 1f;
 			case LARGE -> 1.25f;
 		};
+		float size = 9 * scale;
+
+		float partialTick = deltaTracker.getGameTimeDeltaPartialTick(true);
+		TextureAtlas atlas = QuadBatch.guiAtlas();
+		Camera camera = MINECRAFT.gameRenderer.mainCamera();
+		camera.getViewRotationProjectionMatrix(projection);
+		Vec3 cameraPos = camera.position();
 
 		for (LivingEntitiesTickable.EntityTexture entity : entityTextures) {
-
-			int textureSize = 9;
-
-			Vec3 lerpedPosition = player.getPosition(deltaTracker.getGameTimeDeltaPartialTick(true));
-			Vec3 entityLerpedPos = entity.entity().getPosition(deltaTracker.getGameTimeDeltaPartialTick(true));
-			float angle = calculateAngle(lerpedPosition.x(), lerpedPosition.z(), entityLerpedPos.x(), entityLerpedPos.z());
+			Vec3 entityPos = entity.entity().getPosition(partialTick);
+			float angle = calculateAngle(playerPos.x(), playerPos.z(), entityPos.x(), entityPos.z());
 			float angleDifference = (angle - yaw + 540) % 360 - 180;
 
 			if (Math.abs(angleDifference) <= 120) {
 				float positionX = calculatePositionX(angleDifference);
+				float x = positionX - size / 2.0f;
+				int color = ARGB.color(getAlpha(positionX), Colors.WHITE);
 
-				matrices.pushMatrix();
-				matrices.translate(positionX - (textureSize * scale) / 2.0f, y);
-				matrices.scale(scale, scale);
-
-				graphics.blitSprite(GuiPipeline.TEXTURED, entity.texture(), 0, 0, textureSize, textureSize, ARGB.color(getAlpha(positionX), Colors.WHITE));
-
-
-				TrackedWaypoint.PitchDirection pitch = getEntityPitch(entity.entity(), MINECRAFT);
-				if (pitch != TrackedWaypoint.PitchDirection.NONE) {
-					int offset;
-					Identifier arrowIdentifier;
-
-					if (pitch == TrackedWaypoint.PitchDirection.DOWN) {
-						offset = 8;
-						arrowIdentifier = LocatorBar.LOCATOR_BAR_ARROW_DOWN;
-					} else {
-						offset = -4;
-						arrowIdentifier = LocatorBar.LOCATOR_BAR_ARROW_UP;
-					}
-
-					graphics.blitSprite(
-							GuiPipeline.TEXTURED,
-							arrowIdentifier,
-							1, offset,
-							7, 5,
-							ARGB.color(getAlpha(positionX), Colors.WHITE)
-					);
-				}
-
-				matrices.popMatrix();
+				icons.sprite(atlas.getSprite(entity.texture()), x, y, size, size, color);
+				addPitchArrow(atlas, getPitchDirection(entityPos, cameraPos), x, y, scale, color);
 			}
 		}
 	}
 
-	private void renderPetEntities(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, float yaw, Matrix3x2fStack matrices) {
-		renderMobs(graphics, deltaTracker, yaw, matrices, LivingEntitiesTickable.getPetsEntities());
+	private void addPitchArrow(TextureAtlas atlas, TrackedWaypoint.PitchDirection pitch, float x, float y, float scale, int color) {
+		if (pitch == TrackedWaypoint.PitchDirection.NONE) return;
+
+		boolean down = pitch == TrackedWaypoint.PitchDirection.DOWN;
+		Identifier arrow = down ? LocatorBar.LOCATOR_BAR_ARROW_DOWN : LocatorBar.LOCATOR_BAR_ARROW_UP;
+		int offset = down ? 8 : -4;
+
+		icons.sprite(atlas.getSprite(arrow), x + scale, y + offset * scale, 7 * scale, 5 * scale, color);
 	}
 
-	private void renderTamedEntityPoint(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, float yaw, Matrix3x2fStack matrices) {
-		renderMobs(graphics, deltaTracker, yaw, matrices, LivingEntitiesTickable.getTamedEntities());
-	}
+	// en gros c'est la même que le code de minecraft pour la locator bar (projection déjà calculée)
+	private TrackedWaypoint.PitchDirection getPitchDirection(Vec3 entityPos, Vec3 cameraPos) {
+		projection.transformProject(
+				(float) (entityPos.x() - cameraPos.x()),
+				(float) (entityPos.y() - cameraPos.y()),
+				(float) (entityPos.z() - cameraPos.z()),
+				projected
+		);
 
-	private void renderAllMobs(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, float yaw, Matrix3x2fStack matrices) {
-		renderMobs(graphics, deltaTracker, yaw, matrices, LivingEntitiesTickable.getMobEntities());
-	}
+		boolean behind = projected.z > 1.0f;
+		float d = behind ? -projected.y : projected.y;
 
-	public TrackedWaypoint.PitchDirection getEntityPitch(Entity entity, Minecraft minecraft) {
-		// en gros c'est la même que le code de minecraft pour la locator bar
-		Vec3 entityPos = entity.getPosition(minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(true));
-		Vec3 projected = minecraft.gameRenderer.projectPointToScreen(entityPos);
-
-		boolean behind = projected.z() > 1.0;
-		double d = behind ? -projected.y() : projected.y();
-
-		if (d < -1.0) return TrackedWaypoint.PitchDirection.DOWN;
-		if (d > 1.0) return TrackedWaypoint.PitchDirection.UP;
+		if (d < -1.0f) return TrackedWaypoint.PitchDirection.DOWN;
+		if (d > 1.0f) return TrackedWaypoint.PitchDirection.UP;
 
 		if (behind) {
-			if (projected.y() > 0.0) return TrackedWaypoint.PitchDirection.UP;
-			if (projected.y() < 0.0) return TrackedWaypoint.PitchDirection.DOWN;
+			if (projected.y > 0.0f) return TrackedWaypoint.PitchDirection.UP;
+			if (projected.y < 0.0f) return TrackedWaypoint.PitchDirection.DOWN;
 		}
 
 		return TrackedWaypoint.PitchDirection.NONE;
@@ -730,9 +716,10 @@ public class Compass extends AbstractTextModule {
 	}
 
 	public abstract static class ModdedWaypoint {
-		private final double x, z;
+		private final double x;
+		private final double z;
 
-		public ModdedWaypoint(double x, double z) {
+		protected ModdedWaypoint(double x, double z) {
 			this.x = x;
 			this.z = z;
 		}
@@ -747,70 +734,70 @@ public class Compass extends AbstractTextModule {
 	}
 
 	public static class XaeroWaypoint extends ModdedWaypoint {
-		private final int COLOR;
-		private final boolean DISABLED;
-		private final String INITIALS;
+		private final int color;
+		private final boolean disabled;
+		private final String initials;
 
 		public XaeroWaypoint(double x, double z, int color, boolean disabled, String initials) {
 			super(x, z);
-			this.COLOR = color;
-			this.DISABLED = disabled;
-			this.INITIALS = initials;
+			this.color = color;
+			this.disabled = disabled;
+			this.initials = initials;
 		}
 
 		public int getColor() {
-			return COLOR;
+			return color;
 		}
 
 		public boolean isDisabled() {
-			return DISABLED;
+			return disabled;
 		}
 
 		public String getInitials() {
-			return INITIALS;
+			return initials;
 		}
 	}
 
 	public static class JourneyMapWaypoint extends ModdedWaypoint {
-		private final int COLOR;
-		private final boolean DISABLED;
-		private final Identifier ICON;
-		private final int ICON_WIDTH;
-		private final int ICON_HEIGHT;
-		private final boolean IS_IN_PLAYER_DIMENSION;
+		private final int color;
+		private final boolean disabled;
+		private final Identifier icon;
+		private final int iconWidth;
+		private final int iconHeight;
+		private final boolean isInPlayerDimension;
 
 		public JourneyMapWaypoint(double x, double z, int color, boolean disabled, Identifier icon, int iconWidth, int iconHeight, boolean isInPlayerDimension) {
 			super(x, z);
-			this.COLOR = color;
-			this.DISABLED = disabled;
-			this.ICON = icon;
-			this.ICON_WIDTH = iconWidth;
-			this.ICON_HEIGHT = iconHeight;
-			this.IS_IN_PLAYER_DIMENSION = isInPlayerDimension;
+			this.color = color;
+			this.disabled = disabled;
+			this.icon = icon;
+			this.iconWidth = iconWidth;
+			this.iconHeight = iconHeight;
+			this.isInPlayerDimension = isInPlayerDimension;
 		}
 
 		public int getColor() {
-			return COLOR;
+			return color;
 		}
 
 		public boolean isDisabled() {
-			return DISABLED;
+			return disabled;
 		}
 
 		public Identifier getIcon() {
-			return ICON;
+			return icon;
 		}
 
 		public int getIconWidth() {
-			return ICON_WIDTH;
+			return iconWidth;
 		}
 
 		public int getIconHeight() {
-			return ICON_HEIGHT;
+			return iconHeight;
 		}
 
 		public boolean isInPlayerDimension() {
-			return IS_IN_PLAYER_DIMENSION;
+			return isInPlayerDimension;
 		}
 	}
 

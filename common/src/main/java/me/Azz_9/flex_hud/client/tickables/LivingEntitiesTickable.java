@@ -8,6 +8,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,6 +29,9 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import me.Azz_9.flex_hud.client.gui.render.QuadBatch;
 import me.Azz_9.flex_hud.client.modules.Modules;
 import me.Azz_9.flex_hud.client.modules.hud.custom.Compass;
 
@@ -35,6 +39,9 @@ public class LivingEntitiesTickable implements Tickable {
 	private static final List<EntityTexture> tamedEntitiesTextures = new ArrayList<>();
 	private static final List<EntityTexture> mobEntitiesTextures = new ArrayList<>();
 	private static final List<EntityTexture> petsEntitiesTextures = new ArrayList<>();
+	private static final Int2ObjectMap<CachedMob> cachedMobs = new Int2ObjectOpenHashMap<>();
+	private static final int REFRESH_INTERVAL_TICKS = 20;
+	private static int tickCount;
 
 	static {
 		TickRegistry.register(new LivingEntitiesTickable());
@@ -54,7 +61,8 @@ public class LivingEntitiesTickable implements Tickable {
 	}
 
 	static boolean spriteDoesNotExist(@NotNull Identifier sprite) {
-		return MINECRAFT.getResourceManager().getResource(spriteResource(sprite)).isEmpty();
+		TextureAtlas atlas = QuadBatch.guiAtlas();
+		return atlas.getSprite(sprite) == atlas.missingSprite();
 	}
 
 	static Identifier spriteFromEntityTexture(@NotNull Identifier texture) {
@@ -79,55 +87,87 @@ public class LivingEntitiesTickable implements Tickable {
 		LocalPlayer player = MINECRAFT.player;
 		if (player == null || MINECRAFT.level == null) return;
 
+		tickCount++;
+
 		tamedEntitiesTextures.clear();
 		mobEntitiesTextures.clear();
 		petsEntitiesTextures.clear();
 
+		Vec3 eyePosition = player.getEyePosition(0);
+
 		for (Entity entity : MINECRAFT.level.entitiesForRendering()) {
 			if (entity instanceof Mob mob) {
-
-
-				Vec3 eyePosition = player.getEyePosition(0);
 				if (!mob.shouldRender(eyePosition.x(), eyePosition.y(), eyePosition.z())) {
 					continue;
 				}
 
-				boolean passenger = false;
-				for (Entity value : mob.getIndirectPassengers()) {
-					if (value.getUUID().equals(player.getUUID())) {
-						passenger = true;
-						break;
-					}
-				}
-				if (passenger) {
+				// the player is riding it
+				if (player.isPassenger() && mob.hasIndirectPassenger(player)) {
 					continue;
 				}
 
-				Identifier sprite = getMobHeadTexture(mob);
+				CachedMob cached = resolve(mob, player);
+				cached.lastSeenTick = tickCount;
 
 				// if the texture is not found, skip this entity
-				if (sprite == null || spriteDoesNotExist(sprite)) {
+				if (cached.texture == null) {
 					continue;
 				}
 
-				mobEntitiesTextures.add(new EntityTexture(sprite, mob));
-
-				if (mob instanceof AbstractHorse horseEntity && horseEntity.isTamed() ||
-						mob instanceof TamableAnimal tameable
-								&& tameable.getOwner() != null
-								&& tameable.getOwner().getUUID().equals(player.getUUID())) {
-
-					tamedEntitiesTextures.add(new EntityTexture(sprite, mob));
-
-					if (mob instanceof Wolf
-							|| mob instanceof Cat
-							|| mob instanceof Parrot) {
-
-						petsEntitiesTextures.add(new EntityTexture(sprite, mob));
-					}
-				}
+				mobEntitiesTextures.add(cached.texture);
+				if (cached.tamed) tamedEntitiesTextures.add(cached.texture);
+				if (cached.pet) petsEntitiesTextures.add(cached.texture);
 			}
 		}
+
+		cachedMobs.values().removeIf(cached -> cached.lastSeenTick != tickCount);
+	}
+
+	/**
+	 * Finding the head of a mob is expensive, so it is only done once in a while for each of them.
+	 * The mobs are spread over the ticks to avoid resolving them all at the same time.
+	 */
+	private static CachedMob resolve(Mob mob, LocalPlayer player) {
+		CachedMob cached = cachedMobs.get(mob.getId());
+
+		if (cached != null && cached.mob == mob && Math.floorMod(tickCount + mob.getId(), REFRESH_INTERVAL_TICKS) != 0) {
+			return cached;
+		}
+
+		if (cached == null || cached.mob != mob) {
+			cached = new CachedMob(mob);
+			cachedMobs.put(mob.getId(), cached);
+		}
+
+		Identifier sprite = getMobHeadTexture(mob);
+		if (sprite != null && spriteDoesNotExist(sprite)) {
+			sprite = null;
+		}
+
+		if (sprite == null) {
+			cached.texture = null;
+		} else if (cached.texture == null || !cached.texture.texture().equals(sprite)) {
+			cached.texture = new EntityTexture(sprite, mob);
+		}
+
+		cached.tamed = mob instanceof AbstractHorse horseEntity && horseEntity.isTamed() ||
+				mob instanceof TamableAnimal tameable
+						&& tameable.getOwner() != null
+						&& tameable.getOwner().getUUID().equals(player.getUUID());
+
+		cached.pet = cached.tamed && (mob instanceof Wolf || mob instanceof Cat || mob instanceof Parrot);
+
+		return cached;
+	}
+
+	/**
+	 * Forgets everything read from the resource packs.
+	 */
+	public static void clearCache() {
+		cachedMobs.clear();
+		tamedEntitiesTextures.clear();
+		mobEntitiesTextures.clear();
+		petsEntitiesTextures.clear();
 	}
 
 	@Nullable
@@ -193,5 +233,17 @@ public class LivingEntitiesTickable implements Tickable {
 	}
 
 	public record EntityTexture(Identifier texture, LivingEntity entity) {
+	}
+
+	private static final class CachedMob {
+		private final Mob mob;
+		private @Nullable EntityTexture texture;
+		private boolean tamed;
+		private boolean pet;
+		private int lastSeenTick;
+
+		private CachedMob(Mob mob) {
+			this.mob = mob;
+		}
 	}
 }
