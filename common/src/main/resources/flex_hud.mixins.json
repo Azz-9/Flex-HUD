@@ -10,6 +10,7 @@
 		"ClientLevelDataMixin",
 		"ClientLevelMixin",
 		"ClientPacketListenerMixin",
+		"GuiCrosshairMixin",
 		"GuiMixin",
 		"KeyboardHandlerMixin",
 		"MinecraftMixin",
