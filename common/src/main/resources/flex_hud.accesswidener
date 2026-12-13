@@ -24,3 +24,5 @@ accessible field net/minecraft/client/gui/contextualbar/LocatorBarRenderer LOCAT
 accessible field net/minecraft/client/gui/contextualbar/LocatorBarRenderer LOCATOR_BAR_ARROW_DOWN Lnet/minecraft/resources/Identifier;
 
 accessible field net/minecraft/client/gui/screens/packs/PackSelectionScreen DEFAULT_ICON Lnet/minecraft/resources/Identifier;
+
+accessible method net/minecraft/client/renderer/GameRenderer getFov (Lnet/minecraft/client/Camera;FZ)F
