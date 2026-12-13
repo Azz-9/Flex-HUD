@@ -18,16 +18,16 @@ import java.util.stream.IntStream;
 import me.Azz_9.flex_hud.CommonClass;
 import me.Azz_9.flex_hud.client.config.ConfigRegistry;
 import me.Azz_9.flex_hud.client.config.option.ConfigBoolean;
-import me.Azz_9.flex_hud.client.config.option.ConfigInteger;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.ColorButtonEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.CyclingButtonEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.IntFieldEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.ToggleButtonEntry;
 import me.Azz_9.flex_hud.client.gui.render.CachedLabel;
-import me.Azz_9.flex_hud.client.gui.render.CachedNumberLabel;
 import me.Azz_9.flex_hud.client.gui.render.QuadBatch;
 import me.Azz_9.flex_hud.client.gui.screens.AbstractConfigurationScreen;
 import me.Azz_9.flex_hud.client.modules.hud.AbstractTextModule;
+import me.Azz_9.flex_hud.client.modules.hud.AngleStrip;
+import me.Azz_9.flex_hud.client.modules.hud.DegreesOption;
 
 public class PitchDisplay extends AbstractTextModule {
 	// width taken by the marker and the space after it
@@ -39,12 +39,10 @@ public class PitchDisplay extends AbstractTextModule {
 
 	// reused every frame
 	private final QuadBatch shapes = new QuadBatch();
-	private final CachedNumberLabel degrees = new CachedNumberLabel();
 
 	private final ConfigBoolean displayWhenElytraIsEquipped = new ConfigBoolean(false, "flex_hud.pitch_display.config.display_when_elytra_equipped");
 	private final ConfigBoolean showMarker = new ConfigBoolean(true, "flex_hud.pitch_display.config.show_marker");
-	private final ConfigBoolean showDegrees = new ConfigBoolean(false, "flex_hud.pitch_display.config.show_degrees");
-	private final ConfigInteger degreesDecimals = new ConfigInteger(0, "flex_hud.pitch_display.config.degrees_decimals", 0, 14);
+	private final DegreesOption degrees;
 
 	public PitchDisplay(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
 		super("pitch_display", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
@@ -52,8 +50,7 @@ public class PitchDisplay extends AbstractTextModule {
 
 		ConfigRegistry.register(getID(), "displayWhenElytraIsEquipped", displayWhenElytraIsEquipped);
 		ConfigRegistry.register(getID(), "showMarker", showMarker);
-		ConfigRegistry.register(getID(), "showDegrees", showDegrees);
-		ConfigRegistry.register(getID(), "degreesDecimals", degreesDecimals);
+		degrees = new DegreesOption(getID());
 
 		setHeight(150);
 	}
@@ -84,7 +81,7 @@ public class PitchDisplay extends AbstractTextModule {
 
 		float degreesScale = 0.75f;
 
-		CachedLabel degreesLabel = showDegrees.getValue() ? degrees.get(displayedPitch, degreesDecimals.getValue()) : null;
+		CachedLabel degreesLabel = degrees.isShown() ? degrees.label(displayedPitch) : null;
 		float degreesWidth = degreesLabel != null ? degreesLabel.width() * degreesScale + 2 : 0;
 		float markerWidth = showMarker.getValue() ? MARKER_WIDTH : 0;
 
@@ -151,12 +148,12 @@ public class PitchDisplay extends AbstractTextModule {
 
 		// one step every 15 degrees: a labelled point every 45 degrees, intermediate points in between
 		for (int angle = -165; angle <= 165; angle += 15) {
-			float angleDifference = (-angle - pitch + 540) % 360 - 180;
-			if (Math.abs(angleDifference) > 120) continue;
+			float angleDifference = AngleStrip.difference(-angle, pitch);
+			if (!AngleStrip.isVisible(angleDifference)) continue;
 
 			// Calculer la position Y de chaque point en fonction de l'angle
-			float positionY = ((getHeight() / 2.0f) + (angleDifference * (getHeight() / 180.0f)));
-			int color = ARGB.color(getAlpha(positionY), textColor);
+			float positionY = AngleStrip.position(angleDifference, getHeight());
+			int color = ARGB.color(AngleStrip.alpha(positionY, getHeight()), textColor);
 
 			if (angle % 45 == 0 && Math.abs(angle) <= 135) {
 				// same shape as the "|" glyph rotated by 90° and scaled by 1.25
@@ -174,17 +171,6 @@ public class PitchDisplay extends AbstractTextModule {
 		}
 
 		shapes.submitShapes(graphics);
-	}
-
-	private int getAlpha(float centerYOfDrawing) {
-		double distanceFromCenter = Math.abs(centerYOfDrawing - getHeight() / 2.0);
-
-		int alpha = 0xff;
-		if (distanceFromCenter > getHeight() / 4.0) {
-			alpha = Math.max(0xff - (int) ((distanceFromCenter - getHeight() / 4.0) / (getHeight() / 4.0) * 0xff), 0);
-		}
-
-		return alpha;
 	}
 
 	@Override
@@ -268,14 +254,14 @@ public class PitchDisplay extends AbstractTextModule {
 								.build(),
 						new ToggleButtonEntry.Builder()
 								.setToggleButtonWidth(buttonWidth)
-								.setVariable(showDegrees)
+								.setVariable(degrees.show)
 								.addDependency(this.getConfigList().getFirstEntry(), false)
 								.build()
 				);
 				this.addAllEntries(
 						new IntFieldEntry.Builder()
 								.setIntFieldWidth(20)
-								.setVariable(degreesDecimals)
+								.setVariable(degrees.decimals)
 								.addDependency(this.getConfigList().getFirstEntry(), false)
 								.addDependency(this.getConfigList().getLastEntry(), false)
 								.build()
