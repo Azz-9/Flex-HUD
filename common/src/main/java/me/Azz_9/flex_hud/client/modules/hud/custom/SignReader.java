@@ -11,8 +11,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
@@ -33,13 +31,13 @@ import me.Azz_9.flex_hud.CommonClass;
 import me.Azz_9.flex_hud.client.gui.Colors;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.CyclingButtonEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.ToggleButtonEntry;
+import me.Azz_9.flex_hud.client.gui.render.GlyphBatch;
 import me.Azz_9.flex_hud.client.gui.screens.AbstractConfigurationScreen;
 import me.Azz_9.flex_hud.client.modules.TickableModule;
 import me.Azz_9.flex_hud.client.modules.hud.AbstractMovableModule;
 import me.Azz_9.flex_hud.client.tickables.RaycastTickable;
 
 public class SignReader extends AbstractMovableModule implements TickableModule {
-
 	@NotNull
 	private RenderData renderData = new RenderData();
 
@@ -117,37 +115,13 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 			int x = (getWidth() - font.width(line)) / 2;
 			int y = data.isHangingSign ? 5 + 9 * i : 4 + 10 * i;
 
-			// render glow
+			// the outline takes a single color, even where the line has its own colors
 			if (data.isGlowing) {
-				MutableComponent glowLine = deepCopyText(line);
-
-				glowLine.setStyle(Style.EMPTY.withItalic(glowLine.getStyle().isItalic()).withBold(glowLine.getStyle().isBold()));
-
-				for (Component sibling : glowLine.getSiblings()) {
-					boolean isItalic = sibling.getStyle().isItalic();
-					boolean isBold = sibling.getStyle().isBold();
-					((MutableComponent) sibling).setStyle(Style.EMPTY.withItalic(isItalic).withBold(isBold));
-				}
-
-				for (int dx = -1; dx <= 1; dx++) {
-					for (int dy = -1; dy <= 1; dy++) {
-						if (dx == 0 && dy == 0) continue;
-						graphics.text(font, glowLine, x + dx, y + dy, data.glowColor, false);
-					}
-				}
+				GlyphBatch.submit(graphics, font.prepare8xTextOutline(line.getVisualOrderText(), x, y, data.glowColor));
 			}
 
 			graphics.text(font, line, x, y, data.textColor, false);
 		}
-	}
-
-	private static @NotNull MutableComponent deepCopyText(@NotNull Component original) {
-		MutableComponent copy = original.copy();
-		copy.setStyle(original.getStyle());
-		for (Component sibling : original.getSiblings()) {
-			copy.append(deepCopyText(sibling));
-		}
-		return copy;
 	}
 
 	@Override
@@ -276,7 +250,10 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 		data.textColor = (signText.hasGlowingText()
 				? AbstractSignRenderer.BRIGHT_TEXT_COLORS
 				: AbstractSignRenderer.DARK_TEXT_COLORS).pick(signText.getColor());
-		data.glowColor = AbstractSignRenderer.DARK_TEXT_COLORS.pick(signText.getColor());
+		// as on the sign block, black glowing text gets a light outline to stay readable
+		data.glowColor = signText.getColor() == DyeColor.BLACK
+				? AbstractSignRenderer.BLACK_TEXT_OUTLINE_COLOR
+				: AbstractSignRenderer.DARK_TEXT_COLORS.pick(signText.getColor());
 		data.isGlowing = signText.hasGlowingText();
 		data.texture = data.isHangingSign
 				? getHangingSignTexture(woodType)
