@@ -9,13 +9,12 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
@@ -41,7 +40,6 @@ import me.Azz_9.flex_hud.client.modules.hud.AbstractMovableModule;
 import me.Azz_9.flex_hud.client.tickables.RaycastTickable;
 
 public class SignReader extends AbstractMovableModule implements TickableModule {
-
 	@NotNull
 	private RenderData renderData = new RenderData();
 
@@ -120,37 +118,14 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 			int x = (getWidth() - font.width(line)) / 2;
 			int y = data.isHangingSign ? 5 + 9 * i : 4 + 10 * i;
 
-			// render glow
+			// the outline takes a single color, even where the line has its own colors
 			if (data.isGlowing) {
-				MutableComponent glowLine = deepCopyText(line);
-
-				glowLine.setStyle(Style.EMPTY.withItalic(glowLine.getStyle().isItalic()).withBold(glowLine.getStyle().isBold()));
-
-				for (Component sibling : glowLine.getSiblings()) {
-					boolean isItalic = sibling.getStyle().isItalic();
-					boolean isBold = sibling.getStyle().isBold();
-					((MutableComponent) sibling).setStyle(Style.EMPTY.withItalic(isItalic).withBold(isBold));
-				}
-
-				for (int dx = -1; dx <= 1; dx++) {
-					for (int dy = -1; dy <= 1; dy++) {
-						if (dx == 0 && dy == 0) continue;
-						graphics.drawString(font, glowLine, x + dx, y + dy, data.glowColor, false);
-					}
-				}
+				font.drawInBatch8xOutline(line.getVisualOrderText(), x, y, data.textColor, data.glowColor,
+						graphics.pose().last().pose(), graphics.bufferSource, LightTexture.FULL_BRIGHT);
+			} else {
+				graphics.drawString(font, line, x, y, data.textColor, false);
 			}
-
-			graphics.drawString(font, line, x, y, data.textColor, false);
 		}
-	}
-
-	private static @NotNull MutableComponent deepCopyText(@NotNull Component original) {
-		MutableComponent copy = original.copy();
-		copy.setStyle(original.getStyle());
-		for (Component sibling : original.getSiblings()) {
-			copy.append(deepCopyText(sibling));
-		}
-		return copy;
 	}
 
 	@Override
