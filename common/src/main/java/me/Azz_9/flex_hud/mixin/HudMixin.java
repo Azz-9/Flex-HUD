@@ -30,6 +30,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 import me.Azz_9.flex_hud.CommonClass;
+import me.Azz_9.flex_hud.Constants;
+import me.Azz_9.flex_hud.client.debug.PerfTester;
 import me.Azz_9.flex_hud.client.modules.Modules;
 import me.Azz_9.flex_hud.client.modules.customModules.Variables;
 import me.Azz_9.flex_hud.client.modules.hud.vanilla.Crosshair;
@@ -106,7 +108,11 @@ public abstract class HudMixin {
 		Crosshair crosshair = Modules.getInstance().crosshair;
 
 		if (crosshair.shouldReplaceVanillaCrosshair()) {
-			crosshair.renderReplacement(graphics);
+			if (Constants.DEBUG) {
+				PerfTester.testFrame(crosshair.getID(), () -> crosshair.render(graphics));
+			} else {
+				crosshair.render(graphics);
+			}
 		} else {
 			original.call(graphics, guiPipeline, location, x, y, width, height);
 		}
