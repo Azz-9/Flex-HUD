@@ -70,8 +70,16 @@ public final class QuadBatch {
 	 * Draws the colored quads with the current pose and scissor, then empties the batch.
 	 */
 	public void submitShapes(@NotNull GuiGraphics graphics) {
+		submitShapes(graphics, RenderType.gui());
+	}
+
+	/**
+	 * Same as {@link #submitShapes(GuiGraphics)} with another untextured render type, to change
+	 * how the quads are blended.
+	 */
+	public void submitShapes(@NotNull GuiGraphics graphics, @NotNull RenderType renderType) {
 		if (count == 0) return;
-		submit(graphics, RenderType.gui(), false);
+		submit(graphics, renderType, false);
 	}
 
 	/**

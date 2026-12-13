@@ -20,6 +20,7 @@ import me.Azz_9.flex_hud.client.config.option.ConfigFloat;
 import me.Azz_9.flex_hud.client.config.option.ConfigIntGrid;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.CrosshairEditorEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.ToggleButtonEntry;
+import me.Azz_9.flex_hud.client.gui.render.QuadBatch;
 import me.Azz_9.flex_hud.client.gui.screens.AbstractConfigurationScreen;
 import me.Azz_9.flex_hud.client.modules.AbstractModule;
 import me.Azz_9.flex_hud.client.modules.Modules;
@@ -28,6 +29,9 @@ public class Crosshair extends AbstractModule {
 
 	private static RenderPipeline crosshairPipeline;
 	private static RenderType crosshairRenderType;
+
+	// reused every frame
+	private final QuadBatch shapes = new QuadBatch();
 
 	public int size = 15;
 	public final ConfigFloat scale = new ConfigFloat(1.0f);
@@ -82,8 +86,7 @@ public class Crosshair extends AbstractModule {
 		return Component.translatable("flex_hud.crosshair");
 	}
 
-	public void renderReplacement(GuiGraphics graphics) {
-
+	public void render(GuiGraphics graphics) {
 		PoseStack matrices = graphics.pose();
 		matrices.pushPose();
 		matrices.translate(graphics.guiWidth() / 2.0f, graphics.guiHeight() / 2.0f, 0);
@@ -96,18 +99,13 @@ public class Crosshair extends AbstractModule {
 			for (int x = 0; x < size; x++) {
 				int color = pixelValues[y][x];
 
-				// ignore transparent pixels
-				if ((color >>> 24) == 0) {
-					continue;
-				}
-
-				if (disableBlending.getValue()) {
-					graphics.fill(x, y, x + 1, y + 1, color);
-				} else {
-					graphics.fill(crosshairRenderType, x, y, x + 1, y + 1, color);
-				}
+				// transparent pixels are ignored by the batch
+				shapes.rect(x, y, x + 1, y + 1, color, false, 0, 0);
 			}
 		}
+
+		// one draw for all the pixels, one per pixel gets very slow with a filled crosshair
+		shapes.submitShapes(graphics, disableBlending.getValue() ? RenderType.gui() : crosshairRenderType);
 
 		matrices.popPose();
 	}
