@@ -28,8 +28,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 import me.Azz_9.flex_hud.CommonClass;
-import me.Azz_9.flex_hud.Constants;
-import me.Azz_9.flex_hud.client.debug.PerfTester;
 import me.Azz_9.flex_hud.client.modules.Modules;
 import me.Azz_9.flex_hud.client.modules.customModules.Variables;
 import me.Azz_9.flex_hud.client.modules.hud.vanilla.Crosshair;
@@ -82,37 +80,6 @@ public abstract class GuiMixin {
 	}
 
 	// ------------------- Crosshair -------------------
-	@WrapOperation(
-			method = "renderCrosshair",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/ResourceLocation;IIII)V",
-					ordinal = 0
-			)
-	)
-	private void replaceCrosshair(
-			GuiGraphics graphics,
-			RenderPipeline renderPipeline,
-			ResourceLocation location,
-			int x,
-			int y,
-			int width,
-			int height,
-			Operation<Void> original
-	) {
-		Crosshair crosshair = Modules.getInstance().crosshair;
-
-		if (crosshair.shouldReplaceVanillaCrosshair()) {
-			if (Constants.DEBUG) {
-				PerfTester.testFrame(crosshair.getID(), () -> crosshair.render(graphics));
-			} else {
-				crosshair.render(graphics);
-			}
-		} else {
-			original.call(graphics, renderPipeline, location, x, y, width, height);
-		}
-	}
-
 	@ModifyArg(
 			method = "renderCrosshair",
 			at = @At(
