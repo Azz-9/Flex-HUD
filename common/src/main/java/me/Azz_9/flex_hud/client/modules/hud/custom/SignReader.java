@@ -92,7 +92,7 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 		Matrix3x2fStack matrices = graphics.pose();
 		matrices.pushMatrix();
 		matrices.translate(getRoundedX(), getRoundedY());
-		matrices.scale(getScale(), getScale());
+		matrices.scale(getScale());
 
 		// only draw the side of the sign texture
 		graphics.blit(GuiPipeline.TEXTURED, data.texture, 0, 0,
