@@ -89,13 +89,15 @@ public abstract class HudMixin {
 	}
 
 	// ------------------- Crosshair -------------------
+	// applied after the default order (1000) to wrap the other mods replacing this call without calling the original
 	@WrapOperation(
 			method = "extractCrosshair",
 			at = @At(
 					value = "INVOKE",
 					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
 					ordinal = 0
-			)
+			),
+			order = 1100
 	)
 	private void replaceCrosshair(
 			GuiGraphicsExtractor graphics,
