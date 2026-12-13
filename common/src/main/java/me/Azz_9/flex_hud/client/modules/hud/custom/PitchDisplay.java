@@ -160,7 +160,7 @@ public class PitchDisplay extends AbstractTextModule {
 
 			if (angle % 45 == 0 && Math.abs(angle) <= 135) {
 				// same shape as the "|" glyph rotated by 90° and scaled by 1.25
-				shapes.rect(x + 0.25f, positionY - 1.25f, x + 9, positionY, color, shadow, -1.25f, 1.25f);
+				shapes.rect(x + 0.25f, positionY - 1.25f, x + 9, positionY, color, shadow, 1.25f, 1.25f);
 
 				matrices.pushMatrix();
 				matrices.translate(x + 14, positionY - angleHeight / 2.0f);
@@ -169,7 +169,7 @@ public class PitchDisplay extends AbstractTextModule {
 				matrices.popMatrix();
 			} else {
 				// same shape as the "|" glyph rotated by 90° and scaled by 0.75
-				shapes.rect(x + 0.35f, positionY - 0.75f, x + 5.6f, positionY, color, shadow, -0.75f, 0.75f);
+				shapes.rect(x + 0.35f, positionY - 0.75f, x + 5.6f, positionY, color, shadow, 0.75f, 0.75f);
 			}
 		}
 
