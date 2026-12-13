@@ -16,6 +16,7 @@ import java.util.List;
 
 import me.Azz_9.flex_hud.client.config.ConfigLoader;
 import me.Azz_9.flex_hud.client.debug.PerfTester;
+import me.Azz_9.flex_hud.client.gui.render.CachedLabel;
 import me.Azz_9.flex_hud.client.gui.screens.OptionsScreen;
 import me.Azz_9.flex_hud.client.modules.AbstractModule;
 import me.Azz_9.flex_hud.client.modules.Modules;
@@ -26,6 +27,8 @@ import me.Azz_9.flex_hud.client.modules.customModules.CustomModulesPersistence;
 import me.Azz_9.flex_hud.client.modules.customModules.Variables;
 import me.Azz_9.flex_hud.client.modules.customModules.modifiers.Modifiers;
 import me.Azz_9.flex_hud.client.modules.hud.HudElement;
+import me.Azz_9.flex_hud.client.modules.hud.custom.Compass;
+import me.Azz_9.flex_hud.client.tickables.LivingEntitiesTickable;
 import me.Azz_9.flex_hud.client.tickables.LivingEntityHeadClientAudit;
 import me.Azz_9.flex_hud.client.tickables.TickRegistry;
 import me.Azz_9.flex_hud.compat.CompatManager;
@@ -103,6 +106,16 @@ public class CommonClass {
 							Variables.init();
 							Modules.recompileCustomModules();
 							CustomModulePreview.recompile();
+						}, applyExecutor));
+
+		// forget what was read from the previous resource packs
+		Services.PLATFORM.registerReloadListener(
+				Identifier.fromNamespaceAndPath(MOD_ID, "render_caches"),
+				(store, prepareExecutor, reloadSynchronizer, applyExecutor) ->
+						reloadSynchronizer.wait(null).thenRunAsync(() -> {
+							CachedLabel.invalidateAll();
+							LivingEntitiesTickable.clearCache();
+							Compass.clearResourceCache();
 						}, applyExecutor));
 
 		Services.PLATFORM.registerEndClientTickEvent(() -> {

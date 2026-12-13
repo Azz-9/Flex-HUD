@@ -13,6 +13,8 @@ import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
 
+import java.util.stream.IntStream;
+
 import me.Azz_9.flex_hud.CommonClass;
 import me.Azz_9.flex_hud.client.config.ConfigRegistry;
 import me.Azz_9.flex_hud.client.config.option.ConfigBoolean;
@@ -21,10 +23,23 @@ import me.Azz_9.flex_hud.client.gui.components.config.entries.ColorButtonEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.CyclingButtonEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.IntFieldEntry;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.ToggleButtonEntry;
+import me.Azz_9.flex_hud.client.gui.render.CachedLabel;
+import me.Azz_9.flex_hud.client.gui.render.CachedNumberLabel;
+import me.Azz_9.flex_hud.client.gui.render.QuadBatch;
 import me.Azz_9.flex_hud.client.gui.screens.AbstractConfigurationScreen;
 import me.Azz_9.flex_hud.client.modules.hud.AbstractTextModule;
 
 public class PitchDisplay extends AbstractTextModule {
+	// width taken by the marker and the space after it
+	private static final float MARKER_WIDTH = 8.5f;
+	// from -135 to 135, every 45 degrees
+	private static final CachedLabel[] ANGLES = IntStream.rangeClosed(-3, 3)
+			.mapToObj(step -> new CachedLabel(Component.literal(String.valueOf(step * 45))))
+			.toArray(CachedLabel[]::new);
+
+	// reused every frame
+	private final QuadBatch shapes = new QuadBatch();
+	private final CachedNumberLabel degrees = new CachedNumberLabel();
 
 	private final ConfigBoolean displayWhenElytraIsEquipped = new ConfigBoolean(false, "flex_hud.pitch_display.config.display_when_elytra_equipped");
 	private final ConfigBoolean showMarker = new ConfigBoolean(true, "flex_hud.pitch_display.config.show_marker");
@@ -52,34 +67,28 @@ public class PitchDisplay extends AbstractTextModule {
 	public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
 		LocalPlayer player = MINECRAFT.player;
 
-		String format = "%." + degreesDecimals.getValue() + "f";
 		if (shouldNotRender() || !CommonClass.isEditingLayout && player == null) {
 			return;
 		}
 
-
-		String pitchStr;
 		float pitch;
+		float displayedPitch;
 		if (CommonClass.isEditingLayout) {
 			pitch = 0;
-			pitchStr = String.format(format, pitch);
+			displayedPitch = 0;
 		} else {
 			// Calcul de la direction (pitch)
 			pitch = (player.getXRot() % 360 + 360) % 360;
-			pitchStr = String.format(format, -player.getXRot());
+			displayedPitch = -player.getXRot();
 		}
 
 		float degreesScale = 0.75f;
 
-		String markerText = "▶";
+		CachedLabel degreesLabel = showDegrees.getValue() ? degrees.get(displayedPitch, degreesDecimals.getValue()) : null;
+		float degreesWidth = degreesLabel != null ? degreesLabel.width() * degreesScale + 2 : 0;
+		float markerWidth = showMarker.getValue() ? MARKER_WIDTH : 0;
 
-		setWidth((int) ((showDegrees.getValue()
-				? MINECRAFT.font.width(pitchStr) * degreesScale + 2
-				: 0) +
-				(showMarker.getValue()
-						? (MINECRAFT.font.width(markerText) / 2.0 + 5)
-						: 0) + 34));
-
+		setWidth((int) (degreesWidth + markerWidth + 34));
 
 		Matrix3x2fStack matrices = graphics.pose();
 		matrices.pushMatrix();
@@ -90,34 +99,19 @@ public class PitchDisplay extends AbstractTextModule {
 
 		graphics.enableScissor(0, 0, getWidth(), getHeight());
 
-		float hudX = 0;
-		if (showDegrees.getValue()) {
+		if (degreesLabel != null) {
 			matrices.pushMatrix();
-			matrices.translate(hudX, (getHeight() - MINECRAFT.font.lineHeight) / 2.0f);
+			matrices.translate(0, (getHeight() - MINECRAFT.font.lineHeight) / 2.0f);
 			matrices.scale(degreesScale);
-			graphics.text(MINECRAFT.font, pitchStr, 0, 0, getColor(), shadow.getValue());
+			degreesLabel.draw(graphics, getColor(), shadow.getValue());
 			matrices.popMatrix();
-
-			hudX += MINECRAFT.font.width(pitchStr) * degreesScale + 2;
 		}
 
 		if (this.showMarker.getValue()) {
-			matrices.pushMatrix();
-			matrices.translate(hudX, (getHeight() - MINECRAFT.font.lineHeight) / 2.0f);
-			matrices.scale(0.5f, 1.0f);
-			graphics.text(MINECRAFT.font, markerText, 0, 0, getColor(), this.shadow.getValue());
-			matrices.popMatrix();
-
-			hudX += MINECRAFT.font.width(markerText) / 2.0f + 5;
+			addMarker(degreesWidth);
 		}
 
-		drawIntermediatePoint(graphics, matrices, -165, pitch, hudX);
-		drawIntermediatePoint(graphics, matrices, -150, pitch, hudX);
-		for (int angle = -135; angle <= 135; angle += 45) {
-			drawPitchPoint(graphics, matrices, angle, pitch, hudX);
-			drawIntermediatePoint(graphics, matrices, angle + 15, pitch, hudX);
-			drawIntermediatePoint(graphics, matrices, angle + 30, pitch, hudX);
-		}
+		drawStrip(graphics, matrices, pitch, degreesWidth + markerWidth);
 
 		graphics.disableScissor();
 
@@ -130,64 +124,60 @@ public class PitchDisplay extends AbstractTextModule {
 		return super.shouldNotRender() || player != null && displayWhenElytraIsEquipped.getValue() && !player.getInventory().getItem(38).is(Items.ELYTRA);
 	}
 
-	private void drawPitchPoint(GuiGraphicsExtractor graphics, Matrix3x2fStack matrices, int angle, float pitch, float x) {
-		String label = "|";
-		String angleStr = String.valueOf(angle);
-		angle = -angle;
+	// same shape as the "▶" glyph scaled by (0.5, 1)
+	private void addMarker(float x) {
+		float y = (getHeight() - MINECRAFT.font.lineHeight) / 2.0f;
+		int color = getColor();
 
-		float angleDifference = (angle - pitch + 540) % 360 - 180;
+		// all the shadows first, so they never cover a row of the marker
+		if (shadow.getValue()) {
+			addMarkerRows(x + 0.5f, y + 1, ARGB.scaleRGB(color, 0.25f));
+		}
+		addMarkerRows(x, y, color);
+	}
 
-		float scaleFactor = 1.25f;
+	private void addMarkerRows(float x, float y, int color) {
+		for (int row = 1; row <= 5; row++) {
+			int width = 3 - Math.abs(row - 3);
+			shapes.rect(x, y + row, x + width, y + row + 1, color, false, 0, 0);
+		}
+	}
+
+	private void drawStrip(GuiGraphicsExtractor graphics, Matrix3x2fStack matrices, float pitch, float x) {
+		int textColor = getColor();
+		boolean shadow = this.shadow.getValue();
 		float angleScale = 0.75f;
+		float angleHeight = MINECRAFT.font.lineHeight * angleScale;
 
-		if (Math.abs(angleDifference) <= 120) {
-			// Calculer la position Y de chaque point cardinal en fonction de l'angle
+		// one step every 15 degrees: a labelled point every 45 degrees, intermediate points in between
+		for (int angle = -165; angle <= 165; angle += 15) {
+			float angleDifference = (-angle - pitch + 540) % 360 - 180;
+			if (Math.abs(angleDifference) > 120) continue;
+
+			// Calculer la position Y de chaque point en fonction de l'angle
 			float positionY = ((getHeight() / 2.0f) + (angleDifference * (getHeight() / 180.0f)));
-			float pointWidth = MINECRAFT.font.width(label) * scaleFactor;
-			float angleHeight = MINECRAFT.font.lineHeight * angleScale;
+			int color = ARGB.color(getAlpha(positionY), textColor);
 
-			matrices.pushMatrix();
-			matrices.translate(x + 14, positionY - angleHeight / 2.0f);
-			matrices.scale(angleScale, angleScale);
-			graphics.text(MINECRAFT.font, angleStr, 0, 0, getColorWithFadeEffect(positionY), shadow.getValue());
-			matrices.popMatrix();
+			if (angle % 45 == 0 && Math.abs(angle) <= 135) {
+				// same shape as the "|" glyph rotated by 90° and scaled by 1.25
+				shapes.rect(x + 0.25f, positionY - 1.25f, x + 9, positionY, color, shadow, -1.25f, 1.25f);
 
-			matrices.pushMatrix();
-			matrices.translate(x + 9, positionY - pointWidth / 2.0f);
-			matrices.scale(scaleFactor, scaleFactor);
-			matrices.rotate((float) Math.toRadians(90));
-			graphics.text(MINECRAFT.font, label, 0, 0, getColorWithFadeEffect(positionY), shadow.getValue());
-			matrices.popMatrix();
+				matrices.pushMatrix();
+				matrices.translate(x + 14, positionY - angleHeight / 2.0f);
+				matrices.scale(angleScale);
+				ANGLES[(angle + 135) / 45].draw(graphics, color, shadow);
+				matrices.popMatrix();
+			} else {
+				// same shape as the "|" glyph rotated by 90° and scaled by 0.75
+				shapes.rect(x + 0.35f, positionY - 0.75f, x + 5.6f, positionY, color, shadow, -0.75f, 0.75f);
+			}
 		}
+
+		shapes.submitShapes(graphics);
 	}
 
-	private void drawIntermediatePoint(GuiGraphicsExtractor graphics, Matrix3x2fStack matrices, int angle, float pitch, float x) {
-		String label = "|";
-		angle = -angle;
-
-		float angleDifference = (angle - pitch + 540) % 360 - 180;
-
-		if (Math.abs(angleDifference) <= 120) {
-			float scaleFactor = 0.75f;
-			// Calculer la position Y de chaque point cardinal en fonction de l'angle
-			float positionY = ((getHeight() / 2.0f) + (angleDifference * (getHeight() / 180.0f)));
-			float pointWidth = MINECRAFT.font.width(label) * scaleFactor;
-
-			matrices.pushMatrix();
-			matrices.translate(x + 5.6f, positionY - pointWidth / 2.0f);
-			matrices.scale(scaleFactor, scaleFactor);
-			matrices.rotate((float) Math.toRadians(90));
-			graphics.text(MINECRAFT.font, label, 0, 0, getColorWithFadeEffect(positionY), shadow.getValue());
-			matrices.popMatrix();
-		}
-	}
-
-	private int getColorWithFadeEffect(float CenterYOfDrawing) {
-		return ARGB.color(getAlpha(CenterYOfDrawing), getColor());
-	}
-
-	private int getAlpha(float CenterYOfDrawing) {
-		double distanceFromCenter = Math.abs(CenterYOfDrawing - getHeight() / 2.0);
+	private int getAlpha(float centerYOfDrawing) {
+		double distanceFromCenter = Math.abs(centerYOfDrawing - getHeight() / 2.0);
 
 		int alpha = 0xff;
 		if (distanceFromCenter > getHeight() / 4.0) {
