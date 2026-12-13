@@ -25,3 +25,10 @@ accessible field net/minecraft/client/gui/contextualbar/LocatorBarRenderer LOCAT
 accessible field net/minecraft/client/gui/screens/packs/PackSelectionScreen DEFAULT_ICON Lnet/minecraft/resources/ResourceLocation;
 
 accessible method net/minecraft/client/renderer/GameRenderer getFov (Lnet/minecraft/client/Camera;FZ)F
+
+accessible class net/minecraft/client/gui/Font$PreparedTextBuilder
+accessible method net/minecraft/client/gui/Font$PreparedTextBuilder <init> (Lnet/minecraft/client/gui/Font;FFIZ)V
+accessible field net/minecraft/client/gui/Font$PreparedTextBuilder x F
+accessible field net/minecraft/client/gui/Font$PreparedTextBuilder y F
+accessible method net/minecraft/client/gui/Font getFontSet (Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/gui/font/FontSet;
+accessible field net/minecraft/client/gui/Font filterFishyGlyphs Z
