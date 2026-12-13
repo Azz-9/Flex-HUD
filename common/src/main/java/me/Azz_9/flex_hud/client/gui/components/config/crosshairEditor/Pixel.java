@@ -48,12 +48,12 @@ public class Pixel extends AbstractWidget.WithInactiveMessage {
 	@Override
 	public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
 		if (isMouseOver(click.x(), click.y())) {
-			if (click.button() == 0) {
+			if (click.isLeftMouse()) {
 				if (color != crosshairEditor.getColor()) {
 					color = crosshairEditor.getColor();
 					crosshairEditor.onTextureChange(pixelX, pixelY);
 				}
-			} else if (click.button() == 1) {
+			} else if (click.isRightMouse()) {
 				if (color != 0x00000000) {
 					color = 0x00000000;
 					crosshairEditor.onTextureChange(pixelX, pixelY);
