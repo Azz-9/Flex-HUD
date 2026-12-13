@@ -1,5 +1,7 @@
 package me.Azz_9.flex_hud.client.gui.components.config.crosshairEditor;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -48,12 +50,12 @@ public class Pixel extends AbstractWidget.WithInactiveMessage {
 	@Override
 	public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
 		if (isMouseOver(click.x(), click.y())) {
-			if (click.button() == 0) {
+			if (click.button() == InputConstants.MOUSE_BUTTON_LEFT) {
 				if (color != crosshairEditor.getColor()) {
 					color = crosshairEditor.getColor();
 					crosshairEditor.onTextureChange(pixelX, pixelY);
 				}
-			} else if (click.button() == 1) {
+			} else if (click.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
 				if (color != 0x00000000) {
 					color = 0x00000000;
 					crosshairEditor.onTextureChange(pixelX, pixelY);

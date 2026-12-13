@@ -2,6 +2,8 @@ package me.Azz_9.flex_hud.client.gui.components.config.crosshairEditor;
 
 import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
@@ -240,7 +242,7 @@ public class CrosshairEditor extends AbstractWidget implements Popup {
 
 			for (int y = 0; y < pixels.length; y++) {
 				for (int x = 0; x < pixels[y].length; x++) {
-					if (pixels[y][x].isMouseOver(click.x(), click.y()) && (click.button() == 1 || click.button() == 0)) {
+					if (pixels[y][x].isMouseOver(click.x(), click.y()) && (click.button() == InputConstants.MOUSE_BUTTON_LEFT || click.button() == InputConstants.MOUSE_BUTTON_RIGHT)) {
 						int[][] texture = new int[crosshairButtonWidget.getData().length][crosshairButtonWidget.getData()[0].length];
 						for (int i = 0; i < crosshairButtonWidget.getData().length; i++) {
 							texture[i] = crosshairButtonWidget.getData()[i].clone();
