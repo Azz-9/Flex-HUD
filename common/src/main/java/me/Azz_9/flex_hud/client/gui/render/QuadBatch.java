@@ -82,8 +82,16 @@ public final class QuadBatch {
 	 * Submits the colored quads with the current pose and scissor, then empties the batch.
 	 */
 	public void submitShapes(@NotNull GuiGraphicsExtractor graphics) {
+		submitShapes(graphics, GuiPipeline.DEFAULT);
+	}
+
+	/**
+	 * Same as {@link #submitShapes(GuiGraphicsExtractor)} with another untextured pipeline, to change
+	 * how the quads are blended.
+	 */
+	public void submitShapes(@NotNull GuiGraphicsExtractor graphics, @NotNull GuiPipeline pipeline) {
 		if (count == 0) return;
-		submit(graphics, GuiPipeline.DEFAULT, TextureSetup.noTexture(), false);
+		submit(graphics, pipeline, TextureSetup.noTexture(), false);
 	}
 
 	/**
