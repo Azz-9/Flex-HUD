@@ -10,13 +10,13 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.SpriteIconButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ARGB;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -42,6 +42,8 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 	private static final int CENTRAL_BUTTON_WIDTH = 120;
 
 	private static final int ANIMATION_DURATION = 500;
+	// the font renderer draws text with an alpha below 4/255 as fully opaque
+	private static final float MIN_WIDGET_ALPHA = 4 / 255.0f;
 
 	private long initTimestamp;
 	private DynamicSpriteIconButton enableModButton;
@@ -80,21 +82,17 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 				.build();
 
 		// edit layout button
-		SpriteIconButton editLayoutButton = SpriteIconButton.builder(
-						Component.empty(),
-						(btn) -> {
-							MINECRAFT.setScreen(new EditLayoutScreen(this));
-							CommonClass.isEditingLayout = true;
-						},
-						true
-				)
-				.size(SQUARE_BUTTONS_SIZE, SQUARE_BUTTONS_SIZE)
-				.sprite(EDIT_LAYOUT_SPRITE, 14, 14)
-				.build();
-		editLayoutButton.setPosition(
+		// (not a SpriteIconButton because its icon ignores the widget alpha in this version)
+		DynamicSpriteIconButton editLayoutButton = new DynamicSpriteIconButton(
 				(width - SQUARE_BUTTONS_SIZE + CENTRAL_BUTTON_WIDTH) / 2 + BUTTON_GAP,
-				(height - SQUARE_BUTTONS_SIZE) / 2
-		);
+				(height - SQUARE_BUTTONS_SIZE) / 2,
+				SQUARE_BUTTONS_SIZE, SQUARE_BUTTONS_SIZE,
+				EDIT_LAYOUT_SPRITE,
+				14, 14,
+				(btn) -> {
+					MINECRAFT.setScreen(new EditLayoutScreen(this));
+					CommonClass.isEditingLayout = true;
+				});
 
 		// update button, only shown when a newer version exists
 		updateButton = Button.builder(
@@ -147,6 +145,10 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 		// the check may finish while the screen is already open
 		updateButton.visible = UpdateChecker.isUpdateAvailable() && !UpdateChecker.isUpdateDismissed();
 
+		for (AbstractWidget widget : widgets) {
+			widget.setAlpha(Math.max(easedProgress, MIN_WIDGET_ALPHA));
+		}
+
 		super.render(graphics, mouseX, mouseY, delta);
 
 		PoseStack matrices = graphics.pose();
@@ -154,7 +156,7 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 		matrices.translate((float) x, (float) y, 0);
 
 		// Draw the icon
-		graphics.blitSprite(RenderType::guiTextured, LOGO_WITHOUT_BG, 0, 0, iconWidth, iconHeight);
+		graphics.blitSprite(RenderType::guiTextured, LOGO_WITHOUT_BG, 0, 0, iconWidth, iconHeight, ARGB.white(easedProgress));
 
 		matrices.popPose();
 

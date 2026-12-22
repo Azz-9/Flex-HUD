@@ -6,6 +6,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ARGB;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -31,7 +32,7 @@ public class DynamicSpriteIconButton extends Button {
 
 		int iconX = this.getX() + (this.width - spriteWidth) / 2;
 		int iconY = this.getY() + (this.height - spriteHeight) / 2;
-		graphics.blitSprite(RenderType::guiTextured, sprite, iconX, iconY, spriteWidth, spriteHeight);
+		graphics.blitSprite(RenderType::guiTextured, sprite, iconX, iconY, spriteWidth, spriteHeight, ARGB.white(alpha));
 	}
 
 	@Override
