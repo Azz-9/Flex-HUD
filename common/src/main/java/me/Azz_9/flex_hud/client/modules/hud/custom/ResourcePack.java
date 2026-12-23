@@ -1,8 +1,8 @@
 package me.Azz_9.flex_hud.client.modules.hud.custom;
 
 import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
+import static me.Azz_9.flex_hud.Constants.MOD_ID;
 
-import com.google.common.hash.Hashing;
 import com.mojang.blaze3d.platform.NativeImage;
 
 import net.minecraft.client.DeltaTracker;
@@ -22,7 +22,6 @@ import net.minecraft.server.packs.PackMetadataResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.resources.IoSupplier;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Util;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -48,9 +47,12 @@ public class ResourcePack extends AbstractTextModule implements TickableModule {
 	private @Nullable Pack lastSelectedPack = null;
 	private @Nullable String selectedPackId = null;
 	private @Nullable Identifier selectedPackIcon = null;
+	private @Nullable TextureResources selectedPackIconTexture = null;
 	private @Nullable StringWidget selectedPackTitleWidget = null;
 	private @Nullable MultiLineTextWidget selectedPackDescriptionWidget = null;
 
+	// must not be the id used by PackSelectionScreen, which releases its icons when it is closed or reloaded
+	private static final Identifier ICON_LOCATION = Identifier.fromNamespaceAndPath(MOD_ID, "resource_pack_icon");
 	private static final int ICON_SIZE = 32;
 	private static final int GAP = 2;
 	private static final int MAX_WIDTH = 160;
@@ -139,25 +141,30 @@ public class ResourcePack extends AbstractTextModule implements TickableModule {
 	}
 
 	private Identifier loadPackIcon(Pack pack) {
+		releasePackIcon();
+
 		try (PackMetadataResources packResources = pack.openMetadata()) {
 			IoSupplier<InputStream> resource = packResources.getRootResource("pack.png");
 			if (resource == null) {
 				return PackSelectionScreen.DEFAULT_ICON.location();
 			}
 
-			String id = pack.getId();
-			Identifier location = Identifier.withDefaultNamespace(
-					"pack/" + Util.sanitizeName(id, Identifier::validPathChar) + "/" + Hashing.sha1().hashUnencodedChars(id) + "/icon"
-			);
-
-			try (InputStream stream = resource.get()) {
-				NativeImage iconImage = NativeImage.read(stream);
-				MINECRAFT.getTextureManager().registerProvider(location, new ExternalTextureProvider(TextureResources.from2dImage(location::toString, iconImage)));
-				return location;
+			try (InputStream stream = resource.get(); NativeImage iconImage = NativeImage.read(stream)) {
+				selectedPackIconTexture = TextureResources.from2dImage(ICON_LOCATION::toString, iconImage);
+				MINECRAFT.getTextureManager().registerProvider(ICON_LOCATION, new ExternalTextureProvider(selectedPackIconTexture));
+				return ICON_LOCATION;
 			}
 		} catch (Exception e) {
 			FlexHudLogger.warn("Failed to load icon from pack {}", pack.getId(), e);
 			return PackSelectionScreen.DEFAULT_ICON.location();
+		}
+	}
+
+	private void releasePackIcon() {
+		if (selectedPackIconTexture != null) {
+			MINECRAFT.getTextureManager().release(ICON_LOCATION);
+			selectedPackIconTexture.close();
+			selectedPackIconTexture = null;
 		}
 	}
 
