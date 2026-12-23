@@ -26,6 +26,11 @@ public final class QuadBatch {
 	// x0, y0, x1, y1, u0, v0, u1, v1
 	private static final int FLOATS_PER_QUAD = 8;
 
+	private static final int OPAQUE_WHITE = 0xFFFFFFFF;
+	// Some server resource packs (e.g. ManaCube) override core/gui.fsh to discard the pure white
+	// pixels, one blue level less is enough to be drawn and can't be seen
+	private static final int ALMOST_WHITE = 0xFFFFFFFE;
+
 	private float[] quads = new float[32 * FLOATS_PER_QUAD];
 	private int[] colors = new int[32];
 	private int count;
@@ -38,7 +43,7 @@ public final class QuadBatch {
 		if (shadow) {
 			add(x0 + shadowX, y0 + shadowY, x1 + shadowX, y1 + shadowY, 0, 0, 0, 0, ARGB.scaleRGB(color, 0.25f));
 		}
-		add(x0, y0, x1, y1, 0, 0, 0, 0, color);
+		add(x0, y0, x1, y1, 0, 0, 0, 0, color == OPAQUE_WHITE ? ALMOST_WHITE : color);
 	}
 
 	public void sprite(@NotNull TextureAtlasSprite sprite, float x, float y, float width, float height, int color) {
