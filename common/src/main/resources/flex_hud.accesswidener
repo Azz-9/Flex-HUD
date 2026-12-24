@@ -24,3 +24,6 @@ accessible field net/minecraft/client/gui/contextualbar/LocatorBar LOCATOR_BAR_A
 accessible field net/minecraft/client/gui/contextualbar/LocatorBar LOCATOR_BAR_ARROW_DOWN Lnet/minecraft/resources/Identifier;
 
 accessible field net/minecraft/client/gui/screens/packs/PackSelectionScreen DEFAULT_ICON Lnet/minecraft/resources/Identifier;
+
+accessible field net/minecraft/client/gui/Hud HOTBAR_SPRITE Lnet/minecraft/resources/Identifier;
+accessible field net/minecraft/client/gui/Hud HOTBAR_SELECTION_SPRITE Lnet/minecraft/resources/Identifier;
