@@ -14,6 +14,8 @@ accessible field net/minecraft/client/gui/components/BossHealthOverlay events Lj
 accessible method net/minecraft/client/gui/Hud extractBossOverlay (Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V
 accessible method net/minecraft/client/gui/Hud displayScoreboardSidebar (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/world/scores/Objective;)V
 accessible method net/minecraft/client/gui/Hud extractTitle (Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V
+accessible field net/minecraft/client/gui/Hud HOTBAR_SPRITE Lnet/minecraft/resources/Identifier;
+accessible field net/minecraft/client/gui/Hud HOTBAR_SELECTION_SPRITE Lnet/minecraft/resources/Identifier;
 
 accessible field net/minecraft/client/KeyMapping key Lcom/mojang/blaze3d/platform/InputConstants$Key;
 
