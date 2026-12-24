@@ -14,10 +14,7 @@ import me.Azz_9.flex_hud.client.modules.customModules.CustomModule;
 import me.Azz_9.flex_hud.client.modules.hud.AbstractMovableModule;
 import me.Azz_9.flex_hud.client.modules.hud.HudElement;
 import me.Azz_9.flex_hud.client.modules.hud.custom.*;
-import me.Azz_9.flex_hud.client.modules.hud.vanilla.BossBar;
-import me.Azz_9.flex_hud.client.modules.hud.vanilla.Crosshair;
-import me.Azz_9.flex_hud.client.modules.hud.vanilla.Scoreboard;
-import me.Azz_9.flex_hud.client.modules.hud.vanilla.Titles;
+import me.Azz_9.flex_hud.client.modules.hud.vanilla.*;
 import me.Azz_9.flex_hud.client.modules.notHud.DurabilityPing;
 import me.Azz_9.flex_hud.client.modules.notHud.TimeChanger;
 import me.Azz_9.flex_hud.client.modules.notHud.TntCountdown;
@@ -61,6 +58,8 @@ public class Modules {
 	public InventoryDisplay inventoryDisplay = new InventoryDisplay(0, -50, CENTER, END);
 	public Titles titles = new Titles(0, -22.5, CENTER, CENTER);
 	public Tps tps = new Tps(200, 12, START, START);
+	// -0.5 to be rounded to the same pixel as the vanilla hotbar when the screen width is odd
+	public Hotbar hotbar = new Hotbar(-0.5, 0, CENTER, END);
 	//others
 	public WeatherChanger weatherChanger = new WeatherChanger();
 	public TimeChanger timeChanger = new TimeChanger();
@@ -126,6 +125,7 @@ public class Modules {
 				getInstance().inventoryDisplay,
 				getInstance().titles,
 				getInstance().tps,
+				getInstance().hotbar,
 				getInstance().weatherChanger,
 				getInstance().timeChanger,
 				getInstance().crosshair,

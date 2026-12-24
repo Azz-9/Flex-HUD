@@ -3,9 +3,12 @@ package me.Azz_9.flex_hud.mixin;
 import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+
+import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Font;
@@ -15,6 +18,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ARGB;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.scores.Objective;
 
 import org.jetbrains.annotations.Nullable;
@@ -31,6 +35,7 @@ import me.Azz_9.flex_hud.CommonClass;
 import me.Azz_9.flex_hud.client.modules.Modules;
 import me.Azz_9.flex_hud.client.modules.customModules.Variables;
 import me.Azz_9.flex_hud.client.modules.hud.vanilla.Crosshair;
+import me.Azz_9.flex_hud.client.modules.hud.vanilla.Hotbar;
 import me.Azz_9.flex_hud.client.modules.hud.vanilla.Scoreboard;
 import me.Azz_9.flex_hud.client.modules.hud.vanilla.Titles;
 
@@ -387,5 +392,42 @@ public abstract class GuiMixin {
 			int stayTime,
 			int fadeOutTime
 	) {
+	}
+
+	// ------------------- Hotbar -------------------
+	// renderHotbarAndDecorations isn't called on NeoForge, which splits it into layers
+	@WrapMethod(method = "renderItemHotbar")
+	private void wrapItemHotbar(GuiGraphics graphics, DeltaTracker deltaTracker, Operation<Void> original) {
+		Hotbar hotbar = Modules.getInstance().hotbar;
+		if (!Modules.getInstance().isEnabled.getValue() || !hotbar.enabled.getValue()) {
+			original.call(graphics, deltaTracker);
+			return;
+		}
+
+		if (!hotbar.showHotbar.getValue() || hotbar.shouldNotRender()) {
+			return;
+		}
+
+		PoseStack matrices = graphics.pose();
+		matrices.pushPose();
+		matrices.translate(hotbar.getRoundedX(), hotbar.getRoundedY(), 0);
+		matrices.scale(hotbar.getScale(), hotbar.getScale(), 1);
+
+		// move the top left corner of the vanilla hotbar to the origin
+		matrices.pushPose();
+		matrices.translate(
+				Hotbar.HOTBAR_WIDTH / 2 - graphics.guiWidth() / 2,
+				Hotbar.HOTBAR_HEIGHT - graphics.guiHeight(),
+				0
+		);
+		original.call(graphics, deltaTracker);
+		matrices.popPose();
+
+		// like the vanilla hotbar, nothing is drawn when the camera isn't a player
+		if (MINECRAFT.getCameraEntity() instanceof Player) {
+			hotbar.renderKeybinds(graphics);
+		}
+
+		matrices.popPose();
 	}
 }
