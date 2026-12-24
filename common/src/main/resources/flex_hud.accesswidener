@@ -30,3 +30,6 @@ accessible method net/minecraft/client/gui/Font$PreparedTextBuilder <init> (Lnet
 accessible field net/minecraft/client/gui/Font$PreparedTextBuilder x F
 accessible field net/minecraft/client/gui/Font$PreparedTextBuilder y F
 accessible method net/minecraft/client/gui/Font getGlyph (ILnet/minecraft/network/chat/Style;)Lnet/minecraft/client/gui/font/glyphs/BakedGlyph;
+
+accessible field net/minecraft/client/gui/Gui HOTBAR_SPRITE Lnet/minecraft/resources/Identifier;
+accessible field net/minecraft/client/gui/Gui HOTBAR_SELECTION_SPRITE Lnet/minecraft/resources/Identifier;

@@ -318,6 +318,11 @@
 	"flex_hud.tps.config.enable": "Show TPS",
 	"flex_hud.tps.config.dynamic_color": "Dynamic color",
 
+	"flex_hud.hotbar": "Hotbar",
+	"flex_hud.hotbar.config.enable": "Enable custom hotbar",
+	"flex_hud.hotbar.config.show_hotbar": "Show hotbar",
+	"flex_hud.hotbar.config.show_keybinds": "Show keybinds",
+
 	"flex_hud.coordinates.hud.direction.south": "South",
 	"flex_hud.coordinates.hud.direction.south_west": "South-West",
 	"flex_hud.coordinates.hud.direction.west": "West",
