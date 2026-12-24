@@ -40,6 +40,7 @@ in one place.
 - **Inventory display** – _keep your full inventory visible on your HUD at all times_
 - **Titles** - _reposition, toggle and customize the appearance of the title and subtitle_
 - **TPS** - _show an approximation of the server tps_
+- **Hotbar** - _reposition or toggle the hotbar, and show the key bound to each slot_
 
 ### Additional features (non-HUD):
 
