@@ -1,7 +1,7 @@
 {
 	"pack": {
 		"description": "${mod_name}",
-		"min_format": ${resource_pack_format},
-		"max_format": ${resource_pack_format}
+		"min_format": ${resource_pack_format_min},
+		"max_format": ${resource_pack_format_max}
 	}
 }
