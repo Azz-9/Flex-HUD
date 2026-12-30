@@ -36,6 +36,8 @@ public class Modules {
 	public Ping ping = new Ping(-129, 2, END, START);
 	public ServerAddress serverAddress = new ServerAddress(200, 2, START, START);
 	public MemoryUsage memoryUsage = new MemoryUsage(75, 2, START, START);
+	public CpuUsage cpuUsage = new CpuUsage(75, 12, START, START);
+	public GpuUsage gpuUsage = new GpuUsage(75, 22, START, START);
 	public Speedometer speedometer = new Speedometer(2, 70, START, START);
 	public Reach reach = new Reach(2, 120, START, START);
 	public Playtime playtime = new Playtime(2, 100, START, START);
@@ -104,6 +106,8 @@ public class Modules {
 				getInstance().ping,
 				getInstance().serverAddress,
 				getInstance().memoryUsage,
+				getInstance().cpuUsage,
+				getInstance().gpuUsage,
 				getInstance().speedometer,
 				getInstance().reach,
 				getInstance().playtime,
