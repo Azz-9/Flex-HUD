@@ -22,6 +22,8 @@ import java.util.function.Supplier;
 import me.Azz_9.flex_hud.Constants;
 import me.Azz_9.flex_hud.client.debug.PerfTester;
 import me.Azz_9.flex_hud.client.modules.hud.custom.Speedometer;
+import me.Azz_9.flex_hud.client.tickables.CpuUsageTickable;
+import me.Azz_9.flex_hud.client.tickables.GpuUsageTickable;
 import me.Azz_9.flex_hud.client.tickables.MemoryUsageTickable;
 import me.Azz_9.flex_hud.client.tickables.SpeedTickable;
 import me.Azz_9.flex_hud.utils.CpsUtils;
@@ -139,6 +141,9 @@ public class Variables {
 		register("pc.memory_usage", () -> MemoryUsageTickable.getUsedMemory() / 1024.0 / 1024.0, TICK);
 		register("pc.max_memory", () -> MemoryUsageTickable.getMaxMemory() / 1024.0 / 1024.0, TICK);
 		register("pc.memory_usage_percentage", MemoryUsageTickable::getUsedMemoryPercentage, TICK);
+		register(CpuUsageTickable.SYSTEM_VARIABLE_KEY, CpuUsageTickable::getSystemCpuUsagePercentage, TICK);
+		register(CpuUsageTickable.PROCESS_VARIABLE_KEY, CpuUsageTickable::getProcessCpuUsagePercentage, TICK);
+		register(GpuUsageTickable.VARIABLE_KEY, GpuUsageTickable::getGpuUsagePercentage, TICK);
 	}
 
 	private static void registerClockVariables() {
@@ -156,6 +161,11 @@ public class Variables {
 
 	public static Variable<?> get(String key) {
 		return VARIABLES.get(key);
+	}
+
+	public static boolean isUsed(String key) {
+		Variable<?> variable = VARIABLES.get(key);
+		return variable != null && variable.isUsed();
 	}
 
 	private static <T> void register(String key, Supplier<T> supplier, UpdateFrequency updateFrequency) {
