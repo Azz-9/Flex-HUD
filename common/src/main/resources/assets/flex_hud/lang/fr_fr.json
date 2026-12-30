@@ -77,6 +77,10 @@
 	"flex_hud.enum.potion_effect.icon_placement.right": "À droite",
 	"flex_hud.enum.potion_effect.icon_placement.bottom": "En dessous",
 	"flex_hud.enum.potion_effect.icon_placement.left": "À Gauche",
+	"flex_hud.enum.cpu_usage.source.system": "Système",
+	"flex_hud.enum.cpu_usage.source.system.tooltip": "Utilisation de tout l'ordinateur, autres programmes compris.",
+	"flex_hud.enum.cpu_usage.source.minecraft": "Minecraft",
+	"flex_hud.enum.cpu_usage.source.minecraft.tooltip": "Utilisation du jeu uniquement. 100 % signifie que tous les cœurs sont pleinement utilisés : une valeur basse ne veut donc pas dire que le CPU ne limite pas vos FPS.",
 
 	"flex_hud.global.config.enabled": "Activé",
 	"flex_hud.global.config.quit_and_discard": "Quitter & annuler les modifications",
@@ -179,6 +183,14 @@
 
 	"flex_hud.memory_usage": "Utilisation de la mémoire",
 	"flex_hud.memory_usage.config.enable": "Afficher l'utilisation de la mémoire",
+
+	"flex_hud.cpu_usage": "Utilisation du CPU",
+	"flex_hud.cpu_usage.config.enable": "Afficher l'utilisation du CPU",
+	"flex_hud.cpu_usage.config.source": "Source",
+
+	"flex_hud.gpu_usage": "Utilisation du GPU",
+	"flex_hud.gpu_usage.config.enable": "Afficher l'utilisation du GPU",
+	"flex_hud.gpu_usage.tooltip": "Part du temps de chaque image que le GPU passe à faire le rendu du jeu. Elle peut différer de la valeur affichée par votre système.",
 
 	"flex_hud.ping": "Ping",
 	"flex_hud.ping.config.enable": "Afficher le ping",
@@ -473,6 +485,12 @@
 	"flex_hud.custom_modules.variable.description.pc.max_memory": "Mémoire heap JVM maximale allouée au jeu, en mégaoctets.",
 	"flex_hud.custom_modules.variable.name.pc.memory_usage_percentage": "Mémoire en pourcentage",
 	"flex_hud.custom_modules.variable.description.pc.memory_usage_percentage": "Utilisation actuelle de la mémoire JVM en pourcentage du maximum alloué.",
+	"flex_hud.custom_modules.variable.name.pc.cpu_usage": "Utilisation du CPU",
+	"flex_hud.custom_modules.variable.description.pc.cpu_usage": "Utilisation actuelle du CPU par l'ensemble du système, en pourcentage.",
+	"flex_hud.custom_modules.variable.name.pc.process_cpu_usage": "Utilisation du CPU par Minecraft",
+	"flex_hud.custom_modules.variable.description.pc.process_cpu_usage": "Utilisation actuelle du CPU par le jeu uniquement, en pourcentage de tous les cœurs.",
+	"flex_hud.custom_modules.variable.name.pc.gpu_usage": "Utilisation du GPU",
+	"flex_hud.custom_modules.variable.description.pc.gpu_usage": "Part du temps de chaque image que le GPU passe à faire le rendu du jeu, en pourcentage.",
 	"flex_hud.custom_modules.variable.name.time.hour_24": "Heure réelle (24 h)",
 	"flex_hud.custom_modules.variable.description.time.hour_24": "Heure réelle actuelle au format 24 h.",
 	"flex_hud.custom_modules.variable.name.time.minute": "Minutes réelles",
