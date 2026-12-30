@@ -11,7 +11,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
 
 import me.Azz_9.flex_hud.CommonClass;
@@ -35,7 +34,7 @@ public class EntityCount extends AbstractTextModule implements TickableModule {
 	private final ConfigInteger yRange = new ConfigInteger(16, "flex_hud.entity_count.config.y_range", 0, 512);
 	public static int entityCount = 0;
 
-	public EntityCount(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public EntityCount(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("entity_count", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.entity_count.config.enable");
 

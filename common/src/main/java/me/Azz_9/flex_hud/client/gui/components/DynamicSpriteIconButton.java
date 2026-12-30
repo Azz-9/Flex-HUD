@@ -6,8 +6,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class DynamicSpriteIconButton extends Button {
 	private @Nullable Identifier sprite;
@@ -23,7 +22,7 @@ public class DynamicSpriteIconButton extends Button {
 	}
 
 	@Override
-	protected void extractContents(@NotNull GuiGraphicsExtractor graphics) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
 		super.extractDefaultSprite(graphics);
 
 		if (sprite == null) return;

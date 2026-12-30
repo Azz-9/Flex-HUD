@@ -11,7 +11,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
 
 import me.Azz_9.flex_hud.CommonClass;
@@ -30,7 +29,7 @@ public class FullInventoryIndicator extends AbstractTextModule implements Tickab
 
 	private boolean isInventoryFull = false;
 
-	public FullInventoryIndicator(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public FullInventoryIndicator(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("full_inventory_indicator", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.full_inventory_indicator.config.enable");
 

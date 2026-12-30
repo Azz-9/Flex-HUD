@@ -7,12 +7,12 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
 
 import java.util.ArrayList;
@@ -37,7 +37,7 @@ public class InventoryDisplay extends AbstractMovableModule {
 
 	private final ConfigInteger backgroundOpacity = new ConfigInteger(255, "flex_hud.inventory_display.config.background_opacity", 0, 255);
 
-	public InventoryDisplay(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public InventoryDisplay(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("inventory_display", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.inventory_display.config.enable");
 
@@ -59,10 +59,11 @@ public class InventoryDisplay extends AbstractMovableModule {
 		}
 
 		List<ItemStack> inventory = new ArrayList<>();
-		if (!CommonClass.isEditingLayout) {
+		LocalPlayer player = MINECRAFT.player;
+		if (!CommonClass.isEditingLayout && player != null) {
 			for (int i = 0; i < NUM_ROWS * NUM_COLS; i++) {
-				if (MINECRAFT.player.getInventory().getContainerSize() > 9 + i) {
-					inventory.add(MINECRAFT.player.getInventory().getItem(9 + i));
+				if (player.getInventory().getContainerSize() > 9 + i) {
+					inventory.add(player.getInventory().getItem(9 + i));
 				}
 			}
 		} else if (MINECRAFT.level != null) {

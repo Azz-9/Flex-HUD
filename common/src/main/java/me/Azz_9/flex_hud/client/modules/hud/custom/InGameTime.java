@@ -9,9 +9,8 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2fStack;
+import org.jspecify.annotations.Nullable;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -38,7 +37,7 @@ public class InGameTime extends AbstractTextModule implements TickableModule {
 
 	private String formattedTime = "";
 
-	public InGameTime(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public InGameTime(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("in_game_time", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.in_game_time.config.enable");
 
@@ -192,7 +191,7 @@ public class InGameTime extends AbstractTextModule implements TickableModule {
 		if (MINECRAFT.level == null && !CommonClass.isEditingLayout) return;
 
 		int timeOfDay;
-		if (CommonClass.isEditingLayout) {
+		if (CommonClass.isEditingLayout || MINECRAFT.level == null) {
 			timeOfDay = 12000;
 		} else {
 			timeOfDay = (int) (MINECRAFT.level.getOverworldClockTime() % 24000 + 6000) % 24000;

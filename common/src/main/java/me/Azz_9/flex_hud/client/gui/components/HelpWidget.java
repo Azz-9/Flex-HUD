@@ -14,7 +14,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Ease;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
 
 import me.Azz_9.flex_hud.client.gui.Colors;
@@ -43,7 +42,7 @@ public class HelpWidget extends AbstractWidget.WithInactiveMessage {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 		if (this.isHovered() && this.isActive()) {
 			graphics.requestCursor(Cursors.POINTING_HAND);
 		}
@@ -105,14 +104,14 @@ public class HelpWidget extends AbstractWidget.WithInactiveMessage {
 		graphics.disableScissor();
 	}
 
-	public void handleOutsideClick(@NotNull MouseButtonEvent click, boolean doubled) {
+	public void handleOutsideClick(MouseButtonEvent click, boolean doubled) {
 		if (getDisplayHelp() && !isMouseOver(click.x(), click.y())) {
 			onClick(click, doubled);
 		}
 	}
 
 	@Override
-	public void onClick(@NotNull MouseButtonEvent click, boolean bl) {
+	public void onClick(MouseButtonEvent click, boolean bl) {
 		isFadingOut = displayHelp;
 		timestamp = System.currentTimeMillis();
 		displayHelp = !displayHelp;
@@ -123,6 +122,6 @@ public class HelpWidget extends AbstractWidget.WithInactiveMessage {
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 }

@@ -18,9 +18,8 @@ import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2fc;
+import org.jspecify.annotations.Nullable;
 
 public record ColorPickerHueRenderState(
 		Matrix3x2fc pose,
@@ -62,12 +61,12 @@ public record ColorPickerHueRenderState(
 	}
 
 	@Override
-	public @NotNull GuiPipeline pipeline() {
+	public GuiPipeline pipeline() {
 		return COLOR_PICKER_HUE;
 	}
 
 	@Override
-	public @NotNull TextureSetup textureSetup() {
+	public TextureSetup textureSetup() {
 		return TextureSetup.noTexture();
 	}
 

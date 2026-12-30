@@ -12,7 +12,7 @@ import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,7 +45,7 @@ public class IntFieldEntry extends ScrollableConfigList.AbstractConfigEntry {
 			int intFieldHeight,
 			ConfigInteger variable,
 			int resetButtonSize,
-			Function<Integer, Tooltip> getTooltip
+			@Nullable Function<Integer, Tooltip> getTooltip
 	) {
 		super(resetButtonSize, Component.translatable(Objects.requireNonNull(variable.getConfigTextTranslationKey())));
 		intFieldWidget = new ConfigIntFieldWidget(
@@ -95,7 +95,7 @@ public class IntFieldEntry extends ScrollableConfigList.AbstractConfigEntry {
 	}
 
 	@Override
-	public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
+	public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 		super.extractContent(graphics, hovered);
 
 		increaseButton.extractRenderState(graphics);
@@ -110,12 +110,12 @@ public class IntFieldEntry extends ScrollableConfigList.AbstractConfigEntry {
 	}
 
 	@Override
-	public @NonNull List<? extends NarratableEntry> narratables() {
+	public List<? extends NarratableEntry> narratables() {
 		return List.of(intFieldWidget, increaseButton, decreaseButton, resetButtonWidget);
 	}
 
 	@Override
-	public @NonNull List<? extends GuiEventListener> children() {
+	public List<? extends GuiEventListener> children() {
 		return List.of(intFieldWidget, increaseButton, decreaseButton, resetButtonWidget);
 	}
 
@@ -162,7 +162,7 @@ public class IntFieldEntry extends ScrollableConfigList.AbstractConfigEntry {
 	public static class Builder extends AbstractBuilder<Integer> {
 		private int intFieldWidth;
 		private int intFieldHeight = 20;
-		private ConfigInteger variable;
+		private @Nullable ConfigInteger variable;
 		private final List<Dependency<?>> dependencies = new ArrayList<>();
 
 		public Builder setIntFieldWidth(int width) {

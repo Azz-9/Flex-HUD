@@ -6,8 +6,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -101,17 +99,17 @@ public class VariablesList extends AbstractSmoothScrollableList<VariablesList.En
 		}
 
 		@Override
-		public void extractContent(@NotNull GuiGraphicsExtractor graphics, boolean hovered) {
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 			widget.extractRenderState(graphics);
 		}
 
 		@Override
-		public @NotNull List<AbstractWidget.WithInactiveMessage> narratables() {
+		public List<AbstractWidget.WithInactiveMessage> narratables() {
 			return children();
 		}
 
 		@Override
-		public @NotNull List<AbstractWidget.WithInactiveMessage> children() {
+		public List<AbstractWidget.WithInactiveMessage> children() {
 			return List.of(widget);
 		}
 	}

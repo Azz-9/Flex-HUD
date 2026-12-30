@@ -9,8 +9,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 
-import org.jetbrains.annotations.NotNull;
-
 import me.Azz_9.flex_hud.client.config.ConfigRegistry;
 import me.Azz_9.flex_hud.client.config.option.ConfigBoolean;
 import me.Azz_9.flex_hud.client.config.option.ConfigInteger;
@@ -22,15 +20,16 @@ import me.Azz_9.flex_hud.client.modules.hud.AbstractMovableModule;
 
 public class Scoreboard extends AbstractMovableModule {
 
-	public final @NotNull ConfigBoolean showScoreboard = new ConfigBoolean(true, "flex_hud.scoreboard.config.show_scoreboard");
-	public final @NotNull ConfigBoolean showScore = new ConfigBoolean(true, "flex_hud.scoreboard.config.show_score");
-	public final @NotNull ConfigBoolean drawBackground = new ConfigBoolean(true, "flex_hud.global.config.show_background");
-	public final @NotNull ConfigInteger backgroundColor = new ConfigInteger(0x000000, "flex_hud.global.config.background_color");
-	public final @NotNull ConfigBoolean shadow = new ConfigBoolean(false, "flex_hud.global.config.text_shadow");
+	public final ConfigBoolean showScoreboard = new ConfigBoolean(true, "flex_hud.scoreboard.config.show_scoreboard");
+	public final ConfigBoolean showScore = new ConfigBoolean(true, "flex_hud.scoreboard.config.show_score");
+	public final ConfigBoolean drawBackground = new ConfigBoolean(true, "flex_hud.global.config.show_background");
+	public final ConfigInteger backgroundColor = new ConfigInteger(0x000000, "flex_hud.global.config.background_color");
+	public final ConfigBoolean shadow = new ConfigBoolean(false, "flex_hud.global.config.text_shadow");
 
+	@SuppressWarnings("NullAway.Init") // set by init()
 	public static Objective placeholderObjective;
 
-	public Scoreboard(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public Scoreboard(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("scoreboard", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.scoreboard.config.enable");
 

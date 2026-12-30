@@ -2,18 +2,19 @@ package me.Azz_9.flex_hud.client.gui.render;
 
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
+
 
 /**
  * A decimal number that is only formatted again when its displayed text changes.
  */
 public final class CachedNumberLabel {
-	private CachedLabel label;
+	private @Nullable CachedLabel label;
 	private long roundedValue;
 	private boolean negative;
 	private int decimals;
 
-	public @NotNull CachedLabel get(float value, int decimals) {
+	public CachedLabel get(float value, int decimals) {
 		long roundedValue = Math.round(Math.abs((double) value) * Math.pow(10, decimals));
 		// the sign is kept apart so "-0" and "0" are not confused
 		boolean negative = Float.floatToRawIntBits(value) < 0;

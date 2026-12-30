@@ -6,7 +6,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
+
 
 /**
  * A label drawn every frame whose width is only measured when it may have changed.
@@ -16,11 +17,11 @@ public final class CachedLabel {
 
 	private final Component component;
 
-	private FormattedCharSequence measuredText;
+	private @Nullable FormattedCharSequence measuredText;
 	private int measuredState = -1;
 	private int width;
 
-	public CachedLabel(@NotNull Component component) {
+	public CachedLabel(Component component) {
 		this.component = component;
 	}
 
@@ -47,7 +48,7 @@ public final class CachedLabel {
 		return width;
 	}
 
-	public void draw(@NotNull GuiGraphicsExtractor graphics, int color, boolean shadow) {
+	public void draw(GuiGraphicsExtractor graphics, int color, boolean shadow) {
 		graphics.text(MINECRAFT.font, component.getVisualOrderText(), 0, 0, color, shadow);
 	}
 }

@@ -50,7 +50,7 @@ final class ModifierEditorPopup {
 	private @Nullable Bounds deleteBounds;
 	private @Nullable Bounds addConditionalBounds;
 
-	ModifierEditorPopup(ModuleContentField host, int elementIndex, @Nullable Integer modifierIndex) {
+	ModifierEditorPopup(ModuleContentField host, int elementIndex, int modifierIndex) {
 		this.host = host;
 		this.elementIndex = elementIndex;
 		this.modifierIndex = modifierIndex;
@@ -402,7 +402,7 @@ final class ModifierEditorPopup {
 		host.applyModifierChange(elementIndex, modifierIndex, resolvedModifier, false);
 	}
 
-	private Modifiers.ResolvedModifier<?, ?> buildResolvedModifier() {
+	private Modifiers.@Nullable ResolvedModifier<?, ?> buildResolvedModifier() {
 		List<String> arguments = new ArrayList<>();
 		switch (modifier.uiMetadata().editorKind()) {
 			case NONE -> {

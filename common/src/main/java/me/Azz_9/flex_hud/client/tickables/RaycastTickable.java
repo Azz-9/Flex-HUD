@@ -3,11 +3,13 @@ package me.Azz_9.flex_hud.client.tickables;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.HitResult;
 
+import org.jspecify.annotations.Nullable;
+
 import me.Azz_9.flex_hud.client.modules.Modules;
 
 public class RaycastTickable implements Tickable {
 
-	private static HitResult hitResult;
+	private static @Nullable HitResult hitResult;
 
 	static {
 		TickRegistry.register(new RaycastTickable());
@@ -26,7 +28,7 @@ public class RaycastTickable implements Tickable {
 		hitResult = minecraft.getCameraEntity().pick(viewDistanceBlocks, 0, false);
 	}
 
-	public static HitResult getHitResult() {
+	public static @Nullable HitResult getHitResult() {
 		return hitResult;
 	}
 }

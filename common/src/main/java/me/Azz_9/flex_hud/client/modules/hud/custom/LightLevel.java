@@ -8,7 +8,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.LightLayer;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
 
 import me.Azz_9.flex_hud.CommonClass;
@@ -24,7 +23,7 @@ public class LightLevel extends AbstractTextModule {
 
 	private final ConfigBoolean colorDependsOnLightLevel = new ConfigBoolean(true, "flex_hud.light_level.color_depends_on_light_level");
 
-	public LightLevel(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public LightLevel(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("light_level", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.light_level.config.enable");
 
@@ -48,7 +47,7 @@ public class LightLevel extends AbstractTextModule {
 		}
 
 		int lightLevel;
-		if (CommonClass.isEditingLayout) {
+		if (CommonClass.isEditingLayout || MINECRAFT.level == null || MINECRAFT.player == null) {
 			lightLevel = 7;
 		} else {
 			lightLevel = MINECRAFT.level.getBrightness(LightLayer.BLOCK, MINECRAFT.player.blockPosition());

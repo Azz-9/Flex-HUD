@@ -5,10 +5,15 @@ plugins {
 	id 'net.neoforged.moddev' version "${neoforged_mod_dev_gradle}" apply false
 	// see https://modmuss50.github.io/mod-publish-plugin/ for new versions
 	id "me.modmuss50.mod-publish-plugin" version "${publish_plugin_version}"
+	// see https://plugins.gradle.org/plugin/com.diffplug.spotless for new versions
+	id 'com.diffplug.spotless' version "${spotless_version}"
+	// see https://plugins.gradle.org/plugin/net.ltgt.errorprone for new versions
+	id 'net.ltgt.errorprone' version "${errorprone_plugin_version}" apply false
 }
 
 allprojects {
 	repositories {
+		mavenCentral()
 		maven {
 			name = "Xaero's Maven"
 			url = "https://chocolateminecraft.com/maven"
@@ -31,124 +36,136 @@ allprojects {
 	}
 }
 
+// 'check' fails on a file that is not formatted, and 'spotlessApply' formats them all. Only what the IDE does with
+// "Optimize imports" and the rules of .editorconfig: the code itself is never laid out again.
+spotless {
+	java {
+		target('*/src/**/*.java')
+		// one block for the static imports, then one per family, as in .editorconfig
+		importOrder('\\#com|\\#net|\\#org|\\#java|\\#javax|\\#', 'com', 'net', 'org', 'java', 'javax', '')
+		removeUnusedImports()
+		trimTrailingWhitespace()
+		endWithNewline()
+	}
+}
+
 def releaseJarsDirectory = providers.gradleProperty("release_jars_dir")
 		.map { file(it) }
 		.orElse(layout.projectDirectory.dir("release-jars").asFile)
 
 def simpleModVersion = mod_version.split("-")[0]
 
-publishMods {
-	version = mod_version
-	changelog = providers.fileContents(
-			layout.projectDirectory.file("CHANGELOG.md")
-	).asText
+// The ids are in gradle.properties
+if (curseforge_project_id && curseforge_project_slug && modrinth_project_id) {
+	publishMods {
+		version = mod_version
+		changelog = providers.fileContents(
+				layout.projectDirectory.file("CHANGELOG.md")
+		).asText
 
-	type = switch (version_type) {
-		case "alpha" -> ALPHA
-		case "beta" -> BETA
-		case "stable" -> STABLE
-		default -> throw new GradleException(
-				"Unknown release type: ${version_type}"
-		)
-	}
-
-
-	def cf = curseforgeOptions {
-		projectId = "1452411"
-		projectSlug = "flex-hud"
-		accessToken = providers.gradleProperty("CURSEFORGE_TOKEN")
-		minecraftVersionRange {
-			start = minecraft_version_start
-			end = minecraft_version_end
-		}
-		changelogType = "markdown"
-		type = STABLE
-
-		client = true
-		server = false
-	}
-
-	def mr = modrinthOptions {
-		projectId = "sJd4aIJv"
-		accessToken = providers.gradleProperty("MODRINTH_TOKEN")
-		minecraftVersionRange {
-			start = minecraft_version_start
-			end = minecraft_version_end
+		type = switch (version_type) {
+			case "alpha" -> ALPHA
+			case "beta" -> BETA
+			case "stable" -> STABLE
+			default -> throw new GradleException(
+					"Unknown release type: ${version_type}"
+			)
 		}
 
-		environment = CLIENT_ONLY
-	}
 
-	curseforge("curseforgeFabric") {
-		announcementTitle = "CurseForge Fabric"
-		from cf
-		file project(":fabric")
-		modLoaders.add("fabric")
-		displayName = "${mod_name} ${mod_version} Fabric"
-		requires("fabric-api")
-	}
+		def cf = curseforgeOptions {
+			projectId = curseforge_project_id
+			projectSlug = curseforge_project_slug
+			accessToken = providers.gradleProperty("CURSEFORGE_TOKEN")
+			minecraftVersionRange {
+				start = minecraft_version_start
+				end = minecraft_version_end
+			}
+			changelogType = "markdown"
+			type = STABLE
 
-	curseforge("curseforgeNeoForge") {
-		announcementTitle = "CurseForge NeoForge"
-		from cf
-		file project(":neoforge")
-		modLoaders.add("neoforge")
-		displayName = "${mod_name} ${mod_version} NeoForge"
-	}
-
-	modrinth("modrinthFabric") {
-		announcementTitle = "Modrinth Fabric"
-		from mr
-		file project(":fabric")
-		modLoaders.add("fabric")
-		displayName = "${mod_name} ${mod_version} Fabric"
-		requires("fabric-api")
-	}
-
-	modrinth("modrinthNeoForge") {
-		announcementTitle = "Modrinth NeoForge"
-		from mr
-		file project(":neoforge")
-		modLoaders.add("neoforge")
-		displayName = "${mod_name} ${mod_version} NeoForge"
-	}
-
-	github {
-		accessToken = providers.gradleProperty("GITHUB_TOKEN")
-		repository = "Azz-9/${rootProject.name}"
-
-		commitish = providers.gradleProperty("github_commitish")
-		tagName = providers.gradleProperty("github_tag_name")
-		type = STABLE
-
-		// Tous les JAR sont passés comme fichiers supplémentaires.
-		additionalFiles.from(
-				fileTree(releaseJarsDirectory) {
-					include("*.jar")
-				}
-		)
-
-		// Aucun fichier principal : les fichiers sont dans additionalFiles.
-		allowEmptyFiles = true
-	}
-
-	discord {
-		webhookUrl = providers.gradleProperty("DISCORD_MOD_FLEX_HUD_PUBLISH_WEBHOOK")
-		username = mod_name
-
-		avatarUrl = "https://raw.githubusercontent.com/Azz-9/${rootProject.name}/HEAD/common/src/main/resources/${mod_id}.png"
-		content = changelog.map {
-			"""
-			## ${mod_name} ${simpleModVersion} is now available! <@&1532483690192699563>
-
-			${it}
-			""".stripIndent()
+			client = true
+			server = false
 		}
-		setPlatforms(
-				publishMods.platforms.modrinthFabric,
-				publishMods.platforms.curseforgeFabric,
-				publishMods.platforms.modrinthNeoForge,
-				publishMods.platforms.curseforgeNeoForge
-		)
+
+		def mr = modrinthOptions {
+			projectId = modrinth_project_id
+			accessToken = providers.gradleProperty("MODRINTH_TOKEN")
+			minecraftVersionRange {
+				start = minecraft_version_start
+				end = minecraft_version_end
+			}
+
+			environment = CLIENT_ONLY
+		}
+
+		curseforge("curseforgeFabric") {
+			announcementTitle = "CurseForge Fabric"
+			from cf
+			file project(":fabric")
+			modLoaders.add("fabric")
+			displayName = "${mod_name} ${mod_version} Fabric"
+			requires("fabric-api")
+		}
+
+		curseforge("curseforgeNeoForge") {
+			announcementTitle = "CurseForge NeoForge"
+			from cf
+			file project(":neoforge")
+			modLoaders.add("neoforge")
+			displayName = "${mod_name} ${mod_version} NeoForge"
+		}
+
+		modrinth("modrinthFabric") {
+			announcementTitle = "Modrinth Fabric"
+			from mr
+			file project(":fabric")
+			modLoaders.add("fabric")
+			displayName = "${mod_name} ${mod_version} Fabric"
+			requires("fabric-api")
+		}
+
+		modrinth("modrinthNeoForge") {
+			announcementTitle = "Modrinth NeoForge"
+			from mr
+			file project(":neoforge")
+			modLoaders.add("neoforge")
+			displayName = "${mod_name} ${mod_version} NeoForge"
+		}
+
+		github {
+			accessToken = providers.gradleProperty("GITHUB_TOKEN")
+			repository = "Azz-9/${rootProject.name}"
+
+			commitish = providers.gradleProperty("github_commitish")
+			tagName = providers.gradleProperty("github_tag_name")
+			type = STABLE
+
+			// Tous les JAR sont passés comme fichiers supplémentaires.
+			additionalFiles.from(
+					fileTree(releaseJarsDirectory) {
+						include("*.jar")
+					}
+			)
+
+			// Aucun fichier principal : les fichiers sont dans additionalFiles.
+			allowEmptyFiles = true
+		}
+
+		discord {
+			webhookUrl = providers.gradleProperty("DISCORD_MOD_FLEX_HUD_PUBLISH_WEBHOOK")
+			username = mod_name
+
+			avatarUrl = "https://raw.githubusercontent.com/Azz-9/${rootProject.name}/HEAD/common/src/main/resources/${mod_id}.png"
+			// read now: the configuration cache does not let the text ask the project for it later
+			def title = "## ${mod_name} ${simpleModVersion} is now available!" + (discord_role_id ? " <@&${discord_role_id}>" : "")
+			content = changelog.map { "${title}\n\n${it}".toString() }
+			setPlatforms(
+					publishMods.platforms.modrinthFabric,
+					publishMods.platforms.curseforgeFabric,
+					publishMods.platforms.modrinthNeoForge,
+					publishMods.platforms.curseforgeNeoForge
+			)
+		}
 	}
 }

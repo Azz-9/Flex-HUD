@@ -9,7 +9,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.input.MouseButtonEvent;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -288,7 +288,7 @@ public class CrosshairPresetsList extends AbstractSmoothScrollableList<Crosshair
 
 	public static class CrosshairEntry extends ContainerObjectSelectionList.Entry<CrosshairEntry> {
 		private final int[][] texture;
-		private CrosshairPresetsList parent = null;
+		private @Nullable CrosshairPresetsList parent = null;
 		private final int PIXEL_SIZE;
 
 		public CrosshairEntry(int[][] texture, int pixelSize) {
@@ -297,8 +297,8 @@ public class CrosshairPresetsList extends AbstractSmoothScrollableList<Crosshair
 		}
 
 		@Override
-		public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
-			if (this.isMouseOver(graphics.mouseX(), graphics.mouseY()) && parent.isMouseOver(graphics.mouseX(), graphics.mouseY())) {
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+			if (this.isMouseOver(graphics.mouseX(), graphics.mouseY()) && parent != null && parent.isMouseOver(graphics.mouseX(), graphics.mouseY())) {
 				graphics.requestCursor(Cursors.POINTING_HAND);
 				graphics.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), 0x10000000);
 			} else {
@@ -319,7 +319,7 @@ public class CrosshairPresetsList extends AbstractSmoothScrollableList<Crosshair
 		}
 
 		@Override
-		public boolean mouseClicked(@NonNull MouseButtonEvent click, boolean doubled) {
+		public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
 			if (parent != null) {
 
 				int[][] texture = new int[this.texture.length][this.texture[0].length];
@@ -336,12 +336,12 @@ public class CrosshairPresetsList extends AbstractSmoothScrollableList<Crosshair
 		}
 
 		@Override
-		public @NonNull List<? extends NarratableEntry> narratables() {
+		public List<? extends NarratableEntry> narratables() {
 			return List.of();
 		}
 
 		@Override
-		public @NonNull List<? extends GuiEventListener> children() {
+		public List<? extends GuiEventListener> children() {
 			return List.of();
 		}
 	}

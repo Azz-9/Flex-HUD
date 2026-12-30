@@ -4,8 +4,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 
-import org.jetbrains.annotations.NotNull;
-
 import me.Azz_9.flex_hud.Constants;
 import me.Azz_9.flex_hud.platform.Services;
 
@@ -37,7 +35,7 @@ public abstract class AbstractSmoothScrollableList<E extends ContainerObjectSele
 	}
 
 	@Override
-	protected void extractListItems(@NotNull GuiGraphicsExtractor graphics) {
+	protected void extractListItems(GuiGraphicsExtractor graphics) {
 		if (externalSmoothDetected) {
 			super.extractListItems(graphics);
 			return;

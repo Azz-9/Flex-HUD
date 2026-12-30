@@ -2,7 +2,7 @@ package me.Azz_9.flex_hud.client.modules.customModules.text;
 
 import static java.util.Objects.requireNonNull;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

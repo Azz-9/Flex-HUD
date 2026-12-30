@@ -6,8 +6,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -56,7 +55,7 @@ public abstract class AbstractSavableScreen extends AbstractPopupScreen {
 	// Tracked items — identity set so distinct equal objects are both tracked
 	// -------------------------------------------------------------------------
 
-	private final @NotNull Set<TrackableChange> trackedItems = Collections.newSetFromMap(new IdentityHashMap<>());
+	private final Set<TrackableChange> trackedItems = Collections.newSetFromMap(new IdentityHashMap<>());
 
 	// -------------------------------------------------------------------------
 	// Widgets
@@ -75,11 +74,11 @@ public abstract class AbstractSavableScreen extends AbstractPopupScreen {
 	// Constructor
 	// -------------------------------------------------------------------------
 
-	protected AbstractSavableScreen(@NotNull Component title, @Nullable Screen parent) {
+	protected AbstractSavableScreen(Component title, @Nullable Screen parent) {
 		super(title, parent);
 	}
 
-	public AbstractSavableScreen(@NotNull Component title) {
+	public AbstractSavableScreen(Component title) {
 		super(title);
 	}
 
@@ -125,7 +124,7 @@ public abstract class AbstractSavableScreen extends AbstractPopupScreen {
 	protected abstract void initContent();
 
 	@Override
-	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		// Bottom-bar separator
 		graphics.fill(0, height - BOTTOM_BAR_HEIGHT, width, height - BOTTOM_BAR_HEIGHT + 1, Colors.GRAY);
 
@@ -161,14 +160,14 @@ public abstract class AbstractSavableScreen extends AbstractPopupScreen {
 	 * Registers an item so this screen considers it when computing dirty / valid state.
 	 * Safe to call at any point in the screen lifetime.
 	 */
-	public synchronized void registerTracked(@NotNull TrackableChange item) {
+	public synchronized void registerTracked(TrackableChange item) {
 		trackedItems.add(item);
 	}
 
 	/**
 	 * Unregisters an item. No-op if the item was not registered.
 	 */
-	public synchronized void unregisterTracked(@NotNull TrackableChange item) {
+	public synchronized void unregisterTracked(TrackableChange item) {
 		trackedItems.remove(item);
 	}
 
@@ -176,7 +175,7 @@ public abstract class AbstractSavableScreen extends AbstractPopupScreen {
 	 * Replaces the entire tracked set.
 	 * Useful when the visible content changes wholesale (e.g. page change in a gallery).
 	 */
-	public synchronized void setTrackedItems(@NotNull Collection<? extends TrackableChange> items) {
+	public synchronized void setTrackedItems(Collection<? extends TrackableChange> items) {
 		trackedItems.clear();
 		trackedItems.addAll(items);
 	}
@@ -184,7 +183,7 @@ public abstract class AbstractSavableScreen extends AbstractPopupScreen {
 	/**
 	 * Returns an unmodifiable snapshot of the currently tracked items.
 	 */
-	public synchronized @NotNull Set<TrackableChange> getTrackedItems() {
+	public synchronized Set<TrackableChange> getTrackedItems() {
 		return Collections.unmodifiableSet(trackedItems);
 	}
 
@@ -290,7 +289,7 @@ public abstract class AbstractSavableScreen extends AbstractPopupScreen {
 	 * control over which coord pair reaches the bottom bar (e.g. to suppress hover
 	 * while a foreground overlay is active).
 	 */
-	protected void renderBottomBarButtons(@NotNull GuiGraphicsExtractor graphics) {
+	protected void renderBottomBarButtons(GuiGraphicsExtractor graphics) {
 		if (cancelButton != null) cancelButton.extractRenderState(graphics);
 		if (saveButton != null) saveButton.extractRenderState(graphics);
 	}

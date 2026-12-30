@@ -12,6 +12,8 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -48,7 +50,7 @@ final class ConditionEditorPopup {
 	private final int elementIndex;
 	private final List<ConditionRow> rows = new ArrayList<>();
 	private final ModuleContentField contentField = new ModuleContentField(0, 0, 160, FIELD_HEIGHT, "");
-	private AbstractWidget activeDragWidget;
+	private @Nullable AbstractWidget activeDragWidget;
 	private Component error = Component.empty();
 
 	private Bounds bounds = new Bounds(0, 0, 0, 0);

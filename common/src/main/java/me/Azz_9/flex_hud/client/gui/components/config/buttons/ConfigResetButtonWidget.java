@@ -8,8 +8,6 @@ import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.resources.Identifier;
 
-import org.jetbrains.annotations.NotNull;
-
 import me.Azz_9.flex_hud.client.gui.Colors;
 import me.Azz_9.flex_hud.client.gui.components.config.DataGetter;
 import me.Azz_9.flex_hud.client.gui.components.config.Observer;
@@ -29,7 +27,7 @@ public class ConfigResetButtonWidget extends ImageButton implements Observer {
 	}
 
 	@Override
-	public void extractContents(@NotNull GuiGraphicsExtractor graphics) {
+	public void extractContents(GuiGraphicsExtractor graphics) {
 		super.extractContents(graphics);
 
 		if (!this.active) {

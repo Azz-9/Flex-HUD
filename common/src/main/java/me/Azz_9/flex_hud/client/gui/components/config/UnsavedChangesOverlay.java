@@ -13,8 +13,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-
 import me.Azz_9.flex_hud.client.gui.Colors;
 
 /**
@@ -52,15 +50,15 @@ public final class UnsavedChangesOverlay extends AbstractWidget implements Popup
 	// Callbacks
 	// -------------------------------------------------------------------------
 
-	private final @NotNull Runnable onCancel;
-	private final @NotNull Runnable onDiscardAndQuit;
+	private final Runnable onCancel;
+	private final Runnable onDiscardAndQuit;
 
 	// -------------------------------------------------------------------------
 	// Child buttons
 	// -------------------------------------------------------------------------
 
-	private final @NotNull Button cancelButton;
-	private final @NotNull Button discardButton;
+	private final Button cancelButton;
+	private final Button discardButton;
 
 	// -------------------------------------------------------------------------
 	// Constructor
@@ -75,8 +73,8 @@ public final class UnsavedChangesOverlay extends AbstractWidget implements Popup
 	public UnsavedChangesOverlay(
 			int screenWidth,
 			int screenHeight,
-			@NotNull Runnable onCancel,
-			@NotNull Runnable onDiscardAndQuit
+			Runnable onCancel,
+			Runnable onDiscardAndQuit
 	) {
 		super(0, 0, screenWidth, screenHeight, Component.empty());
 		this.onCancel = onCancel;
@@ -144,21 +142,21 @@ public final class UnsavedChangesOverlay extends AbstractWidget implements Popup
 
 
 	@Override
-	public boolean mouseClicked(@NotNull MouseButtonEvent event, boolean doubleClick) {
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		cancelButton.mouseClicked(event, doubleClick);
 		discardButton.mouseClicked(event, doubleClick);
 		return true; // always consume
 	}
 
 	@Override
-	public boolean mouseReleased(@NotNull MouseButtonEvent event) {
+	public boolean mouseReleased(MouseButtonEvent event) {
 		cancelButton.mouseReleased(event);
 		discardButton.mouseReleased(event);
 		return true;
 	}
 
 	@Override
-	public boolean mouseDragged(@NotNull MouseButtonEvent event, double dx, double dy) {
+	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
 		return true; // consume
 	}
 
@@ -168,7 +166,7 @@ public final class UnsavedChangesOverlay extends AbstractWidget implements Popup
 	}
 
 	@Override
-	public boolean keyPressed(@NotNull KeyEvent event) {
+	public boolean keyPressed(KeyEvent event) {
 		if (event.isEscape()) {
 			onCancel.run();
 			return true;
@@ -177,12 +175,12 @@ public final class UnsavedChangesOverlay extends AbstractWidget implements Popup
 	}
 
 	@Override
-	public boolean charTyped(@NotNull CharacterEvent event) {
+	public boolean charTyped(CharacterEvent event) {
 		return true; // consume
 	}
 
 	@Override
-	public void updateWidgetNarration(@NotNull NarrationElementOutput output) {
+	public void updateWidgetNarration(NarrationElementOutput output) {
 		output.add(NarratedElementType.TITLE, Component.translatable("flex_hud.global.config.callback.message_title"));
 	}
 

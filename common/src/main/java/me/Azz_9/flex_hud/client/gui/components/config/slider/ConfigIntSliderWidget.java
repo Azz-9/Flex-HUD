@@ -7,8 +7,7 @@ import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.function.Function;
@@ -21,14 +20,14 @@ import me.Azz_9.flex_hud.client.gui.components.config.Observer;
 import me.Azz_9.flex_hud.client.gui.components.config.ResetAware;
 
 public class ConfigIntSliderWidget<T> extends AbstractSliderButton implements TrackableChange, DataGetter<Integer>, ResetAware {
-	private final Integer STEP;
+	private final @Nullable Integer STEP;
 	private final int INITIAL_STATE;
 	private final ConfigInteger variable;
 	private final List<Observer> observers;
 	@Nullable
 	private final Function<Integer, Tooltip> getTooltip;
 
-	public ConfigIntSliderWidget(int width, int height, ConfigInteger variable, Integer step, List<Observer> observers, @Nullable Function<Integer, Tooltip> getTooltip) {
+	public ConfigIntSliderWidget(int width, int height, ConfigInteger variable, @Nullable Integer step, List<Observer> observers, @Nullable Function<Integer, Tooltip> getTooltip) {
 		super(0, 0, width, height, Component.literal(String.valueOf(variable.getValue())), (double) (variable.getValue() - variable.getMin()) / (variable.getMax() - variable.getMin()));
 		this.STEP = step;
 		this.INITIAL_STATE = variable.getValue();
@@ -40,7 +39,7 @@ public class ConfigIntSliderWidget<T> extends AbstractSliderButton implements Tr
 	}
 
 	@Override
-	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
+	public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 		if (this.active) {
 			if (this.isHovered()) graphics.requestCursor(Cursors.POINTING_HAND);
 

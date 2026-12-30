@@ -7,9 +7,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +22,7 @@ import me.Azz_9.flex_hud.client.gui.components.config.crosshairEditor.CrosshairE
 import me.Azz_9.flex_hud.client.gui.screens.AbstractPopupScreen;
 
 public class CrosshairEditorEntry extends ScrollableConfigList.AbstractConfigEntry {
-	private @NotNull CrosshairButtonWidget<?> crosshairButtonWidget;
+	private CrosshairButtonWidget<?> crosshairButtonWidget;
 	private @Nullable CrosshairEditor crosshairEditor;
 
 	private final List<Dependency<?>> dependencies = new ArrayList<>();
@@ -73,7 +71,7 @@ public class CrosshairEditorEntry extends ScrollableConfigList.AbstractConfigEnt
 	}
 
 	@Override
-	public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
+	public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 		super.extractContent(graphics, hovered);
 
 		crosshairButtonWidget.extractRenderState(graphics);
@@ -121,12 +119,12 @@ public class CrosshairEditorEntry extends ScrollableConfigList.AbstractConfigEnt
 	}
 
 	@Override
-	public @NonNull List<? extends NarratableEntry> narratables() {
+	public List<? extends NarratableEntry> narratables() {
 		return List.of(crosshairButtonWidget, resetButtonWidget);
 	}
 
 	@Override
-	public @NonNull List<? extends GuiEventListener> children() {
+	public List<? extends GuiEventListener> children() {
 		return List.of(crosshairButtonWidget, resetButtonWidget);
 	}
 
@@ -147,7 +145,7 @@ public class CrosshairEditorEntry extends ScrollableConfigList.AbstractConfigEnt
 	public static class Builder extends AbstractBuilder<int[][]> {
 		private int crosshairButtonWidth;
 		private int crosshairButtonHeight = 20;
-		private ConfigIntGrid variable;
+		private @Nullable ConfigIntGrid variable;
 		private final List<Dependency<?>> dependencies = new ArrayList<>();
 
 		public Builder setColorButtonWidth(int width) {
