@@ -2,6 +2,7 @@ package me.Azz_9.flex_hud.client.tickables;
 
 import net.minecraft.client.Minecraft;
 
+import me.Azz_9.flex_hud.CommonClass;
 import me.Azz_9.flex_hud.client.modules.Modules;
 import me.Azz_9.flex_hud.client.modules.customModules.Variables;
 
@@ -9,6 +10,8 @@ public class GpuUsageTickable implements Tickable {
 	public static final String VARIABLE_KEY = "pc.gpu_usage";
 
 	private static final int SAMPLES_PER_UPDATE = 10;
+	// the value shown while the layout is edited, constant so that the width of the text does not change
+	private static final double EDIT_LAYOUT_PERCENTAGE = 50;
 
 	private static boolean measuring = false;
 	private static double gpuUsagePercentage = 0;
@@ -56,6 +59,6 @@ public class GpuUsageTickable implements Tickable {
 	 * @return the share of the frame time during which the GPU was busy rendering the game, between 0 and 100
 	 */
 	public static double getGpuUsagePercentage() {
-		return gpuUsagePercentage;
+		return CommonClass.isEditingLayout ? EDIT_LAYOUT_PERCENTAGE : gpuUsagePercentage;
 	}
 }
