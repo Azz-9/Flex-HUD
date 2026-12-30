@@ -19,6 +19,8 @@ in one place.
 - **Ping** – _check your server connection latency_
 - **Server Address** – _display the IP of the server you’re playing on_
 - **Memory Usage** – _monitor your game’s memory consumption_
+- **CPU Usage** – _monitor the processor load of your computer, or of the game only_
+- **GPU Usage** – _see how much of the frame time your graphics card spends rendering the game_
 - **Speedometer** – _track your movement speed_
 - **Reach** – _display the hit distance to the mob at the moment you strike it_
 - **Playtime** – _count your total play session duration_
