@@ -13,10 +13,9 @@ import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.render.state.GuiElementRenderState;
 import net.minecraft.util.FormattedCharSequence;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2f;
 import org.joml.Matrix4f;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -34,7 +33,7 @@ public final class GlyphBatch {
 	private GlyphBatch() {
 	}
 
-	public static void submit(@NotNull GuiGraphics graphics, Font.@NotNull PreparedText text) {
+	public static void submit(GuiGraphics graphics, Font.PreparedText text) {
 		ScreenRectangle textBounds = text.bounds();
 		if (textBounds == null) return;
 
@@ -46,13 +45,13 @@ public final class GlyphBatch {
 		Map<Source, List<TextRenderable>> glyphs = new LinkedHashMap<>();
 		text.visit(new Font.GlyphVisitor() {
 			@Override
-			public void acceptGlyph(@NotNull TextRenderable renderable) {
+			public void acceptGlyph(TextRenderable renderable) {
 				glyphs.computeIfAbsent(new Source(renderable.guiPipeline(), renderable.textureView()), source -> new ArrayList<>())
 						.add(renderable);
 			}
 
 			@Override
-			public void acceptEffect(@NotNull TextRenderable effect) {
+			public void acceptEffect(TextRenderable effect) {
 				// the outline doesn't have any
 			}
 		});
@@ -68,7 +67,7 @@ public final class GlyphBatch {
 	}
 
 	// MC_COPY Partially copied from net.minecraft.client.gui.Font.drawInBatch8xOutline()
-	public static @NotNull Font.PreparedText prepare8xTextOutline(@NotNull Font font, @NotNull FormattedCharSequence text, float x, float y, int outlineColor) {
+	public static Font.PreparedText prepare8xTextOutline(Font font, FormattedCharSequence text, float x, float y, int outlineColor) {
 		Font.PreparedTextBuilder outline = font.new PreparedTextBuilder(0, 0, outlineColor, false);
 
 		for (int offsetX = -1; offsetX <= 1; offsetX++) {
@@ -95,16 +94,16 @@ public final class GlyphBatch {
 	}
 
 	private record State(
-			@NotNull RenderPipeline pipeline,
-			@NotNull TextureSetup textureSetup,
-			@NotNull Matrix3x2f pose,
-			@NotNull List<TextRenderable> glyphs,
+			RenderPipeline pipeline,
+			TextureSetup textureSetup,
+			Matrix3x2f pose,
+			List<TextRenderable> glyphs,
 			@Nullable ScreenRectangle scissorArea,
 			@Nullable ScreenRectangle bounds
 	) implements GuiElementRenderState {
 
 		@Override
-		public void buildVertices(@NotNull VertexConsumer consumer) {
+		public void buildVertices(VertexConsumer consumer) {
 			Matrix4f matrix = new Matrix4f().mul(pose);
 			for (TextRenderable glyph : glyphs) {
 				glyph.render(matrix, consumer, FULL_BRIGHT, true);

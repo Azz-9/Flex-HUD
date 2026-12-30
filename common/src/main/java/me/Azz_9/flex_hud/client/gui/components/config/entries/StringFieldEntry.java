@@ -8,7 +8,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,7 +34,7 @@ public class StringFieldEntry extends ScrollableConfigList.AbstractConfigEntry {
 			ConfigString variable,
 			Predicate<String> isValid,
 			int resetButtonSize,
-			Function<String, Tooltip> getTooltip
+			@Nullable Function<String, Tooltip> getTooltip
 	) {
 		super(resetButtonSize, Component.translatable(Objects.requireNonNull(variable.getConfigTextTranslationKey())));
 		textFieldWidget = new ConfigTextFieldWidget(
@@ -64,19 +64,19 @@ public class StringFieldEntry extends ScrollableConfigList.AbstractConfigEntry {
 	}
 
 	@Override
-	public void renderContent(@NotNull GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+	public void renderContent(GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
 		super.renderContent(graphics, mouseX, mouseY, hovered, deltaTicks);
 
 		textFieldWidget.render(graphics, mouseX, mouseY, deltaTicks);
 	}
 
 	@Override
-	public @NotNull List<? extends NarratableEntry> narratables() {
+	public List<? extends NarratableEntry> narratables() {
 		return List.of(textFieldWidget, resetButtonWidget);
 	}
 
 	@Override
-	public @NotNull List<? extends GuiEventListener> children() {
+	public List<? extends GuiEventListener> children() {
 		return List.of(resetButtonWidget, textFieldWidget);
 	}
 
@@ -121,7 +121,7 @@ public class StringFieldEntry extends ScrollableConfigList.AbstractConfigEntry {
 	public static class Builder extends AbstractBuilder<String> {
 		private int textFieldWidth;
 		private int textFieldHeight = 20;
-		private ConfigString variable;
+		private @Nullable ConfigString variable;
 		private Predicate<String> isValid = s -> true;
 		private final List<Dependency<?>> dependencies = new ArrayList<>();
 

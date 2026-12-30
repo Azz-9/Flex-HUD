@@ -7,7 +7,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
 
 import me.Azz_9.flex_hud.client.config.ConfigRegistry;
@@ -21,11 +20,11 @@ import me.Azz_9.flex_hud.client.modules.hud.AbstractTextModule;
 public class CustomModule extends AbstractTextModule {
 
 	private CompiledCustomText compiledText = CompiledCustomText.compile("");
-	private @NotNull String text;
+	private String text;
 
-	private @NotNull String name;
+	private String name;
 
-	private CustomModule(@NotNull String name, @NotNull String text) {
+	private CustomModule(String name, String text) {
 		super(CustomModuleRegistry.nameToId(name), 0, 0, AnchorPosition.START, AnchorPosition.START);
 		// custom modules are enabled by default when created
 		this.enabled.setDefaultValue(true);
@@ -35,7 +34,7 @@ public class CustomModule extends AbstractTextModule {
 		this.text = text;
 	}
 
-	public static CustomModule fromText(@NotNull String id, @NotNull String text) {
+	public static CustomModule fromText(String id, String text) {
 		CustomModule module = new CustomModule(id, text);
 
 		module.replaceCompiledText(CompiledCustomText.compile(text));
@@ -81,7 +80,7 @@ public class CustomModule extends AbstractTextModule {
 		return Component.literal(name);
 	}
 
-	public void update(@NotNull String name, @NotNull String text) {
+	public void update(String name, String text) {
 		String newId = CustomModuleRegistry.nameToId(name);
 		if (!getID().equals(newId)) {
 			ConfigRegistry.renameModule(getID(), newId);
@@ -94,7 +93,7 @@ public class CustomModule extends AbstractTextModule {
 		init();
 	}
 
-	public @NotNull String getText() {
+	public String getText() {
 		return text;
 	}
 

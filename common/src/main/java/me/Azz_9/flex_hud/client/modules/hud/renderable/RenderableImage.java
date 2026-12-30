@@ -5,14 +5,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.ResourceLocation;
 
-import org.jetbrains.annotations.NotNull;
 
 public class RenderableImage extends Renderable {
-	@NotNull
 	private final ResourceLocation image;
 	private final int width, height;
 
-	public RenderableImage(int x, int y, @NotNull ResourceLocation image, int width, int height) {
+	public RenderableImage(int x, int y, ResourceLocation image, int width, int height) {
 		super(x, y, width);
 		this.image = image;
 		this.width = width;

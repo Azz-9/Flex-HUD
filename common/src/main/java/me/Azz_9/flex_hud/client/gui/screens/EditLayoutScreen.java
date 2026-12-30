@@ -9,8 +9,6 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,7 +40,6 @@ public class EditLayoutScreen extends AbstractSavableScreen {
 
 	@Override
 	protected void initContent() {
-		helpWidget = null;
 		movableWidgets.clear();
 
 		helpWidget = new HelpWidget(HELP_WIDGET_PADDING, this.height - HELP_WIDGET_PADDING - HELP_WIDGET_SIZE, HELP_WIDGET_SIZE, HELP_WIDGET_SIZE, new Component[]{
@@ -74,14 +71,14 @@ public class EditLayoutScreen extends AbstractSavableScreen {
 	}
 
 	@Override
-	public void renderBackground(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float a) {
+	public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float a) {
 		if (this.minecraft.level == null) {
 			this.renderPanorama(graphics, a);
 		}
 	}
 
 	@Override
-	public void renderBeforeOtherElements(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void renderBeforeOtherElements(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		if (MINECRAFT.level == null) {
 			Modules.getMovableModules().forEach(movableModule -> {
 				if (movableModule.shouldShowInEditLayoutScreen()) {
@@ -108,13 +105,13 @@ public class EditLayoutScreen extends AbstractSavableScreen {
 	}
 
 	@Override
-	public boolean mouseClicked(@NotNull MouseButtonEvent click, boolean doubled) {
+	public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
 		helpWidget.handleOutsideClick(click, doubled);
 		return super.mouseClicked(click, doubled);
 	}
 
 	@Override
-	public boolean keyPressed(@NotNull KeyEvent input) {
+	public boolean keyPressed(KeyEvent input) {
 		if (undoManager.handleKeyPressed(input)) {
 			return true;
 		}

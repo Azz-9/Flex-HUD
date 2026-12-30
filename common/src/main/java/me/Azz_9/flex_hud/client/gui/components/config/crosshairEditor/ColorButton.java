@@ -6,8 +6,6 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-
 import me.Azz_9.flex_hud.client.gui.Colors;
 import me.Azz_9.flex_hud.client.gui.Cursors;
 import me.Azz_9.flex_hud.client.gui.components.config.DataGetter;
@@ -25,7 +23,7 @@ public class ColorButton extends AbstractWidget implements ColorBindable, DataGe
 	}
 
 	@Override
-	protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		if (this.isHovered()) {
 			graphics.requestCursor(Cursors.POINTING_HAND);
 			DrawingUtils.drawBorder(graphics, getX(), getY(), getWidth(), getHeight(), 0xffd0d0d0);
@@ -37,7 +35,7 @@ public class ColorButton extends AbstractWidget implements ColorBindable, DataGe
 	}
 
 	@Override
-	public void onClick(@NotNull MouseButtonEvent event, boolean doubleClick) {
+	public void onClick(MouseButtonEvent event, boolean doubleClick) {
 		onPress.run();
 	}
 
@@ -59,6 +57,6 @@ public class ColorButton extends AbstractWidget implements ColorBindable, DataGe
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 }

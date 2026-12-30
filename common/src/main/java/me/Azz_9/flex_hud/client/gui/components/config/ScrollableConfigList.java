@@ -11,7 +11,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,11 +54,12 @@ public class ScrollableConfigList extends AbstractSmoothScrollableList<Scrollabl
 	}
 
 	@Override
-	public int addEntry(@NotNull AbstractConfigEntry entry) {
+	public int addEntry(AbstractConfigEntry entry) {
 		return super.addEntry(entry);
 	}
 
 	public abstract static class AbstractConfigEntry extends ContainerObjectSelectionList.Entry<AbstractConfigEntry> implements Observer {
+		@SuppressWarnings("NullAway.Init") // set by setResetButtonPressAction, that every entry calls
 		protected ConfigResetButtonWidget resetButtonWidget;
 		//protected TextWidget textWidget;
 		private final Component text;
@@ -97,18 +98,18 @@ public class ScrollableConfigList extends AbstractSmoothScrollableList<Scrollabl
 		}
 
 		@Override
-		public void renderContent(@NotNull GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+		public void renderContent(GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
 			this.resetButtonWidget.render(graphics, mouseX, mouseY, deltaTicks);
 			graphics.drawString(MINECRAFT.font, text, textX, textY, textColor, true);
 		}
 
 		@Override
-		public @NotNull List<? extends GuiEventListener> children() {
+		public List<? extends GuiEventListener> children() {
 			return List.of(resetButtonWidget);
 		}
 
 		@Override
-		public @NotNull List<? extends NarratableEntry> narratables() {
+		public List<? extends NarratableEntry> narratables() {
 			return List.of(resetButtonWidget);
 		}
 
@@ -127,8 +128,8 @@ public class ScrollableConfigList extends AbstractSmoothScrollableList<Scrollabl
 
 		public abstract static class AbstractBuilder<T> {
 			protected int resetButtonSize = 20;
-			protected Component text;
-			protected Function<T, Tooltip> getTooltip = null;
+			protected @Nullable Component text;
+			protected @Nullable Function<T, Tooltip> getTooltip = null;
 			protected final List<Observer> observers = new ArrayList<>();
 
 			public AbstractBuilder<T> setResetButtonSize(int size) {

@@ -9,8 +9,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import me.Azz_9.flex_hud.client.config.ConfigLoader;
 import me.Azz_9.flex_hud.client.gui.Colors;
@@ -81,7 +80,7 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 	}
 
 	@Override
-	public void renderBeforePopup(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void renderBeforePopup(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		int textColor = Colors.WHITE;
 		int backgroundColor = Colors.BLACK_SEMI_TRANSPARENT;
 		int padding = 2;
@@ -99,14 +98,14 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 	}
 
 	@Override
-	public void renderBackground(@NotNull GuiGraphics context, int mouseX, int mouseY, float deltaTicks) {
+	public void renderBackground(GuiGraphics context, int mouseX, int mouseY, float deltaTicks) {
 		if (MINECRAFT.level == null) {
 			super.renderBackground(context, mouseX, mouseY, deltaTicks);
 		}
 	}
 
 	@Override
-	public boolean mouseClicked(@NotNull MouseButtonEvent click, boolean doubled) {
+	public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
 		if (colorPicker != null && colorPicker.isFocused()) {
 			if (colorPicker.mouseClicked(click, doubled)) {
 				return true;
@@ -120,7 +119,7 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 	}
 
 	@Override
-	public boolean mouseReleased(@NotNull MouseButtonEvent click) {
+	public boolean mouseReleased(MouseButtonEvent click) {
 		if (colorPicker != null && colorPicker.isFocused()) {
 			if (colorPicker.mouseReleased(click)) {
 				return true;
@@ -130,7 +129,7 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 	}
 
 	@Override
-	public boolean mouseDragged(@NotNull MouseButtonEvent click, double offsetX, double offsetY) {
+	public boolean mouseDragged(MouseButtonEvent click, double offsetX, double offsetY) {
 		if (colorPicker != null && colorPicker.isFocused() && colorPicker.isDraggingACursor()) {
 			if (colorPicker.mouseDragged(click, offsetX, offsetY)) {
 				return true;
@@ -140,7 +139,7 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 	}
 
 	@Override
-	public boolean keyPressed(@NotNull KeyEvent input) {
+	public boolean keyPressed(KeyEvent input) {
 		if (colorPicker != null && colorPicker.isFocused()) {
 			if (colorPicker.keyPressed(input)) {
 				return true;
@@ -150,7 +149,7 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 	}
 
 	@Override
-	public boolean charTyped(@NotNull CharacterEvent input) {
+	public boolean charTyped(CharacterEvent input) {
 		if (colorPicker != null && colorPicker.isFocused()) {
 			if (colorPicker.charTyped(input)) {
 				return true;
@@ -160,7 +159,7 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 	}
 
 
-	public void openColorPicker(@NotNull ColorBindable colorBindable) {
+	public void openColorPicker(ColorBindable colorBindable) {
 		this.colorPicker = new ColorPicker(colorBindable);
 		this.colorPicker.setFocused(true);
 	}

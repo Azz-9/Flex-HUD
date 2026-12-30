@@ -1,5 +1,7 @@
 package me.Azz_9.flex_hud.client.config;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -14,7 +16,8 @@ public class ConfigRegistry {
 	}
 
 	public static void unregister(String moduleName, String key) {
-		MODULES.get(moduleName).remove(key);
+		Map<String, AbstractConfigObject<?>> module = MODULES.get(moduleName);
+		if (module != null) module.remove(key);
 	}
 
 	public static void unregisterModule(String moduleName) {
@@ -32,7 +35,7 @@ public class ConfigRegistry {
 		}
 	}
 
-	public static Map<String, AbstractConfigObject<?>> getModule(String moduleName) {
+	public static @Nullable Map<String, AbstractConfigObject<?>> getModule(String moduleName) {
 		return MODULES.get(moduleName);
 	}
 
@@ -41,6 +44,7 @@ public class ConfigRegistry {
 	}
 
 	public static boolean isRegistered(String moduleName, String key) {
-		return MODULES.get(moduleName).containsKey(key);
+		Map<String, AbstractConfigObject<?>> module = MODULES.get(moduleName);
+		return module != null && module.containsKey(key);
 	}
 }

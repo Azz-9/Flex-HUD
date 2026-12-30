@@ -8,8 +8,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -69,19 +68,19 @@ public class ColorButtonEntry extends ScrollableConfigList.AbstractConfigEntry {
 	}
 
 	@Override
-	public void renderContent(@NotNull GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+	public void renderContent(GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
 		super.renderContent(graphics, mouseX, mouseY, hovered, deltaTicks);
 
 		colorButtonWidget.render(graphics, mouseX, mouseY, deltaTicks);
 	}
 
 	@Override
-	public @NotNull List<? extends NarratableEntry> narratables() {
+	public List<? extends NarratableEntry> narratables() {
 		return List.of(colorButtonWidget, resetButtonWidget);
 	}
 
 	@Override
-	public @NotNull List<? extends GuiEventListener> children() {
+	public List<? extends GuiEventListener> children() {
 		return List.of(colorButtonWidget, resetButtonWidget);
 	}
 
@@ -130,7 +129,7 @@ public class ColorButtonEntry extends ScrollableConfigList.AbstractConfigEntry {
 	public static class Builder extends AbstractBuilder<Integer> {
 		private int colorButtonWidth;
 		private int colorButtonHeight = 20;
-		private ConfigInteger variable;
+		private @Nullable ConfigInteger variable;
 		private final List<Dependency<?>> dependencies = new ArrayList<>();
 
 		public Builder setColorButtonWidth(int width) {

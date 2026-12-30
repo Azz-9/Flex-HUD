@@ -6,15 +6,13 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
 
 public class RenderableText extends Renderable {
-	@NotNull
 	private final Component text;
 	private final int textColor;
 	private final boolean shadow;
 
-	public RenderableText(int x, int y, @NotNull Component text, int textColor, boolean shadow) {
+	public RenderableText(int x, int y, Component text, int textColor, boolean shadow) {
 		super(x, y, MINECRAFT.font.width(text.getString()));
 		this.text = text;
 		this.textColor = textColor;

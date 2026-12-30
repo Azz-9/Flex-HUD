@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -17,7 +17,7 @@ public class ClickableVariableWidget extends AbstractWidget {
 
 	private final Variable<?> variable;
 	private final VariableWidget variableWidget;
-	private Consumer<Variable<?>> onClick = null;
+	private @Nullable Consumer<Variable<?>> onClick = null;
 
 	public ClickableVariableWidget(int x, int y, Variable<?> variable) {
 		super(x, y, 0, 0, variable.getName());
@@ -32,14 +32,14 @@ public class ClickableVariableWidget extends AbstractWidget {
 	}
 
 	@Override
-	public void onClick(@NotNull MouseButtonEvent event, boolean doubleClick) {
+	public void onClick(MouseButtonEvent event, boolean doubleClick) {
 		if (onClick != null) {
 			onClick.accept(variable);
 		}
 	}
 
 	@Override
-	public boolean mouseClicked(@NotNull MouseButtonEvent event, boolean doubleClick) {
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		return super.mouseClicked(event, doubleClick);
 	}
 
@@ -56,7 +56,7 @@ public class ClickableVariableWidget extends AbstractWidget {
 	}
 
 	@Override
-	protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		variableWidget.render(graphics, mouseX, mouseY, deltaTicks);
 		if (this.isHovered()) {
 			graphics.requestCursor(this.isActive() ? CursorTypes.POINTING_HAND : CursorTypes.NOT_ALLOWED);
@@ -64,6 +64,6 @@ public class ClickableVariableWidget extends AbstractWidget {
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 }

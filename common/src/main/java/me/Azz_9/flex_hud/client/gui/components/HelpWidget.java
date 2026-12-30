@@ -13,7 +13,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ARGB;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
 
 import me.Azz_9.flex_hud.client.gui.Colors;
@@ -43,7 +42,7 @@ public class HelpWidget extends AbstractWidget {
 	}
 
 	@Override
-	protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
 		if (this.isHovered() && this.isActive()) {
 			graphics.requestCursor(Cursors.POINTING_HAND);
 		}
@@ -105,14 +104,14 @@ public class HelpWidget extends AbstractWidget {
 		graphics.disableScissor();
 	}
 
-	public void handleOutsideClick(@NotNull MouseButtonEvent click, boolean doubled) {
+	public void handleOutsideClick(MouseButtonEvent click, boolean doubled) {
 		if (getDisplayHelp() && !isMouseOver(click.x(), click.y())) {
 			onClick(click, doubled);
 		}
 	}
 
 	@Override
-	public void onClick(@NotNull MouseButtonEvent click, boolean bl) {
+	public void onClick(MouseButtonEvent click, boolean bl) {
 		isFadingOut = displayHelp;
 		timestamp = System.currentTimeMillis();
 		displayHelp = !displayHelp;
@@ -123,6 +122,6 @@ public class HelpWidget extends AbstractWidget {
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 }

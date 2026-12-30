@@ -6,7 +6,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,7 +32,7 @@ public class ToggleButtonEntry extends ScrollableConfigList.AbstractConfigEntry 
 			int toggleButtonHeight,
 			ConfigBoolean variable,
 			int resetButtonSize,
-			Function<Boolean, Tooltip> getTooltip,
+			@Nullable Function<Boolean, Tooltip> getTooltip,
 			BooleanSupplier toggleable
 	) {
 		super(resetButtonSize, Component.translatable(Objects.requireNonNull(variable.getConfigTextTranslationKey())));
@@ -63,19 +63,19 @@ public class ToggleButtonEntry extends ScrollableConfigList.AbstractConfigEntry 
 	}
 
 	@Override
-	public void renderContent(@NotNull GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+	public void renderContent(GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
 		super.renderContent(graphics, mouseX, mouseY, hovered, deltaTicks);
 
 		toggleButtonWidget.render(graphics, mouseX, mouseY, deltaTicks);
 	}
 
 	@Override
-	public @NotNull List<? extends NarratableEntry> narratables() {
+	public List<? extends NarratableEntry> narratables() {
 		return List.of(toggleButtonWidget, resetButtonWidget);
 	}
 
 	@Override
-	public @NotNull List<? extends GuiEventListener> children() {
+	public List<? extends GuiEventListener> children() {
 		return List.of(toggleButtonWidget, resetButtonWidget);
 	}
 
@@ -124,7 +124,7 @@ public class ToggleButtonEntry extends ScrollableConfigList.AbstractConfigEntry 
 	public static class Builder extends AbstractBuilder<Boolean> {
 		private int toggleButtonWidth;
 		private int toggleButtonHeight = 20;
-		private ConfigBoolean variable;
+		private @Nullable ConfigBoolean variable;
 		private final List<Dependency<?>> dependencies = new ArrayList<>();
 		private BooleanSupplier toggleable = () -> true;
 

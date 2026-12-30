@@ -2,8 +2,6 @@ package me.Azz_9.flex_hud.client.modules.hud;
 
 import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,10 +18,10 @@ public abstract class AbstractMovableModule extends AbstractModule implements Hu
 	private final List<DimensionHud> dimensionHudList = new ArrayList<>();
 
 	public ConfigBoolean hideInF3 = new ConfigBoolean(true, "flex_hud.global.config.hide_in_f3");
-	protected final @NotNull ConfigEnum<AnchorMode> anchorModeX = new ConfigEnum<>(AbstractMovableModule.AnchorMode.class, AbstractMovableModule.AnchorMode.AUTO, "flex_hud.global.config.anchor_mode_x");
-	protected final @NotNull ConfigEnum<AnchorMode> anchorModeY = new ConfigEnum<>(AbstractMovableModule.AnchorMode.class, AbstractMovableModule.AnchorMode.AUTO, "flex_hud.global.config.anchor_mode_y");
+	protected final ConfigEnum<AnchorMode> anchorModeX = new ConfigEnum<>(AbstractMovableModule.AnchorMode.class, AbstractMovableModule.AnchorMode.AUTO, "flex_hud.global.config.anchor_mode_x");
+	protected final ConfigEnum<AnchorMode> anchorModeY = new ConfigEnum<>(AbstractMovableModule.AnchorMode.class, AbstractMovableModule.AnchorMode.AUTO, "flex_hud.global.config.anchor_mode_y");
 
-	public AbstractMovableModule(@NotNull String id, double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public AbstractMovableModule(String id, double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super(id);
 		dimensionHudList.add(new DimensionHud(defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY));
 
@@ -107,27 +105,27 @@ public abstract class AbstractMovableModule extends AbstractModule implements Hu
 		return this.dimensionHudList.get(index).getRoundedY();
 	}
 
-	public @NotNull AnchorPosition getAnchorX() {
+	public AnchorPosition getAnchorX() {
 		return this.getAnchorX(0);
 	}
 
-	public @NotNull AnchorPosition getAnchorX(int index) {
+	public AnchorPosition getAnchorX(int index) {
 		return this.dimensionHudList.get(index).getAnchorX();
 	}
 
-	public @NotNull AnchorPosition getAnchorY() {
+	public AnchorPosition getAnchorY() {
 		return this.getAnchorY(0);
 	}
 
-	public @NotNull AnchorPosition getAnchorY(int index) {
+	public AnchorPosition getAnchorY(int index) {
 		return this.dimensionHudList.get(index).getAnchorY();
 	}
 
-	public @NotNull AnchorMode getAnchorModeX() {
+	public AnchorMode getAnchorModeX() {
 		return anchorModeX.getValue();
 	}
 
-	public @NotNull AnchorMode getAnchorModeY() {
+	public AnchorMode getAnchorModeY() {
 		return anchorModeY.getValue();
 	}
 

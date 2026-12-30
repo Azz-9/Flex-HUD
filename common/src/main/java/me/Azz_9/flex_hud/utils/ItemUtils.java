@@ -6,13 +6,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Objects;
 
 public class ItemUtils {
 
-	public static int getStackCount(@NotNull ItemStack stack, @NotNull Inventory inventory) {
+	public static int getStackCount(ItemStack stack, Inventory inventory) {
 		int itemCount = 0;
 
 		for (int i = 0; i < inventory.getContainerSize(); ++i) {
@@ -60,7 +58,7 @@ public class ItemUtils {
 		return itemCount;
 	}
 
-	public static int getItemCount(@NotNull Item item, @NotNull Inventory inventory) {
+	public static int getItemCount(Item item, Inventory inventory) {
 		int itemCount = 0;
 
 		for (int i = 0; i < inventory.getContainerSize(); ++i) {
@@ -73,11 +71,11 @@ public class ItemUtils {
 		return itemCount;
 	}
 
-	public static double getDurabilityPercentage(@NotNull ItemStack stack) {
+	public static double getDurabilityPercentage(ItemStack stack) {
 		return (double) getDurabilityValue(stack) / stack.getMaxDamage() * 100;
 	}
 
-	public static int getDurabilityValue(@NotNull ItemStack stack) {
+	public static int getDurabilityValue(ItemStack stack) {
 		return stack.getMaxDamage() - stack.getDamageValue();
 	}
 }

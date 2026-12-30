@@ -1,6 +1,6 @@
 package me.Azz_9.flex_hud.compat.waypointsCollectors;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +17,7 @@ import xaero.hud.minimap.waypoint.set.WaypointSet;
 import xaero.hud.minimap.world.MinimapWorld;
 
 public class XaeroWaypointCollector extends Collector<Compass.XaeroWaypoint> implements Tickable {
-	private MinimapWorld minimapWorld;
+	private @Nullable MinimapWorld minimapWorld;
 	private final List<Compass.XaeroWaypoint> waypoints = new ArrayList<>();
 
 	public XaeroWaypointCollector() {
@@ -80,7 +80,7 @@ public class XaeroWaypointCollector extends Collector<Compass.XaeroWaypoint> imp
 		available = false;
 	}
 
-	public @NotNull List<Compass.XaeroWaypoint> getWaypoints() {
+	public List<Compass.XaeroWaypoint> getWaypoints() {
 		return waypoints;
 	}
 

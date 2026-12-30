@@ -13,9 +13,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2f;
+import org.jspecify.annotations.Nullable;
 
 public record ColorPickerGradientRenderState(
 		Matrix3x2f pose,
@@ -53,12 +52,12 @@ public record ColorPickerGradientRenderState(
 	}
 
 	@Override
-	public @NotNull RenderPipeline pipeline() {
+	public RenderPipeline pipeline() {
 		return COLOR_PICKER_GRADIENT;
 	}
 
 	@Override
-	public @NotNull TextureSetup textureSetup() {
+	public TextureSetup textureSetup() {
 		return TextureSetup.noTexture();
 	}
 

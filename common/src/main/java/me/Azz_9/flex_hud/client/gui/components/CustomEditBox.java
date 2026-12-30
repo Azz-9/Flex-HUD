@@ -5,12 +5,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 public class CustomEditBox extends EditBox {
 
 	private int placeholderColor = 0xffa0a0a0;
-	private Component placeholderText;
+	private @Nullable Component placeholderText;
 	private final Font FONT;
 
 	public CustomEditBox(Font font, int x, int y, int width, int height, Component text) {
@@ -27,7 +27,7 @@ public class CustomEditBox extends EditBox {
 	}
 
 	@Override
-	public void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
 		if (this.isVisible()) {
 			super.renderWidget(graphics, mouseX, mouseY, delta);
 

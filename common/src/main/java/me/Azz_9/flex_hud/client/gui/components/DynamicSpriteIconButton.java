@@ -7,8 +7,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class DynamicSpriteIconButton extends Button {
 	private @Nullable ResourceLocation sprite;
@@ -24,7 +23,7 @@ public class DynamicSpriteIconButton extends Button {
 	}
 
 	@Override
-	protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
 		super.renderWidget(graphics, mouseX, mouseY, delta);
 
 		if (sprite == null) return;
@@ -35,7 +34,7 @@ public class DynamicSpriteIconButton extends Button {
 	}
 
 	@Override
-	public void renderString(@NotNull GuiGraphics guiGraphics, @NotNull Font font, int color) {
+	public void renderString(GuiGraphics guiGraphics, Font font, int color) {
 	}
 
 	public void setSprite(@Nullable ResourceLocation sprite) {
