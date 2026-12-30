@@ -6,8 +6,6 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-import org.jspecify.annotations.NonNull;
-
 import me.Azz_9.flex_hud.client.gui.Colors;
 import me.Azz_9.flex_hud.client.gui.Cursors;
 import me.Azz_9.flex_hud.client.gui.components.config.DataGetter;
@@ -24,7 +22,7 @@ public class ColorButton extends AbstractWidget.WithInactiveMessage implements C
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
 		if (this.isHovered()) {
 			graphics.requestCursor(Cursors.POINTING_HAND);
 			graphics.outline(getX(), getY(), getWidth(), getHeight(), 0xffd0d0d0);
@@ -36,7 +34,7 @@ public class ColorButton extends AbstractWidget.WithInactiveMessage implements C
 	}
 
 	@Override
-	public void onClick(@NonNull MouseButtonEvent event, boolean doubleClick) {
+	public void onClick(MouseButtonEvent event, boolean doubleClick) {
 		onPress.run();
 	}
 
@@ -58,6 +56,6 @@ public class ColorButton extends AbstractWidget.WithInactiveMessage implements C
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NonNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 }

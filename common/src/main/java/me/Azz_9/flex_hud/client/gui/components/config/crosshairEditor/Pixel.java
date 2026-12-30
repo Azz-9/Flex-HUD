@@ -8,8 +8,6 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-
 import me.Azz_9.flex_hud.client.gui.Cursors;
 
 public class Pixel extends AbstractWidget.WithInactiveMessage {
@@ -28,7 +26,7 @@ public class Pixel extends AbstractWidget.WithInactiveMessage {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
 		if (this.isHovered()) {
 			graphics.requestCursor(Cursors.POINTING_HAND);
 		}
@@ -67,7 +65,7 @@ public class Pixel extends AbstractWidget.WithInactiveMessage {
 	}
 
 	@Override
-	public boolean mouseDragged(@NotNull MouseButtonEvent click, double offsetX, double offsetY) {
+	public boolean mouseDragged(MouseButtonEvent click, double offsetX, double offsetY) {
 		return mouseClicked(click, false);
 	}
 
@@ -80,6 +78,6 @@ public class Pixel extends AbstractWidget.WithInactiveMessage {
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 }

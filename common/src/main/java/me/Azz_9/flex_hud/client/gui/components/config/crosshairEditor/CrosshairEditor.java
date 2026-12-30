@@ -15,7 +15,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.function.Consumer;
@@ -64,7 +64,7 @@ public class CrosshairEditor extends AbstractWidget implements Popup {
 	private final Button done;
 
 	private boolean clicked = false;
-	private int[][] onClickTexture;
+	private int @Nullable [][] onClickTexture;
 
 	UndoManager undoManager = new UndoManager();
 
@@ -147,7 +147,7 @@ public class CrosshairEditor extends AbstractWidget implements Popup {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
 		//overlay
 		graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), Colors.BLACK_TRANSPARENT);
 
@@ -220,7 +220,7 @@ public class CrosshairEditor extends AbstractWidget implements Popup {
 	}
 
 	@Override
-	public boolean mouseClicked(@NotNull MouseButtonEvent click, boolean doubled) {
+	public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
 		helpWidget.handleOutsideClick(click, doubled);
 		if (colorPicker.isFocused() && colorPicker.mouseClicked(click, doubled)) {
 			isDraggingCursor = true;
@@ -297,7 +297,7 @@ public class CrosshairEditor extends AbstractWidget implements Popup {
 			if (clicked) {
 				clicked = false;
 
-				if (!Arrays.deepEquals(onClickTexture, getTexture())) {
+				if (onClickTexture != null && !Arrays.deepEquals(onClickTexture, getTexture())) {
 					undoManager.addAction(new TextureAction(this, onClickTexture, getTexture()));
 				}
 			}
@@ -314,7 +314,7 @@ public class CrosshairEditor extends AbstractWidget implements Popup {
 	}
 
 	@Override
-	public boolean keyPressed(@NotNull KeyEvent input) {
+	public boolean keyPressed(KeyEvent input) {
 		if (undoManager.handleKeyPressed(input)) {
 			return true;
 		}
@@ -323,7 +323,7 @@ public class CrosshairEditor extends AbstractWidget implements Popup {
 	}
 
 	@Override
-	public boolean charTyped(@NotNull CharacterEvent input) {
+	public boolean charTyped(CharacterEvent input) {
 		return colorPicker.charTyped(input);
 	}
 
@@ -360,11 +360,11 @@ public class CrosshairEditor extends AbstractWidget implements Popup {
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NotNull NarrationElementOutput narrationElementOutput) {
+	protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
 	}
 
 	@Override
-	public void visitWidgets(@NotNull Consumer<AbstractWidget> widgetVisitor) {
+	public void visitWidgets(Consumer<AbstractWidget> widgetVisitor) {
 		for (int y = 0; y < pixels.length; y++) {
 			for (int x = 0; x < pixels[y].length; x++) {
 				widgetVisitor.accept(pixels[y][x]);

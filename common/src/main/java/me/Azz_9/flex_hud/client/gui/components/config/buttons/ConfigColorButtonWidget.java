@@ -10,8 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Ease;
 
-import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -57,7 +56,7 @@ public class ConfigColorButtonWidget extends AbstractWidget.WithInactiveMessage 
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
 
 		if (this.active) {
 			if (this.isHovered()) graphics.requestCursor(Cursors.POINTING_HAND);
@@ -118,7 +117,7 @@ public class ConfigColorButtonWidget extends AbstractWidget.WithInactiveMessage 
 	}
 
 	@Override
-	public void onClick(@NonNull MouseButtonEvent click, boolean bl) {
+	public void onClick(MouseButtonEvent click, boolean bl) {
 		onClickAction.accept(this);
 	}
 
@@ -175,7 +174,7 @@ public class ConfigColorButtonWidget extends AbstractWidget.WithInactiveMessage 
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NonNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 
 	@Override

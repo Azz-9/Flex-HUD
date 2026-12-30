@@ -4,8 +4,6 @@ import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 
 import net.minecraft.core.BlockPos;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -85,7 +83,7 @@ public class JourneyMapWaypointCollector extends Collector<Compass.JourneyMapWay
 		available = false;
 	}
 
-	public @NotNull List<Compass.JourneyMapWaypoint> getWaypoints() {
+	public List<Compass.JourneyMapWaypoint> getWaypoints() {
 		return waypoints;
 	}
 

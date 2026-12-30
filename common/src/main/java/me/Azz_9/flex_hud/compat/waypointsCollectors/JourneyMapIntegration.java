@@ -1,6 +1,6 @@
 package me.Azz_9.flex_hud.compat.waypointsCollectors;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import journeymap.api.v2.client.IClientAPI;
 import journeymap.api.v2.client.IClientPlugin;
@@ -10,7 +10,7 @@ import me.Azz_9.flex_hud.Constants;
 @JourneyMapPlugin(apiVersion = "2.0.0")
 public class JourneyMapIntegration implements IClientPlugin {
 
-	private static IClientAPI api;
+	private static @Nullable IClientAPI api;
 
 	@Override
 	public String getModId() {
@@ -18,11 +18,11 @@ public class JourneyMapIntegration implements IClientPlugin {
 	}
 
 	@Override
-	public void initialize(@NonNull IClientAPI clientAPI) {
+	public void initialize(IClientAPI clientAPI) {
 		api = clientAPI;
 	}
 
-	public static IClientAPI getAPI() {
+	public static @Nullable IClientAPI getAPI() {
 		return api;
 	}
 }

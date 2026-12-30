@@ -19,7 +19,6 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
 
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
@@ -147,7 +146,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
 		Identifier texture = SPRITES.get(this.isActive(), this.isFocused());
 		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, getX(), getY(), getWidth(), getHeight());
 
@@ -177,7 +176,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		}
 	}
 
-	void renderOverlays(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	void renderOverlays(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
 		renderToolbar(graphics, mouseX, mouseY);
 		renderModifierPicker(graphics, mouseX, mouseY, deltaTicks);
 		renderModifierEditor(graphics, mouseX, mouseY, deltaTicks);
@@ -188,7 +187,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	}
 
 	@Override
-	protected void handleCursor(@NotNull GuiGraphicsExtractor graphics) {
+	protected void handleCursor(GuiGraphicsExtractor graphics) {
 		if (this.isHovered()) {
 			if (!this.isActive()) {
 				graphics.requestCursor(Cursors.NOT_ALLOWED);
@@ -436,7 +435,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	}
 
 	@Override
-	public boolean mouseClicked(@NotNull MouseButtonEvent event, boolean doubleClick) {
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		if (!active) {
 			return false;
 		}
@@ -527,7 +526,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	}
 
 	@Override
-	public boolean mouseDragged(@NotNull MouseButtonEvent event, double dx, double dy) {
+	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
 		if (gradientPopup != null && gradientPopup.mouseDragged(event, dx, dy)) {
 			return true;
 		}
@@ -555,7 +554,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	}
 
 	@Override
-	public boolean mouseReleased(@NotNull MouseButtonEvent event) {
+	public boolean mouseReleased(MouseButtonEvent event) {
 		boolean handled = false;
 		if (gradientPopup != null) {
 			handled |= gradientPopup.mouseReleased(event);
@@ -592,7 +591,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	}
 
 	@Override
-	public boolean charTyped(@NotNull CharacterEvent event) {
+	public boolean charTyped(CharacterEvent event) {
 		if (!active) {
 			return false;
 		}
@@ -622,7 +621,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	}
 
 	@Override
-	public boolean keyPressed(@NotNull KeyEvent event) {
+	public boolean keyPressed(KeyEvent event) {
 		if (!active) {
 			return false;
 		}
@@ -1718,7 +1717,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 				|| SIGNED_NON_ZERO_INTEGER_INPUT.matcher(text).matches();
 	}
 
-	void applyModifierChange(int elementIndex, @Nullable Integer modifierIndex, Modifiers.ResolvedModifier<?, ?> newModifier, boolean deleteModifier) {
+	void applyModifierChange(int elementIndex, @Nullable Integer modifierIndex, Modifiers.@Nullable ResolvedModifier<?, ?> newModifier, boolean deleteModifier) {
 		if (!(model.get(elementIndex) instanceof ModuleContentEditorModel.VariableElement variableElement)) {
 			return;
 		}
@@ -1767,7 +1766,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 
 	@Override
@@ -1867,7 +1866,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	                             Component label,
 	                             Component tooltip,
 	                             ButtonState state,
-	                             ModuleContentEditorModel.ColorSummary colorSummary) {
+	                             ModuleContentEditorModel.@Nullable ColorSummary colorSummary) {
 		private int backgroundColor(int mouseX, int mouseY) {
 			boolean hovered = bounds.contains(mouseX, mouseY);
 			if (action == ToolbarAction.NONE) {

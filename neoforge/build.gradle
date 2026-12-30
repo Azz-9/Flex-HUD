@@ -6,22 +6,27 @@ plugins {
 final def includeXaero = project.hasProperty("launch_with_xaero_minimap") && project.launch_with_xaero_minimap.toBoolean()
 final def includeJade = project.hasProperty("launch_with_jade") && project.launch_with_jade.toBoolean()
 
+// The optional mods to launch in the dev client. In 'implementation', they would be dependencies of the published mod, and
+// so of its addons
+configurations {
+	localRuntime {
+		canBeConsumed = false
+		canBeResolved = false
+	}
+	runtimeClasspath.extendsFrom(localRuntime)
+}
+
 dependencies {
-	if (includeXaero) {
-		implementation "xaero.minimap:xaerominimap-neoforge-${project.xaero_minimap_version}"
-	} else {
-		compileOnly "xaero.minimap:xaerominimap-neoforge-${project.xaero_minimap_version}"
-	}
-
+	compileOnly "xaero.minimap:xaerominimap-neoforge-${project.xaero_minimap_version}"
 	compileOnly "info.journeymap:journeymap-api-neoforge:${project.journeymap_api_version}"
+	compileOnly "maven.modrinth:jade:${project.jade_version_neoforge}+neoforge"
 
-	if (includeJade) {
-		implementation "maven.modrinth:jade:${project.jade_version_neoforge}+neoforge"
-	} else {
-		compileOnly "maven.modrinth:jade:${project.jade_version_neoforge}+neoforge"
+	if (includeXaero) {
+		localRuntime "xaero.minimap:xaerominimap-neoforge-${project.xaero_minimap_version}"
 	}
-
-	compileOnly("com.demonwav.mcdev:annotations:2.1.0")
+	if (includeJade) {
+		localRuntime "maven.modrinth:jade:${project.jade_version_neoforge}+neoforge"
+	}
 }
 
 neoForge {
@@ -57,7 +62,7 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 // Implement mcgradleconventions loader attribute
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
-['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements'].each { variant ->
+['apiElements', 'runtimeElements', 'sourcesElements'].each { variant ->
 	configurations.named(variant) {
 		attributes {
 			attribute(loaderAttribute, 'neoforge')

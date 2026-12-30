@@ -12,9 +12,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
-import org.jspecify.annotations.NonNull;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -57,6 +55,7 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 	private final int HANDLE_SIZE = 4;
 	private int handleX = getX() - HANDLE_SIZE / 2;
 	private int handleY = getY() - HANDLE_SIZE / 2;
+	@SuppressWarnings("NullAway.Init") // set by updateScaleHandle()
 	private HandlePosition handlePosition;
 	private boolean isDraggingScaleHandle = false;
 	private int onClickRight;
@@ -89,7 +88,7 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
 		this.isHovered = (mouseX >= getX() && mouseY >= getY() && mouseX <= getRight() && mouseY <= getBottom()) || isScaleHandleHovered(mouseX, mouseY);
 		if (graphics.pendingCursor == CursorType.DEFAULT) {
 			if (this.isScaleHandleHovered(mouseX, mouseY) || isDraggingScaleHandle) {
@@ -217,7 +216,7 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 	}
 
 	@Override
-	protected void onDrag(@NonNull MouseButtonEvent click, double d, double e) {
+	protected void onDrag(MouseButtonEvent click, double d, double e) {
 		if (!isDraggingScaleHandle) {
 			isMoving = true;
 			double x = click.x() - offsetX;
@@ -283,7 +282,7 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 	}
 
 	@Override
-	public void onRelease(@NonNull MouseButtonEvent click) {
+	public void onRelease(MouseButtonEvent click) {
 		if (isDraggingScaleHandle) {
 			updateScaleHandle();
 
@@ -302,7 +301,7 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 	}
 
 	@Override
-	public boolean keyPressed(@NonNull KeyEvent input) {
+	public boolean keyPressed(KeyEvent input) {
 		if (isDraggingScaleHandle) {
 			return true; // so pressing a key won't do anything
 		}
@@ -330,12 +329,12 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 		return false;
 	}
 
-	private boolean isArrowKey(@NotNull KeyEvent input) {
+	private boolean isArrowKey(KeyEvent input) {
 		return input.isUp() || input.isDown() || input.isLeft() || input.isRight();
 	}
 
 	@Override
-	public boolean keyReleased(@NotNull KeyEvent input) {
+	public boolean keyReleased(KeyEvent input) {
 		shouldDrawScaleValue = false;
 
 		if (isArrowKey(input)) {
@@ -545,7 +544,7 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NonNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 
 	private enum HandlePosition {

@@ -14,7 +14,6 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.util.ARGB;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2f;
 
 import java.util.Arrays;
@@ -48,7 +47,7 @@ public final class QuadBatch {
 		add(x0, y0, x1, y1, 0, 0, 0, 0, color == OPAQUE_WHITE ? ALMOST_WHITE : color);
 	}
 
-	public void sprite(@NotNull TextureAtlasSprite sprite, float x, float y, float width, float height, int color) {
+	public void sprite(TextureAtlasSprite sprite, float x, float y, float width, float height, int color) {
 		add(x, y, x + width, y + height, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), color);
 	}
 
@@ -88,7 +87,7 @@ public final class QuadBatch {
 	/**
 	 * Submits the colored quads with the current pose and scissor, then empties the batch.
 	 */
-	public void submitShapes(@NotNull GuiGraphicsExtractor graphics) {
+	public void submitShapes(GuiGraphicsExtractor graphics) {
 		submitShapes(graphics, RenderPipelines.GUI);
 	}
 
@@ -96,7 +95,7 @@ public final class QuadBatch {
 	 * Same as {@link #submitShapes(GuiGraphicsExtractor)} with another untextured pipeline, to change
 	 * how the quads are blended.
 	 */
-	public void submitShapes(@NotNull GuiGraphicsExtractor graphics, @NotNull RenderPipeline pipeline) {
+	public void submitShapes(GuiGraphicsExtractor graphics, RenderPipeline pipeline) {
 		if (count == 0) return;
 		submit(graphics, pipeline, TextureSetup.noTexture(), false);
 	}
@@ -104,7 +103,7 @@ public final class QuadBatch {
 	/**
 	 * Submits the sprites with the current pose and scissor, then empties the batch.
 	 */
-	public void submitSprites(@NotNull GuiGraphicsExtractor graphics) {
+	public void submitSprites(GuiGraphicsExtractor graphics) {
 		if (count == 0) return;
 		AbstractTexture texture = MINECRAFT.getTextureManager().getTexture(guiAtlas().location());
 		submit(graphics, RenderPipelines.GUI_TEXTURED, TextureSetup.singleTexture(texture.getTextureView(), texture.getSampler()), true);
