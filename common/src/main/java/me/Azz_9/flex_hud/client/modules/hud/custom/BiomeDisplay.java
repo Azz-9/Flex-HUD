@@ -14,8 +14,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Map;
 
 import me.Azz_9.flex_hud.CommonClass;
@@ -33,7 +31,7 @@ public class BiomeDisplay extends AbstractTextModule {
 	//biome colors for coordinates overlay
 	private static final Map<ResourceKey<Biome>, Integer> BIOME_COLORS = getBiomeColors();
 
-	public BiomeDisplay(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public BiomeDisplay(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("biome_display", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.biome_display.config.enable");
 
@@ -65,7 +63,7 @@ public class BiomeDisplay extends AbstractTextModule {
 		} else {
 			LocalPlayer player = MINECRAFT.player;
 
-			if (MINECRAFT.level == null) {
+			if (player == null || MINECRAFT.level == null) {
 				return;
 			}
 

@@ -6,7 +6,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,9 +29,9 @@ public class IntSliderEntry extends ScrollableConfigList.AbstractConfigEntry {
 			int intSliderWidth,
 			int intSliderHeight,
 			ConfigInteger variable,
-			Integer step,
+			@Nullable Integer step,
 			int resetButtonSize,
-			Function<Integer, Tooltip> getTooltip
+			@Nullable Function<Integer, Tooltip> getTooltip
 	) {
 		super(resetButtonSize, Component.translatable(Objects.requireNonNull(variable.getConfigTextTranslationKey())));
 		sliderWidget = new ConfigIntSliderWidget<>(intSliderWidth, intSliderHeight, variable, step, observers, getTooltip);
@@ -42,7 +42,7 @@ public class IntSliderEntry extends ScrollableConfigList.AbstractConfigEntry {
 	}
 
 	@Override
-	public void render(@NotNull GuiGraphics graphics, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float delta) {
+	public void render(GuiGraphics graphics, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float delta) {
 		super.render(graphics, index, y, x, entryWidth, entryHeight, mouseX, mouseY, hovered, delta);
 		sliderWidget.setPosition(x + entryWidth - resetButtonWidget.getWidth() - 10 - sliderWidget.getWidth(), y);
 
@@ -50,12 +50,12 @@ public class IntSliderEntry extends ScrollableConfigList.AbstractConfigEntry {
 	}
 
 	@Override
-	public @NotNull List<? extends NarratableEntry> narratables() {
+	public List<? extends NarratableEntry> narratables() {
 		return List.of(sliderWidget, resetButtonWidget);
 	}
 
 	@Override
-	public @NotNull List<? extends GuiEventListener> children() {
+	public List<? extends GuiEventListener> children() {
 		return List.of(sliderWidget, resetButtonWidget);
 	}
 
@@ -99,8 +99,8 @@ public class IntSliderEntry extends ScrollableConfigList.AbstractConfigEntry {
 	public static class Builder extends AbstractBuilder<Integer> {
 		private int intSliderWidth;
 		private int intSliderHeight = 20;
-		private ConfigInteger variable;
-		private Integer step = null;
+		private @Nullable ConfigInteger variable;
+		private @Nullable Integer step = null;
 		private final List<Dependency<?>> dependencies = new ArrayList<>();
 
 		public Builder setIntSliderWidth(int width) {

@@ -8,7 +8,7 @@ import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -286,7 +286,7 @@ public class CrosshairPresetsList extends AbstractSmoothScrollableList<Crosshair
 
 	public static class CrosshairEntry extends ContainerObjectSelectionList.Entry<CrosshairEntry> {
 		private final int[][] texture;
-		private CrosshairPresetsList parent = null;
+		private @Nullable CrosshairPresetsList parent = null;
 		private final int PIXEL_SIZE;
 
 		public CrosshairEntry(int[][] texture, int pixelSize) {
@@ -295,8 +295,8 @@ public class CrosshairPresetsList extends AbstractSmoothScrollableList<Crosshair
 		}
 
 		@Override
-		public void render(@NotNull GuiGraphics graphics, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float delta) {
-			if (this.isMouseOver(mouseX, mouseY) && parent.isMouseOver(mouseX, mouseY)) {
+		public void render(GuiGraphics graphics, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float delta) {
+			if (this.isMouseOver(mouseX, mouseY) && parent != null && parent.isMouseOver(mouseX, mouseY)) {
 				graphics.fill(x, y, x + entryWidth, y + entryHeight, 0x10000000);
 			} else {
 				graphics.fill(x, y, x + entryWidth, y + entryHeight, 0x50000000);
@@ -333,12 +333,12 @@ public class CrosshairPresetsList extends AbstractSmoothScrollableList<Crosshair
 		}
 
 		@Override
-		public @NotNull List<? extends NarratableEntry> narratables() {
+		public List<? extends NarratableEntry> narratables() {
 			return List.of();
 		}
 
 		@Override
-		public @NotNull List<? extends GuiEventListener> children() {
+		public List<? extends GuiEventListener> children() {
 			return List.of();
 		}
 	}

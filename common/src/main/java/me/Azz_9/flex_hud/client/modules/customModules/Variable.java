@@ -2,6 +2,8 @@ package me.Azz_9.flex_hud.client.modules.customModules;
 
 import net.minecraft.network.chat.Component;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.Objects;
 import java.util.function.Supplier;
 
@@ -10,7 +12,7 @@ public final class Variable<T> {
 	private final Component description;
 	private final String key;
 	private final Supplier<T> supplier;
-	private T value;
+	private @Nullable T value;
 	private long version;
 	private int usageCount;
 
@@ -59,7 +61,7 @@ public final class Variable<T> {
 		return usageCount > 0;
 	}
 
-	public T getValue() {
+	public @Nullable T getValue() {
 		return value;
 	}
 

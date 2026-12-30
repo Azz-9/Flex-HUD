@@ -7,8 +7,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.List;
 
 import me.Azz_9.flex_hud.client.config.ConfigRegistry;
@@ -22,13 +20,15 @@ import me.Azz_9.flex_hud.client.modules.hud.DimensionHud;
 
 public class Titles extends AbstractTextModule {
 
-	public final @NotNull ConfigBoolean showTitle = new ConfigBoolean(true, "flex_hud.titles.config.show_title");
-	public final @NotNull ConfigBoolean showSubtitle = new ConfigBoolean(true, "flex_hud.titles.config.show_subtitle");
+	public final ConfigBoolean showTitle = new ConfigBoolean(true, "flex_hud.titles.config.show_title");
+	public final ConfigBoolean showSubtitle = new ConfigBoolean(true, "flex_hud.titles.config.show_subtitle");
 
+	@SuppressWarnings("NullAway.Init") // set by init()
 	public static Component placeholderTitle;
+	@SuppressWarnings("NullAway.Init") // set by init()
 	public static Component placeholderSubtitle;
 
-	public Titles(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public Titles(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("titles", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		enabled.setConfigTextTranslationKey("flex_hud.titles.config.enable");
 

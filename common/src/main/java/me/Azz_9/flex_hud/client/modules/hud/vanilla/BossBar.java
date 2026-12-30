@@ -11,8 +11,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.BossEvent;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 
@@ -27,11 +25,12 @@ import me.Azz_9.flex_hud.client.modules.hud.AbstractMovableModule;
 public class BossBar extends AbstractMovableModule {
 	public static final int BOSS_BAR_GAP = 10;
 
-	public final @NotNull ConfigBoolean showBossBar = new ConfigBoolean(true, "flex_hud.bossbar.config.show_bossbar");
+	public final ConfigBoolean showBossBar = new ConfigBoolean(true, "flex_hud.bossbar.config.show_bossbar");
 
+	@SuppressWarnings("NullAway.Init") // set by init()
 	public static LerpingBossEvent placeholderEvent;
 
-	public BossBar(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public BossBar(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("boss_bar", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.bossbar.config.enable");
 

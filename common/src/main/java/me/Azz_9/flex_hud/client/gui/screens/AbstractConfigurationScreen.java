@@ -6,8 +6,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import me.Azz_9.flex_hud.client.config.ConfigLoader;
 import me.Azz_9.flex_hud.client.gui.Colors;
@@ -78,7 +77,7 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 	}
 
 	@Override
-	public void renderBeforePopup(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void renderBeforePopup(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		int textColor = Colors.WHITE;
 		int backgroundColor = Colors.BLACK_SEMI_TRANSPARENT;
 		int padding = 2;
@@ -96,7 +95,7 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 	}
 
 	@Override
-	public void renderBackground(@NotNull GuiGraphics context, int mouseX, int mouseY, float deltaTicks) {
+	public void renderBackground(GuiGraphics context, int mouseX, int mouseY, float deltaTicks) {
 		if (MINECRAFT.level == null) {
 			super.renderBackground(context, mouseX, mouseY, deltaTicks);
 		}
@@ -157,7 +156,7 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 	}
 
 
-	public void openColorPicker(@NotNull ColorBindable colorBindable) {
+	public void openColorPicker(ColorBindable colorBindable) {
 		this.colorPicker = new ColorPicker(colorBindable);
 		this.colorPicker.setFocused(true);
 	}

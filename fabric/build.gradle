@@ -8,7 +8,6 @@ final def includeXaero = project.hasProperty("launch_with_xaero_minimap") && pro
 final def includeJade = project.hasProperty("launch_with_jade") && project.launch_with_jade.toBoolean()
 
 repositories {
-	mavenCentral()
 	maven { url = "https://maven.shedaniel.me/" }
 	maven {
 		name = "Terraformers"
@@ -25,27 +24,22 @@ dependencies {
 	modImplementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
 	modImplementation("net.fabricmc.fabric-api:fabric-api:${fabric_version}")
 
-	if (includeModMenu) {
-		modImplementation("com.terraformersmc:modmenu:${project.modmenu_version}")
-	} else {
-		modCompileOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
-	}
-
-	if (includeXaero) {
-		modImplementation "xaero.minimap:xaerominimap-fabric-${project.xaero_minimap_version}"
-	} else {
-		modCompileOnly "xaero.minimap:xaerominimap-fabric-${project.xaero_minimap_version}"
-	}
-
+	modCompileOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
+	modCompileOnly "xaero.minimap:xaerominimap-fabric-${project.xaero_minimap_version}"
 	modCompileOnly "info.journeymap:journeymap-api-fabric:${project.journeymap_api_version}"
+	modCompileOnly "maven.modrinth:jade:${project.jade_version_fabric}+fabric"
 
-	if (includeJade) {
-		modImplementation "maven.modrinth:jade:${project.jade_version_fabric}+fabric"
-	} else {
-		modCompileOnly "maven.modrinth:jade:${project.jade_version_fabric}+fabric"
+	// The optional mods to launch in the dev client. In 'implementation', they would be dependencies of the published mod,
+	// and so of its addons
+	if (includeModMenu) {
+		modLocalRuntime("com.terraformersmc:modmenu:${project.modmenu_version}")
 	}
-
-	compileOnly("com.demonwav.mcdev:annotations:2.1.0")
+	if (includeXaero) {
+		modLocalRuntime "xaero.minimap:xaerominimap-fabric-${project.xaero_minimap_version}"
+	}
+	if (includeJade) {
+		modLocalRuntime "maven.modrinth:jade:${project.jade_version_fabric}+fabric"
+	}
 }
 
 loom {
@@ -72,7 +66,7 @@ loom {
 
 // Implement mcgradleconventions loader attribute
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
-['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements', 'modCompileClasspath'].each { variant ->
+['apiElements', 'runtimeElements', 'sourcesElements', 'modCompileClasspath'].each { variant ->
 	configurations.named(variant) {
 		attributes {
 			attribute(loaderAttribute, 'fabric')

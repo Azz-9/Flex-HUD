@@ -14,8 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ARGB;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
@@ -69,7 +68,7 @@ public class ConfigToggleButtonWidget extends Button implements TrackableChange,
 	}
 
 	@Override
-	public void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
 		if (this.active) {
 			drawHover(graphics);
 

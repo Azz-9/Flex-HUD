@@ -6,8 +6,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,7 +42,7 @@ public class CyclingButtonEntry<E extends Enum<E> & Translatable> extends Scroll
 	}
 
 	@Override
-	public void render(@NotNull GuiGraphics graphics, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float delta) {
+	public void render(GuiGraphics graphics, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float delta) {
 		super.render(graphics, index, y, x, entryWidth, entryHeight, mouseX, mouseY, hovered, delta);
 		cyclingButtonWidget.setPosition(x + entryWidth - resetButtonWidget.getWidth() - 10 - cyclingButtonWidget.getWidth(), y);
 
@@ -51,12 +50,12 @@ public class CyclingButtonEntry<E extends Enum<E> & Translatable> extends Scroll
 	}
 
 	@Override
-	public @NotNull List<? extends NarratableEntry> narratables() {
+	public List<? extends NarratableEntry> narratables() {
 		return List.of(cyclingButtonWidget, resetButtonWidget);
 	}
 
 	@Override
-	public @NotNull List<? extends GuiEventListener> children() {
+	public List<? extends GuiEventListener> children() {
 		return List.of(cyclingButtonWidget, resetButtonWidget);
 	}
 
@@ -100,7 +99,7 @@ public class CyclingButtonEntry<E extends Enum<E> & Translatable> extends Scroll
 	public static class Builder<E extends Enum<E> & Translatable> extends AbstractBuilder<E> {
 		private int cyclingButtonWidth;
 		private int cyclingButtonHeight = 20;
-		private ConfigEnum<E> variable;
+		private @Nullable ConfigEnum<E> variable;
 		private final List<Dependency<?>> dependencies = new ArrayList<>();
 
 		public Builder<E> setCyclingButtonWidth(int width) {

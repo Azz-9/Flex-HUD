@@ -5,8 +5,10 @@ import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
+import org.jspecify.annotations.Nullable;
+
 public class DimensionTracker {
-	private static ResourceKey<Level> currentDimension = null;
+	private static @Nullable ResourceKey<Level> currentDimension = null;
 	public static boolean shouldInit = false;
 
 	public static void check() {
@@ -23,4 +25,3 @@ public class DimensionTracker {
 		}
 	}
 }
-

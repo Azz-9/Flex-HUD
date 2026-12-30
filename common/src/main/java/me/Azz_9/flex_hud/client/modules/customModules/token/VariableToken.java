@@ -1,6 +1,5 @@
 package me.Azz_9.flex_hud.client.modules.customModules.token;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.function.Function;
@@ -16,7 +15,7 @@ record VariableToken<T>(Variable<T> variable, List<Modifiers.ResolvedModifier<?,
 	}
 
 	@Override
-	public @NotNull String getString() {
+	public String getString() {
 		return formatter.apply(variable.getValue());
 	}
 }

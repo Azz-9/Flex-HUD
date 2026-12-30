@@ -4,7 +4,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -14,7 +14,7 @@ public class ClickableVariableWidget extends AbstractWidget {
 
 	private final Variable<?> variable;
 	private final VariableWidget variableWidget;
-	private Consumer<Variable<?>> onClick = null;
+	private @Nullable Consumer<Variable<?>> onClick = null;
 
 	public ClickableVariableWidget(int x, int y, Variable<?> variable) {
 		super(x, y, 0, 0, variable.getName());
@@ -53,11 +53,11 @@ public class ClickableVariableWidget extends AbstractWidget {
 	}
 
 	@Override
-	protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		variableWidget.render(graphics, mouseX, mouseY, deltaTicks);
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 }

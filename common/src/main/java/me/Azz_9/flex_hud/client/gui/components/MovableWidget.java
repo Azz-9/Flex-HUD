@@ -11,8 +11,6 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.HashSet;
 import java.util.Set;
 
@@ -54,6 +52,7 @@ public class MovableWidget extends AbstractWidget implements TrackableChange {
 	private final int HANDLE_SIZE = 4;
 	private int handleX = getX() - HANDLE_SIZE / 2;
 	private int handleY = getY() - HANDLE_SIZE / 2;
+	@SuppressWarnings("NullAway.Init") // set by updateScaleHandle()
 	private HandlePosition handlePosition;
 	private boolean isDraggingScaleHandle = false;
 	private int onClickRight;
@@ -86,7 +85,7 @@ public class MovableWidget extends AbstractWidget implements TrackableChange {
 	}
 
 	@Override
-	protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		this.isHovered = (mouseX >= getX() && mouseY >= getY() && mouseX <= getRight() && mouseY <= getBottom()) || isScaleHandleHovered(mouseX, mouseY);
 
 		graphics.fill(getX(), getY(), getRight(), getBottom(), 0x4f88888c);
@@ -533,7 +532,7 @@ public class MovableWidget extends AbstractWidget implements TrackableChange {
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 
 	private enum HandlePosition {

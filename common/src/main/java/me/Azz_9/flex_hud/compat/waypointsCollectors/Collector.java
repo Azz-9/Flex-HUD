@@ -2,8 +2,6 @@ package me.Azz_9.flex_hud.compat.waypointsCollectors;
 
 import net.minecraft.client.Minecraft;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,7 +10,7 @@ import me.Azz_9.flex_hud.client.modules.hud.custom.Compass;
 import me.Azz_9.flex_hud.client.tickables.Tickable;
 
 public abstract class Collector<Waypoint extends Compass.ModdedWaypoint> implements Tickable {
-	private final @NotNull List<@NotNull Waypoint> waypoints = new ArrayList<>();
+	private final List<Waypoint> waypoints = new ArrayList<>();
 
 	public boolean available = false;
 	private boolean joinedWorld;
@@ -35,7 +33,7 @@ public abstract class Collector<Waypoint extends Compass.ModdedWaypoint> impleme
 		return joinedWorld;
 	}
 
-	public @NotNull List<@NotNull Waypoint> getWaypoints() {
+	public List<Waypoint> getWaypoints() {
 		return waypoints;
 	}
 

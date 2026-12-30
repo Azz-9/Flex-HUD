@@ -12,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 
 import org.apache.commons.lang3.StringUtils;
-import org.jetbrains.annotations.NotNull;
 
 import me.Azz_9.flex_hud.CommonClass;
 import me.Azz_9.flex_hud.client.config.ConfigRegistry;
@@ -26,7 +25,7 @@ import me.Azz_9.flex_hud.client.modules.hud.AbstractTextModule;
 public class NetherCoordinates extends AbstractTextModule {
 	private final ConfigBoolean onlyWhenInOverworld = new ConfigBoolean(false, "flex_hud.nether_coordinates.config.only_show_in_overworld");
 
-	public NetherCoordinates(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public NetherCoordinates(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("nether_coordinates", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.nether_coordinates.config.enable");
 
@@ -53,7 +52,7 @@ public class NetherCoordinates extends AbstractTextModule {
 
 		int x, z;
 		String dimension;
-		if (CommonClass.isEditingLayout) {
+		if (CommonClass.isEditingLayout || player == null) {
 			x = 1;
 			z = -6;
 			dimension = "Nether";

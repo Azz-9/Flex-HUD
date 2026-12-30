@@ -11,8 +11,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import me.Azz_9.flex_hud.client.gui.components.CustomEditBox;
 import me.Azz_9.flex_hud.client.gui.components.customModule.ModuleNameField;
@@ -172,7 +171,7 @@ public class CreateModuleScreen extends AbstractSavableScreen {
 	}
 
 	@Override
-	public void renderBeforePopup(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void renderBeforePopup(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		variablesList.render(graphics, mouseX, mouseY, deltaTicks);
 		searchBar.render(graphics, mouseX, mouseY, deltaTicks);
 

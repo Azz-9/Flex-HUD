@@ -2,8 +2,6 @@ package me.Azz_9.flex_hud.client.tickables;
 
 import net.minecraft.client.Minecraft;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,13 +9,13 @@ import me.Azz_9.flex_hud.Constants;
 import me.Azz_9.flex_hud.client.debug.PerfTester;
 
 public class TickRegistry {
-	private static final @NotNull List<@NotNull Tickable> tickables = new ArrayList<>();
+	private static final List<Tickable> tickables = new ArrayList<>();
 
-	public static void register(@NotNull Tickable tickable) {
+	public static void register(Tickable tickable) {
 		tickables.add(tickable);
 	}
 
-	public static void tickAll(@NotNull Minecraft minecraft) {
+	public static void tickAll(Minecraft minecraft) {
 		for (Tickable tickable : tickables) {
 			if (tickable.shouldTick())
 				if (Constants.DEBUG) {

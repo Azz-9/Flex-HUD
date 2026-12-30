@@ -14,8 +14,6 @@ import net.minecraft.util.ARGB;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,7 +35,7 @@ public class PotionEffect extends AbstractTextModule {
 	private final ConfigEnum<Alignment> alignment = new ConfigEnum<>(Alignment.class, Alignment.AUTO, "flex_hud.potion_effect.config.alignment");
 	private final ConfigEnum<IconPlacement> iconPlacement = new ConfigEnum<>(IconPlacement.class, IconPlacement.RIGHT, "flex_hud.potion_effect.config.icon_placement");
 
-	public PotionEffect(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public PotionEffect(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("potion_effect", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.potion_effect.config.enable");
 
@@ -62,7 +60,7 @@ public class PotionEffect extends AbstractTextModule {
 		int hudY = 0;
 
 		List<MobEffectInstance> playerEffects;
-		if (CommonClass.isEditingLayout) {
+		if (CommonClass.isEditingLayout || MINECRAFT.player == null) {
 			playerEffects = List.of(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1800, 1), new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200));
 		} else {
 			playerEffects = Ordering.natural().sortedCopy(MINECRAFT.player.getActiveEffects());
