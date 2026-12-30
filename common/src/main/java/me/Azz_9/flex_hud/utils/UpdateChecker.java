@@ -6,8 +6,7 @@ import com.google.gson.JsonParser;
 
 import net.minecraft.SharedConstants;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.net.URI;
 import java.net.URLEncoder;
@@ -26,11 +25,11 @@ import me.Azz_9.flex_hud.platform.Services;
  * Asks Modrinth whether a newer version of the mod exists for the current loader and Minecraft version.
  */
 public final class UpdateChecker {
-	private static final @NotNull String PROJECT_SLUG = "flexhud";
-	private static final @NotNull String MOD_PAGE = "https://modrinth.com/mod/" + PROJECT_SLUG;
+	private static final String PROJECT_SLUG = "flexhud";
+	private static final String MOD_PAGE = "https://modrinth.com/mod/" + PROJECT_SLUG;
 
 	// never closed: HttpClient#close() blocks until pending requests complete
-	private static final @NotNull HttpClient CLIENT = HttpClient.newHttpClient();
+	private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
 	// null until a newer version has been found
 	@SuppressWarnings("java:S3077")
@@ -104,14 +103,14 @@ public final class UpdateChecker {
 				});
 	}
 
-	private static @NotNull String toQueryArray(@NotNull String value) {
+	private static String toQueryArray(String value) {
 		return URLEncoder.encode("[\"" + value + "\"]", StandardCharsets.UTF_8);
 	}
 
 	/**
 	 * Compares the mod version part of strings like "1.2.2-26.3" (the part after the dash is the Minecraft version).
 	 */
-	private static boolean isNewer(@NotNull String candidate, @NotNull String current) {
+	private static boolean isNewer(String candidate, String current) {
 		try {
 			return Arrays.compare(parse(candidate), parse(current)) > 0;
 		} catch (NumberFormatException _) {
@@ -119,7 +118,7 @@ public final class UpdateChecker {
 		}
 	}
 
-	private static int[] parse(@NotNull String version) {
+	private static int[] parse(String version) {
 		return Arrays.stream(version.split("-", 2)[0].split("\\."))
 				.mapToInt(Integer::parseInt)
 				.toArray();

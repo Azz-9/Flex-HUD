@@ -5,22 +5,19 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import org.jetbrains.annotations.NotNull;
-
 import me.Azz_9.flex_hud.client.modules.hud.PlaceholderStacks;
 
 public class RenderableItem extends Renderable {
-	@NotNull
 	private final ItemStack stack;
 	private final boolean drawItemBar;
 
-	public RenderableItem(int x, int y, int width, @NotNull ItemStack stack, boolean drawItemBar) {
+	public RenderableItem(int x, int y, int width, ItemStack stack, boolean drawItemBar) {
 		super(x, y, width);
 		this.stack = stack;
 		this.drawItemBar = drawItemBar;
 	}
 
-	public RenderableItem(int x, int y, int width, @NotNull Item item, boolean drawItemBar) {
+	public RenderableItem(int x, int y, int width, Item item, boolean drawItemBar) {
 		super(x, y, width);
 		this.stack = PlaceholderStacks.of(item);
 		this.drawItemBar = drawItemBar;

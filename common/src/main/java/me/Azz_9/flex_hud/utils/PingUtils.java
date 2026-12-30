@@ -6,8 +6,7 @@ import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.ping.ServerboundPingRequestPacket;
 import net.minecraft.util.Util;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -19,7 +18,7 @@ import java.util.concurrent.TimeUnit;
 import me.Azz_9.flex_hud.client.modules.Modules;
 
 public class PingUtils {
-	private static final @NotNull ScheduledExecutorService SCHEDULED_EXECUTOR_SERVICE = Executors.newSingleThreadScheduledExecutor(
+	private static final ScheduledExecutorService SCHEDULED_EXECUTOR_SERVICE = Executors.newSingleThreadScheduledExecutor(
 			runnable -> {
 				Thread thread = new Thread(runnable, MOD_ID + "-Ping");
 				thread.setDaemon(true);

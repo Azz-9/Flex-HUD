@@ -13,7 +13,6 @@ import net.minecraft.resources.Identifier;
 
 import org.joml.Matrix3x2f;
 import org.joml.Matrix3x2fStack;
-import org.jspecify.annotations.NonNull;
 import org.lwjgl.glfw.GLFW;
 
 import java.awt.*;
@@ -43,7 +42,7 @@ public class GradientWidget extends AbstractWidget.WithInactiveMessage {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
 		if (this.isActive() && this.isHovered()) {
 			graphics.requestCursor(Cursors.CROSSHAIR);
 		}
@@ -82,7 +81,7 @@ public class GradientWidget extends AbstractWidget.WithInactiveMessage {
 	}
 
 	@Override
-	public boolean mouseDragged(@NonNull MouseButtonEvent click, double offsetX, double offsetY) {
+	public boolean mouseDragged(MouseButtonEvent click, double offsetX, double offsetY) {
 		if (isDraggingCursor) {
 			return super.mouseDragged(click, offsetX, offsetY);
 		}
@@ -95,7 +94,7 @@ public class GradientWidget extends AbstractWidget.WithInactiveMessage {
 	}
 
 	@Override
-	public boolean mouseReleased(@NonNull MouseButtonEvent click) {
+	public boolean mouseReleased(MouseButtonEvent click) {
 		if (isDraggingCursor) {
 			return super.mouseReleased(click);
 		}
@@ -103,7 +102,7 @@ public class GradientWidget extends AbstractWidget.WithInactiveMessage {
 	}
 
 	@Override
-	public void onRelease(@NonNull MouseButtonEvent click) {
+	public void onRelease(MouseButtonEvent click) {
 		long window = MINECRAFT.getWindow().handle();
 		GLFW.glfwSetInputMode(window, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_NORMAL);
 		isDraggingCursor = false;
@@ -156,6 +155,6 @@ public class GradientWidget extends AbstractWidget.WithInactiveMessage {
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NonNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 }

@@ -3,18 +3,15 @@ package me.Azz_9.flex_hud.client.modules.hud.renderable;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Arrays;
 import java.util.List;
 
 public class MultiRenderable {
-	@NotNull
-	private final List<@NotNull Renderable> renderables;
+	private final List<Renderable> renderables;
 	private final int left;
 	private final int right;
 
-	public MultiRenderable(int left, int right, @NotNull Renderable... renderable) {
+	public MultiRenderable(int left, int right, Renderable... renderable) {
 		this.renderables = Arrays.stream(renderable).toList();
 		this.left = left;
 		this.right = right;

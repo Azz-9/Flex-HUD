@@ -10,12 +10,19 @@ base {
 java {
 	toolchain.languageVersion = JavaLanguageVersion.of(java_version)
 	withSourcesJar()
-	withJavadocJar()
 }
+
+dependencies {
+	// @Translatable and the other hints of the Minecraft Development plugin
+	compileOnly("com.demonwav.mcdev:annotations:${mcdev_annotations_version}")
+}
+
+// read now: the configuration cache does not let a task ask the project for it while it runs
+def licenseSuffix = "_${mod_name}"
 
 tasks.withType(Jar).configureEach {
 	from(rootProject.file('LICENSE')) {
-		rename { "${it}_${mod_name}" }
+		rename { it + licenseSuffix }
 	}
 }
 
@@ -36,11 +43,12 @@ jar {
 
 processResources {
 	var expandProps = [
-			'mod_version': mod_version,
+			'mod_version'                  : mod_version,
 			'group'                        : project.group, //Else we target the task's group.
 			'minecraft_version'            : minecraft_version,
 			'minecraft_version_range'      : minecraft_version_range,
 			'minecraft_compatibility'      : minecraft_compatibility,
+			'resource_pack_format'         : resource_pack_format,
 			'fabric_version'               : fabric_version,
 			'fabric_loader_version'        : fabric_loader_version,
 			'mod_name'                     : mod_name,
@@ -74,13 +82,21 @@ processResources {
 publishing {
 	publications {
 		register('mavenJava', MavenPublication) {
-			artifactId base.archivesName.get()
+			groupId = "me.Azz_9.flex_hud"
+			artifactId = "${mod_id}-${project.name}"
+			version = project.mod_version
+
 			from components.java
 		}
 	}
-	repositories {
-		maven {
-			url System.getenv('local_maven_url')
+
+	// publishToMavenLocal needs nothing; publish also needs this environment variable
+	def mavenUrl = providers.environmentVariable('local_maven_url')
+	if (mavenUrl.present) {
+		repositories {
+			maven {
+				url = mavenUrl.get()
+			}
 		}
 	}
 }
