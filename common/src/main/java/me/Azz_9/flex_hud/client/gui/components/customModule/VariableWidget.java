@@ -9,8 +9,6 @@ import net.minecraft.client.gui.layouts.LayoutElement;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.function.Consumer;
 
 import me.Azz_9.flex_hud.client.modules.customModules.Variable;
@@ -50,7 +48,7 @@ public class VariableWidget implements Renderable, LayoutElement {
 	}
 
 	@Override
-	public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void render(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		boolean wasHovered = hovered;
 		hovered = getX() <= mouseX && mouseX <= getRight() && getY() <= mouseY && mouseY <= getBottom();
 
@@ -155,6 +153,6 @@ public class VariableWidget implements Renderable, LayoutElement {
 	}
 
 	@Override
-	public void visitWidgets(@NotNull Consumer<AbstractWidget> widgetVisitor) {
+	public void visitWidgets(Consumer<AbstractWidget> widgetVisitor) {
 	}
 }

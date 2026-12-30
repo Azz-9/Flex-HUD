@@ -5,6 +5,8 @@ import static me.Azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorP
 
 import net.minecraft.client.Camera;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -74,7 +76,7 @@ public class Modules {
 	//number of columns
 	public ConfigInteger numberOfColumns = new ConfigInteger(2);
 
-	static Modules INSTANCE;
+	static @Nullable Modules INSTANCE;
 
 	private List<AbstractModule> modules;
 	private List<HudElement> hudElements;
@@ -83,6 +85,7 @@ public class Modules {
 	private List<TickableModule> tickableModules;
 	private List<CustomModule> customModules;
 
+	@SuppressWarnings("NullAway.Init") // the lists are filled by init()
 	public Modules() {
 		ConfigRegistry.register("global", "enabled", isEnabled);
 		ConfigRegistry.register("global", "numberOfColumns", numberOfColumns);
@@ -180,14 +183,17 @@ public class Modules {
 	}
 
 	public static Modules getInstance(boolean loadConfig) {
-		if (INSTANCE == null) {
-			INSTANCE = new Modules();
+		Modules instance = INSTANCE;
+		if (instance == null) {
+			instance = new Modules();
+			// before the config, that asks for it
+			INSTANCE = instance;
 			if (loadConfig) {
 				ConfigLoader.loadConfig();
 			}
-			INSTANCE.init();
+			instance.init();
 		}
-		return INSTANCE;
+		return instance;
 	}
 
 	public static List<AbstractModule> getModules() {

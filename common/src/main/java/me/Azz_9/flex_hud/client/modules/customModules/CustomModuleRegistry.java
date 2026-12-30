@@ -1,6 +1,5 @@
 package me.Azz_9.flex_hud.client.modules.customModules;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -27,7 +26,7 @@ public class CustomModuleRegistry {
 		module.unload();
 	}
 
-	public static void update(CustomModule module, @NotNull String name, @NotNull String text) throws IllegalStateException {
+	public static void update(CustomModule module, String name, String text) throws IllegalStateException {
 		String oldId = module.getID();
 		String newId = nameToId(name);
 		if (!oldId.equals(newId) && registered.contains(newId)) {
@@ -39,11 +38,11 @@ public class CustomModuleRegistry {
 		registered.add(module.getID());
 	}
 
-	public static boolean isRegistered(@NotNull String id) {
+	public static boolean isRegistered(String id) {
 		return registered.contains(id);
 	}
 
-	public static String nameToId(@NotNull String name) {
+	public static String nameToId(String name) {
 		return "custom_module-" + name.toLowerCase().replace(' ', '_');
 	}
 }

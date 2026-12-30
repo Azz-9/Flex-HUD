@@ -7,8 +7,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import me.Azz_9.flex_hud.client.gui.components.config.Popup;
 
@@ -16,11 +15,11 @@ public abstract class AbstractPopupScreen extends AbstractBackNavigableScreen {
 
 	private @Nullable Popup popupWidget;
 
-	protected AbstractPopupScreen(@NotNull Component title, @Nullable Screen parent) {
+	protected AbstractPopupScreen(Component title, @Nullable Screen parent) {
 		super(title, parent);
 	}
 
-	protected AbstractPopupScreen(@NotNull Component title) {
+	protected AbstractPopupScreen(Component title) {
 		super(title);
 	}
 
@@ -34,7 +33,7 @@ public abstract class AbstractPopupScreen extends AbstractBackNavigableScreen {
 	}
 
 	@Override
-	public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void render(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		// Suppress hover / tooltips on everything below the overlay
 		int mx = popupWidget != null ? -1 : mouseX;
 		int my = popupWidget != null ? -1 : mouseY;
@@ -50,26 +49,26 @@ public abstract class AbstractPopupScreen extends AbstractBackNavigableScreen {
 		}
 	}
 
-	public void renderBeforePopup(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void renderBeforePopup(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 	}
 
-	public void renderBeforeOtherElements(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void renderBeforeOtherElements(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 	}
 
 	@Override
-	public boolean mouseClicked(@NotNull MouseButtonEvent event, boolean doubleClick) {
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		if (popupWidget != null) return popupWidget.mouseClicked(event, doubleClick);
 		return super.mouseClicked(event, doubleClick);
 	}
 
 	@Override
-	public boolean mouseReleased(@NotNull MouseButtonEvent event) {
+	public boolean mouseReleased(MouseButtonEvent event) {
 		if (popupWidget != null) return popupWidget.mouseReleased(event);
 		return super.mouseReleased(event);
 	}
 
 	@Override
-	public boolean mouseDragged(@NotNull MouseButtonEvent event, double dx, double dy) {
+	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
 		if (popupWidget != null) return popupWidget.mouseDragged(event, dx, dy);
 		return super.mouseDragged(event, dx, dy);
 	}
@@ -81,7 +80,7 @@ public abstract class AbstractPopupScreen extends AbstractBackNavigableScreen {
 	}
 
 	@Override
-	public boolean keyPressed(@NotNull KeyEvent event) {
+	public boolean keyPressed(KeyEvent event) {
 		if (popupWidget != null) {
 			if (event.isEscape()) {
 				closePopup();
@@ -93,7 +92,7 @@ public abstract class AbstractPopupScreen extends AbstractBackNavigableScreen {
 	}
 
 	@Override
-	public boolean charTyped(@NotNull CharacterEvent event) {
+	public boolean charTyped(CharacterEvent event) {
 		if (popupWidget != null) return popupWidget.charTyped(event);
 		return super.charTyped(event);
 	}

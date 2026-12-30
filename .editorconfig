@@ -1,0 +1,27 @@
+root = true
+
+[*]
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.java]
+end_of_line = lf
+indent_style = tab
+indent_size = 4
+max_line_length = 120
+# The same order as Spotless (build.gradle)
+ij_java_class_count_to_use_import_on_demand = 999
+ij_java_names_count_to_use_import_on_demand = 999
+ij_java_imports_layout = $com.**,$net.**,$org.**,$java.**,$javax.**,$*,|,com.**,|,net.**,|,org.**,|,java.**,|,javax.**,|,*
+
+[*.gradle]
+end_of_line = crlf
+indent_style = tab
+
+[*.{json,toml}]
+indent_style = tab
+
+[*.md]
+# Two spaces at the end of a line are a line break
+trim_trailing_whitespace = false

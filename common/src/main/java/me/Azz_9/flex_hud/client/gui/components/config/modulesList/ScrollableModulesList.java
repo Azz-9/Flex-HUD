@@ -6,8 +6,6 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.renderer.RenderPipelines;
 
-import org.jspecify.annotations.NonNull;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -130,7 +128,7 @@ public class ScrollableModulesList extends AbstractSmoothScrollableList<Scrollab
 		}
 
 		@Override
-		public void renderContent(@NonNull GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+		public void renderContent(GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
 			int totalButtonWidth = scrollableModulesList.buttonWidth * scrollableModulesList.columns + scrollableModulesList.padding;
 			int buttonX = getX() + (getWidth() - totalButtonWidth) / scrollableModulesList.columns;
 			int iconX = buttonX + (scrollableModulesList.buttonWidth - scrollableModulesList.iconWidthHeight) / 2;
@@ -154,7 +152,7 @@ public class ScrollableModulesList extends AbstractSmoothScrollableList<Scrollab
 		}
 
 		@Override
-		public @NonNull List<AbstractWidget.WithInactiveMessage> children() {
+		public List<AbstractWidget.WithInactiveMessage> children() {
 			List<AbstractWidget.WithInactiveMessage> clickableWidgets = new ArrayList<>();
 			for (ModuleElement moduleElement : rowModules) {
 				if (moduleElement != null) {
@@ -165,7 +163,7 @@ public class ScrollableModulesList extends AbstractSmoothScrollableList<Scrollab
 		}
 
 		@Override
-		public @NonNull List<AbstractWidget.WithInactiveMessage> narratables() {
+		public List<AbstractWidget.WithInactiveMessage> narratables() {
 			return this.children();
 		}
 	}

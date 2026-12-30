@@ -9,8 +9,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.nio.file.Path;
 import java.util.function.BiConsumer;
 
@@ -21,7 +19,7 @@ public interface IPlatformHelper {
 	 *
 	 * @return The name of the current platform.
 	 */
-	@NotNull String getPlatformName();
+	String getPlatformName();
 
 	default boolean isFabric() {
 		return getPlatformName().equals(FABRIC);
@@ -37,7 +35,7 @@ public interface IPlatformHelper {
 	 * @param modId The mod to check if it is loaded.
 	 * @return True if the mod is loaded, false otherwise.
 	 */
-	boolean isModLoaded(@NotNull String modId);
+	boolean isModLoaded(String modId);
 
 	/**
 	 * Check if the game is currently in a development environment.
@@ -51,32 +49,32 @@ public interface IPlatformHelper {
 	 *
 	 * @return The name of the environment type.
 	 */
-	default @NotNull String getEnvironmentName() {
+	default String getEnvironmentName() {
 		return isDevelopmentEnvironment() ? "development" : "production";
 	}
 
-	@NotNull Path getConfigDir();
+	Path getConfigDir();
 
 	/**
 	 * @return The version of this mod, as declared in its metadata.
 	 */
-	@NotNull String getModVersion();
+	String getModVersion();
 
-	void registerClientStartEvent(@NotNull Runnable runnable);
+	void registerClientStartEvent(Runnable runnable);
 
-	void registerClientStopEvent(@NotNull Runnable runnable);
+	void registerClientStopEvent(Runnable runnable);
 
-	void registerEndClientTickEvent(@NotNull Runnable runnable);
+	void registerEndClientTickEvent(Runnable runnable);
 
-	void registerJoinEvent(@NotNull Runnable runnable);
+	void registerJoinEvent(Runnable runnable);
 
-	void registerDisconnectEvent(@NotNull Runnable runnable);
+	void registerDisconnectEvent(Runnable runnable);
 
-	void registerHudElement(@NotNull Identifier beforeThis, @NotNull Identifier identifier, @NotNull BiConsumer<GuiGraphics, DeltaTracker> hudElement);
+	void registerHudElement(Identifier beforeThis, Identifier identifier, BiConsumer<GuiGraphics, DeltaTracker> hudElement);
 
-	void registerReloadListener(@NotNull Identifier id, @NotNull PreparableReloadListener listener);
+	void registerReloadListener(Identifier id, PreparableReloadListener listener);
 
-	@NotNull Identifier getChatIdentifier();
+	Identifier getChatIdentifier();
 
-	@NotNull KeyMapping registerKeyMapping(@NotNull KeyMapping keyMapping);
+	KeyMapping registerKeyMapping(KeyMapping keyMapping);
 }

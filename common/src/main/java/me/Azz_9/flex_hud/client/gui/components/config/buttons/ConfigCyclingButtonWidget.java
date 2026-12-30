@@ -9,8 +9,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.function.Function;
@@ -45,7 +44,7 @@ public class ConfigCyclingButtonWidget<T, E extends Enum<E> & Translatable> exte
 	}
 
 	@Override
-	protected void renderContents(@NonNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		super.renderDefaultSprite(graphics);
 		super.renderDefaultLabel(graphics.textRenderer());
 
@@ -55,7 +54,7 @@ public class ConfigCyclingButtonWidget<T, E extends Enum<E> & Translatable> exte
 	}
 
 	@Override
-	public void onClick(@NonNull MouseButtonEvent click, boolean bl) {
+	public void onClick(MouseButtonEvent click, boolean bl) {
 		super.onClick(click, bl);
 
 		// shift click to go backward

@@ -23,18 +23,16 @@ import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import me.Azz_9.flex_hud.client.gui.render.QuadBatch;
 import me.Azz_9.flex_hud.client.modules.Modules;
 import me.Azz_9.flex_hud.client.modules.hud.custom.Compass;
-
-import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 
 public class LivingEntitiesTickable implements Tickable {
 	private static final List<EntityTexture> tamedEntitiesTextures = new ArrayList<>();
@@ -54,19 +52,19 @@ public class LivingEntitiesTickable implements Tickable {
 		return compass.showMobs.getValue() || compass.showTamedEntitiesPoint.getValue();
 	}
 
-	static Identifier spriteResource(@NotNull Identifier sprite) {
+	static Identifier spriteResource(Identifier sprite) {
 		return Identifier.fromNamespaceAndPath(
 				sprite.getNamespace(),
 				"textures/gui/sprites/" + sprite.getPath() + ".png"
 		);
 	}
 
-	static boolean spriteDoesNotExist(@NotNull Identifier sprite) {
+	static boolean spriteDoesNotExist(Identifier sprite) {
 		TextureAtlas atlas = QuadBatch.guiAtlas();
 		return atlas.getSprite(sprite) == atlas.missingSprite();
 	}
 
-	static Identifier spriteFromEntityTexture(@NotNull Identifier texture) {
+	static Identifier spriteFromEntityTexture(Identifier texture) {
 		String path = texture.getPath();
 		String entityTexturesPrefix = "textures/entity/";
 

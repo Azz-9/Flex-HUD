@@ -633,11 +633,11 @@ public final class ModuleContentEditorModel {
 		);
 
 		static final class Builder {
-			private Boolean bold;
-			private Boolean italic;
-			private Boolean underline;
-			private Boolean strikethrough;
-			private Boolean obfuscated;
+			private @Nullable Boolean bold;
+			private @Nullable Boolean italic;
+			private @Nullable Boolean underline;
+			private @Nullable Boolean strikethrough;
+			private @Nullable Boolean obfuscated;
 			private @Nullable List<ColorLayer> colorLayers;
 			private boolean mixedColors;
 

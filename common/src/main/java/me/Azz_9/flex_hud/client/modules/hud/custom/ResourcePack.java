@@ -23,9 +23,8 @@ import net.minecraft.server.packs.resources.IoSupplier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Util;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2fStack;
+import org.jspecify.annotations.Nullable;
 
 import java.io.InputStream;
 import java.util.List;
@@ -56,7 +55,7 @@ public class ResourcePack extends AbstractTextModule implements TickableModule {
 	private static final int MAX_TEXT_WIDTH = MAX_WIDTH - ICON_SIZE - GAP * 2;
 	private static final int MAX_DESCRIPTION_ROWS = 2;
 
-	public ResourcePack(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public ResourcePack(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("resource_pack", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.resource_pack.config.enable");
 
@@ -112,21 +111,23 @@ public class ResourcePack extends AbstractTextModule implements TickableModule {
 					ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE
 			);
 		}
-		if (selectedPackTitleWidget != null) {
-			MutableComponent component = selectedPackTitleWidget.getMessage().copy()
+		StringWidget titleWidget = selectedPackTitleWidget;
+		if (titleWidget != null) {
+			MutableComponent component = titleWidget.getMessage().copy()
 					.withColor(getColor());
 			if (!shadow.getValue()) component.withoutShadow();
-			selectedPackTitleWidget.setMessage(component);
+			titleWidget.setMessage(component);
 
-			selectedPackTitleWidget.render(graphics, 0, 0, deltaTracker.getGameTimeDeltaTicks());
+			titleWidget.render(graphics, 0, 0, deltaTracker.getGameTimeDeltaTicks());
 		}
-		if (showDescription.getValue() && selectedPackDescriptionWidget != null) {
-			MutableComponent component = selectedPackDescriptionWidget.getMessage().copy()
+		MultiLineTextWidget descriptionWidget = selectedPackDescriptionWidget;
+		if (showDescription.getValue() && descriptionWidget != null) {
+			MutableComponent component = descriptionWidget.getMessage().copy()
 					.withColor(ARGB.setBrightness(getColor(), 0.8f));
 			if (!shadow.getValue()) component.withoutShadow();
-			selectedPackDescriptionWidget.setMessage(component);
+			descriptionWidget.setMessage(component);
 
-			selectedPackDescriptionWidget.render(graphics, 0, 0, deltaTracker.getGameTimeDeltaTicks());
+			descriptionWidget.render(graphics, 0, 0, deltaTracker.getGameTimeDeltaTicks());
 		}
 
 		matrices.popMatrix();

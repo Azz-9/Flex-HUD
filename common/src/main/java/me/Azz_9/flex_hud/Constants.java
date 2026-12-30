@@ -1,11 +1,10 @@
 package me.Azz_9.flex_hud;
 
-import org.jetbrains.annotations.NotNull;
 
 public class Constants {
 
-	public static final @NotNull String FABRIC = "Fabric";
-	public static final @NotNull String NEOFORGE = "NeoForge";
+	public static final String FABRIC = "Fabric";
+	public static final String NEOFORGE = "NeoForge";
 
 	public static final boolean DEBUG = Boolean.parseBoolean(System.getenv().getOrDefault("FLEXHUD_DEBUG", "false"));
 

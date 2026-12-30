@@ -60,7 +60,7 @@ public abstract class GuiMixin {
 	public abstract Font getFont();
 
 	@Unique
-	private TitleState flex_hud$savedTitleState;
+	private @Nullable TitleState flex_hud$savedTitleState;
 	// trigger variables frame update on hud render
 	@Inject(method = "render", at = @At("HEAD"))
 	private void render(GuiGraphics graphics, DeltaTracker deltaTracker, CallbackInfo ci) {

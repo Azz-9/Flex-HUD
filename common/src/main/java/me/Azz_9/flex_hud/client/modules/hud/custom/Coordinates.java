@@ -8,8 +8,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
+import org.jspecify.annotations.Nullable;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -38,7 +38,7 @@ public class Coordinates extends AbstractTextModule {
 	private final ConfigBoolean directionAbbreviation = new ConfigBoolean(true, "flex_hud.coordinates.config.direction_abbreviation");
 	private final ConfigEnum<DisplayMode> displayMode = new ConfigEnum<>(DisplayMode.class, DisplayMode.VERTICAL, "flex_hud.coordinates.config.orientation");
 
-	public Coordinates(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public Coordinates(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("coordinates", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.coordinates.config.enable");
 
@@ -71,7 +71,7 @@ public class Coordinates extends AbstractTextModule {
 		double playerX;
 		double playerY;
 		double playerZ;
-		if (CommonClass.isEditingLayout) {
+		if (CommonClass.isEditingLayout || player == null) {
 			playerX = 12;
 			playerY = 73;
 			playerZ = -48;
@@ -175,9 +175,9 @@ public class Coordinates extends AbstractTextModule {
 		matrices.popMatrix();
 	}
 
-	private String[] getDirection(LocalPlayer player) {
+	private String[] getDirection(@Nullable LocalPlayer player) {
 		float yaw;
-		if (CommonClass.isEditingLayout) {
+		if (CommonClass.isEditingLayout || player == null) {
 			yaw = 45;
 		} else {
 			yaw = (player.getVisualRotationYInDegrees() % 360 + 360) % 360;

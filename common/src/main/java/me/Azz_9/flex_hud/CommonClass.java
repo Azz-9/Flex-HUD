@@ -8,8 +8,9 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Unit;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,8 +48,10 @@ import me.Azz_9.flex_hud.utils.UpdateChecker;
 // however it will be compatible with all supported mod loaders.
 public class CommonClass {
 
+	@SuppressWarnings("NullAway.Init") // set by init()
 	public static Minecraft MINECRAFT;
 
+	@SuppressWarnings("NullAway.Init") // set when the keybinds are registered
 	public static KeyMapping openOptionScreenKeyBind;
 	public static @Nullable KeyMapping printPerfTesterTimesKeyBind;
 
@@ -102,7 +105,7 @@ public class CommonClass {
 		Services.PLATFORM.registerReloadListener(
 				Identifier.fromNamespaceAndPath(MOD_ID, "variables_init"),
 				(store, prepareExecutor, reloadSynchronizer, applyExecutor) ->
-						reloadSynchronizer.wait(null).thenRunAsync(() -> {
+						reloadSynchronizer.wait(Unit.INSTANCE).thenRunAsync(() -> {
 							Variables.init();
 							Modules.recompileCustomModules();
 							CustomModulePreview.recompile();
@@ -112,7 +115,7 @@ public class CommonClass {
 		Services.PLATFORM.registerReloadListener(
 				Identifier.fromNamespaceAndPath(MOD_ID, "render_caches"),
 				(store, prepareExecutor, reloadSynchronizer, applyExecutor) ->
-						reloadSynchronizer.wait(null).thenRunAsync(() -> {
+						reloadSynchronizer.wait(Unit.INSTANCE).thenRunAsync(() -> {
 							CachedLabel.invalidateAll();
 							LivingEntitiesTickable.clearCache();
 							Compass.clearResourceCache();

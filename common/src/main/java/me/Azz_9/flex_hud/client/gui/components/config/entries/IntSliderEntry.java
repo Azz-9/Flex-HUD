@@ -6,7 +6,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,9 +29,9 @@ public class IntSliderEntry extends ScrollableConfigList.AbstractConfigEntry {
 			int intSliderWidth,
 			int intSliderHeight,
 			ConfigInteger variable,
-			Integer step,
+			@Nullable Integer step,
 			int resetButtonSize,
-			Function<Integer, Tooltip> getTooltip
+			@Nullable Function<Integer, Tooltip> getTooltip
 	) {
 		super(resetButtonSize, Component.translatable(Objects.requireNonNull(variable.getConfigTextTranslationKey())));
 		sliderWidget = new ConfigIntSliderWidget<>(intSliderWidth, intSliderHeight, variable, step, observers, getTooltip);
@@ -54,19 +54,19 @@ public class IntSliderEntry extends ScrollableConfigList.AbstractConfigEntry {
 	}
 
 	@Override
-	public void renderContent(@NonNull GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+	public void renderContent(GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
 		super.renderContent(graphics, mouseX, mouseY, hovered, deltaTicks);
 
 		sliderWidget.render(graphics, mouseX, mouseY, deltaTicks);
 	}
 
 	@Override
-	public @NonNull List<? extends NarratableEntry> narratables() {
+	public List<? extends NarratableEntry> narratables() {
 		return List.of(sliderWidget, resetButtonWidget);
 	}
 
 	@Override
-	public @NonNull List<? extends GuiEventListener> children() {
+	public List<? extends GuiEventListener> children() {
 		return List.of(sliderWidget, resetButtonWidget);
 	}
 
@@ -110,8 +110,8 @@ public class IntSliderEntry extends ScrollableConfigList.AbstractConfigEntry {
 	public static class Builder extends AbstractBuilder<Integer> {
 		private int intSliderWidth;
 		private int intSliderHeight = 20;
-		private ConfigInteger variable;
-		private Integer step = null;
+		private @Nullable ConfigInteger variable;
+		private @Nullable Integer step = null;
 		private final List<Dependency<?>> dependencies = new ArrayList<>();
 
 		public Builder setIntSliderWidth(int width) {

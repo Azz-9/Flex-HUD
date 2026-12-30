@@ -2,29 +2,27 @@ package me.Azz_9.flex_hud.client.modules.customModules;
 
 import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 
-import org.jspecify.annotations.NonNull;
-
 import java.util.function.Supplier;
 
 import me.Azz_9.flex_hud.client.gui.screens.CreateModuleScreen;
 
 public class SafeSupplier<T> implements Supplier<T> {
 
-	private final @NonNull Supplier<T> supplier;
-	private final @NonNull T fallbackValue;
-	private final @NonNull T placeholderValue;
+	private final Supplier<T> supplier;
+	private final T fallbackValue;
+	private final T placeholderValue;
 
-	private SafeSupplier(@NonNull Supplier<T> supplier, @NonNull T fallbackValue, @NonNull T placeholderValue) {
+	private SafeSupplier(Supplier<T> supplier, T fallbackValue, T placeholderValue) {
 		this.supplier = supplier;
 		this.fallbackValue = fallbackValue;
 		this.placeholderValue = placeholderValue;
 	}
 
-	public static <T> @NonNull SafeSupplier<T> create(@NonNull Supplier<T> supplier, @NonNull T fallbackValue, @NonNull T placeholderValue) {
+	public static <T> SafeSupplier<T> create(Supplier<T> supplier, T fallbackValue, T placeholderValue) {
 		return new SafeSupplier<>(supplier, fallbackValue, placeholderValue);
 	}
 
-	public static <T> @NonNull SafeSupplier<T> create(@NonNull Supplier<T> supplier, @NonNull T fallbackValue) {
+	public static <T> SafeSupplier<T> create(Supplier<T> supplier, T fallbackValue) {
 		return new SafeSupplier<>(supplier, fallbackValue, fallbackValue);
 	}
 

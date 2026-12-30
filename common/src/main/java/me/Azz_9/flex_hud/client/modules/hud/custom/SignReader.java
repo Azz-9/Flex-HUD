@@ -24,9 +24,8 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2fStack;
+import org.jspecify.annotations.Nullable;
 
 import me.Azz_9.flex_hud.CommonClass;
 import me.Azz_9.flex_hud.client.gui.Colors;
@@ -39,10 +38,9 @@ import me.Azz_9.flex_hud.client.modules.hud.AbstractMovableModule;
 import me.Azz_9.flex_hud.client.tickables.RaycastTickable;
 
 public class SignReader extends AbstractMovableModule implements TickableModule {
-	@NotNull
 	private RenderData renderData = new RenderData();
 
-	public SignReader(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public SignReader(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("sign_reader", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.sign_reader.config.enable");
 	}
@@ -65,7 +63,7 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 		}
 	}
 
-	private void renderSign(@NotNull GuiGraphics graphics, @NotNull RenderData data) {
+	private void renderSign(GuiGraphics graphics, RenderData data) {
 		if (data.texture == null) return;
 
 		float textureScale; // used to make the texture bigger by default
@@ -106,7 +104,7 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 		matrices.popMatrix();
 	}
 
-	private void renderSignText(@NotNull GuiGraphics graphics, @NotNull RenderData data) {
+	private void renderSignText(GuiGraphics graphics, RenderData data) {
 		if (data.texture == null) return;
 
 		Font font = MINECRAFT.font;
@@ -181,7 +179,7 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 		renderData = getSignRenderData();
 	}
 
-	private @NotNull RenderData getPlaceholderRenderData() {
+	private RenderData getPlaceholderRenderData() {
 		RenderData data = new RenderData();
 
 		data.texture = getSignTexture(WoodType.OAK);
@@ -196,7 +194,7 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 		return data;
 	}
 
-	private @NotNull RenderData getSignRenderData() {
+	private RenderData getSignRenderData() {
 		RenderData data = new RenderData();
 
 		if (MINECRAFT.player == null || MINECRAFT.level == null || MINECRAFT.getCameraEntity() == null) {
@@ -243,7 +241,7 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 			}
 		}
 
-		if (signEntity == null) return data;
+		if (signEntity == null || woodType == null) return data;
 
 		data.playerFacingFront = signEntity.isFacingFrontText(player);
 		SignText signText = signEntity.getText(data.playerFacingFront);
@@ -259,11 +257,11 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 		return data;
 	}
 
-	public static Identifier getSignTexture(@NotNull WoodType woodType) {
+	public static Identifier getSignTexture(WoodType woodType) {
 		return addPrefixAndSuffix(Sheets.getSignMaterial(woodType).texture());
 	}
 
-	public static Identifier getHangingSignTexture(@NotNull WoodType woodType) {
+	public static Identifier getHangingSignTexture(WoodType woodType) {
 		return addPrefixAndSuffix(Sheets.getHangingSignMaterial(woodType).texture());
 	}
 
@@ -275,7 +273,6 @@ public class SignReader extends AbstractMovableModule implements TickableModule 
 		@Nullable
 		Identifier texture = null;
 		boolean playerFacingFront;
-		@NotNull
 		Component[] content = new Component[0];
 		int textColor = DyeColor.BLACK.getTextColor();
 		boolean isGlowing;

@@ -4,8 +4,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-
 import me.Azz_9.flex_hud.client.gui.Colors;
 import me.Azz_9.flex_hud.client.gui.components.CustomEditBox;
 
@@ -16,10 +14,9 @@ public class ColorFieldWidget extends CustomEditBox {
 	private static final int VALID_TEXT_COLOR = Colors.WHITE;
 	private static final int INVALID_TEXT_COLOR = Colors.RED;
 
-	@NotNull
 	private final ColorUpdatable colorPicker;
 
-	ColorFieldWidget(Font font, int width, int height, @NotNull ColorUpdatable colorPicker) {
+	ColorFieldWidget(Font font, int width, int height, ColorUpdatable colorPicker) {
 		super(font, 0, 0, width, height, Component.translatable("flex_hud.color_entry_widget"));
 		this.colorPicker = colorPicker;
 
@@ -36,7 +33,7 @@ public class ColorFieldWidget extends CustomEditBox {
 	}
 
 	@Override
-	public boolean mouseClicked(@NotNull MouseButtonEvent click, boolean doubled) {
+	public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
 		if (this.active && this.visible && this.isValidClickButton(click.buttonInfo())) {
 			setFocused(this.isMouseOver(click.x(), click.y()));
 		}

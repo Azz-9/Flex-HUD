@@ -158,7 +158,7 @@ public class Variables {
 		return Collections.unmodifiableMap(VARIABLES);
 	}
 
-	public static Variable<?> get(String key) {
+	public static @Nullable Variable<?> get(String key) {
 		return VARIABLES.get(key);
 	}
 
@@ -175,7 +175,7 @@ public class Variables {
 				supplier
 		);
 		VARIABLES.put(key, variable);
-		UPDATE_VARIABLES.get(updateFrequency).add(variable);
+		requireNonNull(UPDATE_VARIABLES.get(updateFrequency)).add(variable);
 	}
 
 	public static void tick() {

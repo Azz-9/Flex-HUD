@@ -6,8 +6,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -101,17 +99,17 @@ public class VariablesList extends AbstractSmoothScrollableList<VariablesList.En
 		}
 
 		@Override
-		public void renderContent(@NotNull GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+		public void renderContent(GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
 			widget.render(graphics, mouseX, mouseY, deltaTicks);
 		}
 
 		@Override
-		public @NotNull List<AbstractWidget.WithInactiveMessage> narratables() {
+		public List<AbstractWidget.WithInactiveMessage> narratables() {
 			return children();
 		}
 
 		@Override
-		public @NotNull List<AbstractWidget.WithInactiveMessage> children() {
+		public List<AbstractWidget.WithInactiveMessage> children() {
 			return List.of(widget);
 		}
 	}
