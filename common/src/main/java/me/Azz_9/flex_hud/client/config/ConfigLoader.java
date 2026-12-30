@@ -130,6 +130,8 @@ public class ConfigLoader {
 	}
 
 	private static void applyConfig(JsonObject root) {
+		ConfigMigrations.renameOldKeys(root);
+
 		for (String moduleName : ConfigRegistry.getModuleNames()) {
 			JsonObject moduleJson = root.getAsJsonObject(moduleName);
 			if (moduleJson == null) continue;
