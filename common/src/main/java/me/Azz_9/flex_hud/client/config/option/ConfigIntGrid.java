@@ -3,23 +3,22 @@ package me.Azz_9.flex_hud.client.config.option;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 
 public class ConfigIntGrid extends AbstractConfigObject<int[][]> {
 
-	public ConfigIntGrid(final int @NotNull [] @NotNull [] defaultValue, @Nullable final String configTextTranslationKey) {
+	public ConfigIntGrid(final int [] [] defaultValue, @Nullable final String configTextTranslationKey) {
 		super(defaultValue, configTextTranslationKey);
 	}
 
-	public ConfigIntGrid(final int @NotNull [] @NotNull [] defaultValue) {
+	public ConfigIntGrid(final int [] [] defaultValue) {
 		super(defaultValue);
 	}
 
 	@Override
-	public int @NotNull [] @NotNull [] getValue() {
+	public int [] [] getValue() {
 		// Créer une copie profonde du tableau
 		int[][] copy = new int[super.getValue().length][];
 		for (int i = 0; i < super.getValue().length; i++) {
@@ -29,14 +28,14 @@ public class ConfigIntGrid extends AbstractConfigObject<int[][]> {
 	}
 
 	@Override
-	public void setValue(final int @NotNull [] @NotNull [] newValue) {
+	public void setValue(final int [] [] newValue) {
 		for (int i = 0; i < newValue.length; i++) {
 			super.getValue()[i] = Arrays.copyOf(newValue[i], newValue[i].length);
 		}
 	}
 
 	@Override
-	public int @NotNull [] @NotNull [] getDefaultValue() {
+	public int [] [] getDefaultValue() {
 		// Créer une copie profonde du tableau par défaut
 		int[][] copy = new int[super.getDefaultValue().length][];
 		for (int i = 0; i < super.getDefaultValue().length; i++) {
@@ -46,7 +45,7 @@ public class ConfigIntGrid extends AbstractConfigObject<int[][]> {
 	}
 
 	@Override
-	public void setDefaultValue(final int @NotNull [] @NotNull [] newValue) {
+	public void setDefaultValue(final int [] [] newValue) {
 		for (int i = 0; i < newValue.length; i++) {
 			super.getDefaultValue()[i] = Arrays.copyOf(newValue[i], newValue[i].length);
 		}

@@ -9,9 +9,8 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2fStack;
+import org.jspecify.annotations.Nullable;
 
 import me.Azz_9.flex_hud.CommonClass;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.ColorButtonEntry;
@@ -23,7 +22,7 @@ import me.Azz_9.flex_hud.client.modules.hud.AbstractTextModule;
 
 public class DayCounter extends AbstractTextModule {
 
-	public DayCounter(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public DayCounter(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("day_counter", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.day_counter.config.enable");
 	}
@@ -45,7 +44,7 @@ public class DayCounter extends AbstractTextModule {
 		}
 
 		long day;
-		if (CommonClass.isEditingLayout) {
+		if (CommonClass.isEditingLayout || MINECRAFT.level == null) {
 			day = 5;
 		} else {
 			day = MINECRAFT.level.getOverworldClockTime() / 24000;

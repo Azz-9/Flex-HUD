@@ -8,7 +8,6 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
 
 import me.Azz_9.flex_hud.client.Translatable;
@@ -25,7 +24,7 @@ public class CpuUsage extends AbstractTextModule {
 
 	public ConfigEnum<CpuSource> source = new ConfigEnum<>(CpuSource.class, CpuSource.SYSTEM, "flex_hud.cpu_usage.config.source");
 
-	public CpuUsage(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public CpuUsage(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("cpu_usage", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.cpu_usage.config.enable");
 

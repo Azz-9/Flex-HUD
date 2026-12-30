@@ -8,8 +8,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 
-import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
@@ -32,7 +31,7 @@ public class ConfigIntFieldWidget extends CustomEditBox implements TrackableChan
 	private final List<Observer> observers;
 	@Nullable
 	private final Function<Integer, Tooltip> getTooltip;
-	private ImageButton increaseButton, decreaseButton;
+	private @Nullable ImageButton increaseButton, decreaseButton;
 
 	public ConfigIntFieldWidget(Font font, int width, int height, ConfigInteger variable, List<Observer> observers, @Nullable Function<Integer, Tooltip> getTooltip) {
 		super(font, 0, 0, width, height, Component.translatable("flex_hud.integer_field"));
@@ -60,7 +59,7 @@ public class ConfigIntFieldWidget extends CustomEditBox implements TrackableChan
 				setTextColor(Colors.WHITE);
 				Integer inputValue = getInputValue();
 				if (inputValue != null) { // ça devrait jamais être null ici mais vzy on sait jamais
-					variable.setValue(getInputValue());
+					variable.setValue(inputValue);
 				}
 			} else {
 				setTextColor(ARGB.color(0xff, ChatFormatting.RED.getColor() != null ? ChatFormatting.RED.getColor() : 0xfc5454));
@@ -70,7 +69,7 @@ public class ConfigIntFieldWidget extends CustomEditBox implements TrackableChan
 				observer.onChange(this);
 			}
 
-			if (getTooltip != null) this.setTooltip(this.getTooltip.apply(variable.getValue()));
+			if (getTooltip != null) this.setTooltip(getTooltip.apply(variable.getValue()));
 
 			if (increaseButton != null) increaseButton.active = getData() < MAX_VALUE;
 			if (decreaseButton != null) decreaseButton.active = getData() > MIN_VALUE;
@@ -79,14 +78,14 @@ public class ConfigIntFieldWidget extends CustomEditBox implements TrackableChan
 		setValue(String.valueOf(variable.getValue()));
 
 		if (getTooltip != null) {
-			this.setTooltip(this.getTooltip.apply(variable.getValue()));
+			this.setTooltip(getTooltip.apply(variable.getValue()));
 		} else {
 			this.setTooltip(Tooltip.create(Component.literal("Min: " + MIN_VALUE + (MAX_VALUE == Integer.MAX_VALUE ? "" : "\nMax: " + MAX_VALUE))));
 		}
 	}
 
 	@Override
-	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
 		if (this.active) {
 			if (this.isHoveredOrFocused()) {
 				graphics.outline(getX() - 1, getY() - 1, getWidth() + 2, getHeight() + 2, Colors.WHITE);

@@ -28,6 +28,7 @@ import me.Azz_9.flex_hud.client.modules.Modules;
 
 public class Crosshair extends AbstractModule {
 
+	@SuppressWarnings("NullAway.Init") // set by init()
 	private static RenderPipeline crosshairPipeline;
 
 	// reused every frame

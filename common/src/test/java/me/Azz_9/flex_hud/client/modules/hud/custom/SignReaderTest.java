@@ -7,7 +7,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
-import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -41,7 +40,7 @@ public class SignReaderTest {
 		);
 	}
 
-	private static boolean resourceExists(@NotNull Identifier location) {
+	private static boolean resourceExists(Identifier location) {
 		String classpathPath = "assets/"
 				+ location.getNamespace()
 				+ "/"
@@ -55,8 +54,8 @@ public class SignReaderTest {
 	}
 
 	private static void checkTexture(
-			@NotNull Identifier texture,
-			@NotNull List<String> missingTextures
+			Identifier texture,
+			List<String> missingTextures
 	) {
 		if (!resourceExists(texture)) {
 			missingTextures.add(texture.toString());

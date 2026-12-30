@@ -63,7 +63,7 @@ public abstract class GuiMixin {
 	public abstract Font getFont();
 
 	@Unique
-	private TitleState flex_hud$savedTitleState;
+	private @Nullable TitleState flex_hud$savedTitleState;
 	@Unique
 	private static final int flex_hud$SCOREBOARD_PADDING = 2;
 
