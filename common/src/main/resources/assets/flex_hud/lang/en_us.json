@@ -77,6 +77,10 @@
 	"flex_hud.enum.potion_effect.icon_placement.right": "Right",
 	"flex_hud.enum.potion_effect.icon_placement.bottom": "Bottom",
 	"flex_hud.enum.potion_effect.icon_placement.left": "Left",
+	"flex_hud.enum.cpu_usage.source.system": "System",
+	"flex_hud.enum.cpu_usage.source.system.tooltip": "Usage of the whole computer, including the other programs.",
+	"flex_hud.enum.cpu_usage.source.minecraft": "Minecraft",
+	"flex_hud.enum.cpu_usage.source.minecraft.tooltip": "Usage of the game only. 100% means that all the cores are fully used, so a low value does not mean that the CPU is not limiting your FPS.",
 
 	"flex_hud.global.config.enabled": "Enabled",
 	"flex_hud.global.config.quit_and_discard": "Quit & discard changes",
@@ -179,6 +183,14 @@
 
 	"flex_hud.memory_usage": "Memory Usage",
 	"flex_hud.memory_usage.config.enable": "Show memory usage",
+
+	"flex_hud.cpu_usage": "CPU Usage",
+	"flex_hud.cpu_usage.config.enable": "Show CPU usage",
+	"flex_hud.cpu_usage.config.source": "Source",
+
+	"flex_hud.gpu_usage": "GPU Usage",
+	"flex_hud.gpu_usage.config.enable": "Show GPU usage",
+	"flex_hud.gpu_usage.tooltip": "Share of the frame time the GPU spends rendering the game. It can differ from the value shown by your system.",
 
 	"flex_hud.ping": "Ping",
 	"flex_hud.ping.config.enable": "Show ping",
@@ -473,6 +485,12 @@
 	"flex_hud.custom_modules.variable.description.pc.max_memory": "Maximum JVM heap memory allocated to the game, in megabytes.",
 	"flex_hud.custom_modules.variable.name.pc.memory_usage_percentage": "Memory usage percentage",
 	"flex_hud.custom_modules.variable.description.pc.memory_usage_percentage": "Current JVM memory usage as a percentage of the allocated maximum.",
+	"flex_hud.custom_modules.variable.name.pc.cpu_usage": "CPU usage",
+	"flex_hud.custom_modules.variable.description.pc.cpu_usage": "Current CPU usage of the whole system, as a percentage.",
+	"flex_hud.custom_modules.variable.name.pc.process_cpu_usage": "Minecraft CPU usage",
+	"flex_hud.custom_modules.variable.description.pc.process_cpu_usage": "Current CPU usage of the game only, as a percentage of all the cores.",
+	"flex_hud.custom_modules.variable.name.pc.gpu_usage": "GPU usage",
+	"flex_hud.custom_modules.variable.description.pc.gpu_usage": "Share of the frame time the GPU spends rendering the game, as a percentage.",
 	"flex_hud.custom_modules.variable.name.time.hour_24": "IRL hour 24h format",
 	"flex_hud.custom_modules.variable.description.time.hour_24": "Current real-world hour in 24-hour format.",
 	"flex_hud.custom_modules.variable.name.time.minute": "IRL minutes",
