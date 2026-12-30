@@ -9,6 +9,7 @@ import java.lang.management.ManagementFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import me.Azz_9.flex_hud.CommonClass;
 import me.Azz_9.flex_hud.FlexHudLogger;
 import me.Azz_9.flex_hud.client.modules.Modules;
 import me.Azz_9.flex_hud.client.modules.customModules.Variables;
@@ -20,6 +21,8 @@ public class CpuUsageTickable implements Tickable {
 
 	private static final int SAMPLE_PERIOD_TICKS = 20;
 	private static final long MAX_PROCESS_SAMPLE_NANOS = TimeUnit.SECONDS.toNanos(5);
+	// the value shown while the layout is edited, constant so that the width of the text does not change
+	private static final double EDIT_LAYOUT_PERCENTAGE = 50;
 
 	private static final AtomicBoolean sampling = new AtomicBoolean(false);
 	private static volatile double systemCpuUsagePercentage = 0;
@@ -115,13 +118,13 @@ public class CpuUsageTickable implements Tickable {
 	 * @return the CPU usage of the whole system, between 0 and 100
 	 */
 	public static double getSystemCpuUsagePercentage() {
-		return systemCpuUsagePercentage;
+		return CommonClass.isEditingLayout ? EDIT_LAYOUT_PERCENTAGE : systemCpuUsagePercentage;
 	}
 
 	/**
 	 * @return the CPU usage of the game only, between 0 and 100, 100 being all the cores fully used
 	 */
 	public static double getProcessCpuUsagePercentage() {
-		return processCpuUsagePercentage;
+		return CommonClass.isEditingLayout ? EDIT_LAYOUT_PERCENTAGE : processCpuUsagePercentage;
 	}
 }
