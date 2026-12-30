@@ -1,7 +1,6 @@
 package me.Azz_9.flex_hud;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -19,7 +18,7 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 
-/** {@code pack.mcmeta} has to follow the version of Minecraft, see {@code resource_pack_format} in gradle.properties. */
+/** {@code pack.mcmeta} has to follow the version of Minecraft, see {@code resource_pack_format_max} in gradle.properties. */
 class PackMetadataTest {
 
 	@Test
@@ -32,7 +31,6 @@ class PackMetadataTest {
 		InclusiveRange<PackFormat> formats = PackFormat.packCodec(PackType.CLIENT_RESOURCES).codec().parse(JsonOps.INSTANCE, pack).getOrThrow();
 
 		assertEquals(Constants.MOD_NAME, pack.get("description").getAsString());
-		assertTrue(formats.isValueInRange(DetectedVersion.BUILT_IN.packVersion(PackType.CLIENT_RESOURCES)),
-				() -> "made for " + formats);
+		assertEquals(DetectedVersion.BUILT_IN.packVersion(PackType.CLIENT_RESOURCES).major(), formats.maxInclusive().major());
 	}
 }
