@@ -5,8 +5,6 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-
 import me.Azz_9.flex_hud.utils.DrawingUtils;
 
 public class Pixel extends AbstractWidget {
@@ -25,7 +23,7 @@ public class Pixel extends AbstractWidget {
 	}
 
 	@Override
-	protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		if (color >> 24 == 0) {
 			graphics.fill(getX() + getWidth() / 4, getY() + getHeight() / 4, getRight() - getWidth() / 4, getBottom() - getHeight() / 4, (isCenter ? 0xff424242 : 0xff3a3a3a));
 		} else {
@@ -73,6 +71,6 @@ public class Pixel extends AbstractWidget {
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 }

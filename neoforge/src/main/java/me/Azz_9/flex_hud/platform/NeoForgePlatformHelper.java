@@ -18,8 +18,6 @@ import net.neoforged.neoforge.client.event.lifecycle.ClientStoppingEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.nio.file.Path;
 import java.util.function.BiConsumer;
 
@@ -30,12 +28,12 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
 	public static IEventBus eventBus;
 
 	@Override
-	public @NotNull String getPlatformName() {
+	public String getPlatformName() {
 		return NEOFORGE;
 	}
 
 	@Override
-	public boolean isModLoaded(@NotNull String modId) {
+	public boolean isModLoaded(String modId) {
 		return ModList.get().isLoaded(modId);
 	}
 
@@ -45,62 +43,62 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
 	}
 
 	@Override
-	public @NotNull Path getConfigDir() {
+	public Path getConfigDir() {
 		return FMLPaths.CONFIGDIR.get();
 	}
 
 	@Override
-	public @NotNull String getModVersion() {
+	public String getModVersion() {
 		return ModList.get().getModContainerById(MOD_ID).orElseThrow()
 				.getModInfo().getVersion().toString();
 	}
 
 	@Override
-	public void registerClientStartEvent(@NotNull Runnable runnable) {
+	public void registerClientStartEvent(Runnable runnable) {
 		NeoForge.EVENT_BUS.addListener((ClientStartedEvent event) -> runnable.run());
 	}
 
 	@Override
-	public void registerClientStopEvent(@NotNull Runnable runnable) {
+	public void registerClientStopEvent(Runnable runnable) {
 		NeoForge.EVENT_BUS.addListener((ClientStoppingEvent event) -> runnable.run());
 	}
 
 	@Override
-	public void registerEndClientTickEvent(@NotNull Runnable runnable) {
+	public void registerEndClientTickEvent(Runnable runnable) {
 		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> runnable.run());
 	}
 
 	@Override
-	public void registerJoinEvent(@NotNull Runnable runnable) {
+	public void registerJoinEvent(Runnable runnable) {
 		NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn event) -> runnable.run());
 	}
 
 	@Override
-	public void registerDisconnectEvent(@NotNull Runnable runnable) {
+	public void registerDisconnectEvent(Runnable runnable) {
 		NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> runnable.run());
 	}
 
 	@Override
 	public void registerHudElement(
-			@NotNull ResourceLocation beforeThis,
-			@NotNull ResourceLocation location,
-			@NotNull BiConsumer<GuiGraphics, DeltaTracker> hudElement
+			ResourceLocation beforeThis,
+			ResourceLocation location,
+			BiConsumer<GuiGraphics, DeltaTracker> hudElement
 	) {
 		eventBus.addListener((RegisterGuiLayersEvent event) -> event.registerBelow(beforeThis, location, hudElement::accept));
 	}
 
 	@Override
-	public void registerReloadListener(@NotNull ResourceLocation location, @NotNull PreparableReloadListener listener) {
+	public void registerReloadListener(ResourceLocation location, PreparableReloadListener listener) {
 		eventBus.addListener((AddClientReloadListenersEvent event) -> event.addListener(location, listener));
 	}
 
 	@Override
-	public @NotNull ResourceLocation getChatLocation() {
+	public ResourceLocation getChatLocation() {
 		return VanillaGuiLayers.CHAT;
 	}
 
 	@Override
-	public @NotNull KeyMapping registerKeyMapping(@NotNull KeyMapping keyMapping) {
+	public KeyMapping registerKeyMapping(KeyMapping keyMapping) {
 		eventBus.addListener((RegisterKeyMappingsEvent event) -> event.register(keyMapping));
 		return keyMapping;
 	}

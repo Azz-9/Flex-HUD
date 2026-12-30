@@ -17,10 +17,8 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ARGB;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -89,7 +87,7 @@ public class Compass extends AbstractTextModule {
 	private final Quaternionf cameraRotation = new Quaternionf();
 	private final Vector3f projected = new Vector3f();
 
-	public Compass(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public Compass(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("compass", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.compass.config.enable");
 
@@ -138,7 +136,7 @@ public class Compass extends AbstractTextModule {
 		}
 
 		float yaw;
-		if (CommonClass.isEditingLayout) {
+		if (CommonClass.isEditingLayout || player == null) {
 			yaw = 180;
 		} else {
 			// Calcul de la direction (yaw)
@@ -156,7 +154,7 @@ public class Compass extends AbstractTextModule {
 
 		drawStrip(graphics, matrices, yaw);
 
-		if (!CommonClass.isEditingLayout) {
+		if (!CommonClass.isEditingLayout && player != null) {
 			Vec3 playerPos = player.getPosition(deltaTracker.getGameTimeDeltaPartialTick(true));
 
 			if (showMobs.getValue()) {

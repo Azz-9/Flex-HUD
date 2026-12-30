@@ -12,8 +12,6 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-
 import me.Azz_9.flex_hud.client.gui.Colors;
 import me.Azz_9.flex_hud.utils.DrawingUtils;
 
@@ -52,15 +50,15 @@ public final class UnsavedChangesOverlay extends AbstractWidget implements Popup
 	// Callbacks
 	// -------------------------------------------------------------------------
 
-	private final @NotNull Runnable onCancel;
-	private final @NotNull Runnable onDiscardAndQuit;
+	private final Runnable onCancel;
+	private final Runnable onDiscardAndQuit;
 
 	// -------------------------------------------------------------------------
 	// Child buttons
 	// -------------------------------------------------------------------------
 
-	private final @NotNull Button cancelButton;
-	private final @NotNull Button discardButton;
+	private final Button cancelButton;
+	private final Button discardButton;
 
 	// -------------------------------------------------------------------------
 	// Constructor
@@ -75,8 +73,8 @@ public final class UnsavedChangesOverlay extends AbstractWidget implements Popup
 	public UnsavedChangesOverlay(
 			int screenWidth,
 			int screenHeight,
-			@NotNull Runnable onCancel,
-			@NotNull Runnable onDiscardAndQuit
+			Runnable onCancel,
+			Runnable onDiscardAndQuit
 	) {
 		super(0, 0, screenWidth, screenHeight, Component.empty());
 		this.onCancel = onCancel;
@@ -182,7 +180,7 @@ public final class UnsavedChangesOverlay extends AbstractWidget implements Popup
 	}
 
 	@Override
-	public void updateWidgetNarration(@NotNull NarrationElementOutput output) {
+	public void updateWidgetNarration(NarrationElementOutput output) {
 		output.add(NarratedElementType.TITLE, Component.translatable("flex_hud.global.config.callback.message_title"));
 	}
 

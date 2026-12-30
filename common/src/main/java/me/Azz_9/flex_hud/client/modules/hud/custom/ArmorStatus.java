@@ -14,8 +14,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import org.jetbrains.annotations.NotNull;
-
 import me.Azz_9.flex_hud.CommonClass;
 import me.Azz_9.flex_hud.client.Translatable;
 import me.Azz_9.flex_hud.client.binding.BoolBinding;
@@ -62,7 +60,7 @@ public class ArmorStatus extends AbstractTextModule {
 	private static final int PLACEHOLDER_ITEM_WIDTH = 40;
 	private static final int PLACEHOLDER_HEIGHT = 16;
 
-	public ArmorStatus(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public ArmorStatus(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("armor_status", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.armor_status.config.enable");
 
@@ -131,9 +129,8 @@ public class ArmorStatus extends AbstractTextModule {
 		}
 
 		ItemStack[] items;
-		if (!CommonClass.isEditingLayout) {
-			LocalPlayer player = MINECRAFT.player;
-
+		LocalPlayer player = MINECRAFT.player;
+		if (!CommonClass.isEditingLayout && player != null) {
 			items = new ItemStack[6];
 			items[HELMET] = player.getInventory().getItem(39);
 			items[CHEST] = player.getInventory().getItem(38);

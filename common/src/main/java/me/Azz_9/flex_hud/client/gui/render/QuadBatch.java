@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ARGB;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 
 import java.util.Arrays;
@@ -46,7 +45,7 @@ public final class QuadBatch {
 		add(x0, y0, x1, y1, 0, 0, 0, 0, color == OPAQUE_WHITE ? ALMOST_WHITE : color);
 	}
 
-	public void sprite(@NotNull TextureAtlasSprite sprite, float x, float y, float width, float height, int color) {
+	public void sprite(TextureAtlasSprite sprite, float x, float y, float width, float height, int color) {
 		add(x, y, x + width, y + height, sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1(), color);
 	}
 
@@ -74,7 +73,7 @@ public final class QuadBatch {
 	/**
 	 * Draws the colored quads with the current pose and scissor, then empties the batch.
 	 */
-	public void submitShapes(@NotNull GuiGraphics graphics) {
+	public void submitShapes(GuiGraphics graphics) {
 		submitShapes(graphics, RenderType.gui());
 	}
 
@@ -82,7 +81,7 @@ public final class QuadBatch {
 	 * Same as {@link #submitShapes(GuiGraphics)} with another untextured render type, to change
 	 * how the quads are blended.
 	 */
-	public void submitShapes(@NotNull GuiGraphics graphics, @NotNull RenderType renderType) {
+	public void submitShapes(GuiGraphics graphics, RenderType renderType) {
 		if (count == 0) return;
 		submit(graphics, renderType, false);
 	}
@@ -90,7 +89,7 @@ public final class QuadBatch {
 	/**
 	 * Draws the sprites with the current pose and scissor, then empties the batch.
 	 */
-	public void submitSprites(@NotNull GuiGraphics graphics) {
+	public void submitSprites(GuiGraphics graphics) {
 		if (count == 0) return;
 		submit(graphics, RenderType.guiTextured(guiAtlas().location()), true);
 	}

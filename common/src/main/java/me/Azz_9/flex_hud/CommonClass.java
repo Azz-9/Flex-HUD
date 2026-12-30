@@ -10,7 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -48,8 +48,10 @@ import me.Azz_9.flex_hud.utils.UpdateChecker;
 // however it will be compatible with all supported mod loaders.
 public class CommonClass {
 
+	@SuppressWarnings("NullAway.Init") // set by init()
 	public static Minecraft MINECRAFT;
 
+	@SuppressWarnings("NullAway.Init") // set when the keybinds are registered
 	public static KeyMapping openOptionScreenKeyBind;
 	public static @Nullable KeyMapping printPerfTesterTimesKeyBind;
 

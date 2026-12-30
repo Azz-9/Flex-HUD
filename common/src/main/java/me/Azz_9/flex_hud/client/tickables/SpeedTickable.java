@@ -4,8 +4,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.Vec3;
 
+import org.jspecify.annotations.Nullable;
+
 public class SpeedTickable implements Tickable {
-	private static Vec3 previousPosition;
+	private static @Nullable Vec3 previousPosition;
 	private static double speedMeterPerTicks = 0.0;
 	private static double horizontalSpeedMeterPerTicks = 0.0;
 

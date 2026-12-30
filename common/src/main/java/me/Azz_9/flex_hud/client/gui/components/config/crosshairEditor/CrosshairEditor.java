@@ -10,7 +10,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.function.Consumer;
@@ -58,7 +58,7 @@ public class CrosshairEditor extends AbstractWidget implements Popup {
 	private final Button done;
 
 	private boolean clicked = false;
-	private int[][] onClickTexture;
+	private int @Nullable [][] onClickTexture;
 
 	UndoManager undoManager = new UndoManager();
 
@@ -141,7 +141,7 @@ public class CrosshairEditor extends AbstractWidget implements Popup {
 	}
 
 	@Override
-	protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		//overlay
 		graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), Colors.BLACK_TRANSPARENT);
 
@@ -287,7 +287,7 @@ public class CrosshairEditor extends AbstractWidget implements Popup {
 			if (clicked) {
 				clicked = false;
 
-				if (!Arrays.deepEquals(onClickTexture, getTexture())) {
+				if (onClickTexture != null && !Arrays.deepEquals(onClickTexture, getTexture())) {
 					undoManager.addAction(new TextureAction(this, onClickTexture, getTexture()));
 				}
 			}
@@ -350,11 +350,11 @@ public class CrosshairEditor extends AbstractWidget implements Popup {
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NotNull NarrationElementOutput narrationElementOutput) {
+	protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
 	}
 
 	@Override
-	public void visitWidgets(@NotNull Consumer<AbstractWidget> widgetVisitor) {
+	public void visitWidgets(Consumer<AbstractWidget> widgetVisitor) {
 		for (int y = 0; y < pixels.length; y++) {
 			for (int x = 0; x < pixels[y].length; x++) {
 				widgetVisitor.accept(pixels[y][x]);

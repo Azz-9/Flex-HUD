@@ -6,15 +6,15 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
+
 
 public class RenderableImage extends Renderable {
-	@NotNull
-	private final ResourceLocation image;
-	private final TextureAtlasSprite sprite;
+	private final @Nullable ResourceLocation image;
+	private final @Nullable TextureAtlasSprite sprite;
 	private final int width, height;
 
-	public RenderableImage(int x, int y, @NotNull ResourceLocation image, int width, int height) {
+	public RenderableImage(int x, int y, ResourceLocation image, int width, int height) {
 		super(x, y, width);
 		this.image = image;
 		this.sprite = null;
@@ -22,7 +22,7 @@ public class RenderableImage extends Renderable {
 		this.height = height;
 	}
 
-	public RenderableImage(int x, int y, @NotNull TextureAtlasSprite sprite, int width, int height) {
+	public RenderableImage(int x, int y, TextureAtlasSprite sprite, int width, int height) {
 		super(x, y, width);
 		this.image = null;
 		this.sprite = sprite;

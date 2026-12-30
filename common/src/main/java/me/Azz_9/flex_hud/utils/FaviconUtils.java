@@ -1,6 +1,5 @@
 package me.Azz_9.flex_hud.utils;
 
-
 import static me.Azz_9.flex_hud.CommonClass.MINECRAFT;
 import static me.Azz_9.flex_hud.Constants.MOD_ID;
 
@@ -10,15 +9,17 @@ import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.ResourceLocation;
 
+import org.jspecify.annotations.Nullable;
+
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 
 import me.Azz_9.flex_hud.FlexHudLogger;
 
 public class FaviconUtils {
-	private static ResourceLocation currentServerFavicon = null;
+	private static @Nullable ResourceLocation currentServerFavicon = null;
 
-	public static void registerServerIcon(byte[] faviconBytes) {
+	public static void registerServerIcon(byte @Nullable [] faviconBytes) {
 		DynamicTexture texture = createTextureFromBytes(faviconBytes);
 		if (texture == null) {
 			currentServerFavicon = null;
@@ -31,7 +32,7 @@ public class FaviconUtils {
 		textureManager.register(currentServerFavicon, texture);
 	}
 
-	public static DynamicTexture createTextureFromBytes(byte[] favicon) {
+	public static @Nullable DynamicTexture createTextureFromBytes(byte @Nullable [] favicon) {
 		if (favicon == null) return null;
 
 		try {
@@ -44,7 +45,7 @@ public class FaviconUtils {
 		}
 	}
 
-	public static ResourceLocation getCurrentServerFavicon() {
+	public static @Nullable ResourceLocation getCurrentServerFavicon() {
 		return currentServerFavicon;
 	}
 }

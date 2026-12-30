@@ -13,8 +13,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 
-import org.jetbrains.annotations.NotNull;
-
 import me.Azz_9.flex_hud.client.config.ConfigRegistry;
 import me.Azz_9.flex_hud.client.config.option.ConfigBoolean;
 import me.Azz_9.flex_hud.client.config.option.ConfigInteger;
@@ -37,16 +35,16 @@ public class Hotbar extends AbstractMovableModule {
 
 	private static final float KEYBIND_MAX_SCALE = 0.6f;
 
-	public final @NotNull ConfigBoolean showHotbar = new ConfigBoolean(true, "flex_hud.hotbar.config.show_hotbar");
-	public final @NotNull ConfigBoolean showKeybinds = new ConfigBoolean(false, "flex_hud.hotbar.config.show_keybinds");
-	public final @NotNull ConfigBoolean shadow = new ConfigBoolean(true, "flex_hud.global.config.text_shadow");
-	public final @NotNull ConfigBoolean chromaColor = new ConfigBoolean(false, "flex_hud.global.config.chroma_text_color");
-	public final @NotNull ConfigInteger color = new ConfigInteger(0xffffff, "flex_hud.global.config.text_color");
+	public final ConfigBoolean showHotbar = new ConfigBoolean(true, "flex_hud.hotbar.config.show_hotbar");
+	public final ConfigBoolean showKeybinds = new ConfigBoolean(false, "flex_hud.hotbar.config.show_keybinds");
+	public final ConfigBoolean shadow = new ConfigBoolean(true, "flex_hud.global.config.text_shadow");
+	public final ConfigBoolean chromaColor = new ConfigBoolean(false, "flex_hud.global.config.chroma_text_color");
+	public final ConfigInteger color = new ConfigInteger(0xffffff, "flex_hud.global.config.text_color");
 
 	private final Component[] keybindNames = new Component[SLOT_COUNT];
 	private final CachedLabel[] keybindLabels = new CachedLabel[SLOT_COUNT];
 
-	public Hotbar(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public Hotbar(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("hotbar", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.hotbar.config.enable");
 

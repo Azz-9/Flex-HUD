@@ -1,6 +1,7 @@
 plugins {
 	id 'multiloader-common'
 	id 'net.neoforged.moddev'
+	id 'net.ltgt.errorprone'
 }
 
 neoForge {
@@ -18,9 +19,14 @@ neoForge {
 	addModdingDependenciesTo sourceSets.test
 }
 
-def includeXaero = project.hasProperty("launch_with_xaero_minimap") && project.launch_with_xaero_minimap.toBoolean()
-
 dependencies {
+	testImplementation platform("org.junit:junit-bom:${junit_version}")
+	testImplementation "org.junit.jupiter:junit-jupiter"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+
+	errorprone "com.google.errorprone:error_prone_core:${errorprone_version}"
+	errorprone "com.uber.nullaway:nullaway:${nullaway_version}"
+
 	// Fabric and NeoForge both bundle Fabric Mixin, so it is safe to use it in common
 	// If you need to update, check what version they are using to see what is compatible
 	// https://github.com/neoforged/NeoForge/blob/26.2.x/gradle.properties#L37
@@ -34,19 +40,25 @@ dependencies {
 	compileOnly("io.github.llamalad7:mixinextras-common:${mixin_extras_version}")
 	annotationProcessor("io.github.llamalad7:mixinextras-common:${mixin_extras_version}")
 
-	if (includeXaero) {
-		implementation "xaero.minimap:xaerominimap-common-${project.xaero_minimap_version}"
-	} else {
-		compileOnly "xaero.minimap:xaerominimap-common-${project.xaero_minimap_version}"
-	}
-
+	compileOnly "xaero.minimap:xaerominimap-common-${project.xaero_minimap_version}"
 	compileOnly "info.journeymap:journeymap-api-common:${project.journeymap_api_version}"
+}
 
-	compileOnly("com.demonwav.mcdev:annotations:2.1.0")
-
-	testImplementation platform("org.junit:junit-bom:6.1.3")
-	testImplementation "org.junit.jupiter:junit-jupiter"
-	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+// NullAway makes the build fail where a @Nullable value is used as if it was never null. The other checks of Error Prone,
+// which it runs on, are off. The loaders compile these sources again: once is enough.
+tasks.withType(JavaCompile).configureEach {
+	options.errorprone.enabled = name == 'compileJava'
+}
+tasks.named('compileJava', JavaCompile) {
+	options.errorprone {
+		disableAllChecks = true
+		error('NullAway')
+		option('NullAway:OnlyNullMarked', 'true')
+		// they set the fields of the screens, like a constructor
+		option('NullAway:KnownInitializers', 'net.minecraft.client.gui.screens.Screen.init,me.Azz_9.flex_hud.client.gui.screens.AbstractSavableScreen.initContent')
+		// Mixin sets them
+		option('NullAway:ExcludedFieldAnnotations', 'org.spongepowered.asm.mixin.Shadow')
+	}
 }
 
 configurations {
@@ -67,7 +79,7 @@ artifacts {
 
 // Implement mcgradleconventions loader attribute
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
-['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements'].each { variant ->
+['apiElements', 'runtimeElements', 'sourcesElements'].each { variant ->
 	configurations.named(variant) {
 		attributes {
 			attribute(loaderAttribute, 'common')
@@ -86,4 +98,6 @@ sourceSets.configureEach {
 
 tasks.named('test', Test) {
 	useJUnitPlatform()
+	// read by NullMarkedTest
+	inputs.files(rootProject.fileTree('jade/src'), rootProject.fileTree('fabric/src'), rootProject.fileTree('neoforge/src'))
 }

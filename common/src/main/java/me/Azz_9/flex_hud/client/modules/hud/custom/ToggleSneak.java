@@ -11,8 +11,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import me.Azz_9.flex_hud.CommonClass;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.ColorButtonEntry;
@@ -23,7 +22,7 @@ import me.Azz_9.flex_hud.client.modules.hud.AbstractTextModule;
 
 public class ToggleSneak extends AbstractTextModule {
 
-	public ToggleSneak(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public ToggleSneak(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("toggle_sneak", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.toggle_sneak.config.enable");
 	}
@@ -60,7 +59,7 @@ public class ToggleSneak extends AbstractTextModule {
 		matrices.popPose();
 	}
 
-	private static @NotNull String getStatusMessage(@Nullable LocalPlayer player) {
+	private static String getStatusMessage(@Nullable LocalPlayer player) {
 		String statusMessage = "";
 		if (CommonClass.isEditingLayout || player == null) {
 			statusMessage = "Sneaking (Toggled)";

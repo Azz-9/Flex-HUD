@@ -12,8 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.Items;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.stream.IntStream;
 
 import me.Azz_9.flex_hud.CommonClass;
@@ -45,7 +43,7 @@ public class PitchDisplay extends AbstractTextModule {
 	private final ConfigBoolean showMarker = new ConfigBoolean(true, "flex_hud.pitch_display.config.show_marker");
 	private final DegreesOption degrees;
 
-	public PitchDisplay(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public PitchDisplay(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("pitch_display", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.pitch_display.config.enable");
 
@@ -71,7 +69,7 @@ public class PitchDisplay extends AbstractTextModule {
 
 		float pitch;
 		float displayedPitch;
-		if (CommonClass.isEditingLayout) {
+		if (CommonClass.isEditingLayout || player == null) {
 			pitch = 0;
 			displayedPitch = 0;
 		} else {

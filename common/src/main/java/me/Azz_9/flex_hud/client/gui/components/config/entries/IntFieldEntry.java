@@ -12,7 +12,7 @@ import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,7 +45,7 @@ public class IntFieldEntry extends ScrollableConfigList.AbstractConfigEntry {
 			int intFieldHeight,
 			ConfigInteger variable,
 			int resetButtonSize,
-			Function<Integer, Tooltip> getTooltip
+			@Nullable Function<Integer, Tooltip> getTooltip
 	) {
 		super(resetButtonSize, Component.translatable(Objects.requireNonNull(variable.getConfigTextTranslationKey())));
 		intFieldWidget = new ConfigIntFieldWidget(
@@ -79,7 +79,7 @@ public class IntFieldEntry extends ScrollableConfigList.AbstractConfigEntry {
 	}
 
 	@Override
-	public void render(@NotNull GuiGraphics graphics, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float delta) {
+	public void render(GuiGraphics graphics, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float delta) {
 		super.render(graphics, index, y, x, entryWidth, entryHeight, mouseX, mouseY, hovered, delta);
 		intFieldWidget.setPosition(x + entryWidth - resetButtonWidget.getWidth() - 10 - increaseAndDecreaseButtonsSize - intFieldWidget.getWidth(), y);
 		increaseButton.setPosition(intFieldWidget.getRight(), y);
@@ -97,12 +97,12 @@ public class IntFieldEntry extends ScrollableConfigList.AbstractConfigEntry {
 	}
 
 	@Override
-	public @NotNull List<? extends NarratableEntry> narratables() {
+	public List<? extends NarratableEntry> narratables() {
 		return List.of(intFieldWidget, increaseButton, decreaseButton, resetButtonWidget);
 	}
 
 	@Override
-	public @NotNull List<? extends GuiEventListener> children() {
+	public List<? extends GuiEventListener> children() {
 		return List.of(intFieldWidget, increaseButton, decreaseButton, resetButtonWidget);
 	}
 
@@ -149,7 +149,7 @@ public class IntFieldEntry extends ScrollableConfigList.AbstractConfigEntry {
 	public static class Builder extends AbstractBuilder<Integer> {
 		private int intFieldWidth;
 		private int intFieldHeight = 20;
-		private ConfigInteger variable;
+		private @Nullable ConfigInteger variable;
 		private final List<Dependency<?>> dependencies = new ArrayList<>();
 
 		public Builder setIntFieldWidth(int width) {
