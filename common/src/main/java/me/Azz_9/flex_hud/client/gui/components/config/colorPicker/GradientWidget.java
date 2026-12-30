@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2f;
 import org.joml.Matrix3x2fStack;
 import org.lwjgl.glfw.GLFW;
@@ -40,7 +39,7 @@ public class GradientWidget extends AbstractWidget {
 	}
 
 	@Override
-	protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		Matrix3x2fStack matrices = graphics.pose();
 		graphics.guiRenderState.submitGuiElement(
 				new ColorPickerGradientRenderState(
@@ -149,6 +148,6 @@ public class GradientWidget extends AbstractWidget {
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 }

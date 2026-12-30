@@ -15,13 +15,12 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.scores.Objective;
 
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2fStack;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -58,7 +57,7 @@ public abstract class GuiMixin {
 	public abstract Font getFont();
 
 	@Unique
-	private TitleState flex_hud$savedTitleState;
+	private @Nullable TitleState flex_hud$savedTitleState;
 	// trigger variables frame update on hud render
 	@Inject(method = "render", at = @At("HEAD"))
 	private void render(GuiGraphics graphics, DeltaTracker deltaTracker, CallbackInfo ci) {

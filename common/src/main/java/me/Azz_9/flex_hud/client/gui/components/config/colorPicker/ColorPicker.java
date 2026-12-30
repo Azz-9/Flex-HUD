@@ -6,15 +6,13 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.List;
 
 public class ColorPicker extends ColorUpdatable implements GuiEventListener, Renderable {
-	private final @NotNull GradientWidget gradientWidget;
-	private final @NotNull HueWidget hueWidget;
-	private final @NotNull ColorFieldWidget colorFieldWidget;
-	private final @NotNull ColorBindable colorBindable;
+	private final GradientWidget gradientWidget;
+	private final HueWidget hueWidget;
+	private final ColorFieldWidget colorFieldWidget;
+	private final ColorBindable colorBindable;
 
 	private int x;
 	private int y;
@@ -26,7 +24,7 @@ public class ColorPicker extends ColorUpdatable implements GuiEventListener, Ren
 	private boolean isOpened;
 
 
-	public ColorPicker(int gradientWidth, int gradientHeight, int hueBarWidth, int hueBarHeight, int hexaFieldWidth, int hexaFieldHeight, @NotNull ColorBindable colorBindable) {
+	public ColorPicker(int gradientWidth, int gradientHeight, int hueBarWidth, int hueBarHeight, int hexaFieldWidth, int hexaFieldHeight, ColorBindable colorBindable) {
 		this.colorBindable = colorBindable;
 
 		this.gradientWidget = new GradientWidget(gradientWidth, gradientHeight, this);
@@ -41,16 +39,16 @@ public class ColorPicker extends ColorUpdatable implements GuiEventListener, Ren
 		this.height = gradientHeight + GAP + hexaFieldHeight + OUTER_PADDING * 2;
 	}
 
-	public ColorPicker(int grandientSize, int hueBarWidth, int hueBarHeight, int hexaFieldWidth, int hexaFieldHeight, @NotNull ColorBindable colorBindable) {
+	public ColorPicker(int grandientSize, int hueBarWidth, int hueBarHeight, int hexaFieldWidth, int hexaFieldHeight, ColorBindable colorBindable) {
 		this(grandientSize, grandientSize, hueBarWidth, hueBarHeight, hexaFieldWidth, hexaFieldHeight, colorBindable);
 	}
 
-	public ColorPicker(@NotNull ColorBindable colorBindable) {
+	public ColorPicker(ColorBindable colorBindable) {
 		this(100, 16, 100, 100 + 16 + 3, 20, colorBindable);
 	}
 
 	@Override
-	public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void render(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		int backgroundColor = 0xff1e1f22;
 		graphics.fill(getX(), getY(), getRight(), getBottom(), backgroundColor);
 

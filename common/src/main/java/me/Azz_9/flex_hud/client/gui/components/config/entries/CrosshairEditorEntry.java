@@ -7,8 +7,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +22,7 @@ import me.Azz_9.flex_hud.client.gui.components.config.crosshairEditor.CrosshairE
 import me.Azz_9.flex_hud.client.gui.screens.AbstractPopupScreen;
 
 public class CrosshairEditorEntry extends ScrollableConfigList.AbstractConfigEntry {
-	private @NotNull CrosshairButtonWidget<?> crosshairButtonWidget;
+	private CrosshairButtonWidget<?> crosshairButtonWidget;
 	private @Nullable CrosshairEditor crosshairEditor;
 
 	private final List<Dependency<?>> dependencies = new ArrayList<>();
@@ -60,7 +59,7 @@ public class CrosshairEditorEntry extends ScrollableConfigList.AbstractConfigEnt
 	}
 
 	@Override
-	public void render(@NotNull GuiGraphics graphics, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float delta) {
+	public void render(GuiGraphics graphics, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float delta) {
 		super.render(graphics, index, y, x, entryWidth, entryHeight, mouseX, mouseY, hovered, delta);
 		crosshairButtonWidget.setPosition(x, y);
 
@@ -109,12 +108,12 @@ public class CrosshairEditorEntry extends ScrollableConfigList.AbstractConfigEnt
 	}
 
 	@Override
-	public @NotNull List<? extends NarratableEntry> narratables() {
+	public List<? extends NarratableEntry> narratables() {
 		return List.of(crosshairButtonWidget, resetButtonWidget);
 	}
 
 	@Override
-	public @NotNull List<? extends GuiEventListener> children() {
+	public List<? extends GuiEventListener> children() {
 		return List.of(crosshairButtonWidget, resetButtonWidget);
 	}
 
@@ -135,7 +134,7 @@ public class CrosshairEditorEntry extends ScrollableConfigList.AbstractConfigEnt
 	public static class Builder extends AbstractBuilder<int[][]> {
 		private int crosshairButtonWidth;
 		private int crosshairButtonHeight = 20;
-		private ConfigIntGrid variable;
+		private @Nullable ConfigIntGrid variable;
 		private final List<Dependency<?>> dependencies = new ArrayList<>();
 
 		public Builder setColorButtonWidth(int width) {

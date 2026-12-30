@@ -16,9 +16,9 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -99,9 +99,10 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 		updateButton = Button.builder(
 						Component.translatable("flex_hud.options_screen.update"),
 						button -> {
-							if (UpdateChecker.isUpdateAvailable()) {
+							URI page = UpdateChecker.getLatestVersionPage();
+							if (UpdateChecker.isUpdateAvailable() && page != null) {
 								UpdateChecker.dismissUpdate();
-								ConfirmLinkScreen.confirmLinkNow(this, UpdateChecker.getLatestVersionPage());
+								ConfirmLinkScreen.confirmLinkNow(this, page);
 							}
 						}
 				).bounds((width - CENTRAL_BUTTON_WIDTH) / 2, height / 2 + 35, CENTRAL_BUTTON_WIDTH, SQUARE_BUTTONS_SIZE)
@@ -129,7 +130,7 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 	}
 
 	@Override
-	public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
 		float progress = Math.min((float) (System.currentTimeMillis() - initTimestamp) / ANIMATION_DURATION, 1.0f);
 		float easedProgress = Ease.outQuad(progress);
 

@@ -3,8 +3,6 @@ package me.Azz_9.flex_hud.client.modules.hud;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphics;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,7 +15,6 @@ import me.Azz_9.flex_hud.client.modules.hud.renderable.MultiRenderable;
 
 public class DimensionHud implements MovableModule {
 	private final ConfigDouble offsetX, offsetY;
-	@NotNull
 	private final ConfigEnum<AbstractMovableModule.AnchorPosition> anchorX, anchorY;
 	private final ConfigFloat scale;
 
@@ -27,7 +24,7 @@ public class DimensionHud implements MovableModule {
 
 	private final List<MultiRenderable> multiRenderables = new ArrayList<>();
 
-	public DimensionHud(double defaultOffsetX, double defaultOffsetY, @NotNull AbstractMovableModule.AnchorPosition defaultAnchorX, @NotNull AbstractMovableModule.AnchorPosition defaultAnchorY) {
+	public DimensionHud(double defaultOffsetX, double defaultOffsetY, AbstractMovableModule.AnchorPosition defaultAnchorX, AbstractMovableModule.AnchorPosition defaultAnchorY) {
 		this.offsetX = new ConfigDouble(defaultOffsetX);
 		this.offsetY = new ConfigDouble(defaultOffsetY);
 		this.anchorX = new ConfigEnum<>(AbstractMovableModule.AnchorPosition.class, defaultAnchorX);

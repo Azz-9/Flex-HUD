@@ -1,5 +1,5 @@
 pluginManagement {
-    repositories {
+	repositories {
 		gradlePluginPortal()
 		mavenCentral()
 		exclusiveContent {
@@ -13,7 +13,7 @@ pluginManagement {
 				includeGroupAndSubgroups('net.fabricmc')
 			}
 		}
-    }
+	}
 }
 
 plugins {

@@ -10,9 +10,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2fStack;
+import org.jspecify.annotations.Nullable;
 
 import me.Azz_9.flex_hud.CommonClass;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.ColorButtonEntry;
@@ -23,7 +22,7 @@ import me.Azz_9.flex_hud.client.modules.hud.AbstractTextModule;
 
 public class ToggleSprint extends AbstractTextModule {
 
-	public ToggleSprint(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public ToggleSprint(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("toggle_sprint", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.toggle_sprint.config.enable");
 	}
@@ -60,7 +59,7 @@ public class ToggleSprint extends AbstractTextModule {
 		matrices.popMatrix();
 	}
 
-	private static @NotNull String getStatusMessage(@Nullable LocalPlayer player) {
+	private static String getStatusMessage(@Nullable LocalPlayer player) {
 		String statusMessage = "";
 		if (CommonClass.isEditingLayout || player == null) {
 			statusMessage = "Sprinting (Toggled)";

@@ -3,8 +3,6 @@ package me.Azz_9.flex_hud.client.modules.hud;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.ARGB;
 
-import org.jetbrains.annotations.NotNull;
-
 import me.Azz_9.flex_hud.client.config.ConfigRegistry;
 import me.Azz_9.flex_hud.client.config.option.ConfigBoolean;
 import me.Azz_9.flex_hud.client.config.option.ConfigInteger;
@@ -17,7 +15,7 @@ public abstract class AbstractBackgroundModule extends AbstractMovableModule {
 	public ConfigBoolean drawBackground = new ConfigBoolean(false, "flex_hud.global.config.show_background");
 	public ConfigInteger backgroundColor = new ConfigInteger(0x313131, "flex_hud.global.config.background_color");
 
-	public AbstractBackgroundModule(@NotNull String id, double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public AbstractBackgroundModule(String id, double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super(id, defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 
 		ConfigRegistry.register(getID(), "drawBackground", drawBackground);

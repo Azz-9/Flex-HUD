@@ -1,6 +1,6 @@
 package me.Azz_9.flex_hud.client.modules.customModules.modifiers;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.math.BigDecimal;
 import java.util.Objects;
@@ -32,11 +32,12 @@ public final class ValueCoercions {
 				|| type == BigDecimal.class;
 	}
 
-	public static Object coerce(Object value, Class<?> targetType) {
+	public static Object coerce(@Nullable Object value, Class<?> targetType) {
 		Objects.requireNonNull(targetType, "targetType");
 
 		if (value == null) {
-			return targetType == String.class ? "null" : null;
+			if (targetType == String.class) return "null";
+			throw new IllegalArgumentException("Cannot coerce null to " + targetType.getSimpleName());
 		}
 
 		if (targetType.isInstance(value)) {

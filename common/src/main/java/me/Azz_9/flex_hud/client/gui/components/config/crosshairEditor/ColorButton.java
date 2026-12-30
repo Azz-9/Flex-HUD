@@ -5,8 +5,6 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-
 import me.Azz_9.flex_hud.client.gui.Colors;
 import me.Azz_9.flex_hud.client.gui.components.config.DataGetter;
 import me.Azz_9.flex_hud.client.gui.components.config.colorPicker.ColorBindable;
@@ -23,7 +21,7 @@ public class ColorButton extends AbstractWidget implements ColorBindable, DataGe
 	}
 
 	@Override
-	protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		if (this.isHovered()) {
 			DrawingUtils.drawBorder(graphics, getX(), getY(), getWidth(), getHeight(), 0xffd0d0d0);
 		} else {
@@ -56,6 +54,6 @@ public class ColorButton extends AbstractWidget implements ColorBindable, DataGe
 	}
 
 	@Override
-	protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
+	protected void updateWidgetNarration(NarrationElementOutput output) {
 	}
 }

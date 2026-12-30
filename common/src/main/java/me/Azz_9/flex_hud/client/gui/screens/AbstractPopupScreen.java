@@ -6,8 +6,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import me.Azz_9.flex_hud.client.gui.components.config.Popup;
 
@@ -15,11 +14,11 @@ public abstract class AbstractPopupScreen extends AbstractBackNavigableScreen {
 
 	private @Nullable Popup popupWidget;
 
-	protected AbstractPopupScreen(@NotNull Component title, @Nullable Screen parent) {
+	protected AbstractPopupScreen(Component title, @Nullable Screen parent) {
 		super(title, parent);
 	}
 
-	protected AbstractPopupScreen(@NotNull Component title) {
+	protected AbstractPopupScreen(Component title) {
 		super(title);
 	}
 
@@ -33,7 +32,7 @@ public abstract class AbstractPopupScreen extends AbstractBackNavigableScreen {
 	}
 
 	@Override
-	public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void render(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 		// Suppress hover / tooltips on everything below the overlay
 		int mx = popupWidget != null ? -1 : mouseX;
 		int my = popupWidget != null ? -1 : mouseY;
@@ -49,10 +48,10 @@ public abstract class AbstractPopupScreen extends AbstractBackNavigableScreen {
 		}
 	}
 
-	public void renderBeforePopup(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void renderBeforePopup(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 	}
 
-	public void renderBeforeOtherElements(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void renderBeforeOtherElements(GuiGraphics graphics, int mouseX, int mouseY, float deltaTicks) {
 	}
 
 	@Override

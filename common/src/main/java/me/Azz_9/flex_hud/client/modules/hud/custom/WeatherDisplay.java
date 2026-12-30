@@ -12,9 +12,8 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2fStack;
+import org.jspecify.annotations.Nullable;
 
 import me.Azz_9.flex_hud.CommonClass;
 import me.Azz_9.flex_hud.client.gui.components.config.entries.ColorButtonEntry;
@@ -35,7 +34,7 @@ public class WeatherDisplay extends AbstractBackgroundModule {
 	private static final ResourceLocation NIGHT_THUNDER = ResourceLocation.fromNamespaceAndPath(MOD_ID, "hud/weather_icons/night_thunder");
 	private static final ResourceLocation DEFAULT = DAY_CLEAR;
 
-	public WeatherDisplay(double defaultOffsetX, double defaultOffsetY, @NotNull AnchorPosition defaultAnchorX, @NotNull AnchorPosition defaultAnchorY) {
+	public WeatherDisplay(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
 		super("weather_display", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
 		this.enabled.setConfigTextTranslationKey("flex_hud.weather_display.config.enable");
 	}
@@ -81,7 +80,7 @@ public class WeatherDisplay extends AbstractBackgroundModule {
 		}
 	}
 
-	private static @NotNull ResourceLocation getWeatherSprite() {
+	private static ResourceLocation getWeatherSprite() {
 		if (CommonClass.isEditingLayout || MINECRAFT.level == null) {
 			return DEFAULT;
 		}

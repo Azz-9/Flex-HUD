@@ -3,41 +3,40 @@ package me.Azz_9.flex_hud.client.config.option;
 import com.demonwav.mcdev.annotations.Translatable;
 import com.google.gson.JsonElement;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
 public abstract class AbstractConfigObject<T> {
-	private @NotNull T value;
-	private @NotNull T defaultValue;
+	private T value;
+	private T defaultValue;
 	private @Nullable String configTextTranslationKey;
 	private @Nullable Consumer<T> onChange = null;
 
-	public AbstractConfigObject(final @NotNull T defaultValue, final @Nullable @Translatable String configTextTranslationKey) {
+	public AbstractConfigObject(final T defaultValue, final @Nullable @Translatable String configTextTranslationKey) {
 		this.defaultValue = defaultValue;
 		this.configTextTranslationKey = configTextTranslationKey;
 		this.value = defaultValue;
 	}
 
-	public AbstractConfigObject(final @NotNull T defaultValue) {
+	public AbstractConfigObject(final T defaultValue) {
 		this(defaultValue, null);
 	}
 
-	public @NotNull T getDefaultValue() {
+	public T getDefaultValue() {
 		return defaultValue;
 	}
 
-	public @NotNull T getValue() {
+	public T getValue() {
 		return value;
 	}
 
-	public void setValue(final @NotNull T value) {
+	public void setValue(final T value) {
 		if (onChange != null && !this.value.equals(value)) onChange.accept(value);
 		this.value = value;
 	}
 
-	public void setDefaultValue(final @NotNull T defaultValue) {
+	public void setDefaultValue(final T defaultValue) {
 		this.defaultValue = defaultValue;
 	}
 

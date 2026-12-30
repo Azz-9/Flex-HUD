@@ -13,10 +13,9 @@ import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.render.state.GuiElementRenderState;
 import net.minecraft.util.FormattedCharSequence;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2f;
 import org.joml.Matrix4f;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -34,7 +33,7 @@ public final class GlyphBatch {
 	private GlyphBatch() {
 	}
 
-	public static void submit(@NotNull GuiGraphics graphics, Font.@NotNull PreparedText text) {
+	public static void submit(GuiGraphics graphics, Font.PreparedText text) {
 		ScreenRectangle textBounds = text.bounds();
 		if (textBounds == null) return;
 
@@ -46,13 +45,13 @@ public final class GlyphBatch {
 		Map<Source, List<BakedGlyph.GlyphInstance>> glyphs = new LinkedHashMap<>();
 		text.visit(new Font.GlyphVisitor() {
 			@Override
-			public void acceptGlyph(@NotNull BakedGlyph.GlyphInstance glyph) {
+			public void acceptGlyph(BakedGlyph.GlyphInstance glyph) {
 				glyphs.computeIfAbsent(new Source(glyph.glyph().guiPipeline(), glyph.glyph().textureView()), source -> new ArrayList<>())
 						.add(glyph);
 			}
 
 			@Override
-			public void acceptEffect(@NotNull BakedGlyph glyph, @NotNull BakedGlyph.Effect effect) {
+			public void acceptEffect(BakedGlyph glyph, BakedGlyph.Effect effect) {
 				// the outline doesn't have any
 			}
 		});
@@ -68,7 +67,7 @@ public final class GlyphBatch {
 	}
 
 	// MC_COPY Partially copied from net.minecraft.client.gui.Font.drawInBatch8xOutline()
-	public static @NotNull Font.PreparedText prepare8xTextOutline(@NotNull Font font, @NotNull FormattedCharSequence text, float x, float y, int outlineColor) {
+	public static Font.PreparedText prepare8xTextOutline(Font font, FormattedCharSequence text, float x, float y, int outlineColor) {
 		Font.PreparedTextBuilder outline = font.new PreparedTextBuilder(0, 0, outlineColor, false);
 
 		for (int offsetX = -1; offsetX <= 1; offsetX++) {
@@ -95,16 +94,16 @@ public final class GlyphBatch {
 	}
 
 	private record State(
-			@NotNull RenderPipeline pipeline,
-			@NotNull TextureSetup textureSetup,
-			@NotNull Matrix3x2f pose,
-			@NotNull List<BakedGlyph.GlyphInstance> glyphs,
+			RenderPipeline pipeline,
+			TextureSetup textureSetup,
+			Matrix3x2f pose,
+			List<BakedGlyph.GlyphInstance> glyphs,
 			@Nullable ScreenRectangle scissorArea,
 			@Nullable ScreenRectangle bounds
 	) implements GuiElementRenderState {
 
 		@Override
-		public void buildVertices(@NotNull VertexConsumer consumer, float z) {
+		public void buildVertices(VertexConsumer consumer, float z) {
 			Matrix4f matrix = new Matrix4f().mul(pose).translate(0, 0, z);
 			for (BakedGlyph.GlyphInstance glyph : glyphs) {
 				glyph.glyph().renderChar(glyph, matrix, consumer, FULL_BRIGHT, true);
