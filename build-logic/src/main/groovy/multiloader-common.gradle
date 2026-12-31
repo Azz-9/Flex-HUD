@@ -85,7 +85,7 @@ processResources {
 publishing {
 	publications {
 		register('mavenJava', MavenPublication) {
-			groupId = "me.Azz_9.flex_hud"
+			groupId = "me.azz_9.flex_hud"
 			artifactId = "${mod_id}-${project.name}"
 			version = project.mod_version
 

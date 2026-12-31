@@ -16,10 +16,10 @@
 	"environment": "client",
 	"entrypoints": {
 		"main": [
-			"me.Azz_9.flex_hud.FlexHud"
+			"me.azz_9.flex_hud.FlexHud"
 		],
 		"modmenu": [
-			"me.Azz_9.flex_hud.compat.ModMenuCompat"
+			"me.azz_9.flex_hud.compat.ModMenuCompat"
 		]
 	},
 	"mixins": [

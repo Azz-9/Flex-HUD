@@ -1,0 +1,286 @@
+package me.azz_9.flex_hud.client.modules.hud.custom;
+
+import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
+
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.*;
+import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+
+import org.joml.Matrix3x2fStack;
+import org.jspecify.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import me.azz_9.flex_hud.CommonClass;
+import me.azz_9.flex_hud.client.gui.Colors;
+import me.azz_9.flex_hud.client.gui.components.config.entries.CyclingButtonEntry;
+import me.azz_9.flex_hud.client.gui.components.config.entries.ToggleButtonEntry;
+import me.azz_9.flex_hud.client.gui.render.GlyphBatch;
+import me.azz_9.flex_hud.client.gui.screens.AbstractConfigurationScreen;
+import me.azz_9.flex_hud.client.modules.TickableModule;
+import me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule;
+import me.azz_9.flex_hud.client.tickables.RaycastTickable;
+
+public class SignReader extends AbstractMovableModule implements TickableModule {
+	private RenderData renderData = new RenderData();
+
+	public SignReader(double defaultOffsetX, double defaultOffsetY, AnchorPosition defaultAnchorX, AnchorPosition defaultAnchorY) {
+		super("sign_reader", defaultOffsetX, defaultOffsetY, defaultAnchorX, defaultAnchorY);
+		this.enabled.setConfigTextTranslationKey("flex_hud.sign_reader.config.enable");
+	}
+
+	@Override
+	public Component getName() {
+		return Component.translatable("flex_hud.sign_reader");
+	}
+
+	@Override
+	public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+		if (shouldNotRender()) {
+			return;
+		}
+
+		if (CommonClass.isEditingLayout) {
+			renderSign(graphics, getPlaceholderRenderData());
+		} else if (this.renderData.texture != null) {
+			renderSign(graphics, this.renderData);
+		}
+	}
+
+	private void renderSign(GuiGraphicsExtractor graphics, RenderData data) {
+		if (data.texture == null) return;
+
+		float textureScale; // used to make the texture bigger by default
+		int textureWidth, textureHeight;
+		float offsetX, offsetY;
+		if (data.isHangingSign) {
+			textureScale = 4.5f;
+			setWidth(Math.round(14 * textureScale));
+			setHeight(Math.round(10 * textureScale));
+			offsetX = data.facingSignTextSlot == SignTextSlot.FRONT ? 2 * textureScale : getWidth() + 4 * textureScale;
+			offsetY = 16 * textureScale;
+		} else {
+			textureScale = 4;
+			setWidth(Math.round(24 * textureScale));
+			setHeight(Math.round(12 * textureScale));
+			offsetX = 0;
+			offsetY = data.facingSignTextSlot == SignTextSlot.FRONT ? 2 * textureScale : getHeight() + 4 * textureScale;
+		}
+
+		textureWidth = Math.round(32 * textureScale);
+		textureHeight = Math.round(32 * textureScale);
+
+		Matrix3x2fStack matrices = graphics.pose();
+		matrices.pushMatrix();
+		matrices.translate(getRoundedX(), getRoundedY());
+		matrices.scale(getScale());
+
+		// only draw the side of the sign texture
+		graphics.blit(GuiPipeline.TEXTURED, data.texture, 0, 0,
+				offsetX, offsetY,
+				getWidth(), getHeight(),
+				textureWidth, textureHeight,
+				Colors.WHITE);
+
+		renderSignText(graphics, data);
+
+		matrices.popMatrix();
+	}
+
+	private void renderSignText(GuiGraphicsExtractor graphics, RenderData data) {
+		if (data.texture == null) return;
+
+		Font font = MINECRAFT.font;
+
+		for (int i = 0; i < 4; i++) {
+			if (i >= data.content.size()) continue;
+			Component line = data.content.get(i);
+			int x = (getWidth() - font.width(line)) / 2;
+			int y = data.isHangingSign ? 5 + 9 * i : 4 + 10 * i;
+
+			// the outline takes a single color, even where the line has its own colors
+			if (data.isGlowing) {
+				GlyphBatch.submit(graphics, font.prepare8xTextOutline(line.getVisualOrderText(), x, y, data.glowColor));
+			}
+
+			graphics.text(font, line, x, y, data.textColor, false);
+		}
+	}
+
+	@Override
+	public boolean shouldNotRender() {
+		return super.shouldNotRender() ||
+				!CommonClass.isEditingLayout && (
+						MINECRAFT.getCameraEntity() == null ||
+								MINECRAFT.level == null ||
+								MINECRAFT.player == null
+				);
+	}
+
+	@Override
+	public AbstractConfigurationScreen getConfigScreen(Screen parent) {
+		return new AbstractConfigurationScreen(getName(), parent) {
+			@Override
+			protected void initContent() {
+				if (MINECRAFT.getLanguageManager().getSelected().equals("fr_fr")) {
+					buttonWidth = 190;
+				}
+
+				super.initContent();
+
+				this.addAllEntries(
+						new ToggleButtonEntry.Builder()
+								.setToggleButtonWidth(buttonWidth)
+								.setVariable(enabled)
+								.build()
+				);
+				this.addAllEntries(
+						new ToggleButtonEntry.Builder()
+								.setToggleButtonWidth(buttonWidth)
+								.setVariable(hideInF3)
+								.addDependency(this.getConfigList().getFirstEntry(), false)
+								.build(),
+						new CyclingButtonEntry.Builder<AnchorMode>()
+								.setCyclingButtonWidth(80)
+								.setVariable(anchorModeX)
+								.addDependency(this.getConfigList().getFirstEntry(), false)
+								.addObserver((getter) -> setAnchorModeX(anchorModeX.getValue()))
+								.build(),
+						new CyclingButtonEntry.Builder<AnchorMode>()
+								.setCyclingButtonWidth(80)
+								.setVariable(anchorModeY)
+								.addDependency(this.getConfigList().getFirstEntry(), false)
+								.addObserver((getter) -> setAnchorModeY(anchorModeY.getValue()))
+								.build()
+				);
+			}
+		};
+	}
+
+	@Override
+	public void tick() {
+		renderData = getSignRenderData();
+	}
+
+	private RenderData getPlaceholderRenderData() {
+		RenderData data = new RenderData();
+
+		data.texture = getSignTexture(WoodType.OAK);
+		data.content = List.of(
+				Component.literal(""),
+				Component.translatable("flex_hud.sign_reader.placeholder_content"),
+				Component.literal(""),
+				Component.literal("")
+		);
+		data.textColor = AbstractSignRenderer.DARK_TEXT_COLORS.pick(DyeColor.BLACK);
+		data.isHangingSign = false;
+		return data;
+	}
+
+	private RenderData getSignRenderData() {
+		RenderData data = new RenderData();
+
+		if (MINECRAFT.player == null || MINECRAFT.level == null || MINECRAFT.getCameraEntity() == null) {
+			return data;
+		}
+
+		LocalPlayer player = MINECRAFT.player;
+		Level world = MINECRAFT.level;
+
+		HitResult hitResult = RaycastTickable.getHitResult();
+
+		if (!(hitResult instanceof BlockHitResult blockHitResult)) return data;
+
+		BlockPos pos = blockHitResult.getBlockPos();
+		BlockEntity blockEntity = world.getBlockEntity(pos);
+		Block block = world.getBlockState(pos).getBlock();
+
+		SignBlockEntity signEntity = null;
+		WoodType woodType = null;
+
+
+		switch (block) {
+			case StandingSignBlock signBlock when blockEntity instanceof SignBlockEntity signBlockEntity -> {
+				signEntity = signBlockEntity;
+				woodType = signBlock.type();
+				data.isHangingSign = false;
+			}
+			case WallSignBlock signBlock when blockEntity instanceof SignBlockEntity signBlockEntity -> {
+				signEntity = signBlockEntity;
+				woodType = signBlock.type();
+				data.isHangingSign = false;
+			}
+			case CeilingHangingSignBlock hangingSignBlock when blockEntity instanceof HangingSignBlockEntity hangingSignBlockEntity -> {
+				signEntity = hangingSignBlockEntity;
+				woodType = hangingSignBlock.type();
+				data.isHangingSign = true;
+			}
+			case WallHangingSignBlock hangingSignBlock when blockEntity instanceof HangingSignBlockEntity hangingSignBlockEntity -> {
+				signEntity = hangingSignBlockEntity;
+				woodType = hangingSignBlock.type();
+				data.isHangingSign = true;
+			}
+			default -> {
+			}
+		}
+
+		if (signEntity == null || woodType == null) return data;
+
+		data.facingSignTextSlot = signEntity.getSlotPlayerIsFacing(player);
+		SignText signText = signEntity.getText(data.facingSignTextSlot);
+
+		data.content = signText.getMessages(false);
+		data.textColor = (signText.hasGlowingText()
+				? AbstractSignRenderer.BRIGHT_TEXT_COLORS
+				: AbstractSignRenderer.DARK_TEXT_COLORS).pick(signText.getColor());
+		// as on the sign block, black glowing text gets a light outline to stay readable
+		data.glowColor = signText.getColor() == DyeColor.BLACK
+				? AbstractSignRenderer.BLACK_TEXT_OUTLINE_COLOR
+				: AbstractSignRenderer.DARK_TEXT_COLORS.pick(signText.getColor());
+		data.isGlowing = signText.hasGlowingText();
+		data.texture = data.isHangingSign
+				? getHangingSignTexture(woodType)
+				: getSignTexture(woodType);
+
+		return data;
+	}
+
+	public static Identifier getSignTexture(WoodType woodType) {
+		return Identifier.parse(woodType.name())
+				.withPrefix("textures/block/")
+				.withSuffix("_sign.png");
+	}
+
+	public static Identifier getHangingSignTexture(WoodType woodType) {
+		return Identifier.parse(woodType.name())
+				.withPrefix("textures/block/")
+				.withSuffix("_hanging_sign.png");
+	}
+
+	private static class RenderData {
+		@Nullable
+		Identifier texture = null;
+		@Nullable
+		SignTextSlot facingSignTextSlot;
+		List<Component> content = new ArrayList<>();
+		int textColor = AbstractSignRenderer.DARK_TEXT_COLORS.pick(DyeColor.BLACK);
+		boolean isGlowing;
+		int glowColor = AbstractSignRenderer.DARK_TEXT_COLORS.pick(DyeColor.BLACK);
+		boolean isHangingSign;
+	}
+}
