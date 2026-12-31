@@ -1,8 +1,8 @@
 package me.azz_9.flex_hud.client.modules.hud;
 
-import me.azz_9.flex_hud.client.Translatable;
+import me.azz_9.flex_lib.client.ITranslatable;
 
-public enum Alignment implements Translatable {
+public enum Alignment implements ITranslatable {
 	LEFT("flex_hud.enum.alignment.left"),
 	CENTER("flex_hud.enum.alignment.center"),
 	RIGHT("flex_hud.enum.alignment.right"),

@@ -13,15 +13,15 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
 
-import me.azz_9.flex_hud.client.Translatable;
 import me.azz_9.flex_hud.client.config.option.ConfigEnum;
 import me.azz_9.flex_hud.client.gui.components.TrackableChange;
 import me.azz_9.flex_hud.client.gui.components.config.DataGetter;
 import me.azz_9.flex_hud.client.gui.components.config.Observer;
 import me.azz_9.flex_hud.client.gui.components.config.ScrollableConfigList;
 import me.azz_9.flex_hud.client.gui.components.config.buttons.ConfigCyclingButtonWidget;
+import me.azz_9.flex_lib.client.ITranslatable;
 
-public class CyclingButtonEntry<E extends Enum<E> & Translatable> extends ScrollableConfigList.AbstractConfigEntry {
+public class CyclingButtonEntry<E extends Enum<E> & ITranslatable> extends ScrollableConfigList.AbstractConfigEntry {
 	private final ConfigCyclingButtonWidget<?, E> cyclingButtonWidget;
 
 	private final List<Dependency<?>> dependencies = new ArrayList<>();
@@ -107,7 +107,7 @@ public class CyclingButtonEntry<E extends Enum<E> & Translatable> extends Scroll
 	}
 
 	// Builder
-	public static class Builder<E extends Enum<E> & Translatable> extends AbstractBuilder<E> {
+	public static class Builder<E extends Enum<E> & ITranslatable> extends AbstractBuilder<E> {
 		private int cyclingButtonWidth;
 		private int cyclingButtonHeight = 20;
 		private @Nullable ConfigEnum<E> variable;

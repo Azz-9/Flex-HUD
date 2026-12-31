@@ -14,7 +14,6 @@ import net.minecraft.world.entity.vehicle.boat.Boat;
 import org.joml.Matrix3x2fStack;
 
 import me.azz_9.flex_hud.CommonClass;
-import me.azz_9.flex_hud.client.Translatable;
 import me.azz_9.flex_hud.client.config.ConfigRegistry;
 import me.azz_9.flex_hud.client.config.option.ConfigBoolean;
 import me.azz_9.flex_hud.client.config.option.ConfigEnum;
@@ -26,6 +25,7 @@ import me.azz_9.flex_hud.client.gui.components.config.entries.ToggleButtonEntry;
 import me.azz_9.flex_hud.client.gui.screens.AbstractConfigurationScreen;
 import me.azz_9.flex_hud.client.modules.TickableModule;
 import me.azz_9.flex_hud.client.modules.hud.AbstractTextModule;
+import me.azz_9.flex_lib.client.ITranslatable;
 
 public class Speedometer extends AbstractTextModule implements TickableModule {
 
@@ -252,7 +252,7 @@ public class Speedometer extends AbstractTextModule implements TickableModule {
 	}
 
 
-	public enum SpeedometerUnits implements Translatable {
+	public enum SpeedometerUnits implements ITranslatable {
 		MPS("flex_hud.enum.speedometer.units.mps"),
 		KPH("flex_hud.enum.speedometer.units.kph"),
 		MPH("flex_hud.enum.speedometer.units.mph"),

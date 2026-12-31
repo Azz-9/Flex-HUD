@@ -10,7 +10,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-import me.azz_9.flex_hud.client.gui.screens.AbstractConfigurationScreen;
 
 public interface Configurable extends Activable {
 	Component getName();
@@ -21,7 +20,7 @@ public interface Configurable extends Activable {
 		return null;
 	}
 
-	AbstractConfigurationScreen getConfigScreen(Screen parent);
+	Screen getConfigScreen(Screen parent);
 
 	default List<String> getKeywords() {
 		return Lists.newArrayList(

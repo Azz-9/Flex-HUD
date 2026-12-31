@@ -20,7 +20,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import me.azz_9.flex_hud.CommonClass;
-import me.azz_9.flex_hud.client.Translatable;
 import me.azz_9.flex_hud.client.config.ConfigRegistry;
 import me.azz_9.flex_hud.client.config.option.ConfigEnum;
 import me.azz_9.flex_hud.client.gui.components.config.entries.ColorButtonEntry;
@@ -32,6 +31,7 @@ import me.azz_9.flex_hud.client.modules.hud.Alignment;
 import me.azz_9.flex_hud.client.modules.hud.renderable.MultiRenderable;
 import me.azz_9.flex_hud.client.modules.hud.renderable.RenderableImage;
 import me.azz_9.flex_hud.client.modules.hud.renderable.RenderableText;
+import me.azz_9.flex_lib.client.ITranslatable;
 
 public class PotionEffect extends AbstractTextModule {
 	private final ConfigEnum<Alignment> alignment = new ConfigEnum<>(Alignment.class, Alignment.AUTO, "flex_hud.potion_effect.config.alignment");
@@ -300,7 +300,7 @@ public class PotionEffect extends AbstractTextModule {
 		};
 	}
 
-	public enum IconPlacement implements Translatable {
+	public enum IconPlacement implements ITranslatable {
 		TOP("flex_hud.enum.potion_effect.icon_placement.top"),
 		RIGHT("flex_hud.enum.potion_effect.icon_placement.right"),
 		BOTTOM("flex_hud.enum.potion_effect.icon_placement.bottom"),

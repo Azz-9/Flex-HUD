@@ -1,14 +1,22 @@
 package me.azz_9.flex_hud.testing;
 
 import com.mojang.blaze3d.font.GlyphInfo;
+import com.mojang.blaze3d.platform.TextInputManager;
 import com.mojang.blaze3d.platform.Window;
 
+import net.minecraft.client.GameNarrator;
+import net.minecraft.client.InputType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.MouseHandler;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GlyphSource;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.font.TextRenderable;
 import net.minecraft.client.gui.font.glyphs.BakedGlyph;
 import net.minecraft.client.gui.font.glyphs.EffectGlyph;
+import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.client.sounds.SoundEngine;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.RandomSource;
@@ -21,8 +29,8 @@ import me.azz_9.flex_hud.CommonClass;
 import sun.misc.Unsafe;
 
 /**
- * The running game of the tests: a font whose characters are all {@value #CHAR_WIDTH} pixels wide, and a window. Everything
- * else is null: add what a test needs. No constructor runs, since the one of {@link Minecraft} starts the game.
+ * The running game of the tests: a font whose characters are all {@value #CHAR_WIDTH} pixels wide, a window and what
+ * a screen of Flex Lib asks for. Everything else is null: add what a test needs. No constructor runs, since the one of {@link Minecraft} starts the game.
  */
 public final class FakeMinecraft extends Minecraft {
 
@@ -45,6 +53,17 @@ public final class FakeMinecraft extends Minecraft {
 			FakeMinecraft game = allocate(FakeMinecraft.class);
 			game.window = allocate(Window.class);
 			UNSAFE.putObject(game, offset(Minecraft.class, "font"), new Font(new FixedWidthFont()));
+			UNSAFE.putObject(game, offset(Minecraft.class, "gui"), allocate(Gui.class));
+			UNSAFE.putObject(game, offset(Minecraft.class, "mouseHandler"), allocate(FakeMouseHandler.class));
+			UNSAFE.putObject(game, offset(Minecraft.class, "soundManager"), allocate(SilentSoundManager.class));
+			UNSAFE.putObject(game, offset(Minecraft.class, "narrator"), allocate(SilentNarrator.class));
+			try {
+				Field instance = Minecraft.class.getDeclaredField("instance");
+				instance.setAccessible(true);
+				instance.set(null, game);
+			} catch (ReflectiveOperationException e) {
+				throw new IllegalStateException(e);
+			}
 			installed = game;
 		}
 		UNSAFE.putInt(installed.window, offset(Window.class, "guiScaledWidth"), guiWidth);
@@ -56,6 +75,70 @@ public final class FakeMinecraft extends Minecraft {
 	@Override
 	public Window getWindow() {
 		return window;
+	}
+
+	@Override
+	public InputType getLastInputType() {
+		return InputType.MOUSE;
+	}
+
+	@Override
+	public boolean hasShiftDown() {
+		return false;
+	}
+
+	@Override
+	public TextInputManager textInputManager() {
+		return allocate(FakeTextInputManager.class);
+	}
+
+	private static final class FakeTextInputManager extends TextInputManager {
+		private FakeTextInputManager() {
+			super(null);
+		}
+
+		@Override
+		public void onTextInputFocusChange(Object owner, boolean focused) {
+		}
+	}
+
+	private static final class SilentNarrator extends GameNarrator {
+		private SilentNarrator() {
+			super(null);
+		}
+
+		@Override
+		public boolean isActive() {
+			return false;
+		}
+	}
+
+	private static final class SilentSoundManager extends SoundManager {
+		private SilentSoundManager() {
+			super(null);
+		}
+
+		@Override
+		public SoundEngine.PlayResult play(SoundInstance sound) {
+			return SoundEngine.PlayResult.NOT_STARTED;
+		}
+	}
+
+	/** The pointer is out of the window. */
+	private static final class FakeMouseHandler extends MouseHandler {
+		private FakeMouseHandler() {
+			super(null);
+		}
+
+		@Override
+		public double getScaledXPos(Window window) {
+			return -1;
+		}
+
+		@Override
+		public double getScaledYPos(Window window) {
+			return -1;
+		}
 	}
 
 	private record FixedWidthFont() implements Font.Provider, GlyphSource {

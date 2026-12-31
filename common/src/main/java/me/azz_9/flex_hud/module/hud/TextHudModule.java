@@ -1,0 +1,59 @@
+package me.azz_9.flex_hud.module.hud;
+
+import net.minecraft.util.ARGB;
+
+import me.azz_9.flex_hud.client.config.FlexHudConfig;
+import me.azz_9.flex_hud.client.tickables.ChromaColorTickable;
+import me.azz_9.flex_hud.module.ModuleOptions;
+import me.azz_9.flex_lib.client.FlexColors;
+import me.azz_9.flex_lib.client.config.options.BooleanOption;
+import me.azz_9.flex_lib.client.config.options.ColorOption;
+import me.azz_9.flex_lib.client.style.Style;
+import me.azz_9.flex_lib.client.style.StyleProperties;
+import me.azz_9.flex_lib.client.style.property.TextShadow;
+import me.azz_9.flex_lib.config.ConfigEntry;
+
+/** A module made of texts: the player chooses their color, their shadow and what is behind them. */
+public abstract class TextHudModule extends HudModule {
+
+	private static final float BACKGROUND_ALPHA = 0.5f;
+	private static final TextShadow NO_SHADOW = new TextShadow(0, 0, FlexColors.TRANSPARENT);
+
+	private final ConfigEntry<Boolean> shadow = config().boolEntry("shadow", true);
+	private final ConfigEntry<Boolean> chroma = config().boolEntry("chroma_color", false);
+	private final ConfigEntry<Integer> color = FlexHudConfig.colorEntry(config(), "color", 0xffffffff);
+	private final ConfigEntry<Boolean> drawBackground = config().boolEntry("drawBackground", false);
+	private final ConfigEntry<Integer> backgroundColor = FlexHudConfig.colorEntry(config(), "backgroundColor", 0xff313131);
+
+	protected TextHudModule(String id, HudPlacement defaultPlacement) {
+		super(id, defaultPlacement);
+	}
+
+	/** Puts the current values in the box. The texts take the color and the shadow of the box. */
+	protected abstract void updateContent(HudContext context);
+
+	@Override
+	protected final void update(HudContext context) {
+		Style style = box().content().declaredStyle();
+		int textColor = chroma.value() ? ChromaColorTickable.getColor() : color.value();
+		if (shadow.value()) {
+			style.set(StyleProperties.MINECRAFT_COLOR, textColor);
+		} else {
+			style.set(StyleProperties.COLOR, textColor);
+			style.set(StyleProperties.TEXT_SHADOW, NO_SHADOW);
+		}
+		box().setBackground(drawBackground.value() ? ARGB.color(BACKGROUND_ALPHA, backgroundColor.value()) : FlexColors.TRANSPARENT);
+
+		updateContent(context);
+	}
+
+	@Override
+	protected void addOptions(ModuleOptions options) {
+		options.add(BooleanOption.builder(shadow).label("flex_hud.global.config.text_shadow"));
+		BooleanOption chromaOption = options.add(BooleanOption.builder(chroma).label("flex_hud.global.config.chroma_text_color"));
+		options.add(ColorOption.builder(color).label("flex_hud.global.config.text_color").dependsOn(chromaOption, false));
+		BooleanOption backgroundOption = options.add(BooleanOption.builder(drawBackground).label("flex_hud.global.config.show_background"));
+		options.add(ColorOption.builder(backgroundColor).label("flex_hud.global.config.background_color").dependsOn(backgroundOption));
+		super.addOptions(options);
+	}
+}

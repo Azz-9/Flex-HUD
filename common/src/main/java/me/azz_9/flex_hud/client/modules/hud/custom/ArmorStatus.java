@@ -15,7 +15,6 @@ import net.minecraft.world.item.Items;
 import org.joml.Matrix3x2fStack;
 
 import me.azz_9.flex_hud.CommonClass;
-import me.azz_9.flex_hud.client.Translatable;
 import me.azz_9.flex_hud.client.binding.BoolBinding;
 import me.azz_9.flex_hud.client.config.ConfigRegistry;
 import me.azz_9.flex_hud.client.config.option.ConfigBoolean;
@@ -29,6 +28,7 @@ import me.azz_9.flex_hud.client.modules.hud.renderable.MultiRenderable;
 import me.azz_9.flex_hud.client.modules.hud.renderable.RenderableItem;
 import me.azz_9.flex_hud.client.modules.hud.renderable.RenderableText;
 import me.azz_9.flex_hud.utils.ItemUtils;
+import me.azz_9.flex_lib.client.ITranslatable;
 
 public class ArmorStatus extends AbstractTextModule {
 	private final ConfigBoolean showHelmet = new ConfigBoolean(true, "flex_hud.armor_status.config.show_helmet");
@@ -617,7 +617,7 @@ public class ArmorStatus extends AbstractTextModule {
 		};
 	}
 
-	enum DurabilityType implements Translatable {
+	enum DurabilityType implements ITranslatable {
 		NO("flex_hud.enum.durability_type.no"),
 		PERCENTAGE("flex_hud.enum.durability_type.percentage"),
 		VALUE("flex_hud.enum.durability_type.value");

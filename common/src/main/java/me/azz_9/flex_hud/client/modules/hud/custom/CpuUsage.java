@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 
 import org.joml.Matrix3x2fStack;
 
-import me.azz_9.flex_hud.client.Translatable;
 import me.azz_9.flex_hud.client.config.ConfigRegistry;
 import me.azz_9.flex_hud.client.config.option.ConfigEnum;
 import me.azz_9.flex_hud.client.gui.components.config.entries.ColorButtonEntry;
@@ -19,6 +18,7 @@ import me.azz_9.flex_hud.client.gui.components.config.entries.ToggleButtonEntry;
 import me.azz_9.flex_hud.client.gui.screens.AbstractConfigurationScreen;
 import me.azz_9.flex_hud.client.modules.hud.AbstractTextModule;
 import me.azz_9.flex_hud.client.tickables.CpuUsageTickable;
+import me.azz_9.flex_lib.client.ITranslatable;
 
 public class CpuUsage extends AbstractTextModule {
 
@@ -144,7 +144,7 @@ public class CpuUsage extends AbstractTextModule {
 		};
 	}
 
-	public enum CpuSource implements Translatable {
+	public enum CpuSource implements ITranslatable {
 		SYSTEM("flex_hud.enum.cpu_usage.source.system"),
 		MINECRAFT("flex_hud.enum.cpu_usage.source.minecraft");
 

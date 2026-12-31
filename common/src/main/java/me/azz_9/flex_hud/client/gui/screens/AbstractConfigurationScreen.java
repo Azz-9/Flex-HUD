@@ -22,7 +22,6 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 
 	protected int buttonWidth;
 	protected int buttonHeight;
-	private double parentScrollAmount;
 
 	private ScrollableConfigList configList;
 
@@ -55,10 +54,6 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 		return colorPicker;
 	}
 
-	public void setParentScrollAmount(double parentScrollAmount) {
-		this.parentScrollAmount = parentScrollAmount;
-	}
-
 	@Override
 	protected void initContent() {
 		int configListY = Math.max(this.height / 10, 20);
@@ -70,13 +65,6 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 				buttonHeight + 10, buttonWidth + 30);
 
 		this.addRenderableWidget(configList);
-	}
-
-	@Override
-	public void onActuallyClose() {
-		if (PARENT instanceof ModulesListScreen modulesListScreen) {
-			modulesListScreen.getModulesListWidget().setScrollAmount(parentScrollAmount);
-		}
 	}
 
 	@Override

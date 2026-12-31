@@ -41,6 +41,9 @@ public class ModulesListScreen extends AbstractBackNavigableScreen {
 
 	@Override
 	protected void init() {
+		// back from the screen of a module: where the list was
+		final double scrollAmount = this.modulesListWidget == null ? 0 : this.modulesListWidget.scrollAmount();
+
 		final int BUTTON_WIDTH = 140;
 		final int BUTTON_HEIGHT = 20;
 		final int ICON_WIDTH_HEIGHT = 64;
@@ -54,11 +57,7 @@ public class ModulesListScreen extends AbstractBackNavigableScreen {
 		this.searchBar.setPlaceholder(Component.translatable("flex_hud.configuration_screen.searchbar_placeholder"));
 
 		// Initialisation du bouton pour créer un module
-		Button createModuleButton = Button.builder(Component.translatable("flex_hud.configuration_screen.create_module"), (button) -> {
-					CreateModuleScreen createModuleScreen = new CreateModuleScreen(this);
-					createModuleScreen.setParentScrollAmount(getModulesListWidget().scrollAmount());
-					MINECRAFT.gui.setScreen(createModuleScreen);
-				}).bounds(Math.clamp(
+		Button createModuleButton = Button.builder(Component.translatable("flex_hud.configuration_screen.create_module"), (button) -> MINECRAFT.gui.setScreen(new CreateModuleScreen(this))).bounds(Math.clamp(
 						this.width / 2 - 105 - (int) (this.width / 100.0F * 5),
 						Math.min(105, this.width / 2 - 105),
 						this.width / 2 - 105
@@ -91,10 +90,7 @@ public class ModulesListScreen extends AbstractBackNavigableScreen {
 
 		//Ajout des modules
 		addMods(BUTTON_WIDTH, BUTTON_HEIGHT, columns);
-	}
-
-	public ScrollableModulesList getModulesListWidget() {
-		return this.modulesListWidget;
+		this.modulesListWidget.setScrollAmount(scrollAmount);
 	}
 
 	@Override

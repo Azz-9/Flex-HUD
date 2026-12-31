@@ -6,14 +6,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import me.azz_9.flex_hud.CommonClass;
-import me.azz_9.flex_hud.client.Translatable;
 import me.azz_9.flex_hud.client.config.ConfigRegistry;
 import me.azz_9.flex_hud.client.config.option.ConfigBoolean;
 import me.azz_9.flex_hud.client.config.option.ConfigEnum;
 import me.azz_9.flex_hud.client.modules.AbstractModule;
 import me.azz_9.flex_hud.client.modules.Modules;
+import me.azz_9.flex_lib.client.ITranslatable;
 
-public abstract class AbstractMovableModule extends AbstractModule implements HudElement {
+public abstract class AbstractMovableModule extends AbstractModule implements MovableHud {
 
 	private final List<DimensionHud> dimensionHudList = new ArrayList<>();
 
@@ -32,7 +32,6 @@ public abstract class AbstractMovableModule extends AbstractModule implements Hu
 		ConfigRegistry.register(getID(), "anchorModeY", anchorModeY);
 	}
 
-	@Override
 	public boolean shouldNotRender() {
 		return !isActive() || (!CommonClass.isEditingLayout && this.hideInF3.getValue() && MINECRAFT.debugEntries.isOverlayVisible());
 	}
@@ -129,43 +128,15 @@ public abstract class AbstractMovableModule extends AbstractModule implements Hu
 		return anchorModeY.getValue();
 	}
 
+	/** The boxes stay where they are, but are measured from another side of the window. */
 	public void setAnchorModeX(AnchorMode newMode) {
-		for (DimensionHud dim : dimensionHudList) {
-			double currentX = dim.getX(); // position absolue actuelle
-			int screenWidth = MINECRAFT.getWindow().getGuiScaledWidth();
-
-			AnchorPosition newAnchor = newMode.isFixed()
-					? newMode.toAnchorPosition()
-					: dim.resolveAutoAnchorX(currentX);
-
-			double newOffsetX = switch (newAnchor) {
-				case START -> currentX;
-				case CENTER -> currentX - (screenWidth - dim.getScaledWidth()) / 2.0;
-				case END -> currentX - screenWidth + dim.getScaledWidth();
-			};
-
-			dim.setPos(newOffsetX, dim.getOffsetY(), newAnchor, dim.getAnchorY());
-		}
+		for (DimensionHud dim : dimensionHudList) dim.setX(dim.getX(), newMode);
 		anchorModeX.setValue(newMode);
 	}
 
+	/** The boxes stay where they are, but are measured from another side of the window. */
 	public void setAnchorModeY(AnchorMode newMode) {
-		for (DimensionHud dim : dimensionHudList) {
-			double currentY = dim.getY();
-			int screenHeight = MINECRAFT.getWindow().getGuiScaledHeight();
-
-			AnchorPosition newAnchor = newMode.isFixed()
-					? newMode.toAnchorPosition()
-					: dim.resolveAutoAnchorY(currentY);
-
-			double newOffsetY = switch (newAnchor) {
-				case START -> currentY;
-				case CENTER -> currentY - (screenHeight - dim.getScaledHeight()) / 2.0;
-				case END -> currentY - screenHeight + dim.getScaledHeight();
-			};
-
-			dim.setPos(dim.getOffsetX(), newOffsetY, dim.getAnchorX(), newAnchor);
-		}
+		for (DimensionHud dim : dimensionHudList) dim.setY(dim.getY(), newMode);
 		anchorModeY.setValue(newMode);
 	}
 
@@ -183,6 +154,11 @@ public abstract class AbstractMovableModule extends AbstractModule implements Hu
 
 	public void setScale(int index, float scale) {
 		this.dimensionHudList.get(index).setScale(scale);
+	}
+
+	@Override
+	public List<DimensionHud> getMovableBoxes() {
+		return dimensionHudList.stream().filter(DimensionHud::isEnabled).toList();
 	}
 
 	public List<DimensionHud> getDimensionHudList() {
@@ -205,7 +181,7 @@ public abstract class AbstractMovableModule extends AbstractModule implements Hu
 		END
 	}
 
-	public enum AnchorMode implements Translatable {
+	public enum AnchorMode implements ITranslatable {
 		AUTO("flex_hud.global.config.anchor_mode.auto"),
 		START("flex_hud.global.config.anchor_mode.start"),
 		CENTER("flex_hud.global.config.anchor_mode.center"),

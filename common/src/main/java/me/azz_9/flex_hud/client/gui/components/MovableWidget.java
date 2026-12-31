@@ -23,8 +23,8 @@ import me.azz_9.flex_hud.client.gui.screens.EditLayoutScreen;
 import me.azz_9.flex_hud.client.gui.undoManager.MoveAction;
 import me.azz_9.flex_hud.client.gui.undoManager.ScaleAction;
 import me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule;
-import me.azz_9.flex_hud.client.modules.hud.DimensionHud;
 import me.azz_9.flex_hud.client.modules.hud.MovableModule;
+import me.azz_9.flex_hud.module.hud.HudPlacement;
 
 public class MovableWidget extends AbstractWidget.WithInactiveMessage implements TrackableChange {
 	private final EditLayoutScreen PARENT;
@@ -68,7 +68,7 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 
 	private final AbstractMovableModule.AnchorMode anchorModeX, anchorModeY;
 
-	public MovableWidget(DimensionHud hudElement, AbstractMovableModule.AnchorMode anchorModeX, AbstractMovableModule.AnchorMode anchorModeY, EditLayoutScreen parent) {
+	public MovableWidget(MovableModule hudElement, AbstractMovableModule.AnchorMode anchorModeX, AbstractMovableModule.AnchorMode anchorModeY, EditLayoutScreen parent) {
 		super(
 				hudElement.getRoundedX(),
 				hudElement.getRoundedY(),
@@ -520,7 +520,7 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 	}
 
 	private int getInitialRoundedX() {
-		return Math.round(MovableModule.calculateClampedPosition(
+		return Math.round(HudPlacement.clampedPosition(
 				INITIAL_OFFSET_X,
 				INITIAL_ANCHOR_X,
 				HUD_ELEMENT.getWidth() * INITIAL_SCALE,
@@ -529,7 +529,7 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 	}
 
 	private int getInitialRoundedY() {
-		return Math.round(MovableModule.calculateClampedPosition(
+		return Math.round(HudPlacement.clampedPosition(
 				INITIAL_OFFSET_Y,
 				INITIAL_ANCHOR_Y,
 				HUD_ELEMENT.getHeight() * INITIAL_SCALE,

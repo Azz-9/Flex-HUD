@@ -19,8 +19,8 @@ import me.azz_9.flex_hud.client.gui.components.MovableWidget;
 import me.azz_9.flex_hud.client.gui.undoManager.UndoManager;
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.TickableModule;
-import me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule;
-import me.azz_9.flex_hud.client.modules.hud.DimensionHud;
+import me.azz_9.flex_hud.client.modules.hud.MovableHud;
+import me.azz_9.flex_hud.client.modules.hud.MovableModule;
 
 public class EditLayoutScreen extends AbstractSavableScreen {
 	private static final int HELP_WIDGET_PADDING = 4;
@@ -52,19 +52,17 @@ public class EditLayoutScreen extends AbstractSavableScreen {
 
 		this.addRenderableWidget(helpWidget);
 
-		for (AbstractMovableModule movableModule : Modules.getMovableModules()) {
+		for (MovableHud movableModule : Modules.getMovableModules()) {
 			if (movableModule.shouldShowInEditLayoutScreen()) {
 				// certains modules utilisent des placeholder, pour ces modules il faut forcer le tick pour que
 				// les données utilisées soient les placeholders et que la taille du MovableWidget soit la bonne
 				if (movableModule instanceof TickableModule tickable && tickable.shouldTick()) tickable.tick();
 
-				for (DimensionHud dimensionHud : movableModule.getDimensionHudList()) {
-					if (dimensionHud.isEnabled()) {
-						MovableWidget movableWidget = new MovableWidget(dimensionHud, movableModule.getAnchorModeX(), movableModule.getAnchorModeY(), this);
-						movableWidgets.add(movableWidget);
-						this.addRenderableWidget(movableWidget);
-						registerTracked(movableWidget);
-					}
+				for (MovableModule box : movableModule.getMovableBoxes()) {
+					MovableWidget movableWidget = new MovableWidget(box, movableModule.getAnchorModeX(), movableModule.getAnchorModeY(), this);
+					movableWidgets.add(movableWidget);
+					this.addRenderableWidget(movableWidget);
+					registerTracked(movableWidget);
 				}
 			}
 		}

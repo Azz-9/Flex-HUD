@@ -35,7 +35,6 @@ import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import me.azz_9.flex_hud.CommonClass;
-import me.azz_9.flex_hud.client.Translatable;
 import me.azz_9.flex_hud.client.config.ConfigRegistry;
 import me.azz_9.flex_hud.client.config.option.ConfigBoolean;
 import me.azz_9.flex_hud.client.config.option.ConfigEnum;
@@ -51,6 +50,7 @@ import me.azz_9.flex_hud.client.modules.hud.AbstractTextModule;
 import me.azz_9.flex_hud.client.modules.hud.AngleStrip;
 import me.azz_9.flex_hud.client.modules.hud.DegreesOption;
 import me.azz_9.flex_hud.client.tickables.LivingEntitiesTickable;
+import me.azz_9.flex_lib.client.ITranslatable;
 import me.azz_9.flex_lib.platform.FlexMods;
 
 public class Compass extends AbstractTextModule {
@@ -775,7 +775,7 @@ public class Compass extends AbstractTextModule {
 		}
 	}
 
-	private enum IconsSize implements Translatable {
+	private enum IconsSize implements ITranslatable {
 		SMALL("flex_hud.enum.compass.icons_size.small"),
 		MEDIUM("flex_hud.enum.compass.icons_size.medium"),
 		LARGE("flex_hud.enum.compass.icons_size.large");

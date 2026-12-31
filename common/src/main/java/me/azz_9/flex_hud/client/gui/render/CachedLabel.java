@@ -13,7 +13,6 @@ import org.jspecify.annotations.Nullable;
  * A label drawn every frame whose width is only measured when it may have changed.
  */
 public final class CachedLabel {
-	private static int reloadCount;
 
 	private final Component component;
 
@@ -25,20 +24,10 @@ public final class CachedLabel {
 		this.component = component;
 	}
 
-	/**
-	 * Forces every label to be measured again, the fonts may have changed.
-	 */
-	public static void invalidateAll() {
-		reloadCount++;
-	}
-
 	public int width() {
 		// Component already caches its visual order until the language changes
 		FormattedCharSequence text = component.getVisualOrderText();
-		// these two options change the glyph widths without reloading the resources
-		int state = reloadCount << 2
-				| (MINECRAFT.options.forceUnicodeFont().get() ? 1 : 0)
-				| (MINECRAFT.options.japaneseGlyphVariants().get() ? 2 : 0);
+		int state = FontState.current();
 
 		if (text != measuredText || state != measuredState) {
 			measuredText = text;

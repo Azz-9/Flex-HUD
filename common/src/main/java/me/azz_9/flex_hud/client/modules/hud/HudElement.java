@@ -24,8 +24,6 @@ public interface HudElement extends Configurable {
 		return isEnabled();
 	}
 
-	boolean shouldNotRender();
-
 	default Identifier getLayer() {
 		return Services.PLATFORM.getChatIdentifier();
 	}

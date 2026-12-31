@@ -15,14 +15,13 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import me.azz_9.flex_hud.client.config.Configurable;
-import me.azz_9.flex_hud.client.gui.screens.AbstractConfigurationScreen;
 import me.azz_9.flex_hud.client.gui.screens.ModulesListScreen;
 
 public class ModuleElement {
 	public String name;
 	public String id;
 	public Identifier icon;
-	public AbstractConfigurationScreen configScreen;
+	private final Configurable module;
 	public Button button;
 	public ImmutableList<String> keywords;
 	protected ModulesListScreen parent;
@@ -39,7 +38,7 @@ public class ModuleElement {
 		this.name = module.getName().getString();
 		this.id = module.getID();
 		this.icon = Identifier.fromNamespaceAndPath(MOD_ID, "icon/modules/" + id);
-		this.configScreen = module.getConfigScreen(parent);
+		this.module = module;
 		this.button = createButton(buttonWidth, buttonHeight);
 
 		if (getTooltip != null) {
@@ -62,7 +61,7 @@ public class ModuleElement {
 		this.name = module.getName().getString();
 		this.id = module.getID();
 		this.icon = icon;
-		this.configScreen = module.getConfigScreen(parent);
+		this.module = module;
 		this.button = createButton(buttonWidth, buttonHeight);
 
 		if (getTooltip != null) {
@@ -74,10 +73,7 @@ public class ModuleElement {
 	}
 
 	protected Button createButton(int buttonWidth, int buttonHeight) {
-		return Button.builder(Component.literal(name), (btn) -> {
-					configScreen.setParentScrollAmount(parent.getModulesListWidget().scrollAmount());
-					MINECRAFT.gui.setScreen(configScreen);
-				})
+		return Button.builder(Component.literal(name), (btn) -> MINECRAFT.gui.setScreen(module.getConfigScreen(parent)))
 				.size(buttonWidth, buttonHeight)
 				.build();
 	}

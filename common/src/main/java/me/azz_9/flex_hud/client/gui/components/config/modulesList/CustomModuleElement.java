@@ -58,11 +58,7 @@ public class CustomModuleElement extends ModuleElement {
 	private Button createEditButton() {
 		return SpriteIconButton.builder(
 						Component.translatable("flex_hud.configuration_screen.edit_module"),
-						(btn) -> {
-							CreateModuleScreen createModuleScreen = new CreateModuleScreen(parent, module);
-							createModuleScreen.setParentScrollAmount(parent.getModulesListWidget().scrollAmount());
-							MINECRAFT.gui.setScreen(createModuleScreen);
-						},
+						(btn) -> MINECRAFT.gui.setScreen(new CreateModuleScreen(parent, module)),
 						true
 				)
 				.withTootip()

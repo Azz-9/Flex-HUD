@@ -16,23 +16,26 @@ import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_hud.client.config.option.ConfigBoolean;
 import me.azz_9.flex_hud.client.config.option.ConfigInteger;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModule;
-import me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule;
 import me.azz_9.flex_hud.client.modules.hud.HudElement;
+import me.azz_9.flex_hud.client.modules.hud.MovableHud;
 import me.azz_9.flex_hud.client.modules.hud.custom.*;
 import me.azz_9.flex_hud.client.modules.hud.vanilla.*;
 import me.azz_9.flex_hud.client.modules.notHud.DurabilityPing;
 import me.azz_9.flex_hud.client.modules.notHud.TimeChanger;
 import me.azz_9.flex_hud.client.modules.notHud.TntCountdown;
 import me.azz_9.flex_hud.client.modules.notHud.WeatherChanger;
+import me.azz_9.flex_hud.module.hud.text.Clock;
+import me.azz_9.flex_hud.module.hud.text.Coordinates;
+import me.azz_9.flex_hud.module.hud.text.Fps;
 
 public class Modules {
 	public ConfigBoolean isEnabled = new ConfigBoolean(true);
 	//hud
 	public ArmorStatus armorStatus = new ArmorStatus(2, -30, START, CENTER);
 	public Cps cps = new Cps(-80, 2, END, START);
-	public Clock clock = new Clock(-204, 2, END, START);
-	public Fps fps = new Fps(2, 2, START, START);
-	public Coordinates coordinates = new Coordinates(2, 15, START, START);
+	public Clock clock = new Clock();
+	public Fps fps = new Fps();
+	public Coordinates coordinates = new Coordinates();
 	public BiomeDisplay biomeDisplay = new BiomeDisplay(2, 45, START, START);
 	public NetherCoordinates netherCoordinates = new NetherCoordinates(2, 60, START, START);
 	public Compass compass = new Compass(0, 0, CENTER, START);
@@ -80,7 +83,7 @@ public class Modules {
 
 	private List<AbstractModule> modules;
 	private List<HudElement> hudElements;
-	private List<AbstractMovableModule> movableModules;
+	private List<MovableHud> movableModules;
 	private List<Configurable> configurables;
 	private List<TickableModule> tickableModules;
 	private List<CustomModule> customModules;
@@ -94,11 +97,11 @@ public class Modules {
 	private void init() {
 		hudElements = new ArrayList<>();
 		movableModules = new ArrayList<>();
-		configurables = new ArrayList<>();
+		modules = new ArrayList<>();
 		tickableModules = new ArrayList<>();
 		customModules = new ArrayList<>();
 
-		modules = new ArrayList<>(List.of(
+		configurables = new ArrayList<>(List.of(
 				getInstance().armorStatus,
 				getInstance().cps,
 				getInstance().clock,
@@ -143,10 +146,10 @@ public class Modules {
 				getInstance().tntCountdown
 		));
 
-		for (AbstractModule module : modules) {
+		for (Configurable module : configurables) {
+			if (module instanceof AbstractModule oldModule) modules.add(oldModule);
 			if (module instanceof HudElement hudElement) hudElements.add(hudElement);
-			if (module instanceof AbstractMovableModule movableModule) movableModules.add(movableModule);
-			if (module instanceof Configurable configurable) configurables.add(configurable);
+			if (module instanceof MovableHud movableModule) movableModules.add(movableModule);
 			if (module instanceof TickableModule tickableModule) tickableModules.add(tickableModule);
 		}
 	}
@@ -196,6 +199,7 @@ public class Modules {
 		return instance;
 	}
 
+	/** Those that are not ported to {@link me.azz_9.flex_hud.module.Module} yet. */
 	public static List<AbstractModule> getModules() {
 		return getInstance().modules;
 	}
@@ -204,7 +208,7 @@ public class Modules {
 		return getInstance().hudElements;
 	}
 
-	public static List<AbstractMovableModule> getMovableModules() {
+	public static List<MovableHud> getMovableModules() {
 		return getInstance().movableModules;
 	}
 

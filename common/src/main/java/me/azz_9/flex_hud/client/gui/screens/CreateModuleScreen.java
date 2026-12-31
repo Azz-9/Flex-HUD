@@ -27,8 +27,6 @@ public class CreateModuleScreen extends AbstractSavableScreen {
 	private static final int GAP = 20;
 	private static final int TEXT_FIELDS_HEIGHT = 21;
 
-	private double parentScrollAmount = 0;
-
 	private final @Nullable CustomModule customModule;
 
 	private EditBox searchBar;
@@ -168,10 +166,6 @@ public class CreateModuleScreen extends AbstractSavableScreen {
 				.build();
 	}
 
-	public void setParentScrollAmount(double parentScrollAmount) {
-		this.parentScrollAmount = parentScrollAmount;
-	}
-
 	@Override
 	public void renderBeforePopup(GuiGraphicsExtractor graphics) {
 		variablesList.extractRenderState(graphics);
@@ -228,8 +222,5 @@ public class CreateModuleScreen extends AbstractSavableScreen {
 	@Override
 	public void onActuallyClose() {
 		CustomModulePreview.unload();
-		if (PARENT instanceof ModulesListScreen modulesListScreen) {
-			modulesListScreen.getModulesListWidget().setScrollAmount(parentScrollAmount);
-		}
 	}
 }

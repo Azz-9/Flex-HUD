@@ -5,7 +5,7 @@ import static me.azz_9.flex_hud.Constants.MOD_ID;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Unit;
 
-import me.azz_9.flex_hud.client.gui.render.CachedLabel;
+import me.azz_9.flex_hud.client.gui.render.FontState;
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModulePreview;
 import me.azz_9.flex_hud.client.modules.customModules.Variables;
@@ -29,7 +29,7 @@ public final class ReloadListeners {
 
 		// forget what was read from the previous resource packs
 		register("render_caches", () -> {
-			CachedLabel.invalidateAll();
+			FontState.onResourceReload();
 			LivingEntitiesTickable.clearCache();
 			Compass.clearResourceCache();
 		});

@@ -14,14 +14,14 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.function.Function;
 
-import me.azz_9.flex_hud.client.Translatable;
 import me.azz_9.flex_hud.client.config.option.ConfigEnum;
 import me.azz_9.flex_hud.client.gui.components.TrackableChange;
 import me.azz_9.flex_hud.client.gui.components.config.DataGetter;
 import me.azz_9.flex_hud.client.gui.components.config.Observer;
 import me.azz_9.flex_hud.client.gui.components.config.ResetAware;
+import me.azz_9.flex_lib.client.ITranslatable;
 
-public class ConfigCyclingButtonWidget<T, E extends Enum<E> & Translatable> extends Button implements TrackableChange, DataGetter<E>, ResetAware {
+public class ConfigCyclingButtonWidget<T, E extends Enum<E> & ITranslatable> extends Button implements TrackableChange, DataGetter<E>, ResetAware {
 	private final E INITIAL_STATE;
 	private final List<Observer> observers;
 	private final E[] values;

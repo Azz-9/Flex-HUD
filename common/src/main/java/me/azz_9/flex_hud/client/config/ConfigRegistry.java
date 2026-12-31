@@ -68,10 +68,6 @@ public final class ConfigRegistry {
 		forEachOption(AbstractConfigObject::refresh);
 	}
 
-	static void resetAll() {
-		forEachOption(AbstractConfigObject::setToDefault);
-	}
-
 	private static void forEachOption(Consumer<AbstractConfigObject<?>> action) {
 		MODULES.values().forEach(options -> options.values().forEach(action));
 	}

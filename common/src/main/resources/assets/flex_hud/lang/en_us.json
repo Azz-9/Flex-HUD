@@ -137,6 +137,8 @@
 	"flex_hud.clock.config.enable": "Show clock",
 	"flex_hud.clock.config.24-hour_format": "24-hour format",
 	"flex_hud.clock.config.text_format": "Text format",
+	"flex_hud.clock.config.text_format.tooltip": "hh: hours\nmm: minutes\nss: seconds",
+	"flex_hud.clock.config.text_format.invalid": "This format cannot be used",
 
 	"flex_hud.coordinates": "Coordinates",
 	"flex_hud.coordinates.config.enable": "Show coordinates",

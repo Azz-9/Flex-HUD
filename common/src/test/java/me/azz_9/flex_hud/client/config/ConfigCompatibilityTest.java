@@ -28,6 +28,7 @@ import me.azz_9.flex_hud.client.modules.customModules.CustomModuleFiles;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModuleRegistry;
 import me.azz_9.flex_hud.testing.FakeFlexPlatform;
 import me.azz_9.flex_hud.testing.FakeMinecraft;
+import me.azz_9.flex_lib.config.ConfigEntry;
 
 /**
  * The files the players have, in {@code src/test/resources/config}: they must be read, and written back the same.
@@ -66,7 +67,7 @@ class ConfigCompatibilityTest {
 	@AfterEach
 	void restoreTheDefaultValues() throws IOException {
 		for (CustomModule module : List.copyOf(Modules.getCustomModules())) CustomModuleRegistry.unregister(module);
-		ConfigRegistry.resetAll();
+		FlexHudConfig.FILE.allEntries().forEach(ConfigEntry::resetToDefault);
 		deleteConfigDirectory();
 	}
 
@@ -228,6 +229,15 @@ class ConfigCompatibilityTest {
 		FlexHudConfig.load();
 
 		assertEquals(50, Modules.getInstance().compass.getHeight());
+	}
+
+	/** They are opaque in the game, and still written as the older versions do. */
+	@Test
+	void theColorsHaveNoAlphaInTheFile() throws IOException {
+		FlexHudConfig.save();
+
+		assertEquals(0xffffff, read(CONFIG).getAsJsonObject("fps").get("color").getAsInt());
+		assertEquals(0x313131, read(CONFIG).getAsJsonObject("fps").get("backgroundColor").getAsInt());
 	}
 
 	/** Another module is still saved when the name of one cannot be the name of a file. */

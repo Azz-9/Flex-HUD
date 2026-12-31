@@ -3,7 +3,6 @@ package me.azz_9.flex_hud.client.modules.notHud;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import me.azz_9.flex_hud.client.Translatable;
 import me.azz_9.flex_hud.client.config.ConfigRegistry;
 import me.azz_9.flex_hud.client.config.option.ConfigEnum;
 import me.azz_9.flex_hud.client.gui.components.config.entries.CyclingButtonEntry;
@@ -11,6 +10,7 @@ import me.azz_9.flex_hud.client.gui.components.config.entries.ToggleButtonEntry;
 import me.azz_9.flex_hud.client.gui.screens.AbstractConfigurationScreen;
 import me.azz_9.flex_hud.client.modules.AbstractModule;
 import me.azz_9.flex_hud.client.modules.Modules;
+import me.azz_9.flex_lib.client.ITranslatable;
 
 public class WeatherChanger extends AbstractModule {
 	public final ConfigEnum<Weather> selectedWeather = new ConfigEnum<>(Weather.class, Weather.CLEAR, "flex_hud.weather_changer.config.selected_weather");
@@ -55,7 +55,7 @@ public class WeatherChanger extends AbstractModule {
 		};
 	}
 
-	public enum Weather implements Translatable {
+	public enum Weather implements ITranslatable {
 		CLEAR("flex_hud.enum.weather.clear"),
 		RAIN("flex_hud.enum.weather.rain"),
 		THUNDER("flex_hud.enum.weather.thunder");
