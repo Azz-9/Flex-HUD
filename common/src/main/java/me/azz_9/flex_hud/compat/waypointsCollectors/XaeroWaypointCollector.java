@@ -8,7 +8,7 @@ import java.util.List;
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.hud.custom.Compass;
 import me.azz_9.flex_hud.client.tickables.Tickable;
-import me.azz_9.flex_hud.compat.CompatManager;
+import me.azz_9.flex_lib.platform.FlexMods;
 import xaero.common.minimap.waypoints.Waypoint;
 import xaero.hud.minimap.BuiltInHudModules;
 import xaero.hud.minimap.module.MinimapSession;
@@ -81,7 +81,7 @@ public class XaeroWaypointCollector extends Collector<Compass.XaeroWaypoint> imp
 
 	@Override
 	public boolean shouldTick() {
-		return CompatManager.isXaeroMinimapLoaded() &&
+		return FlexMods.isXaeroMinimapLoaded() &&
 				Modules.getInstance().compass.isEnabled() &&
 				Modules.getInstance().compass.showXaerosMapWaypoints.getValue();
 	}

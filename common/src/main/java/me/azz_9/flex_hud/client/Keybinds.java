@@ -13,7 +13,7 @@ import org.jspecify.annotations.Nullable;
 
 import me.azz_9.flex_hud.client.debug.PerfTester;
 import me.azz_9.flex_hud.client.gui.screens.OptionsScreen;
-import me.azz_9.flex_hud.platform.Services;
+import me.azz_9.flex_lib.client.FlexKeybinds;
 
 /** The keybinds of the mod, in the controls of the game. */
 public final class Keybinds {
@@ -28,9 +28,9 @@ public final class Keybinds {
 	public static void register() {
 		KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "flex-hud"));
 
-		openMenu = Services.PLATFORM.registerKeyMapping(new KeyMapping("flex_hud.controls.open_menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT, category));
+		openMenu = FlexKeybinds.register(new KeyMapping("flex_hud.controls.open_menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT, category));
 		if (DEBUG) {
-			printPerfTesterTimes = Services.PLATFORM.registerKeyMapping(new KeyMapping("Perf tester", InputConstants.Type.KEYBOARD, InputConstants.KEY_I, category));
+			printPerfTesterTimes = FlexKeybinds.register(new KeyMapping("Perf tester", InputConstants.Type.KEYBOARD, InputConstants.KEY_I, category));
 		}
 	}
 

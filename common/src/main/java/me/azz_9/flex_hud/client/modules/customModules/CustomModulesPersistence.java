@@ -13,10 +13,10 @@ import java.util.stream.Stream;
 import me.azz_9.flex_hud.FlexHudLogger;
 import me.azz_9.flex_hud.client.config.ConfigFiles;
 import me.azz_9.flex_hud.client.modules.Modules;
-import me.azz_9.flex_hud.platform.Services;
+import me.azz_9.flex_lib.platform.FlexPlatform;
 
 public class CustomModulesPersistence {
-	private static final Path CUSTOM_MODULES_FOLDER = Services.PLATFORM.getConfigDir().resolve(MOD_ID).resolve("custom_modules");
+	private static final Path CUSTOM_MODULES_FOLDER = FlexPlatform.configDir().resolve(MOD_ID).resolve("custom_modules");
 
 	public static void saveConfig() {
 		try {

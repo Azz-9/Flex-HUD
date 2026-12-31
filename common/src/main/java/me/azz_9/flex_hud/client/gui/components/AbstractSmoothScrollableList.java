@@ -4,8 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 
-import me.azz_9.flex_hud.Constants;
-import me.azz_9.flex_hud.platform.Services;
+import me.azz_9.flex_lib.platform.FlexMods;
 
 public abstract class AbstractSmoothScrollableList<E extends ContainerObjectSelectionList.Entry<E>> extends ContainerObjectSelectionList<E> {
 
@@ -15,8 +14,8 @@ public abstract class AbstractSmoothScrollableList<E extends ContainerObjectSele
 	private final double SCROLL_SPEED = 25.0; // Pixels per notch
 	private long lastUpdateTime = System.nanoTime();
 
-	private final boolean externalSmoothDetected = Services.PLATFORM.isModLoaded(Constants.SMOOTH_SCROLLING_ID) ||
-			Services.PLATFORM.isModLoaded(Constants.SMOOTH_SCROLLING_REFURBISHED_ID);
+	private final boolean externalSmoothDetected = FlexMods.isSmoothScrollingLoaded() ||
+			FlexMods.isSmoothScrollingRefurbishedLoaded();
 
 	public AbstractSmoothScrollableList(Minecraft minecraftClient, int width, int height, int y, int itemHeight) {
 		super(minecraftClient, width, height, y, itemHeight);

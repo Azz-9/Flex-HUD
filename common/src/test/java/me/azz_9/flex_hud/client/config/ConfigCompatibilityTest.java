@@ -26,8 +26,8 @@ import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModule;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModuleRegistry;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModulesPersistence;
+import me.azz_9.flex_hud.testing.FakeFlexPlatform;
 import me.azz_9.flex_hud.testing.FakeMinecraft;
-import me.azz_9.flex_hud.testing.FakePlatformHelper;
 
 /**
  * The files the players have, in {@code src/test/resources/config}: they must be read, and written back the same.
@@ -37,8 +37,8 @@ import me.azz_9.flex_hud.testing.FakePlatformHelper;
 class ConfigCompatibilityTest {
 
 	private static final Path REFERENCES = Path.of("src", "test", "resources", "config");
-	private static final Path CONFIG = FakePlatformHelper.CONFIG_DIRECTORY.resolve("flex_hud").resolve("flex_hud.json");
-	private static final Path OLD_LOCATION = FakePlatformHelper.CONFIG_DIRECTORY.resolve("flex_hud.json");
+	private static final Path CONFIG = FakeFlexPlatform.CONFIG_DIRECTORY.resolve("flex_hud").resolve("flex_hud.json");
+	private static final Path OLD_LOCATION = FakeFlexPlatform.CONFIG_DIRECTORY.resolve("flex_hud.json");
 	private static final String CUSTOM_MODULE = "custom_module-my_cpu.json";
 	private static final Path CUSTOM_MODULES = CONFIG.resolveSibling("custom_modules");
 
@@ -163,8 +163,8 @@ class ConfigCompatibilityTest {
 	}
 
 	private static void deleteConfigDirectory() throws IOException {
-		if (!Files.exists(FakePlatformHelper.CONFIG_DIRECTORY)) return;
-		try (Stream<Path> files = Files.walk(FakePlatformHelper.CONFIG_DIRECTORY)) {
+		if (!Files.exists(FakeFlexPlatform.CONFIG_DIRECTORY)) return;
+		try (Stream<Path> files = Files.walk(FakeFlexPlatform.CONFIG_DIRECTORY)) {
 			for (Path file : files.sorted(Comparator.reverseOrder()).toList()) Files.delete(file);
 		}
 	}

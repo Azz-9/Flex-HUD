@@ -12,7 +12,7 @@ import journeymap.api.v2.common.waypoint.Waypoint;
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.hud.custom.Compass;
 import me.azz_9.flex_hud.client.tickables.Tickable;
-import me.azz_9.flex_hud.compat.CompatManager;
+import me.azz_9.flex_lib.platform.FlexMods;
 
 public class JourneyMapWaypointCollector extends Collector<Compass.JourneyMapWaypoint> implements Tickable {
 
@@ -84,7 +84,7 @@ public class JourneyMapWaypointCollector extends Collector<Compass.JourneyMapWay
 
 	@Override
 	public boolean shouldTick() {
-		return CompatManager.isJourneyMapLoaded() &&
+		return FlexMods.isJourneyMapLoaded() &&
 				Modules.getInstance().compass.isEnabled() &&
 				Modules.getInstance().compass.showJourneyMapWaypoints.getValue();
 	}

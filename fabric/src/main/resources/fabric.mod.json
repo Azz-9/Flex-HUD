@@ -17,9 +17,6 @@
 	"entrypoints": {
 		"main": [
 			"me.azz_9.flex_hud.FlexHud"
-		],
-		"modmenu": [
-			"me.azz_9.flex_hud.compat.ModMenuCompat"
 		]
 	},
 	"mixins": [

@@ -51,7 +51,7 @@ import me.azz_9.flex_hud.client.modules.hud.AbstractTextModule;
 import me.azz_9.flex_hud.client.modules.hud.AngleStrip;
 import me.azz_9.flex_hud.client.modules.hud.DegreesOption;
 import me.azz_9.flex_hud.client.tickables.LivingEntitiesTickable;
-import me.azz_9.flex_hud.compat.CompatManager;
+import me.azz_9.flex_lib.platform.FlexMods;
 
 public class Compass extends AbstractTextModule {
 	private static final Identifier JOURNEYMAP_DEFAULT_ICON =
@@ -175,11 +175,11 @@ public class Compass extends AbstractTextModule {
 			icons.submitSprites(graphics);
 
 			// Affichage des waypoints Xaero's minimap
-			if (this.showXaerosMapWaypoints.getValue() && CompatManager.isXaeroMinimapLoaded()) {
+			if (this.showXaerosMapWaypoints.getValue() && FlexMods.isXaeroMinimapLoaded()) {
 				drawXaerosMapWaypoints(graphics, matrices, yaw, playerPos);
 			}
 
-			if (this.showJourneyMapWaypoints.getValue() && CompatManager.isJourneyMapLoaded()) {
+			if (this.showJourneyMapWaypoints.getValue() && FlexMods.isJourneyMapLoaded()) {
 				drawJourneyMapWaypoints(graphics, matrices, yaw, playerPos);
 			}
 		}
@@ -631,9 +631,9 @@ public class Compass extends AbstractTextModule {
 								.setToggleButtonWidth(buttonWidth)
 								.setVariable(showXaerosMapWaypoints)
 								.addDependency(this.getConfigList().getFirstEntry(), false)
-								.setToggleable(CompatManager::isXaeroMinimapLoaded)
+								.setToggleable(FlexMods::isXaeroMinimapLoaded)
 								.setGetTooltip((t) -> {
-									if (!CompatManager.isXaeroMinimapLoaded()) {
+									if (!FlexMods.isXaeroMinimapLoaded()) {
 										return Tooltip.create(Component.translatable("flex_hud.compass.config.show_xaeros_map_waypoints.not_installed_tooltip"));
 									}
 									return null;
@@ -643,9 +643,9 @@ public class Compass extends AbstractTextModule {
 								.setToggleButtonWidth(buttonWidth)
 								.setVariable(showJourneyMapWaypoints)
 								.addDependency(this.getConfigList().getFirstEntry(), false)
-								.setToggleable(CompatManager::isJourneyMapLoaded)
+								.setToggleable(FlexMods::isJourneyMapLoaded)
 								.setGetTooltip((t) -> {
-									if (!CompatManager.isJourneyMapLoaded()) {
+									if (!FlexMods.isJourneyMapLoaded()) {
 										return Tooltip.create(Component.translatable("flex_hud.compass.config.show_journey_map_waypoints.not_installed_tooltip"));
 									}
 									return null;

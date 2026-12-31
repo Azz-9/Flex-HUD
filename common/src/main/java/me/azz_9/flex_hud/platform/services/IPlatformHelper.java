@@ -1,64 +1,14 @@
 package me.azz_9.flex_hud.platform.services;
 
-import static me.azz_9.flex_hud.Constants.FABRIC;
-import static me.azz_9.flex_hud.Constants.NEOFORGE;
-
 import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 
-import java.nio.file.Path;
 import java.util.function.BiConsumer;
 
+/** What the mod needs from the loader, and Flex Lib does not give: see {@code FlexPlatform}. */
 public interface IPlatformHelper {
-
-	/**
-	 * Gets the name of the current platform
-	 *
-	 * @return The name of the current platform.
-	 */
-	String getPlatformName();
-
-	default boolean isFabric() {
-		return getPlatformName().equals(FABRIC);
-	}
-
-	default boolean isNeoForge() {
-		return getPlatformName().equals(NEOFORGE);
-	}
-
-	/**
-	 * Checks if a mod with the given id is loaded.
-	 *
-	 * @param modId The mod to check if it is loaded.
-	 * @return True if the mod is loaded, false otherwise.
-	 */
-	boolean isModLoaded(String modId);
-
-	/**
-	 * Check if the game is currently in a development environment.
-	 *
-	 * @return True if in a development environment, false otherwise.
-	 */
-	boolean isDevelopmentEnvironment();
-
-	/**
-	 * Gets the name of the environment type as a string.
-	 *
-	 * @return The name of the environment type.
-	 */
-	default String getEnvironmentName() {
-		return isDevelopmentEnvironment() ? "development" : "production";
-	}
-
-	Path getConfigDir();
-
-	/**
-	 * @return The version of this mod, as declared in its metadata.
-	 */
-	String getModVersion();
 
 	void registerClientStartEvent(Runnable runnable);
 
@@ -75,6 +25,4 @@ public interface IPlatformHelper {
 	void registerReloadListener(Identifier id, PreparableReloadListener listener);
 
 	Identifier getChatIdentifier();
-
-	KeyMapping registerKeyMapping(KeyMapping keyMapping);
 }

@@ -18,8 +18,9 @@ import java.time.Duration;
 import java.util.Arrays;
 import java.util.Locale;
 
+import me.azz_9.flex_hud.Constants;
 import me.azz_9.flex_hud.FlexHudLogger;
-import me.azz_9.flex_hud.platform.Services;
+import me.azz_9.flex_lib.platform.FlexPlatform;
 
 /**
  * Asks Modrinth whether a newer version of the mod exists for the current loader and Minecraft version.
@@ -63,8 +64,8 @@ public final class UpdateChecker {
 	 * Runs the check in the background. Any failure (offline, API error...) is only logged.
 	 */
 	public static void checkForUpdate() {
-		String currentVersion = Services.PLATFORM.getModVersion();
-		String loader = Services.PLATFORM.getPlatformName().toLowerCase(Locale.ROOT);
+		String currentVersion = FlexPlatform.modVersion(Constants.MOD_ID).orElseThrow();
+		String loader = FlexPlatform.name().toLowerCase(Locale.ROOT);
 		String gameVersion = SharedConstants.getCurrentVersion().id();
 
 		HttpRequest request = HttpRequest.newBuilder(URI.create(

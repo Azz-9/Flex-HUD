@@ -12,11 +12,11 @@ import java.util.Map;
 
 import me.azz_9.flex_hud.FlexHudLogger;
 import me.azz_9.flex_hud.client.config.option.AbstractConfigObject;
-import me.azz_9.flex_hud.platform.Services;
+import me.azz_9.flex_lib.platform.FlexPlatform;
 
 public class ConfigLoader {
-	private static final Path CONFIG_FILE = Services.PLATFORM.getConfigDir().resolve(MOD_ID).resolve(MOD_ID + ".json");
-	private static final Path OLD_CONFIG_FILE = Services.PLATFORM.getConfigDir().resolve(MOD_ID + ".json");
+	private static final Path CONFIG_FILE = FlexPlatform.configDir().resolve(MOD_ID).resolve(MOD_ID + ".json");
+	private static final Path OLD_CONFIG_FILE = FlexPlatform.configDir().resolve(MOD_ID + ".json");
 
 	public static void loadConfig() {
 

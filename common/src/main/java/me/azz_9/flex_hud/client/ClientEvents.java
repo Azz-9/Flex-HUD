@@ -25,7 +25,6 @@ import me.azz_9.flex_hud.client.tickables.MemoryUsageTickable;
 import me.azz_9.flex_hud.client.tickables.RaycastTickable;
 import me.azz_9.flex_hud.client.tickables.ReachTickable;
 import me.azz_9.flex_hud.client.tickables.TickRegistry;
-import me.azz_9.flex_hud.compat.CompatManager;
 import me.azz_9.flex_hud.compat.waypointsCollectors.Collector;
 import me.azz_9.flex_hud.compat.waypointsCollectors.JourneyMapWaypointCollector;
 import me.azz_9.flex_hud.compat.waypointsCollectors.XaeroWaypointCollector;
@@ -34,6 +33,7 @@ import me.azz_9.flex_hud.utils.FaviconUtils;
 import me.azz_9.flex_hud.utils.PingUtils;
 import me.azz_9.flex_hud.utils.TpsUtils;
 import me.azz_9.flex_hud.utils.UpdateChecker;
+import me.azz_9.flex_lib.platform.FlexMods;
 
 /** What the mod does when the game starts and stops, at each tick, and when a world is joined and left. */
 public final class ClientEvents {
@@ -57,11 +57,11 @@ public final class ClientEvents {
 	}
 
 	private static void initWaypointCollectors() {
-		if (CompatManager.isXaeroMinimapLoaded()) {
+		if (FlexMods.isXaeroMinimapLoaded()) {
 			waypointCollectors.add(new XaeroWaypointCollector());
 		}
 
-		if (CompatManager.isJourneyMapLoaded()) {
+		if (FlexMods.isJourneyMapLoaded()) {
 			waypointCollectors.add(new JourneyMapWaypointCollector());
 		}
 
