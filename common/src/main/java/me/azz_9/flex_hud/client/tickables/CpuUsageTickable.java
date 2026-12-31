@@ -13,7 +13,7 @@ import me.azz_9.flex_hud.CommonClass;
 import me.azz_9.flex_hud.FlexHudLogger;
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.customModules.Variables;
-import me.azz_9.flex_hud.client.modules.hud.custom.CpuUsage;
+import me.azz_9.flex_hud.module.hud.text.CpuUsage;
 
 public class CpuUsageTickable implements Tickable {
 	public static final String SYSTEM_VARIABLE_KEY = "pc.cpu_usage";
@@ -50,7 +50,7 @@ public class CpuUsageTickable implements Tickable {
 
 	private static boolean isDisplayedByModule(CpuUsage.CpuSource source) {
 		CpuUsage module = Modules.getInstance().cpuUsage;
-		return module.isEnabled() && module.source.getValue() == source;
+		return module.isEnabled() && module.source() == source;
 	}
 
 	@Override

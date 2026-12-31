@@ -1,5 +1,6 @@
 package me.azz_9.flex_hud.module.hud;
 
+import net.minecraft.locale.Language;
 import net.minecraft.util.ARGB;
 
 import me.azz_9.flex_hud.client.config.FlexHudConfig;
@@ -29,13 +30,26 @@ public abstract class TextHudModule extends HudModule {
 		super(id, defaultPlacement);
 	}
 
+	/**
+	 * The text of {@code key} in the language of the player, without arguments. To call at each frame: unlike a component,
+	 * that is parsed each time, it is only looked for.
+	 */
+	protected static String translate(String key) {
+		return Language.getInstance().getOrDefault(key);
+	}
+
+	/** The color of this frame: the one the player chose, unless the module has another one to show. */
+	protected int textColor(HudContext context) {
+		return chroma.value() ? ChromaColorTickable.getColor() : color.value();
+	}
+
 	/** Puts the current values in the box. The texts take the color and the shadow of the box. */
 	protected abstract void updateContent(HudContext context);
 
 	@Override
 	protected final void update(HudContext context) {
 		Style style = box().content().declaredStyle();
-		int textColor = chroma.value() ? ChromaColorTickable.getColor() : color.value();
+		int textColor = textColor(context);
 		if (shadow.value()) {
 			style.set(StyleProperties.MINECRAFT_COLOR, textColor);
 		} else {

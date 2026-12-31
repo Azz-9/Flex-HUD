@@ -210,7 +210,7 @@
 
 	"flex_hud.server_address": "Server address",
 	"flex_hud.server_address.config.enable": "Show server address",
-	"flex_hud.server_address.config.hide_when_offline": "Hide ping when offline",
+	"flex_hud.server_address.config.hide_when_offline": "Hide address when offline",
 	"flex_hud.server_address.config.show_server_icon": "Show server icon",
 
 	"flex_hud.speedometer": "Speedometer",

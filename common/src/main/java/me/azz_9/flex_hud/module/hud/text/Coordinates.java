@@ -4,7 +4,6 @@ import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
 import static me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition.START;
 
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 
 import org.jspecify.annotations.Nullable;
@@ -53,6 +52,10 @@ public final class Coordinates extends TextHudModule {
 	private final Line axisZ = new Line();
 	private final Line horizontal = new Line();
 
+	private final Rounded roundedX = new Rounded("X: ");
+	private final Rounded roundedY = new Rounded("Y: ");
+	private final Rounded roundedZ = new Rounded("Z: ");
+
 	private @Nullable Shape shape;
 
 	public Coordinates() {
@@ -80,13 +83,13 @@ public final class Coordinates extends TextHudModule {
 			build(newShape);
 		}
 
-		String xText = "X: " + rounded(position.x);
-		String yText = "Y: " + rounded(position.y);
-		String zText = "Z: " + rounded(position.z);
+		String xText = roundedX.text(position.x, numberOfDigits.value());
+		String yText = roundedY.text(position.y, numberOfDigits.value());
+		String zText = roundedZ.text(position.z, numberOfDigits.value());
 		Direction direction = Direction.of(yaw);
-		String directionText = Component.translatable((directionAbbreviation.value()
+		String directionText = translate((directionAbbreviation.value()
 				? "flex_hud.coordinates.hud.direction_abbr."
-				: "flex_hud.coordinates.hud.direction.") + direction.key).getString();
+				: "flex_hud.coordinates.hud.direction.") + direction.key);
 
 		if (newShape.mode == DisplayMode.HORIZONTAL) {
 			horizontal.setText("(" + xText + (newShape.withY ? "; " + yText : "") + "; " + zText + ")"
@@ -99,10 +102,6 @@ public final class Coordinates extends TextHudModule {
 		axisX.setText(direction.axisX);
 		facing.setText(directionText);
 		axisZ.setText(direction.axisZ);
-	}
-
-	private String rounded(double coordinate) {
-		return BigDecimal.valueOf(coordinate).setScale(numberOfDigits.value(), RoundingMode.FLOOR).toString();
 	}
 
 	/** Puts the lines of {@code shape} in the box. */
@@ -146,6 +145,29 @@ public final class Coordinates extends TextHudModule {
 		options.add(BooleanOption.builder(directionAbbreviation).label(label("direction_abbreviation")).dependsOn(showDirectionOption));
 		options.add(IntSliderOption.builder(numberOfDigits).label(label("number_of_digits")));
 		options.add(EnumOption.builder(displayMode).label(label("orientation")));
+	}
+
+	/** A coordinate as it is written, kept while it stays the same. */
+	private static final class Rounded {
+		private final String prefix;
+		private double value = Double.NaN;
+		private int digits;
+		private String text = "";
+
+		private Rounded(String prefix) {
+			this.prefix = prefix;
+		}
+
+		private String text(double newValue, int newDigits) {
+			// the block, by default: it does not change at each step
+			double shownValue = newDigits == 0 ? Math.floor(newValue) : newValue;
+			if (shownValue != value || newDigits != digits) {
+				value = shownValue;
+				digits = newDigits;
+				text = prefix + BigDecimal.valueOf(shownValue).setScale(newDigits, RoundingMode.FLOOR);
+			}
+			return text;
+		}
 	}
 
 	/** What decides which lines there are. */

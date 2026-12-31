@@ -24,9 +24,7 @@ import me.azz_9.flex_hud.client.modules.notHud.DurabilityPing;
 import me.azz_9.flex_hud.client.modules.notHud.TimeChanger;
 import me.azz_9.flex_hud.client.modules.notHud.TntCountdown;
 import me.azz_9.flex_hud.client.modules.notHud.WeatherChanger;
-import me.azz_9.flex_hud.module.hud.text.Clock;
-import me.azz_9.flex_hud.module.hud.text.Coordinates;
-import me.azz_9.flex_hud.module.hud.text.Fps;
+import me.azz_9.flex_hud.module.hud.text.*;
 
 public class Modules {
 	public ConfigBoolean isEnabled = new ConfigBoolean(true);
@@ -40,15 +38,15 @@ public class Modules {
 	public NetherCoordinates netherCoordinates = new NetherCoordinates(2, 60, START, START);
 	public Compass compass = new Compass(0, 0, CENTER, START);
 	public PitchDisplay pitchDisplay = new PitchDisplay(0, 0, END, CENTER);
-	public DayCounter dayCounter = new DayCounter(148, 2, CENTER, START);
-	public Ping ping = new Ping(-129, 2, END, START);
-	public ServerAddress serverAddress = new ServerAddress(200, 2, START, START);
-	public MemoryUsage memoryUsage = new MemoryUsage(75, 2, START, START);
-	public CpuUsage cpuUsage = new CpuUsage(75, 12, START, START);
-	public GpuUsage gpuUsage = new GpuUsage(75, 22, START, START);
+	public DayCounter dayCounter = new DayCounter();
+	public Ping ping = new Ping();
+	public ServerAddress serverAddress = new ServerAddress();
+	public MemoryUsage memoryUsage = new MemoryUsage();
+	public CpuUsage cpuUsage = new CpuUsage();
+	public GpuUsage gpuUsage = new GpuUsage();
 	public Speedometer speedometer = new Speedometer(2, 70, START, START);
-	public Reach reach = new Reach(2, 120, START, START);
-	public Playtime playtime = new Playtime(2, 100, START, START);
+	public Reach reach = new Reach();
+	public Playtime playtime = new Playtime();
 	public ResourcePack resourcePack = new ResourcePack(0, 100, END, START);
 	public PotionEffect potionEffect = new PotionEffect(0, 20, END, START);
 	public Crosshair crosshair = new Crosshair();
@@ -57,17 +55,17 @@ public class Modules {
 	public KeyStrokes keyStrokes = new KeyStrokes(-5, 68, END, START);
 	public SignReader signReader = new SignReader(2, 60, START, CENTER);
 	public FullInventoryIndicator fullInventoryIndicator = new FullInventoryIndicator(2, 96, START, CENTER);
-	public LightLevel lightLevel = new LightLevel(2, 112, START, START);
+	public LightLevel lightLevel = new LightLevel();
 	public InGameTime inGameTime = new InGameTime(-5, 2, END, START);
-	public Distance distance = new Distance(0, 50, CENTER, START);
+	public Distance distance = new Distance();
 	public HeldItem heldItem = new HeldItem(0, -80, CENTER, END);
 	public EntityCount entityCount = new EntityCount(0, -65, CENTER, END);
-	public ToggleSprint toggleSprint = new ToggleSprint(-60, 12, END, START);
-	public ToggleSneak toggleSneak = new ToggleSneak(-60, 22, END, START);
+	public ToggleSprint toggleSprint = new ToggleSprint();
+	public ToggleSneak toggleSneak = new ToggleSneak();
 	public Scoreboard scoreboard = new Scoreboard(0, 0, END, CENTER);
 	public InventoryDisplay inventoryDisplay = new InventoryDisplay(0, -50, CENTER, END);
 	public Titles titles = new Titles(0, -22.5, CENTER, CENTER);
-	public Tps tps = new Tps(200, 12, START, START);
+	public Tps tps = new Tps();
 	// -0.5 to be rounded to the same pixel as the vanilla hotbar when the screen width is odd
 	public Hotbar hotbar = new Hotbar(-0.5, 0, CENTER, END);
 	//others
