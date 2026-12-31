@@ -60,6 +60,12 @@ loom {
 	}
 }
 
+// After switching to the branch of another version of Minecraft, the incremental compilation keeps the classes whose source
+// is the same, even if a method of the game they call has changed: the JAR then crashes with a NoSuchMethodError.
+tasks.withType(JavaCompile).configureEach {
+	options.incremental = false
+}
+
 // Implement mcgradleconventions loader attribute
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
 ['apiElements', 'runtimeElements', 'sourcesElements', 'modCompileClasspath'].each { variant ->
