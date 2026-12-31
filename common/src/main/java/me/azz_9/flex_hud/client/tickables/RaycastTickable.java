@@ -11,10 +11,6 @@ public class RaycastTickable implements Tickable {
 
 	private static @Nullable HitResult hitResult;
 
-	static {
-		TickRegistry.register(new RaycastTickable());
-	}
-
 	@Override
 	public boolean shouldTick() {
 		return Modules.getInstance().signReader.enabled.getValue() || Modules.getInstance().distance.enabled.getValue();

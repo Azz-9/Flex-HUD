@@ -16,7 +16,14 @@ import me.azz_9.flex_hud.client.modules.TickableModule;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModulesPersistence;
 import me.azz_9.flex_hud.client.modules.customModules.Variables;
 import me.azz_9.flex_hud.client.modules.customModules.modifiers.Modifiers;
+import me.azz_9.flex_hud.client.tickables.ChromaColorTickable;
+import me.azz_9.flex_hud.client.tickables.CpuUsageTickable;
+import me.azz_9.flex_hud.client.tickables.GpuUsageTickable;
+import me.azz_9.flex_hud.client.tickables.LivingEntitiesTickable;
 import me.azz_9.flex_hud.client.tickables.LivingEntityHeadClientAudit;
+import me.azz_9.flex_hud.client.tickables.MemoryUsageTickable;
+import me.azz_9.flex_hud.client.tickables.RaycastTickable;
+import me.azz_9.flex_hud.client.tickables.ReachTickable;
 import me.azz_9.flex_hud.client.tickables.TickRegistry;
 import me.azz_9.flex_hud.compat.CompatManager;
 import me.azz_9.flex_hud.compat.waypointsCollectors.Collector;
@@ -40,6 +47,7 @@ public final class ClientEvents {
 
 	public static void register() {
 		initWaypointCollectors();
+		registerTickables();
 
 		Services.PLATFORM.registerClientStartEvent(ClientEvents::onStart);
 		Services.PLATFORM.registerClientStopEvent(PingUtils::shutdown);
@@ -58,6 +66,18 @@ public final class ClientEvents {
 		}
 
 		waypointCollectors.forEach(Collector::initCompassList);
+	}
+
+	/** What reads the values that the modules and the variables show. */
+	private static void registerTickables() {
+		TickRegistry.register(new ChromaColorTickable());
+		TickRegistry.register(new CpuUsageTickable());
+		TickRegistry.register(new GpuUsageTickable());
+		TickRegistry.register(new MemoryUsageTickable());
+		TickRegistry.register(new LivingEntitiesTickable());
+		TickRegistry.register(new RaycastTickable());
+		TickRegistry.register(new ReachTickable());
+		waypointCollectors.forEach(TickRegistry::register);
 	}
 
 	private static void onStart() {

@@ -7,7 +7,6 @@ import java.util.List;
 
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.hud.custom.Compass;
-import me.azz_9.flex_hud.client.tickables.TickRegistry;
 import me.azz_9.flex_hud.client.tickables.Tickable;
 import me.azz_9.flex_hud.compat.CompatManager;
 import xaero.common.minimap.waypoints.Waypoint;
@@ -19,10 +18,6 @@ import xaero.hud.minimap.world.MinimapWorld;
 public class XaeroWaypointCollector extends Collector<Compass.XaeroWaypoint> implements Tickable {
 	private @Nullable MinimapWorld minimapWorld;
 	private final List<Compass.XaeroWaypoint> waypoints = new ArrayList<>();
-
-	public XaeroWaypointCollector() {
-		TickRegistry.register(this);
-	}
 
 	@Override
 	public void init() {

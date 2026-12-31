@@ -23,10 +23,6 @@ public class ReachTickable implements Tickable {
 	private static double reach = 0.0;
 	private static long lastHitTime = -1;
 
-	static {
-		TickRegistry.register(new ReachTickable());
-	}
-
 	public static void calculateReach(Player playerAttacking, Entity entityAttacked) {
 		if (entityAttacked instanceof LivingEntity &&
 				MINECRAFT.hitResult != null && MINECRAFT.hitResult.getType() == HitResult.Type.ENTITY &&

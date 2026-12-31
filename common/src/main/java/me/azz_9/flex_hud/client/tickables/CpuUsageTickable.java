@@ -35,10 +35,6 @@ public class CpuUsageTickable implements Tickable {
 
 	private int ticksUntilNextSample = 0;
 
-	static {
-		TickRegistry.register(new CpuUsageTickable());
-	}
-
 	@Override
 	public boolean shouldTick() {
 		return !unavailable && (isSystemUsageNeeded() || isProcessUsageNeeded());

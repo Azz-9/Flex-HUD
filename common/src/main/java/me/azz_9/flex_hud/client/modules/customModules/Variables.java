@@ -137,9 +137,9 @@ public class Variables {
 	}
 
 	private static void registerPcVariables() {
-		register("pc.memory_usage", () -> MemoryUsageTickable.getUsedMemory() / 1024.0 / 1024.0, TICK);
+		register(MemoryUsageTickable.USED_VARIABLE_KEY, () -> MemoryUsageTickable.getUsedMemory() / 1024.0 / 1024.0, TICK);
 		register("pc.max_memory", () -> MemoryUsageTickable.getMaxMemory() / 1024.0 / 1024.0, TICK);
-		register("pc.memory_usage_percentage", MemoryUsageTickable::getUsedMemoryPercentage, TICK);
+		register(MemoryUsageTickable.PERCENTAGE_VARIABLE_KEY, MemoryUsageTickable::getUsedMemoryPercentage, TICK);
 		register(CpuUsageTickable.SYSTEM_VARIABLE_KEY, CpuUsageTickable::getSystemCpuUsagePercentage, TICK);
 		register(CpuUsageTickable.PROCESS_VARIABLE_KEY, CpuUsageTickable::getProcessCpuUsagePercentage, TICK);
 		register(GpuUsageTickable.VARIABLE_KEY, GpuUsageTickable::getGpuUsagePercentage, TICK);

@@ -42,14 +42,10 @@ public class LivingEntitiesTickable implements Tickable {
 	private static final int REFRESH_INTERVAL_TICKS = 20;
 	private static int tickCount;
 
-	static {
-		TickRegistry.register(new LivingEntitiesTickable());
-	}
-
 	@Override
 	public boolean shouldTick() {
 		Compass compass = Modules.getInstance().compass;
-		return compass.showMobs.getValue() || compass.showTamedEntitiesPoint.getValue();
+		return compass.isEnabled() && (compass.showMobs.getValue() || compass.showTamedEntitiesPoint.getValue());
 	}
 
 	static Identifier spriteResource(Identifier sprite) {

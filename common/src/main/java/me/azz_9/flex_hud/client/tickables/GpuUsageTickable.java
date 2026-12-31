@@ -19,10 +19,6 @@ public class GpuUsageTickable implements Tickable {
 	private double samplesSum = 0;
 	private int samplesCount = 0;
 
-	static {
-		TickRegistry.register(new GpuUsageTickable());
-	}
-
 	@Override
 	public void tick(Minecraft minecraft) {
 		boolean wasMeasuring = measuring;

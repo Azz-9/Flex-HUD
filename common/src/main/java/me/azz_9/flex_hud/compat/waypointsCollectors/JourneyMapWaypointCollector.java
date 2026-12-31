@@ -11,17 +11,12 @@ import journeymap.api.v2.client.IClientAPI;
 import journeymap.api.v2.common.waypoint.Waypoint;
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.hud.custom.Compass;
-import me.azz_9.flex_hud.client.tickables.TickRegistry;
 import me.azz_9.flex_hud.client.tickables.Tickable;
 import me.azz_9.flex_hud.compat.CompatManager;
 
 public class JourneyMapWaypointCollector extends Collector<Compass.JourneyMapWaypoint> implements Tickable {
 
 	private final List<Compass.JourneyMapWaypoint> waypoints = new ArrayList<>();
-
-	public JourneyMapWaypointCollector() {
-		TickRegistry.register(this);
-	}
 
 	@Override
 	public void init() {

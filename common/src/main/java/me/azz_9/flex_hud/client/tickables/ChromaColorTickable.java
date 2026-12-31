@@ -11,10 +11,6 @@ public class ChromaColorTickable implements Tickable {
 	private static int color;
 	private static final int CYCLE_DURATION = 4000;
 
-	static {
-		TickRegistry.register(new ChromaColorTickable());
-	}
-
 	public static int getColor() {
 		return color;
 	}
