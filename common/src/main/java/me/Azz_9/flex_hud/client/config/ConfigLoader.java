@@ -2,12 +2,12 @@ package me.Azz_9.flex_hud.client.config;
 
 import static me.Azz_9.flex_hud.Constants.MOD_ID;
 
-import com.google.gson.*;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 
-import java.io.File;
-import java.io.Reader;
-import java.io.Writer;
+import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Map;
 
 import me.Azz_9.flex_hud.FlexHudLogger;
@@ -15,24 +15,22 @@ import me.Azz_9.flex_hud.client.config.option.AbstractConfigObject;
 import me.Azz_9.flex_hud.platform.Services;
 
 public class ConfigLoader {
-	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-	private final static File CONFIG_FILE = Services.PLATFORM.getConfigDir().resolve(MOD_ID).resolve(MOD_ID + ".json").toFile();
-	private final static File OLD_CONFIG_FILE = Services.PLATFORM.getConfigDir().resolve(MOD_ID + ".json").toFile();
+	private static final Path CONFIG_FILE = Services.PLATFORM.getConfigDir().resolve(MOD_ID).resolve(MOD_ID + ".json");
+	private static final Path OLD_CONFIG_FILE = Services.PLATFORM.getConfigDir().resolve(MOD_ID + ".json");
 
 	public static void loadConfig() {
 
-		if (CONFIG_FILE.exists()) {
+		if (Files.exists(CONFIG_FILE)) {
 			FlexHudLogger.info("Loading config from new location...");
-			loadFromFile(CONFIG_FILE);
+			loadFromFile();
 			return;
 		}
 
-		if (OLD_CONFIG_FILE.exists()) {
+		if (Files.exists(OLD_CONFIG_FILE)) {
 			FlexHudLogger.info("Old config location detected, migrating...");
 
-			try (Reader reader = Files.newBufferedReader(OLD_CONFIG_FILE.toPath())) {
-
-				JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+			try {
+				JsonObject root = ConfigFiles.read(OLD_CONFIG_FILE);
 
 				// vérifier ancien format
 				if (containsOldFormat(root)) {
@@ -41,12 +39,11 @@ public class ConfigLoader {
 					FlexHudLogger.info("Old format converted!");
 				}
 
-				// sauvegarde au nouvel emplacement
-				saveJsonToNewLocation(root);
-
-				// suppression ancien fichier
-				Files.deleteIfExists(OLD_CONFIG_FILE.toPath());
-				FlexHudLogger.info("Old config file deleted after migration.");
+				// suppression de l'ancien fichier, seulement une fois le nouveau écrit
+				if (saveMigratedConfig(root)) {
+					Files.deleteIfExists(OLD_CONFIG_FILE);
+					FlexHudLogger.info("Old config file deleted after migration.");
+				}
 
 				// appliquer config
 				applyConfig(root);
@@ -54,7 +51,7 @@ public class ConfigLoader {
 				return;
 
 			} catch (Exception e) {
-				FlexHudLogger.error("Failed to migrate old config: {}", e.getMessage());
+				FlexHudLogger.error("Failed to migrate old config: {}", e.toString());
 			}
 		}
 
@@ -62,40 +59,35 @@ public class ConfigLoader {
 		saveConfig();
 	}
 
-	private static void loadFromFile(File file) {
-		try (Reader reader = Files.newBufferedReader(file.toPath())) {
-
-			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+	private static void loadFromFile() {
+		try {
+			JsonObject root = ConfigFiles.read(CONFIG_FILE);
 
 			// detect old format
 			if (containsOldFormat(root)) {
 				FlexHudLogger.info("Detected old config format, migrating...");
 				root = convertOldFormat(root);
-				saveJsonToNewLocation(root);
+				saveMigratedConfig(root);
 				FlexHudLogger.info("Old format converted!");
 			}
 
 			applyConfig(root);
 
 		} catch (Exception e) {
-			FlexHudLogger.error("Failed to load config: {}, using default", e.getMessage());
+			FlexHudLogger.error("Failed to load config: {}, using default", e.toString());
+			// the next save replaces the file
+			ConfigFiles.keepCopy(CONFIG_FILE);
 		}
 	}
 
-	private static void saveJsonToNewLocation(JsonObject root) {
-
+	private static boolean saveMigratedConfig(JsonObject root) {
 		try {
-			// s'assurer que le dossier existe
-			Files.createDirectories(CONFIG_FILE.getParentFile().toPath());
-
-			try (Writer writer = Files.newBufferedWriter(CONFIG_FILE.toPath())) {
-				GSON.toJson(root, writer);
-			}
-
+			ConfigFiles.write(CONFIG_FILE, root);
 			FlexHudLogger.info("Config successfully saved to new location!");
-
-		} catch (Exception e) {
-			FlexHudLogger.error("Failed to save migrated config: {}", e.getMessage());
+			return true;
+		} catch (IOException e) {
+			FlexHudLogger.error("Failed to save migrated config: {}", e.toString());
+			return false;
 		}
 	}
 
@@ -117,35 +109,18 @@ public class ConfigLoader {
 		}
 
 		try {
-			Files.createDirectories(CONFIG_FILE.getParentFile().toPath());
-
-			try (Writer writer = Files.newBufferedWriter(CONFIG_FILE.toPath())) {
-				GSON.toJson(root, writer);
-			}
-
+			ConfigFiles.write(CONFIG_FILE, root);
 			FlexHudLogger.info("Config saved!");
 		} catch (Exception e) {
-			FlexHudLogger.error("Failed to save config: {}", e.getMessage());
+			FlexHudLogger.error("Failed to save config: {}", e.toString());
 		}
 	}
 
 	private static void applyConfig(JsonObject root) {
 		ConfigMigrations.renameOldKeys(root);
 
-		for (String moduleName : ConfigRegistry.getModuleNames()) {
-			JsonObject moduleJson = root.getAsJsonObject(moduleName);
-			if (moduleJson == null) continue;
-
-			Map<String, AbstractConfigObject<?>> module = ConfigRegistry.getModule(moduleName);
-			if (module == null) continue;
-
-			for (Map.Entry<String, JsonElement> entry : moduleJson.entrySet()) {
-				AbstractConfigObject<?> configObject = module.get(entry.getKey());
-				if (configObject != null) {
-					configObject.applyFromJsonElement(entry.getValue());
-				}
-			}
-		}
+		// the next save replaces the values that could not be read
+		if (!ConfigRegistry.applyValues(root) && Files.exists(CONFIG_FILE)) ConfigFiles.keepCopy(CONFIG_FILE);
 	}
 
 
