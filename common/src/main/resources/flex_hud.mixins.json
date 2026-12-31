@@ -10,13 +10,19 @@
 		"ClientClockManagerMixin",
 		"ClientLevelMixin",
 		"ClientPacketListenerMixin",
+		"CrosshairMixin",
+		"EffectsMixin",
+		"ExperienceBarMixin",
+		"HotbarMixin",
 		"HudMixin",
 		"KeyboardHandlerMixin",
 		"LivingEntityMixin",
 		"LocatorBarMixin",
 		"MinecraftMixin",
 		"MouseHandlerMixin",
-		"MultiPlayerGameModeMixin"
+		"MultiPlayerGameModeMixin",
+		"ScoreboardMixin",
+		"TitleMixin"
 	],
 	"server": [],
 	"injectors": {
