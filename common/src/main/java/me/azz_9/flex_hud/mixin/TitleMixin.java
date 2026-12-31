@@ -119,7 +119,7 @@ public abstract class TitleMixin {
 		Titles titles = Modules.getInstance().titles;
 		if (titles.isActive()) {
 			if (titles.showTitle.getValue()) {
-				titles.drawBackground(1, instance, textWidth, getFont().lineHeight, alpha / 255.0f);
+				titles.drawBackground(0, instance, textWidth, getFont().lineHeight, alpha / 255.0f);
 				instance.text(font, str, 0, 0, ARGB.color(alpha, titles.getColor()), titles.shadow.getValue());
 			}
 		} else {
