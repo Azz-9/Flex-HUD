@@ -22,7 +22,7 @@ public abstract class LivingEntityMixin {
 			return;
 		}
 
-		if (!Modules.getInstance().isEnabled.getValue() || !Modules.getInstance().reach.enabled.getValue()) {
+		if (!Modules.getInstance().reach.isActive()) {
 			return;
 		}
 

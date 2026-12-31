@@ -36,8 +36,7 @@ public abstract class BossHealthOverlayMixin {
 		// keep the previous frame's height: the position depends on it for center/end anchors
 		flex_hud$previousHeight = bossBar.getHeight();
 		bossBar.setHeight(0);
-		if (Modules.getInstance().isEnabled.getValue()
-				&& bossBar.enabled.getValue()
+		if (bossBar.isActive()
 				&& (!bossBar.showBossBar.getValue()
 				|| bossBar.hideInF3.getValue() && MINECRAFT.debugEntries.isOverlayVisible())) {
 			ci.cancel();
@@ -53,7 +52,7 @@ public abstract class BossHealthOverlayMixin {
 	)
 	private void beforeRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		BossBar bossBar = Modules.getInstance().bossBar;
-		if (Modules.getInstance().isEnabled.getValue() && bossBar.enabled.getValue()) {
+		if (bossBar.isActive()) {
 			Matrix3x2fStack matrices = graphics.pose();
 			matrices.pushMatrix();
 			int currentHeight = bossBar.getHeight();
@@ -70,7 +69,7 @@ public abstract class BossHealthOverlayMixin {
 			name = "screenWidth"
 	)
 	private int modifyScreenWidth(int screenWidth) {
-		if (Modules.getInstance().isEnabled.getValue() && Modules.getInstance().bossBar.enabled.getValue()) {
+		if (Modules.getInstance().bossBar.isActive()) {
 			return Modules.getInstance().bossBar.getWidth();
 		}
 		return screenWidth;
@@ -89,7 +88,7 @@ public abstract class BossHealthOverlayMixin {
 			)
 	)
 	private void afterRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-		if (Modules.getInstance().isEnabled.getValue() && Modules.getInstance().bossBar.enabled.getValue()) {
+		if (Modules.getInstance().bossBar.isActive()) {
 			graphics.pose().popMatrix();
 		}
 	}

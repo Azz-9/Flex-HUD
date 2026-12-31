@@ -36,8 +36,7 @@ public abstract class ScoreboardMixin {
 	@Inject(method = "extractScoreboardSidebar", at = @At("HEAD"), cancellable = true)
 	private void extractScoreboardSidebar(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		Scoreboard scoreboard = Modules.getInstance().scoreboard;
-		if (Modules.getInstance().isEnabled.getValue()
-				&& scoreboard.enabled.getValue()
+		if (scoreboard.isActive()
 				&& (!scoreboard.showScoreboard.getValue()
 				|| scoreboard.hideInF3.getValue() && MINECRAFT.debugEntries.isOverlayVisible())) {
 			ci.cancel();
@@ -64,8 +63,7 @@ public abstract class ScoreboardMixin {
 			)
 	)
 	private MutableComponent modifyScoreString(MutableComponent original) {
-		if (Modules.getInstance().isEnabled.getValue()
-				&& Modules.getInstance().scoreboard.enabled.getValue()
+		if (Modules.getInstance().scoreboard.isActive()
 				&& !Modules.getInstance().scoreboard.showScore.getValue()) {
 			return Component.empty();
 		}
@@ -80,8 +78,7 @@ public abstract class ScoreboardMixin {
 			)
 	)
 	private int modifyScoreWidth(int original) {
-		if (Modules.getInstance().isEnabled.getValue()
-				&& Modules.getInstance().scoreboard.enabled.getValue()
+		if (Modules.getInstance().scoreboard.isActive()
 				&& !Modules.getInstance().scoreboard.showScore.getValue()) {
 			return 0;
 		}
@@ -107,7 +104,7 @@ public abstract class ScoreboardMixin {
 	) {
 		Scoreboard scoreboard = Modules.getInstance().scoreboard;
 
-		if (!Modules.getInstance().isEnabled.getValue() || !scoreboard.enabled.getValue()) {
+		if (!scoreboard.isActive()) {
 			return headerY;
 		}
 
@@ -136,8 +133,7 @@ public abstract class ScoreboardMixin {
 			)
 	)
 	private boolean conditionBackground(GuiGraphicsExtractor instance, int x0, int y0, int x1, int y1, int col) {
-		return !Modules.getInstance().isEnabled.getValue()
-				|| !Modules.getInstance().scoreboard.enabled.getValue()
+		return !Modules.getInstance().scoreboard.isActive()
 				|| Modules.getInstance().scoreboard.drawBackground.getValue();
 	}
 
@@ -149,7 +145,7 @@ public abstract class ScoreboardMixin {
 			)
 	)
 	private void textShadow(GuiGraphicsExtractor instance, Font font, Component str, int x, int y, int color, boolean dropShadow, Operation<Void> original) {
-		if (Modules.getInstance().isEnabled.getValue() && Modules.getInstance().scoreboard.enabled.getValue()) {
+		if (Modules.getInstance().scoreboard.isActive()) {
 			original.call(instance, font, str, x, y, color, Modules.getInstance().scoreboard.shadow.getValue());
 		} else {
 			original.call(instance, font, str, x, y, color, dropShadow);
@@ -158,7 +154,7 @@ public abstract class ScoreboardMixin {
 
 	@Inject(method = "displayScoreboardSidebar", at = @At("RETURN"))
 	private void popMatrix(GuiGraphicsExtractor graphics, Objective objective, CallbackInfo ci) {
-		if (Modules.getInstance().isEnabled.getValue() && Modules.getInstance().scoreboard.enabled.getValue()) {
+		if (Modules.getInstance().scoreboard.isActive()) {
 			graphics.pose().popMatrix();
 		}
 	}

@@ -29,7 +29,7 @@ public abstract class MultiPlayerGameModeMixin {
 			)
 	)
 	private void onAttack(Player player, Entity entity, CallbackInfo ci) {
-		if (!Modules.getInstance().isEnabled.getValue() || !Modules.getInstance().reach.enabled.getValue()) {
+		if (!Modules.getInstance().reach.isActive()) {
 			return;
 		}
 
@@ -45,7 +45,7 @@ public abstract class MultiPlayerGameModeMixin {
 	// spear jab: sent to the server as a STAB action, the client never knows the target
 	@Inject(method = "piercingAttack", at = @At("HEAD"))
 	private void onPiercingAttack(SwingAnimation swingAnimation, PiercingWeapon weapon, CallbackInfo ci) {
-		if (!Modules.getInstance().isEnabled.getValue() || !Modules.getInstance().reach.enabled.getValue()) {
+		if (!Modules.getInstance().reach.isActive()) {
 			return;
 		}
 

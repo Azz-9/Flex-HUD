@@ -23,7 +23,7 @@ public abstract class HotbarMixin {
 	@WrapMethod(method = "extractItemHotbar")
 	private void wrapItemHotbar(GuiGraphicsExtractor graphics, Operation<Void> original) {
 		Hotbar hotbar = Modules.getInstance().hotbar;
-		if (!Modules.getInstance().isEnabled.getValue() || !hotbar.enabled.getValue()) {
+		if (!hotbar.isActive()) {
 			original.call(graphics);
 			return;
 		}

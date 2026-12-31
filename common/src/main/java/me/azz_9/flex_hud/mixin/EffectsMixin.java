@@ -15,7 +15,7 @@ public abstract class EffectsMixin {
 	// potion effect
 	@Inject(method = "extractEffects", at = @At("HEAD"), cancellable = true)
 	private void extractEffects(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-		if (Modules.getInstance().isEnabled.getValue() && Modules.getInstance().potionEffect.enabled.getValue()) {
+		if (Modules.getInstance().potionEffect.isActive()) {
 			ci.cancel();
 		}
 	}

@@ -14,8 +14,7 @@ public abstract class ExperienceBarMixin {
 	// always display xp bar when compass overrides the locator bar
 	@Inject(method = "willPrioritizeExperienceInfo", at = @At("RETURN"), cancellable = true)
 	private void willPrioritizeExperienceInfo(CallbackInfoReturnable<Boolean> cir) {
-		if (Modules.getInstance().isEnabled.getValue() &&
-				Modules.getInstance().compass.isEnabled() &&
+		if (Modules.getInstance().compass.isActive() &&
 				Modules.getInstance().compass.overrideLocatorBar.getValue()) {
 			cir.setReturnValue(true);
 		}

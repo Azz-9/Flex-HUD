@@ -23,8 +23,7 @@ public abstract class ClientLevelMixin extends Level {
 
 	@Override
 	public float getRainLevel(float delta) {
-		if (Modules.getInstance().isEnabled.getValue() &&
-				Modules.getInstance().weatherChanger.enabled.getValue()) {
+		if (Modules.getInstance().weatherChanger.isActive()) {
 
 			if (Modules.getInstance().weatherChanger.selectedWeather.getValue().equals(WeatherChanger.Weather.CLEAR)) {
 				return 0f;
@@ -36,8 +35,7 @@ public abstract class ClientLevelMixin extends Level {
 
 	@Override
 	public float getThunderLevel(float delta) {
-		if (Modules.getInstance().isEnabled.getValue() &&
-				Modules.getInstance().weatherChanger.enabled.getValue()) {
+		if (Modules.getInstance().weatherChanger.isActive()) {
 
 			if (Modules.getInstance().weatherChanger.selectedWeather.getValue().equals(WeatherChanger.Weather.THUNDER)) {
 				return 1f;

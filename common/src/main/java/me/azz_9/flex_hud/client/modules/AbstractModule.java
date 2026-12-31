@@ -21,6 +21,11 @@ public abstract class AbstractModule implements Configurable {
 		return enabled.getValue();
 	}
 
+	/** Whether the player turned on both the mod and this module, even if the module has nothing to show: see {@link #isEnabled()}. */
+	public boolean isActive() {
+		return Modules.getInstance().isEnabled.getValue() && enabled.getValue();
+	}
+
 	public void setEnabled(boolean enabled) {
 		this.enabled.setValue(enabled);
 	}

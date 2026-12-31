@@ -56,7 +56,7 @@ public abstract class TitleMixin {
 			)
 	)
 	private void removeVanillaTranslation(Args args) {
-		if (Modules.getInstance().isEnabled.getValue() && Modules.getInstance().titles.enabled.getValue()) {
+		if (Modules.getInstance().titles.isActive()) {
 			args.set(0, 0.0F);
 			args.set(1, 0.0F);
 		}
@@ -73,7 +73,7 @@ public abstract class TitleMixin {
 	private void scaleAndTranslateTitle(Args args, GuiGraphicsExtractor graphics) {
 		Titles titles = Modules.getInstance().titles;
 
-		if (!Modules.getInstance().isEnabled.getValue() || !titles.enabled.getValue()) {
+		if (!titles.isActive()) {
 			return;
 		}
 
@@ -117,7 +117,7 @@ public abstract class TitleMixin {
 			@Local(name = "alpha") int alpha
 	) {
 		Titles titles = Modules.getInstance().titles;
-		if (Modules.getInstance().isEnabled.getValue() && titles.enabled.getValue()) {
+		if (titles.isActive()) {
 			if (titles.showTitle.getValue()) {
 				titles.drawBackground(1, instance, textWidth, getFont().lineHeight, alpha / 255.0f);
 				instance.text(font, str, 0, 0, ARGB.color(alpha, titles.getColor()), titles.shadow.getValue());
@@ -140,7 +140,7 @@ public abstract class TitleMixin {
 	private void scaleAndTranslateSubtitle(Args args, GuiGraphicsExtractor graphics) {
 		Titles titles = Modules.getInstance().titles;
 
-		if (!Modules.getInstance().isEnabled.getValue() || !titles.enabled.getValue()) {
+		if (!titles.isActive()) {
 			return;
 		}
 
@@ -184,7 +184,7 @@ public abstract class TitleMixin {
 			@Local(name = "alpha") int alpha
 	) {
 		Titles titles = Modules.getInstance().titles;
-		if (Modules.getInstance().isEnabled.getValue() && titles.enabled.getValue()) {
+		if (titles.isActive()) {
 			if (titles.showSubtitle.getValue()) {
 				titles.drawBackground(1, instance, textWidth, getFont().lineHeight, alpha / 255.0f);
 				instance.text(font, str, 0, 0, ARGB.color(alpha, titles.getColor()), titles.shadow.getValue());
@@ -198,8 +198,7 @@ public abstract class TitleMixin {
 	@Inject(method = "extractTitle", at = @At("HEAD"), cancellable = true)
 	private void beforeExtractTitle(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		Titles titles = Modules.getInstance().titles;
-		if (Modules.getInstance().isEnabled.getValue()
-				&& titles.enabled.getValue()
+		if (titles.isActive()
 				&& (!titles.showTitle.getValue() && !titles.showSubtitle.getValue()
 				|| titles.hideInF3.getValue() && MINECRAFT.debugEntries.isOverlayVisible())) {
 			ci.cancel();

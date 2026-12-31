@@ -15,8 +15,7 @@ public abstract class ClientClockManagerMixin {
 
 	@Inject(method = "totalTicks", at = @At("RETURN"), cancellable = true)
 	private void getTotalTicks(CallbackInfoReturnable<Long> cir) {
-		if (Modules.getInstance().isEnabled.getValue() &&
-				Modules.getInstance().timeChanger.enabled.getValue()) {
+		if (Modules.getInstance().timeChanger.isActive()) {
 
 			if (Modules.getInstance().timeChanger.selectedTime.getValue() >= 0 && !Modules.getInstance().timeChanger.useRealTime.getValue()) {
 				cir.setReturnValue((long) Modules.getInstance().timeChanger.selectedTime.getValue());
