@@ -31,6 +31,7 @@
 	"depends": {
 		"fabricloader": ">=${fabric_loader_version}",
 		"fabric-api": "*",
+		"flex_lib": "${flex_lib_fabric_range}",
 		"minecraft": "${minecraft_compatibility}",
 		"java": ">=${java_version}"
 	}
