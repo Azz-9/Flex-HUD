@@ -1,0 +1,1753 @@
+{
+  "isEnabled": true,
+  "armorStatus": {
+    "showHelmet": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.armor_status.config.show_helmet"
+    },
+    "showChestplate": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.armor_status.config.show_chestplate"
+    },
+    "showLeggings": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.armor_status.config.show_leggings"
+    },
+    "showBoots": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.armor_status.config.show_boots"
+    },
+    "showHeldItem": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.armor_status.config.show_held_item"
+    },
+    "showOffHandItem": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.armor_status.config.show_off_hand_item"
+    },
+    "showArrowsWhenBowInHand": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.armor_status.config.show_arrows"
+    },
+    "separateArrowTypes": {
+      "value": true,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.armor_status.config.separate_arrow_types"
+    },
+    "showDurabilityBar": {
+      "value": true,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.armor_status.config.show_durability_bar"
+    },
+    "durabilityType": {
+      "value": "PERCENTAGE",
+      "defaultValue": "PERCENTAGE",
+      "configTextTranslationKey": "flex_hud.armor_status.config.show_durability"
+    },
+    "displayMode": {
+      "value": "VERTICAL",
+      "defaultValue": "VERTICAL",
+      "configTextTranslationKey": "flex_hud.armor_status.config.orientation"
+    },
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": true,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": 2.0,
+    "offsetY": -17.370836417468524,
+    "anchorX": "START",
+    "anchorY": "CENTER",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.armor_status.config.enable"
+    }
+  },
+  "cps": {
+    "showLeftClick": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.cps.config.show_left_click"
+    },
+    "showRightClick": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.cps.config.show_right_click"
+    },
+    "showSuffix": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.cps.config.show_suffix"
+    },
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": -80.0,
+    "offsetY": 2.0,
+    "anchorX": "END",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.cps.config.enable"
+    }
+  },
+  "clock": {
+    "textFormat": {
+      "value": "hh:mm:ss",
+      "defaultValue": "hh:mm:ss",
+      "configTextTranslationKey": "flex_hud.clock.config.text_format"
+    },
+    "isTwentyFourHourFormat": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.clock.config.24-hour_format"
+    },
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": -204.0,
+    "offsetY": 2.0,
+    "anchorX": "END",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.clock.config.enable"
+    }
+  },
+  "fps": {
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": 2.0,
+    "offsetY": 2.0,
+    "anchorX": "START",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.fps.config.enable"
+    }
+  },
+  "coordinates": {
+    "showY": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.coordinates.config.show_y"
+    },
+    "numberOfDigits": {
+      "MIN": 0,
+      "MAX": 14,
+      "value": 0,
+      "defaultValue": 0,
+      "configTextTranslationKey": "flex_hud.coordinates.config.number_of_digits"
+    },
+    "showBiome": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.coordinates.config.show_biome"
+    },
+    "biomeSpecificColor": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.coordinates.config.custom_biome_color"
+    },
+    "showDirection": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.coordinates.config.show_direction"
+    },
+    "directionAbreviation": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.coordinates.config.direction_abbreviation"
+    },
+    "displayMode": {
+      "value": "VERTICAL",
+      "defaultValue": "VERTICAL",
+      "configTextTranslationKey": "flex_hud.coordinates.config.orientation"
+    },
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": 2.0,
+    "offsetY": 14.0,
+    "anchorX": "START",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.coordinates.config.enable"
+    }
+  },
+  "netherCoordinates": {
+    "onlyWhenInOverworld": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.nether_coordinates.config.only_show_in_overworld"
+    },
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": 2.0,
+    "offsetY": 60.0,
+    "anchorX": "START",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.nether_coordinates.config.enable"
+    }
+  },
+  "compass": {
+    "showMarker": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.compass.config.show_marker"
+    },
+    "showDegrees": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.compass.config.show_degrees"
+    },
+    "showIntermediatePoint": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.compass.config.show_intermediate_point"
+    },
+    "showXaerosMapWaypoints": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.compass.config.show_xaeros_map_waypoints"
+    },
+    "overrideLocatorBar": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.compass.config.override_locator_bar"
+    },
+    "showTamedEntitiesPoint": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.compass.config.show_tamed_entities_point"
+    },
+    "showOnlyPets": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.compass.config.show_only_pets"
+    },
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": 0.0,
+    "offsetY": 0.0,
+    "anchorX": "CENTER",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.compass.config.enable"
+    }
+  },
+  "dayCounter": {
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": 148.0,
+    "offsetY": 2.0,
+    "anchorX": "CENTER",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.day_counter.config.enable"
+    }
+  },
+  "ping": {
+    "hideWhenOffline": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.ping.config.hide_when_offline"
+    },
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": -129.0,
+    "offsetY": 2.0,
+    "anchorX": "END",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.ping.config.enable"
+    }
+  },
+  "serverAddress": {
+    "hideWhenOffline": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.server_address.config.hide_when_offline"
+    },
+    "showServerIcon": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.server_address.config.show_server_icon"
+    },
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": 200.0,
+    "offsetY": 2.0,
+    "anchorX": "START",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.server_address.config.enable"
+    }
+  },
+  "memoryUsage": {
+    "memoryUsage": 0,
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": 75.0,
+    "offsetY": 2.0,
+    "anchorX": "START",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.memory_usage.config.enable"
+    }
+  },
+  "speedometer": {
+    "digits": {
+      "MIN": 0,
+      "MAX": 16,
+      "value": 1,
+      "defaultValue": 1,
+      "configTextTranslationKey": "flex_hud.speedometer.config.number_of_digits"
+    },
+    "units": {
+      "value": "MPS",
+      "defaultValue": "MPS",
+      "configTextTranslationKey": "flex_hud.speedometer.config.selected_unit"
+    },
+    "useKnotInBoat": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.speedometer.config.use_knot_when_in_boat"
+    },
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": 2.0,
+    "offsetY": 70.0,
+    "anchorX": "START",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.speedometer.config.enable"
+    }
+  },
+  "playtime": {
+    "showPrefix": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.playtime.config.show_prefix"
+    },
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": 2.0,
+    "offsetY": 100.0,
+    "anchorX": "START",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.playtime.config.enable"
+    }
+  },
+  "potionEffect": {
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": -2.0,
+    "offsetY": 19.0,
+    "anchorX": "END",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.potion_effect.config.enable"
+    }
+  },
+  "crosshair": {
+    "scale": 1.0,
+    "pixels": {
+      "value": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "defaultValue": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "configTextTranslationKey": "flex_hud.crosshair.config.custom_texture"
+    },
+    "disableBlending": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.crosshair.config.disable_blending"
+    },
+    "enabled": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.crosshair.config.enable"
+    }
+  },
+  "bossBar": {
+    "showBossBar": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.bossbar.config.show_bossbar"
+    },
+    "offsetX": 0.0,
+    "offsetY": 35.0,
+    "anchorX": "CENTER",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.bossbar.config.enable"
+    }
+  },
+  "weatherDisplay": {
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": -4.0,
+    "offsetY": -4.0,
+    "anchorX": "END",
+    "anchorY": "END",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.weather_display.config.enable"
+    }
+  },
+  "keyStrokes": {
+    "chromaColorPressed": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.key_strokes.config.chroma_color_pressed"
+    },
+    "colorPressed": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3289650,
+      "defaultValue": 3289650,
+      "configTextTranslationKey": "flex_hud.key_strokes.config.color_pressed"
+    },
+    "drawBackgroundPressed": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.key_strokes.config.show_background_pressed"
+    },
+    "backgroundColorPressed": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.key_strokes.config.background_color_pressed"
+    },
+    "showBorder": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.key_strokes.config.show_border"
+    },
+    "borderColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.key_strokes.config.border_color"
+    },
+    "displayCps": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.key_strokes.config.display_cps"
+    },
+    "useArrow": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.key_strokes.config.use_arrow"
+    },
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": -5.0,
+    "offsetY": 68.0,
+    "anchorX": "END",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": true,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.key_strokes.config.enable"
+    }
+  },
+  "signReader": {
+    "offsetX": 2.0,
+    "offsetY": 60.0,
+    "anchorX": "START",
+    "anchorY": "CENTER",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": true,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.sign_reader.config.enable"
+    }
+  },
+  "fullInventoryIndicator": {
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16711680,
+      "defaultValue": 16711680,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": 2.0,
+    "offsetY": 96.0,
+    "anchorX": "START",
+    "anchorY": "CENTER",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": true,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.full_inventory_indicator.config.enable"
+    }
+  },
+  "lightLevel": {
+    "colorDependsOnLightLevel": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.light_level.color_depends_on_light_level"
+    },
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": 2.0,
+    "offsetY": 112.0,
+    "anchorX": "START",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": true,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.light_level.config.enable"
+    }
+  },
+  "inGameTime": {
+    "textFormat": {
+      "value": "hh:mm",
+      "defaultValue": "hh:mm:ss",
+      "configTextTranslationKey": "flex_hud.clock.config.text_format"
+    },
+    "isTwentyFourHourFormat": {
+      "value": true,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.in_game_time.config.24-hour_format"
+    },
+    "shadow": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.text_shadow"
+    },
+    "chromaColor": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.chroma_text_color"
+    },
+    "color": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 16777215,
+      "defaultValue": 16777215,
+      "configTextTranslationKey": "flex_hud.global.config.text_color"
+    },
+    "drawBackground": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.global.config.show_background"
+    },
+    "backgroundColor": {
+      "MIN": 0,
+      "MAX": 2147483647,
+      "value": 3223857,
+      "defaultValue": 3223857,
+      "configTextTranslationKey": "flex_hud.global.config.background_color"
+    },
+    "offsetX": -5.0,
+    "offsetY": 2.0,
+    "anchorX": "END",
+    "anchorY": "START",
+    "scale": 1.0,
+    "hideInF3": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.global.config.hide_in_f3"
+    },
+    "enabled": {
+      "value": true,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.in_game_time.config.enable"
+    }
+  },
+  "weatherChanger": {
+    "selectedWeather": {
+      "value": "CLEAR",
+      "defaultValue": "CLEAR",
+      "configTextTranslationKey": "flex_hud.weather_changer.config.selected_weather"
+    },
+    "enabled": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.weather_changer.config.enable"
+    }
+  },
+  "timeChanger": {
+    "selectedTime": {
+      "MIN": 0,
+      "MAX": 24000,
+      "value": 6000,
+      "defaultValue": 6000,
+      "configTextTranslationKey": "flex_hud.time_changer.config.selected_time"
+    },
+    "useRealTime": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.time_changer.config.use_real_time"
+    },
+    "enabled": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.time_changer.config.enable"
+    }
+  },
+  "durabilityPing": {
+    "threshold": {
+      "MIN": 0,
+      "MAX": 100,
+      "value": 10,
+      "defaultValue": 10,
+      "configTextTranslationKey": "flex_hud.durability_ping.config.threshold"
+    },
+    "pingType": {
+      "value": "BOTH",
+      "defaultValue": "BOTH",
+      "configTextTranslationKey": "flex_hud.durability_ping.config.ping_type"
+    },
+    "checkArmorPieces": {
+      "value": true,
+      "defaultValue": true,
+      "configTextTranslationKey": "flex_hud.durability_ping.config.check_armor_pieces"
+    },
+    "checkElytraOnly": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.durability_ping.config.check_elytra_only"
+    },
+    "enabled": {
+      "value": false,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.durability_ping.config.enable"
+    }
+  },
+  "tntCountdown": {
+    "enabled": {
+      "value": true,
+      "defaultValue": false,
+      "configTextTranslationKey": "flex_hud.tnt_countdown.config.enable"
+    }
+  },
+  "numberOfColumns": 3
+}

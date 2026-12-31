@@ -1,0 +1,4 @@
+{
+  "name": "My CPU",
+  "text": "CPU {pc.cpu_usage:round.0}% | {pc.process_cpu_usage:round.0}%"
+}

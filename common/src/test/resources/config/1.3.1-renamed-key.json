@@ -1,0 +1,23 @@
+{
+  "coordinates": {
+    "anchorModeX": "START",
+    "anchorModeY": "START",
+    "anchorX": "CENTER",
+    "anchorY": "CENTER",
+    "backgroundColor": 8651062,
+    "chroma_color": true,
+    "color": 9992180,
+    "displayMode": "HORIZONTAL",
+    "drawBackground": true,
+    "enabled": true,
+    "hideInF3": false,
+    "numberOfDigits": 1,
+    "offsetX": 3.25,
+    "offsetY": 16.25,
+    "scale": 1.5,
+    "shadow": false,
+    "showDirection": false,
+    "showY": false,
+    "directionAbreviation": false
+  }
+}
