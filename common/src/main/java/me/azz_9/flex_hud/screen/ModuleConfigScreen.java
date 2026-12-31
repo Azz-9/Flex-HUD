@@ -32,7 +32,7 @@ import me.azz_9.flex_lib.client.style.property.TextAlign;
  */
 public final class ModuleConfigScreen extends ConfigScreen {
 
-	private static final int MIN_WIDTH = 230;
+	private static final int MIN_WIDTH = 280;
 	private static final int SCREEN_MARGIN = 12;
 	private static final int PADDING = 8;
 	private static final int ROW_GAP = 4;
