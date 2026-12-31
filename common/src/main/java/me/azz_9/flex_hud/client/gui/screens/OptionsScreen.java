@@ -1,7 +1,6 @@
 package me.azz_9.flex_hud.client.gui.screens;
 
 import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
-import static me.azz_9.flex_hud.CommonClass.openOptionScreenKeyBind;
 import static me.azz_9.flex_hud.Constants.MOD_ID;
 
 import net.minecraft.ChatFormatting;
@@ -26,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import me.azz_9.flex_hud.CommonClass;
+import me.azz_9.flex_hud.client.Keybinds;
 import me.azz_9.flex_hud.client.config.ConfigLoader;
 import me.azz_9.flex_hud.client.gui.Colors;
 import me.azz_9.flex_hud.client.gui.components.DynamicSpriteIconButton;
@@ -176,7 +176,7 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 
 	@Override
 	public boolean keyPressed(KeyEvent input) {
-		if (openOptionScreenKeyBind.matches(input)) {
+		if (Keybinds.openMenu().matches(input)) {
 			this.onClose();
 			return true;
 		}
@@ -186,7 +186,7 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 	@Override
 	public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
 		//if the keybind is on a mouse button
-		if (openOptionScreenKeyBind.matchesMouse(click)) {
+		if (Keybinds.openMenu().matchesMouse(click)) {
 			this.onClose();
 			return true;
 		}

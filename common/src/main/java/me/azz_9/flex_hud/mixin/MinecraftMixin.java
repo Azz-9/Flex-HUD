@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import me.azz_9.flex_hud.CommonClass;
+import me.azz_9.flex_hud.client.Keybinds;
 import me.azz_9.flex_hud.client.tickables.GpuUsageTickable;
 
 @Mixin(Minecraft.class)
@@ -17,7 +17,7 @@ public abstract class MinecraftMixin {
 
 	@Inject(method = "handleKeybinds", at = @At("HEAD"))
 	private void onHandleKeybinds(CallbackInfo ci) {
-		CommonClass.handleKeybindsHook();
+		Keybinds.handle();
 	}
 
 	// the GPU utilization debug entry is the only one checked in this method
