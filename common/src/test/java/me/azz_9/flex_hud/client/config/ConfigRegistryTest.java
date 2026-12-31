@@ -2,28 +2,28 @@ package me.azz_9.flex_hud.client.config;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import com.google.gson.JsonParser;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import me.azz_9.flex_hud.client.config.option.ConfigDouble;
+import java.util.ArrayList;
+import java.util.List;
+
+import me.azz_9.flex_hud.client.config.option.ConfigBoolean;
 import me.azz_9.flex_hud.client.config.option.ConfigInteger;
 
 public class ConfigRegistryTest {
 
 	private final ConfigInteger number = new ConfigInteger(1);
-	private final ConfigDouble scale = new ConfigDouble(1.0);
-	private final ConfigInteger other = new ConfigInteger(1);
+	private final ConfigBoolean flag = new ConfigBoolean(false);
 
 	@BeforeEach
 	void register() {
 		ConfigRegistry.register("test_a", "number", number);
-		ConfigRegistry.register("test_a", "scale", scale);
-		ConfigRegistry.register("test_b", "other", other);
+		ConfigRegistry.register("test_a", "flag", flag);
 	}
 
 	@AfterEach
@@ -33,36 +33,50 @@ public class ConfigRegistryTest {
 	}
 
 	@Test
-	void savedValuesAreApplied() {
-		assertTrue(apply("{\"test_a\": {\"number\": 5, \"scale\": 2.5, \"unknown\": []}, \"test_b\": {\"other\": 7}, \"unknown\": 3}"));
-		assertValues(5, 2.5, 7);
+	void aDefaultValueCanChangeUntilTheOptionIsBound() {
+		number.setValue(4);
+		number.setDefaultValue(4);
+		ConfigRegistry.bindAll();
+
+		assertEquals(4, number.getValue());
+		assertThrows(IllegalStateException.class, () -> number.setDefaultValue(5));
 	}
 
 	@Test
-	void missingValuesKeepTheirDefault() {
-		assertTrue(apply("{\"test_a\": {\"number\": null}, \"test_b\": null}"));
-		assertValues(1, 1.0, 1);
+	void anOptionTakenOutIsNotInTheFile() {
+		ConfigRegistry.unregister("test_a", "flag");
+		ConfigRegistry.bindAll();
+
+		assertFalse(ConfigRegistry.isRegistered("test_a", "flag"));
+		assertEquals(List.of("number"), List.copyOf(FlexHudConfig.FILE.group("test_a").entries().keySet()));
+		assertThrows(IllegalStateException.class, () -> ConfigRegistry.unregister("test_a", "number"));
 	}
 
 	@Test
-	void invalidValueDoesNotPreventTheOthersFromBeingRead() {
-		assertFalse(apply("{\"test_a\": {\"number\": \"many\", \"scale\": 2.5}, \"test_b\": {\"other\": 7}}"));
-		assertValues(1, 2.5, 7);
+	void aRenamedModuleKeepsItsValues() {
+		number.setValue(8);
+		ConfigRegistry.bindAll();
+		number.setValue(8);
+		ConfigRegistry.renameModule("test_a", "test_b");
+
+		assertFalse(FlexHudConfig.FILE.groups().containsKey("test_a"));
+		assertTrue(ConfigRegistry.isRegistered("test_b", "number"));
+		assertEquals(8, FlexHudConfig.FILE.group("test_b").entries().get("number").value());
 	}
 
 	@Test
-	void invalidModuleDoesNotPreventTheOthersFromBeingRead() {
-		assertFalse(apply("{\"test_a\": true, \"test_b\": {\"other\": 7}}"));
-		assertValues(1, 1.0, 7);
-	}
+	void theCallbackIsCalledOnceTheOptionHasItsNewValue() {
+		ConfigRegistry.bindAll();
+		List<Integer> seen = new ArrayList<>();
+		number.setOnChange(value -> {
+			assertEquals(value, number.getValue());
+			seen.add(value);
+		});
 
-	private static boolean apply(String saved) {
-		return ConfigRegistry.applyValues(JsonParser.parseString(saved).getAsJsonObject());
-	}
+		number.setValue(3);
+		number.setValue(3);
+		number.setToDefault();
 
-	private void assertValues(int number, double scale, int other) {
-		assertEquals(number, this.number.getValue());
-		assertEquals(scale, this.scale.getValue());
-		assertEquals(other, this.other.getValue());
+		assertEquals(List.of(3, 1), seen);
 	}
 }

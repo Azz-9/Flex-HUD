@@ -1,9 +1,9 @@
 package me.azz_9.flex_hud.client.config.option;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonPrimitive;
-
 import org.jspecify.annotations.Nullable;
+
+import me.azz_9.flex_lib.config.ConfigEntry;
+import me.azz_9.flex_lib.config.ConfigGroup;
 
 public class ConfigInteger extends AbstractConfigObject<Integer> {
 	private final int MIN;
@@ -28,14 +28,9 @@ public class ConfigInteger extends AbstractConfigObject<Integer> {
 	}
 
 	@Override
-	protected Integer parseValue(JsonElement element) {
-		if (element == null || element.isJsonNull()) return getDefaultValue();
-		return element.getAsInt();
-	}
-
-	@Override
-	public JsonElement toJsonValue() {
-		return new JsonPrimitive(getValue());
+	protected ConfigEntry<Integer> createEntry(ConfigGroup group, String key, Integer defaultValue) {
+		// without a maximum it is a color, for instance: what the player saved is not changed
+		return MAX == Integer.MAX_VALUE ? group.intEntry(key, defaultValue) : group.intEntry(key, defaultValue, MIN, MAX);
 	}
 
 	public int getMin() {

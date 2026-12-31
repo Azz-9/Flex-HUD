@@ -26,7 +26,7 @@ import java.util.List;
 
 import me.azz_9.flex_hud.CommonClass;
 import me.azz_9.flex_hud.client.Keybinds;
-import me.azz_9.flex_hud.client.config.ConfigLoader;
+import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_hud.client.gui.Colors;
 import me.azz_9.flex_hud.client.gui.components.DynamicSpriteIconButton;
 import me.azz_9.flex_hud.client.modules.Modules;
@@ -195,7 +195,7 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 
 	@Override
 	public void onClose() {
-		ConfigLoader.saveConfig();
+		FlexHudConfig.save();
 		super.onClose();
 	}
 }

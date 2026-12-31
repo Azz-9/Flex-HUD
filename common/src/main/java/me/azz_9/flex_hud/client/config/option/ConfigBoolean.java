@@ -1,8 +1,9 @@
 package me.azz_9.flex_hud.client.config.option;
 
 import com.demonwav.mcdev.annotations.Translatable;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonPrimitive;
+
+import me.azz_9.flex_lib.config.ConfigEntry;
+import me.azz_9.flex_lib.config.ConfigGroup;
 
 public class ConfigBoolean extends AbstractConfigObject<Boolean> {
 
@@ -15,13 +16,7 @@ public class ConfigBoolean extends AbstractConfigObject<Boolean> {
 	}
 
 	@Override
-	protected Boolean parseValue(JsonElement element) {
-		if (element == null || element.isJsonNull()) return getDefaultValue();
-		return element.getAsBoolean();
-	}
-
-	@Override
-	public JsonElement toJsonValue() {
-		return new JsonPrimitive(getValue());
+	protected ConfigEntry<Boolean> createEntry(ConfigGroup group, String key, Boolean defaultValue) {
+		return group.boolEntry(key, defaultValue);
 	}
 }

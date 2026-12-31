@@ -1,11 +1,13 @@
 package me.azz_9.flex_hud.client.config.option;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonPrimitive;
+import com.demonwav.mcdev.annotations.Translatable;
+
+import me.azz_9.flex_lib.config.ConfigEntry;
+import me.azz_9.flex_lib.config.ConfigGroup;
 
 public class ConfigString extends AbstractConfigObject<String> {
 
-	public ConfigString(String defaultValue, String configTextTranslationKey) {
+	public ConfigString(String defaultValue, @Translatable String configTextTranslationKey) {
 		super(defaultValue, configTextTranslationKey);
 	}
 
@@ -14,13 +16,7 @@ public class ConfigString extends AbstractConfigObject<String> {
 	}
 
 	@Override
-	protected String parseValue(JsonElement element) {
-		if (element == null || element.isJsonNull()) return getDefaultValue();
-		return element.getAsString();
-	}
-
-	@Override
-	public JsonElement toJsonValue() {
-		return new JsonPrimitive(getValue());
+	protected ConfigEntry<String> createEntry(ConfigGroup group, String key, String defaultValue) {
+		return group.stringEntry(key, defaultValue);
 	}
 }

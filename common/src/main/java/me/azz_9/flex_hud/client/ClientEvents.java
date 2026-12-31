@@ -9,11 +9,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import me.azz_9.flex_hud.CommonClass;
-import me.azz_9.flex_hud.client.config.ConfigLoader;
 import me.azz_9.flex_hud.client.modules.AbstractModule;
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.TickableModule;
-import me.azz_9.flex_hud.client.modules.customModules.CustomModulesPersistence;
+import me.azz_9.flex_hud.client.modules.customModules.CustomModuleFiles;
 import me.azz_9.flex_hud.client.modules.customModules.Variables;
 import me.azz_9.flex_hud.client.modules.customModules.modifiers.Modifiers;
 import me.azz_9.flex_hud.client.tickables.ChromaColorTickable;
@@ -94,11 +93,7 @@ public final class ClientEvents {
 			module.init();
 		}
 
-		CustomModulesPersistence.loadConfig();
-		if (!Modules.getCustomModules().isEmpty()) {
-			ConfigLoader.loadConfig();
-			ConfigLoader.saveConfig();
-		}
+		CustomModuleFiles.load();
 	}
 
 	private static void onEndTick() {

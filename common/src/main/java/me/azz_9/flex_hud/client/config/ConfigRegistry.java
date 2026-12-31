@@ -1,50 +1,55 @@
 package me.azz_9.flex_hud.client.config;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-
-import org.jspecify.annotations.Nullable;
-
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Set;
+import java.util.function.Consumer;
 
-import me.azz_9.flex_hud.FlexHudLogger;
 import me.azz_9.flex_hud.client.config.option.AbstractConfigObject;
+import me.azz_9.flex_lib.config.ConfigGroup;
 
-public class ConfigRegistry {
-	private static final Map<String, Map<String, AbstractConfigObject<?>>> MODULES = new HashMap<>();
+/**
+ * Links the options of the modules to {@link FlexHudConfig}, until each module declares its own config entries.
+ *
+ * <p>An option is only bound to the file when the file is needed: a module can still change its default value, or take
+ * it out, after the constructor of its superclass registered it.</p>
+ */
+public final class ConfigRegistry {
+	private static final Map<String, Map<String, AbstractConfigObject<?>>> MODULES = new LinkedHashMap<>();
+
+	private ConfigRegistry() {
+	}
 
 	public static void register(String moduleName, String key, AbstractConfigObject<?> configObject) {
-		MODULES.computeIfAbsent(moduleName, k -> new HashMap<>()).put(key, configObject);
+		MODULES.computeIfAbsent(moduleName, k -> new LinkedHashMap<>()).put(key, configObject);
 	}
 
+	/** Takes out an option that is not bound yet. */
 	public static void unregister(String moduleName, String key) {
 		Map<String, AbstractConfigObject<?>> module = MODULES.get(moduleName);
-		if (module != null) module.remove(key);
+		if (module == null) return;
+		AbstractConfigObject<?> removed = module.remove(key);
+		if (removed != null && removed.isBound()) {
+			throw new IllegalStateException(moduleName + "." + key + " is already in the config file");
+		}
 	}
 
+	/** Takes the module, and what was saved for it, out of the config. */
 	public static void unregisterModule(String moduleName) {
 		MODULES.remove(moduleName);
+		ConfigGroup group = FlexHudConfig.FILE.groups().get(moduleName);
+		if (group != null) group.remove();
 	}
 
 	public static void renameModule(String oldModuleName, String newModuleName) {
-		if (oldModuleName.equals(newModuleName)) {
-			return;
-		}
+		if (oldModuleName.equals(newModuleName)) return;
 
-		Map<String, AbstractConfigObject<?>> module = MODULES.remove(oldModuleName);
-		if (module != null) {
-			MODULES.put(newModuleName, module);
-		}
-	}
+		bindAll();
+		Map<String, AbstractConfigObject<?>> module = MODULES.get(oldModuleName);
+		if (module == null) return;
 
-	public static @Nullable Map<String, AbstractConfigObject<?>> getModule(String moduleName) {
-		return MODULES.get(moduleName);
-	}
-
-	public static Set<String> getModuleNames() {
-		return MODULES.keySet();
+		FlexHudConfig.FILE.group(oldModuleName).rename(newModuleName);
+		MODULES.remove(oldModuleName);
+		MODULES.put(newModuleName, module);
 	}
 
 	public static boolean isRegistered(String moduleName, String key) {
@@ -52,37 +57,22 @@ public class ConfigRegistry {
 		return module != null && module.containsKey(key);
 	}
 
-	/**
-	 * Gives the options their saved values. One that cannot be read is skipped, and the others are still applied.
-	 *
-	 * @return whether every value could be read
-	 */
-	static boolean applyValues(JsonObject root) {
-		boolean allRead = true;
+	/** Binds the options registered since the last time. They take their saved value, if the file was already read. */
+	public static void bindAll() {
+		MODULES.forEach((moduleName, options) -> options.forEach((key, option) -> {
+			if (!option.isBound()) option.bind(FlexHudConfig.FILE.group(moduleName), key);
+		}));
+	}
 
-		for (Map.Entry<String, Map<String, AbstractConfigObject<?>>> module : MODULES.entrySet()) {
-			JsonElement saved = root.get(module.getKey());
-			if (saved == null || saved.isJsonNull()) continue;
+	static void refreshAll() {
+		forEachOption(AbstractConfigObject::refresh);
+	}
 
-			if (!(saved instanceof JsonObject values)) {
-				FlexHudLogger.warn("The config of {} is not an object, using the default one", module.getKey());
-				allRead = false;
-				continue;
-			}
+	static void resetAll() {
+		forEachOption(AbstractConfigObject::setToDefault);
+	}
 
-			for (Map.Entry<String, JsonElement> entry : values.entrySet()) {
-				AbstractConfigObject<?> configObject = module.getValue().get(entry.getKey());
-				if (configObject == null) continue;
-
-				try {
-					configObject.applyFromJsonElement(entry.getValue());
-				} catch (RuntimeException e) {
-					FlexHudLogger.warn("Invalid value for {} in {}: {}", entry.getKey(), module.getKey(), entry.getValue());
-					allRead = false;
-				}
-			}
-		}
-
-		return allRead;
+	private static void forEachOption(Consumer<AbstractConfigObject<?>> action) {
+		MODULES.values().forEach(options -> options.values().forEach(action));
 	}
 }

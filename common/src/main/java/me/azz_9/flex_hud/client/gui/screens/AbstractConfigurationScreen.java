@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 
 import org.jspecify.annotations.Nullable;
 
-import me.azz_9.flex_hud.client.config.ConfigLoader;
+import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_hud.client.gui.Colors;
 import me.azz_9.flex_hud.client.gui.components.config.ColorPickerGetter;
 import me.azz_9.flex_hud.client.gui.components.config.ScrollableConfigList;
@@ -172,6 +172,6 @@ public abstract class AbstractConfigurationScreen extends AbstractSavableScreen 
 
 	@Override
 	protected synchronized void onSave() {
-		ConfigLoader.saveConfig();
+		FlexHudConfig.save();
 	}
 }

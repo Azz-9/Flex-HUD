@@ -21,11 +21,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
-import me.azz_9.flex_hud.client.config.option.AbstractConfigObject;
+import me.azz_9.flex_hud.client.config.option.ConfigIntGrid;
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModule;
+import me.azz_9.flex_hud.client.modules.customModules.CustomModuleFiles;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModuleRegistry;
-import me.azz_9.flex_hud.client.modules.customModules.CustomModulesPersistence;
 import me.azz_9.flex_hud.testing.FakeFlexPlatform;
 import me.azz_9.flex_hud.testing.FakeMinecraft;
 
@@ -45,16 +45,13 @@ class ConfigCompatibilityTest {
 	private static JsonObject defaults;
 
 	@BeforeAll
-	static void readTheDefaultValues() {
+	static void readTheDefaultValues() throws IOException {
 		FakeMinecraft.install(640, 360);
 		Modules.getInstance(false);
 
-		defaults = new JsonObject();
-		for (String module : ConfigRegistry.getModuleNames()) {
-			JsonObject values = new JsonObject();
-			options(module).forEach((key, option) -> values.add(key, option.toJsonValue()));
-			defaults.add(module, values);
-		}
+		deleteConfigDirectory();
+		FlexHudConfig.save();
+		defaults = read(CONFIG);
 	}
 
 	@BeforeEach
@@ -62,23 +59,23 @@ class ConfigCompatibilityTest {
 		deleteConfigDirectory();
 		Files.createDirectories(CUSTOM_MODULES);
 		Files.copy(REFERENCES.resolve("custom_modules").resolve(CUSTOM_MODULE), CUSTOM_MODULES.resolve(CUSTOM_MODULE));
-		CustomModulesPersistence.loadConfig();
+		CustomModuleFiles.load();
 	}
 
 	/** The modules are the same for all the tests. */
 	@AfterEach
 	void restoreTheDefaultValues() throws IOException {
 		for (CustomModule module : List.copyOf(Modules.getCustomModules())) CustomModuleRegistry.unregister(module);
-		ConfigRegistry.applyValues(defaults);
+		ConfigRegistry.resetAll();
 		deleteConfigDirectory();
 	}
 
 	@Test
 	void aConfigOfThe14IsWrittenBackTheSame() throws IOException {
 		Files.copy(REFERENCES.resolve("1.4.json"), CONFIG);
-		ConfigLoader.loadConfig();
+		FlexHudConfig.load();
 		Files.delete(CONFIG);
-		ConfigLoader.saveConfig();
+		FlexHudConfig.save();
 
 		assertSameValues(reference("1.4.json"), read(CONFIG));
 	}
@@ -100,7 +97,7 @@ class ConfigCompatibilityTest {
 	@Test
 	void aCustomModuleIsWrittenBackTheSame() throws IOException {
 		Files.delete(CUSTOM_MODULES.resolve(CUSTOM_MODULE));
-		CustomModulesPersistence.saveConfig();
+		CustomModuleFiles.save();
 
 		assertEquals(reference("custom_modules/" + CUSTOM_MODULE), read(CUSTOM_MODULES.resolve(CUSTOM_MODULE)));
 	}
@@ -108,8 +105,8 @@ class ConfigCompatibilityTest {
 	@Test
 	void theKeyRenamedInThe14KeepsItsValue() throws IOException {
 		Files.copy(REFERENCES.resolve("1.3.1-renamed-key.json"), CONFIG);
-		ConfigLoader.loadConfig();
-		ConfigLoader.saveConfig();
+		FlexHudConfig.load();
+		FlexHudConfig.save();
 
 		assertSameValues(reference("1.4.json").getAsJsonObject("coordinates"), read(CONFIG).getAsJsonObject("coordinates"));
 	}
@@ -118,8 +115,8 @@ class ConfigCompatibilityTest {
 	@Test
 	void theOldFormatIsConvertedAndMoved() throws IOException {
 		Files.copy(REFERENCES.resolve("old-format.json"), OLD_LOCATION);
-		ConfigLoader.loadConfig();
-		ConfigLoader.saveConfig();
+		FlexHudConfig.load();
+		FlexHudConfig.save();
 
 		assertFalse(Files.exists(OLD_LOCATION));
 		JsonObject saved = read(CONFIG);
@@ -128,6 +125,118 @@ class ConfigCompatibilityTest {
 				String name = module.getKey() + "." + value.getKey();
 				assertSameValue(value.getValue(), saved.getAsJsonObject(module.getKey()).get(value.getKey()), name);
 			}
+		}
+	}
+
+	/** The game reads the custom modules after the config. */
+	@Test
+	void aCustomModuleTakesItsOptionsFromTheConfigAlreadyRead() throws IOException {
+		CustomModuleRegistry.unregister(customModule());
+		Files.copy(REFERENCES.resolve("1.4.json"), CONFIG);
+
+		FlexHudConfig.load();
+		CustomModuleFiles.load();
+		FlexHudConfig.save();
+
+		assertSameValues(reference("1.4.json"), read(CONFIG));
+	}
+
+	@Test
+	void aRenamedCustomModuleKeepsItsOptions() throws IOException {
+		Files.copy(REFERENCES.resolve("1.4.json"), CONFIG);
+		FlexHudConfig.load();
+		JsonElement options = read(CONFIG).get(customModule().getID());
+
+		CustomModuleRegistry.update(customModule(), "Other name", "text");
+		CustomModuleFiles.save();
+		FlexHudConfig.save();
+
+		assertSameValue(options, read(CONFIG).get("custom_module-other_name"), "options");
+		assertFalse(read(CONFIG).has("custom_module-my_cpu"));
+		assertEquals(List.of("custom_module-other_name.json"), customModuleFiles());
+	}
+
+	@Test
+	void aDeletedCustomModuleLeavesNothing() throws IOException {
+		Files.copy(REFERENCES.resolve("1.4.json"), CONFIG);
+		FlexHudConfig.load();
+
+		CustomModuleRegistry.unregister(customModule());
+		CustomModuleFiles.save();
+		FlexHudConfig.save();
+
+		assertFalse(read(CONFIG).has("custom_module-my_cpu"));
+		assertEquals(List.of(), customModuleFiles());
+	}
+
+	@Test
+	void aCustomModuleThatCannotBeReadIsLeftInPlace() throws IOException {
+		CustomModuleRegistry.unregister(customModule());
+		// no name, and a second module with the same name
+		Files.writeString(CUSTOM_MODULES.resolve("nameless.json"), "{\"text\": \"a\"}");
+		Files.copy(REFERENCES.resolve("custom_modules").resolve(CUSTOM_MODULE), CUSTOM_MODULES.resolve("z_copy.json"));
+
+		CustomModuleFiles.load();
+		CustomModuleFiles.save();
+
+		assertEquals(1, Modules.getCustomModules().size());
+		assertEquals(List.of(CUSTOM_MODULE, "nameless.json", "z_copy.json"), customModuleFiles());
+	}
+
+	@Test
+	void anInvalidValueIsReplacedByTheDefaultAndTheFileIsCopied() throws IOException {
+		String content = "{\"coordinates\": {\"numberOfDigits\": \"many\", \"showY\": false}, \"clock\": 3}";
+		Files.writeString(CONFIG, content);
+		FlexHudConfig.load();
+		FlexHudConfig.save();
+
+		JsonObject coordinates = read(CONFIG).getAsJsonObject("coordinates");
+		assertEquals(defaults.getAsJsonObject("coordinates").get("numberOfDigits"), coordinates.get("numberOfDigits"));
+		assertFalse(coordinates.get("showY").getAsBoolean());
+		assertEquals(defaults.get("clock"), read(CONFIG).get("clock"));
+		assertEquals(content, Files.readString(CONFIG.resolveSibling("flex_hud.json.broken")));
+	}
+
+	@Test
+	void theCrosshairGoesBackToItsDefault() {
+		ConfigIntGrid pixels = Modules.getInstance().crosshair.pixels;
+		int color = pixels.getIntValue(0, 0);
+		pixels.setIntValue(0, 0, 123);
+		assertEquals(123, pixels.getIntValue(0, 0));
+		assertEquals(color, pixels.getIntDefaultValue(0, 0));
+
+		pixels.setToDefault();
+
+		assertEquals(color, pixels.getIntValue(0, 0));
+	}
+
+	@Test
+	void aCrosshairOfAnotherSizeIsCompleted() throws IOException {
+		Files.writeString(CONFIG, "{\"crosshair\": {\"pixels\": [[5, 6], []]}}");
+		FlexHudConfig.load();
+
+		ConfigIntGrid pixels = Modules.getInstance().crosshair.pixels;
+		assertEquals(15, pixels.getLength());
+		assertEquals(15, pixels.getRowLength(0));
+		assertEquals(6, pixels.getIntValue(1, 0));
+		assertEquals(pixels.getIntDefaultValue(7, 7), pixels.getIntValue(7, 7));
+	}
+
+	@Test
+	void theCompassHasTheHeightOfItsSavedOptions() throws IOException {
+		Files.writeString(CONFIG, "{\"compass\": {\"iconsSize\": \"LARGE\", \"showDegrees\": true}}");
+		FlexHudConfig.load();
+
+		assertEquals(50, Modules.getInstance().compass.getHeight());
+	}
+
+	private static CustomModule customModule() {
+		return Modules.getCustomModules().getFirst();
+	}
+
+	private static List<String> customModuleFiles() throws IOException {
+		try (Stream<Path> files = Files.list(CUSTOM_MODULES)) {
+			return files.map(file -> file.getFileName().toString()).sorted().toList();
 		}
 	}
 
@@ -143,11 +252,6 @@ class ConfigCompatibilityTest {
 		} else {
 			assertEquals(expected, actual, name);
 		}
-	}
-
-	private static Map<String, AbstractConfigObject<?>> options(String module) {
-		Map<String, AbstractConfigObject<?>> options = ConfigRegistry.getModule(module);
-		return options == null ? Map.of() : options;
 	}
 
 	private static JsonObject reference(String name) {

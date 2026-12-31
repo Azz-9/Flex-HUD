@@ -16,16 +16,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
 
-import me.azz_9.flex_hud.client.config.ConfigLoader;
 import me.azz_9.flex_hud.client.config.Configurable;
+import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_hud.client.gui.components.CustomEditBox;
 import me.azz_9.flex_hud.client.gui.components.config.modulesList.CustomModuleElement;
 import me.azz_9.flex_hud.client.gui.components.config.modulesList.ModuleElement;
 import me.azz_9.flex_hud.client.gui.components.config.modulesList.ScrollableModulesList;
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModule;
+import me.azz_9.flex_hud.client.modules.customModules.CustomModuleFiles;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModuleRegistry;
-import me.azz_9.flex_hud.client.modules.customModules.CustomModulesPersistence;
 
 public class ModulesListScreen extends AbstractBackNavigableScreen {
 
@@ -108,8 +108,8 @@ public class ModulesListScreen extends AbstractBackNavigableScreen {
 
 	@Override
 	public void onClose() {
-		CustomModulesPersistence.saveConfig();
-		ConfigLoader.saveConfig();
+		CustomModuleFiles.save();
+		FlexHudConfig.save();
 		super.onClose();
 	}
 

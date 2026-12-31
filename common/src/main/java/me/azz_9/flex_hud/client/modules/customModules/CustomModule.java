@@ -34,7 +34,10 @@ public class CustomModule extends AbstractTextModule {
 		this.text = text;
 	}
 
+	/** @throws IllegalStateException if there is already a module of that name */
 	public static CustomModule fromText(String id, String text) {
+		// before its options take the place of those of the other module
+		CustomModuleRegistry.checkNotRegistered(CustomModuleRegistry.nameToId(id));
 		CustomModule module = new CustomModule(id, text);
 
 		module.replaceCompiledText(CompiledCustomText.compile(text));

@@ -10,9 +10,9 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-import me.azz_9.flex_hud.client.config.ConfigLoader;
 import me.azz_9.flex_hud.client.config.ConfigRegistry;
 import me.azz_9.flex_hud.client.config.Configurable;
+import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_hud.client.config.option.ConfigBoolean;
 import me.azz_9.flex_hud.client.config.option.ConfigInteger;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModule;
@@ -189,7 +189,7 @@ public class Modules {
 			// before the config, that asks for it
 			INSTANCE = instance;
 			if (loadConfig) {
-				ConfigLoader.loadConfig();
+				FlexHudConfig.load();
 			}
 			instance.init();
 		}

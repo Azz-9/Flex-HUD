@@ -52,7 +52,10 @@ public class CrosshairEditorEntry extends ScrollableConfigList.AbstractConfigEnt
 					}
 				}
 		);
-		setResetButtonPressAction((btn) -> crosshairButtonWidget.setToDefaultState());
+		setResetButtonPressAction((btn) -> {
+			crosshairButtonWidget.setToDefaultState();
+			if (crosshairEditor != null) crosshairEditor.updateTexture(crosshairButtonWidget.getData());
+		});
 
 		crosshairButtonWidget.addObserver(this.resetButtonWidget);
 		this.resetButtonWidget.onChange(crosshairButtonWidget);

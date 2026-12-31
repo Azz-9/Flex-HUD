@@ -103,26 +103,19 @@ public class Compass extends AbstractTextModule {
 		ConfigRegistry.register(getID(), "showOnlyPets", showOnlyPets);
 		ConfigRegistry.register(getID(), "iconsSize", iconsSize);
 
-		setHeight(30);
 		setWidth(210);
-		if (degrees.isShown()) setHeight(getHeight() + 8);
-		switch (iconsSize.getValue()) {
-			case MEDIUM -> setHeight(getHeight() + 8);
-			case LARGE -> setHeight(getHeight() + 12);
-		}
+		updateHeight();
+		degrees.show.setOnChange(value -> updateHeight());
+		iconsSize.setOnChange(value -> updateHeight());
+	}
 
-		degrees.show.setOnChange((value) -> {
-			if (value) setHeight(getHeight() + 8);
-			else setHeight(getHeight() - 8);
-		});
-
-		iconsSize.setOnChange((value) -> {
-			switch (value) {
-				case SMALL -> setHeight(getHeight() - 12);
-				case MEDIUM -> setHeight(getHeight() + 8);
-				case LARGE -> setHeight(getHeight() + 4);
-			}
-		});
+	private void updateHeight() {
+		int iconsHeight = switch (iconsSize.getValue()) {
+			case SMALL -> 0;
+			case MEDIUM -> 8;
+			case LARGE -> 12;
+		};
+		setHeight(30 + (degrees.isShown() ? 8 : 0) + iconsHeight);
 	}
 
 	@Override
