@@ -133,6 +133,8 @@ public class CreateModuleScreen extends AbstractSavableScreen {
 		moduleNameField.setResponder((text) -> {
 			if (moduleNameField.isAlreadyRegistered()) {
 				feedbackTextWidget.setMessage(formatFeedback(Component.translatable("flex_hud.create_module_screen.module_name.name_already_used")));
+			} else if (moduleNameField.hasForbiddenCharacter()) {
+				feedbackTextWidget.setMessage(formatFeedback(Component.translatable("flex_hud.create_module_screen.module_name.forbidden_character")));
 			} else {
 				feedbackTextWidget.setMessage(Component.empty());
 			}

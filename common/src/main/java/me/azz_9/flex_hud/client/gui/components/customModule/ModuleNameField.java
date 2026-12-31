@@ -30,7 +30,7 @@ public class ModuleNameField extends EditBox implements TrackableChange {
 
 	@Override
 	public boolean isValid() {
-		return !getValue().isBlank() && !isAlreadyRegistered();
+		return !getValue().isBlank() && !isAlreadyRegistered() && !hasForbiddenCharacter();
 	}
 
 	@Override
@@ -38,6 +38,10 @@ public class ModuleNameField extends EditBox implements TrackableChange {
 		if (INITIAL_CONTENT != null) {
 			setValue(INITIAL_CONTENT);
 		}
+	}
+
+	public boolean hasForbiddenCharacter() {
+		return !CustomModuleRegistry.isValidName(getValue()) && !getValue().equals(INITIAL_CONTENT);
 	}
 
 	public boolean isAlreadyRegistered() {

@@ -9,6 +9,8 @@ import me.azz_9.flex_hud.client.modules.Modules;
 
 public class CustomModuleRegistry {
 
+	/** What the name of a file cannot have, on Windows at least. */
+	private static final String FORBIDDEN_CHARACTERS = "\\/:*?\"<>|";
 	private static final Set<String> registered = new HashSet<>();
 
 	public static void register(CustomModule module) throws IllegalStateException {
@@ -42,6 +44,11 @@ public class CustomModuleRegistry {
 
 	public static boolean isRegistered(String id) {
 		return registered.contains(id);
+	}
+
+	/** Whether a module can have this name, that is also the one of its file. */
+	public static boolean isValidName(String name) {
+		return name.chars().noneMatch(character -> character < ' ' || FORBIDDEN_CHARACTERS.indexOf(character) >= 0);
 	}
 
 	public static String nameToId(String name) {

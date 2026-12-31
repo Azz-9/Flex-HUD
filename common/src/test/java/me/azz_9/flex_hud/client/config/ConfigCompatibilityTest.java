@@ -230,6 +230,18 @@ class ConfigCompatibilityTest {
 		assertEquals(50, Modules.getInstance().compass.getHeight());
 	}
 
+	/** Another module is still saved when the name of one cannot be the name of a file. */
+	@Test
+	void aNameThatCannotBeAFileDoesNotPreventTheOthersFromBeingSaved() throws IOException {
+		assertFalse(CustomModuleRegistry.isValidName("cpu/gpu?"));
+		CustomModuleRegistry.register(CustomModule.fromText("cpu/gpu?", "a"));
+		CustomModuleRegistry.register(CustomModule.fromText("Last", "b"));
+
+		CustomModuleFiles.save();
+
+		assertEquals(List.of("custom_module-last.json", CUSTOM_MODULE), customModuleFiles());
+	}
+
 	private static CustomModule customModule() {
 		return Modules.getCustomModules().getFirst();
 	}

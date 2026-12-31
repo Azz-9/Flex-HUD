@@ -13,6 +13,7 @@
 	"flex_hud.create_module_screen.module_name": "Module name",
 	"flex_hud.create_module_screen.module_content": "Module content",
 	"flex_hud.create_module_screen.module_name.name_already_used": "This name is already used by another custom module",
+	"flex_hud.create_module_screen.module_name.forbidden_character": "This name cannot contain \\ / : * ? \" < > |",
 	"flex_hud.create_module_screen.module_name.blank_name": "Cannot use a blank name",
 	"flex_hud.create_module_screen.preview": "Preview",
 	"flex_hud.create_module_screen.searchbar_placeholder": "Search...",
