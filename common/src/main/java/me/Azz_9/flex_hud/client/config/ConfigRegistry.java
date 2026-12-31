@@ -1,11 +1,15 @@
 package me.Azz_9.flex_hud.client.config;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
+import me.Azz_9.flex_hud.FlexHudLogger;
 import me.Azz_9.flex_hud.client.config.option.AbstractConfigObject;
 
 public class ConfigRegistry {
@@ -46,5 +50,39 @@ public class ConfigRegistry {
 	public static boolean isRegistered(String moduleName, String key) {
 		Map<String, AbstractConfigObject<?>> module = MODULES.get(moduleName);
 		return module != null && module.containsKey(key);
+	}
+
+	/**
+	 * Gives the options their saved values. One that cannot be read is skipped, and the others are still applied.
+	 *
+	 * @return whether every value could be read
+	 */
+	static boolean applyValues(JsonObject root) {
+		boolean allRead = true;
+
+		for (Map.Entry<String, Map<String, AbstractConfigObject<?>>> module : MODULES.entrySet()) {
+			JsonElement saved = root.get(module.getKey());
+			if (saved == null || saved.isJsonNull()) continue;
+
+			if (!(saved instanceof JsonObject values)) {
+				FlexHudLogger.warn("The config of {} is not an object, using the default one", module.getKey());
+				allRead = false;
+				continue;
+			}
+
+			for (Map.Entry<String, JsonElement> entry : values.entrySet()) {
+				AbstractConfigObject<?> configObject = module.getValue().get(entry.getKey());
+				if (configObject == null) continue;
+
+				try {
+					configObject.applyFromJsonElement(entry.getValue());
+				} catch (RuntimeException e) {
+					FlexHudLogger.warn("Invalid value for {} in {}: {}", entry.getKey(), module.getKey(), entry.getValue());
+					allRead = false;
+				}
+			}
+		}
+
+		return allRead;
 	}
 }
