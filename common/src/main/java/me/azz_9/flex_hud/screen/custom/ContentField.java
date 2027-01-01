@@ -231,7 +231,8 @@ final class ContentField extends FlexElement {
 	private void scrollToCaret() {
 		if (!caretMoved) return;
 		caretMoved = false;
-		int width = contentBox().roundedWidth();
+		// there may be no room left for the field in a narrow window
+		int width = Math.max(1, contentBox().roundedWidth());
 		int caret = layout().caretX(edit.caret());
 		scroll = Math.clamp(scroll, caret - width + 1, caret);
 		scroll = Math.clamp(scroll, 0, Math.max(0, layout().width() - width));
@@ -349,6 +350,8 @@ final class ContentField extends FlexElement {
 	protected void onFocusChanged(boolean focused) {
 		if (focused) {
 			focusedTime = animationTime();
+			// like a click: what the popup of a condition changes is found by its place, that the keyboard can now move
+			if (conditionEditor != null) closePopup();
 		} else {
 			selecting = false;
 			// the popups change what is selected

@@ -46,8 +46,8 @@ public final class CustomModuleScreen extends SavableScreen {
 	private static final int CONDITION_HEIGHT = 19;
 	private static final int MAX_CONTENT_LENGTH = 200;
 
-	/** Null for a new one. */
-	private final @Nullable CustomModule module;
+	/** Null for a new one, until it is saved. */
+	private @Nullable CustomModule module;
 
 	// made once: they keep what was typed
 	private final TextInput name = new TextInput();
@@ -194,7 +194,10 @@ public final class CustomModuleScreen extends SavableScreen {
 	protected void onSave() {
 		String newName = name.value().strip();
 		if (module == null) {
-			CustomModuleRegistry.register(CustomModule.fromText(newName, content.text()));
+			CustomModule made = CustomModule.fromText(newName, content.text());
+			CustomModuleRegistry.register(made);
+			// the screen stays open when a file cannot be written: then the player changes this one
+			module = made;
 		} else {
 			CustomModuleRegistry.update(module, newName, content.text());
 		}
@@ -229,7 +232,18 @@ public final class CustomModuleScreen extends SavableScreen {
 	}
 
 	/** One of the two texts that are saved with the module. */
-	private record TrackedText(String saved, Supplier<String> current, Consumer<String> restore, BooleanSupplier valid) implements TrackableChanges {
+	private static final class TrackedText implements TrackableChanges {
+		private String saved;
+		private final Supplier<String> current;
+		private final Consumer<String> restore;
+		private final BooleanSupplier valid;
+
+		private TrackedText(String saved, Supplier<String> current, Consumer<String> restore, BooleanSupplier valid) {
+			this.saved = saved;
+			this.current = current;
+			this.restore = restore;
+			this.valid = valid;
+		}
 
 		@Override
 		public boolean hasChanged() {
@@ -241,9 +255,10 @@ public final class CustomModuleScreen extends SavableScreen {
 			restore.accept(saved);
 		}
 
-		/** The screen saves the two at once, then closes. */
+		/** The screen has just given the two to the module. */
 		@Override
 		public void commitChanges() {
+			saved = current.get();
 		}
 
 		@Override

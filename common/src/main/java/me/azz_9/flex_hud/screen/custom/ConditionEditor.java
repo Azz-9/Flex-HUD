@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Predicate;
+import java.util.regex.Pattern;
 
 import me.azz_9.flex_hud.client.modules.customModules.Variable;
 import me.azz_9.flex_hud.client.modules.customModules.Variables;
@@ -152,6 +153,8 @@ final class ConditionEditor extends EditorPanel {
 		private static final int REMOVE_WIDTH = 16;
 		private static final int MIN_VARIABLE_WIDTH = 80;
 		private static final int MAX_THRESHOLD_LENGTH = 128;
+		/** As long as the conditions accept, maybe not finished. */
+		private static final Pattern TYPED_NUMBER = Pattern.compile("-?\\d*(\\.\\d*)?");
 
 		private static final List<CustomCondition.Operator> NUMBER_OPERATORS = List.of(
 				CustomCondition.Operator.GREATER_THAN,
@@ -209,13 +212,19 @@ final class ConditionEditor extends EditorPanel {
 
 		/** A text is not compared like a number. */
 		private void followVariable() {
-			boolean texts = comparesTexts();
+			CustomCondition.ValueKind kind = CustomCondition.resolveOperandValueKind(variable.text(), ContentModel::variable);
+			// the value is kept while the variable is being replaced
+			if (kind == CustomCondition.ValueKind.STRING) followKind(true);
+			else if (kind == CustomCondition.ValueKind.NUMERIC) followKind(false);
+			variable.declaredStyle().set(StyleProperties.FLEX_BASIS, Length.px(Math.max(MIN_VARIABLE_WIDTH, variable.fullWidth())));
+		}
+
+		private void followKind(boolean texts) {
 			if (texts && !operator.supportsStringComparison()) setOperator(CustomCondition.Operator.EQUAL);
-			Predicate<String> accepted = texts ? text -> true : ModifierChoices.typedDecimal();
+			Predicate<String> accepted = texts ? text -> true : TYPED_NUMBER.asMatchPredicate();
 			threshold.setValidator(accepted);
 			if (!accepted.test(threshold.value())) threshold.setValue("0");
 			threshold.declaredStyle().set(StyleProperties.WIDTH, Length.px(texts ? TEXT_WIDTH : NUMBER_WIDTH));
-			variable.declaredStyle().set(StyleProperties.FLEX_BASIS, Length.px(Math.max(MIN_VARIABLE_WIDTH, variable.fullWidth())));
 		}
 
 		private void nextConnector() {

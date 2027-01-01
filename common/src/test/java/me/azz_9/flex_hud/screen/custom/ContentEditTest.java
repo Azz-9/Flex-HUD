@@ -57,6 +57,21 @@ class ContentEditTest {
 		assertEquals("a b", edit.text());
 	}
 
+	/** The 1.4 wrote "&underline": what it saved gets longer as soon as it is changed. */
+	@Test
+	void aTextThatIsAlreadyTooLongCanBeShortened() {
+		String saved = "&underlineab&underline cd";
+		ContentEdit edit = new ContentEdit(saved);
+		edit.setMaxLength(saved.length());
+
+		assertFalse(edit.insert("x"));
+		assertTrue(edit.delete(-1, false));
+		assertEquals("&underlinedab&underlined c", edit.text());
+		assertFalse(edit.insert("xy"));
+		assertTrue(edit.delete(-1, false));
+		assertEquals("&underlinedab&underlined ", edit.text());
+	}
+
 	@Test
 	void nothingIsDeletedAtTheEnds() {
 		assertFalse(edit("ab", 0, 0).delete(-1, false));

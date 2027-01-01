@@ -68,7 +68,10 @@ final class ContentEdit {
 		moveTo(model.size(), false);
 	}
 
-	/** In characters, once written as a text. What the player does is refused when the text would be longer. */
+	/**
+	 * In characters, once written as a text. What the player does is refused when the text would be longer, unless it was
+	 * already too long and does not get longer.
+	 */
 	void setMaxLength(int maxLength) {
 		this.maxLength = maxLength;
 	}
@@ -219,7 +222,8 @@ final class ContentEdit {
 		ContentModel draft = model.copy();
 		change.accept(draft);
 		String newText = draft.serialize();
-		if (newText.length() > maxLength) return false;
+		// what was saved by an older version can be longer once written again
+		if (newText.length() > maxLength && newText.length() > model.serialize().length()) return false;
 		model = draft;
 		text = newText;
 		return true;

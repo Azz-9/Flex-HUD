@@ -453,6 +453,63 @@ class CustomModuleScreenTest {
 		assertEquals("{if:player.health>5|ok}", content().text());
 	}
 
+	/** The content can be reached with Tab: the popup would change what is now at the place of its condition. */
+	@Test
+	void theConditionIsNotChangedOnceTheContentHasTheKeyboard() {
+		open("{if:player.health>5|ok}");
+		pressChip(Target.ELEMENT, 0);
+		press(name());
+		only(ConditionEditor.class);
+
+		screen.requestFocus(content());
+		frame();
+		assertTrue(all(screen.root(), FlexPopup.class).isEmpty());
+		assertSame(content(), screen.focusedElement());
+
+		key(InputConstants.KEY_HOME, InputConstants.KEYCODE_HOME, false);
+		type("x");
+		assertEquals("x{if:player.health>5|ok}", content().text());
+	}
+
+	@Test
+	void theValueIsKeptWhileTheVariableIsReplaced() {
+		open("{if:player.name=[Bob]|ok}");
+		pressChip(Target.ELEMENT, 0);
+		erase();
+		press(variable("player.direction"));
+		enter();
+		assertEquals("{if:player.direction=[Bob]|ok}", content().text());
+	}
+
+	@Test
+	void aTextIsNotComparedWithANumber() {
+		open("{if:player.name=[Bob]|ok}");
+		pressChip(Target.ELEMENT, 0);
+		press(variable("player.health"));
+		enter();
+		assertEquals("{if:player.health=0|ok}", content().text());
+	}
+
+	@Test
+	void aLongNumberIsKept() {
+		open("{if:player.health>12345678901.12345678|ok}");
+		pressChip(Target.ELEMENT, 0);
+		enter();
+		assertEquals("{if:player.health>12345678901.12345678|ok}", content().text());
+	}
+
+	/** The variables keep their width: there is none left for the content. */
+	@Test
+	void aNarrowWindowDoesNotStopTheGame() {
+		game = FakeMinecraft.install(150, 360);
+		screen = new CustomModuleScreen(null, null);
+		screen.init(150, 360);
+		frame();
+		content().setText("a long content");
+		frame();
+		assertEquals(0, content().contentBox().roundedWidth());
+	}
+
 	// the module
 
 	@Test
@@ -505,6 +562,30 @@ class CustomModuleScreenTest {
 		CustomModule made = Modules.getCustomModules().getFirst();
 		assertEquals("New one", made.getName().getString());
 		assertEquals("hi", made.getText());
+	}
+
+	/** The screen stays open when a file cannot be written. */
+	@Test
+	void aNewModuleCanBeSavedAgain() {
+		game = FakeMinecraft.install(640, 360);
+		open(new CustomModuleScreen(null, null));
+		press(all(screen.root(), TextInput.class).getLast());
+		type("New one");
+		press(content());
+		type("hi");
+		screen.onSave();
+
+		assertFalse(screen.session().hasChanges());
+		assertTrue(screen.session().isValid());
+		type("!");
+		assertTrue(screen.session().canSave());
+		screen.onSave();
+		assertEquals(1, Modules.getCustomModules().size());
+		assertEquals("hi!", Modules.getCustomModules().getFirst().getText());
+
+		type("?");
+		screen.session().revert();
+		assertEquals("hi!", content().text());
 	}
 
 	/** Those of the preview are kept up to date as long as it is there. */
