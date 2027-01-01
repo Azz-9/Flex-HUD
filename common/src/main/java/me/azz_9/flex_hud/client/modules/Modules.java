@@ -166,7 +166,6 @@ public class Modules {
 		}
 	}
 
-	// Méthode pour obtenir l'instance de la configuration
 	public static Modules getInstance() {
 		return getInstance(true);
 	}

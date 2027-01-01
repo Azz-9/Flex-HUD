@@ -164,7 +164,7 @@ final class ModuleConfigTheme {
 		private static final Identifier OFF = sprite("toggle/unfocused_disabled");
 		private static final Identifier OFF_HOVERED = sprite("toggle/focused_disabled");
 
-		private Consumer<Boolean> onToggle = _ -> {
+		private Consumer<Boolean> onToggle = value -> {
 		};
 		private boolean on;
 

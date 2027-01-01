@@ -147,14 +147,14 @@ if (curseforge_project_id && curseforge_project_slug && modrinth_project_id) {
 			tagName = providers.gradleProperty("github_tag_name")
 			type = STABLE
 
-			// Tous les JAR sont passés comme fichiers supplémentaires.
+			// All the JARs are given as additional files.
 			additionalFiles.from(
 					fileTree(releaseJarsDirectory) {
 						include("*.jar")
 					}
 			)
 
-			// Aucun fichier principal : les fichiers sont dans additionalFiles.
+			// No main file: they are all in additionalFiles.
 			allowEmptyFiles = true
 		}
 

@@ -285,10 +285,6 @@ public final class CustomCondition {
 			terms = List.copyOf(terms);
 		}
 
-		public List<Clause> clauses() {
-			return terms.stream().map(Term::clause).toList();
-		}
-
 		public boolean test() {
 			if (terms.isEmpty()) {
 				return false;

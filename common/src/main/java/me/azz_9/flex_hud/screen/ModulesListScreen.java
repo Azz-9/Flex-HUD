@@ -5,6 +5,7 @@ import net.minecraft.network.chat.Component;
 
 import org.jspecify.annotations.Nullable;
 
+import java.util.Locale;
 import java.util.stream.IntStream;
 
 import me.azz_9.flex_hud.client.config.Configurable;
@@ -234,7 +235,7 @@ public final class ModulesListScreen extends FlexScreen {
 
 	/** Those that match what is searched. */
 	private void showModules() {
-		String query = search.value().toLowerCase().strip();
+		String query = search.value().toLowerCase(Locale.ROOT).strip();
 		list.removeAll();
 		for (Configurable module : Modules.getConfigurableModules()) {
 			ModuleCell cell = createCell(module);

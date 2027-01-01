@@ -54,7 +54,7 @@ public class PerfTester {
 	public static void end(String module, Map<String, Long> starts, Map<String, List<Long>> times, int maxSamples) {
 		if (starts.containsKey(module)) {
 			long elapsed = System.nanoTime() - starts.get(module);
-			times.computeIfAbsent(module, _ -> new ArrayList<>());
+			times.computeIfAbsent(module, key -> new ArrayList<>());
 			List<Long> list = times.get(module);
 			list.add(elapsed);
 			if (list.size() > maxSamples) {

@@ -11,6 +11,7 @@ import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -117,15 +118,7 @@ public class Modifiers {
 	                                          Class<R> outputType,
 	                                          String key,
 	                                          Function<String, @Nullable List<String>> parser,
-	                                          java.util.function.BiFunction<I, List<String>, R> modifierFunction) {
-		registerCustom(inputType, outputType, key, parser, modifierFunction, uiNone(key));
-	}
-
-	private static <I, R> void registerCustom(Class<I> inputType,
-	                                          Class<R> outputType,
-	                                          String key,
-	                                          Function<String, @Nullable List<String>> parser,
-	                                          java.util.function.BiFunction<I, List<String>, R> modifierFunction,
+	                                          BiFunction<I, List<String>, R> modifierFunction,
 	                                          Modifier.UiMetadata uiMetadata) {
 		MODIFIERS.add(new Modifier<>(key, parser, inputType, outputType, modifierFunction, uiMetadata));
 	}
@@ -134,15 +127,7 @@ public class Modifiers {
 	                                         Class<R> outputType,
 	                                         String key,
 	                                         Pattern regex,
-	                                         java.util.function.BiFunction<I, List<String>, R> modifierFunction) {
-		registerRegex(inputType, outputType, key, regex, modifierFunction, uiNone(key));
-	}
-
-	private static <I, R> void registerRegex(Class<I> inputType,
-	                                         Class<R> outputType,
-	                                         String key,
-	                                         Pattern regex,
-	                                         java.util.function.BiFunction<I, List<String>, R> modifierFunction,
+	                                         BiFunction<I, List<String>, R> modifierFunction,
 	                                         Modifier.UiMetadata uiMetadata) {
 		registerCustom(inputType, outputType, key, raw -> matchRegex(regex, raw), modifierFunction, uiMetadata);
 	}
@@ -203,19 +188,6 @@ public class Modifiers {
 
 	public static @Nullable Class<?> resolveOutputType(@Nullable Class<?> inputType, List<ResolvedModifier<?, ?>> modifiers) {
 		return ModifierChains.resolveOutputType(inputType, modifiers);
-	}
-
-	public static <T> Function<T, String> formatterFromModifiers(List<ResolvedModifier<?, ?>> modifiers) {
-		List<ResolvedModifier<?, ?>> resolvedModifiers = List.copyOf(modifiers);
-
-		return value -> {
-			CompiledFormatter formatter = compileFormatter(value != null ? value.getClass() : null, resolvedModifiers);
-			if (formatter == null) {
-				return String.valueOf(value);
-			}
-
-			return formatter.format(value);
-		};
 	}
 
 	private static @Nullable List<String> parseWidthAndCharArguments(String rawInput, String key) {

@@ -47,6 +47,7 @@ public class CustomModuleRegistry {
 		return name.chars().noneMatch(character -> character < ' ' || FORBIDDEN_CHARACTERS.indexOf(character) >= 0);
 	}
 
+	/** In the language of the system: {@code Locale.ROOT} would give another id, without its options, to some modules already made. */
 	public static String nameToId(String name) {
 		return "custom_module-" + name.toLowerCase().replace(' ', '_');
 	}

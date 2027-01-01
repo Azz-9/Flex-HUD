@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import java.util.Locale;
 
 
 public interface Configurable extends Activable {
@@ -23,8 +24,8 @@ public interface Configurable extends Activable {
 
 	default List<String> getKeywords() {
 		return Lists.newArrayList(
-				getName().getString().toLowerCase(),
-				getID().toLowerCase()
+				getName().getString().toLowerCase(Locale.ROOT),
+				getID().toLowerCase(Locale.ROOT)
 		);
 	}
 }

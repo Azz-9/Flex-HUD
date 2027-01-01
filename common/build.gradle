@@ -48,7 +48,7 @@ tasks.named('compileJava', JavaCompile) {
 		error('NullAway')
 		option('NullAway:OnlyNullMarked', 'true')
 		// they set the fields of the screens, like a constructor
-		option('NullAway:KnownInitializers', 'net.minecraft.client.gui.screens.Screen.init,me.azz_9.flex_hud.client.gui.screens.AbstractSavableScreen.initContent')
+		option('NullAway:KnownInitializers', 'me.azz_9.flex_lib.client.screen.FlexScreen.onInit')
 		// Mixin sets them
 		option('NullAway:ExcludedFieldAnnotations', 'org.spongepowered.asm.mixin.Shadow')
 	}

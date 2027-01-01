@@ -4,7 +4,6 @@ import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
 
 import net.minecraft.core.BlockPos;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import journeymap.api.v2.client.IClientAPI;
@@ -15,8 +14,6 @@ import me.azz_9.flex_hud.module.hud.strip.Compass;
 import me.azz_9.flex_lib.platform.FlexMods;
 
 public class JourneyMapWaypointCollector extends Collector<Compass.JourneyMapWaypoint> implements Tickable {
-
-	private final List<Compass.JourneyMapWaypoint> waypoints = new ArrayList<>();
 
 	@Override
 	public void init() {
@@ -29,7 +26,7 @@ public class JourneyMapWaypointCollector extends Collector<Compass.JourneyMapWay
 
 	@Override
 	public void initCompassList() {
-		Modules.getInstance().compass.setJourneyMapWaypoints(getWaypoints());
+		Modules.getInstance().compass.setJourneyMapWaypoints(waypoints);
 	}
 
 	@Override
@@ -73,10 +70,6 @@ public class JourneyMapWaypointCollector extends Collector<Compass.JourneyMapWay
 	public void onLeaveWorld() {
 		super.onLeaveWorld();
 		available = false;
-	}
-
-	public List<Compass.JourneyMapWaypoint> getWaypoints() {
-		return waypoints;
 	}
 
 	@Override

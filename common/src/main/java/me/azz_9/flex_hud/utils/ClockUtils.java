@@ -10,18 +10,17 @@ import java.util.Locale;
 public class ClockUtils {
 
 	public static boolean is24HourFormat(Locale locale) {
-		// Obtenir le format d'heure court pour la locale
+		// the short time format of the locale
 		DateFormat timeFormat = DateFormat.getTimeInstance(DateFormat.SHORT, locale);
 
 		if (timeFormat instanceof SimpleDateFormat simpleDateFormat) {
-			String pattern = simpleDateFormat.toPattern().toLowerCase();
+			String pattern = simpleDateFormat.toPattern().toLowerCase(Locale.ROOT);
 
-			// Si le pattern contient 'a', il utilise AM/PM → format 12h
-			// Sinon, c'est probablement un format 24h
+			// 'a' is AM/PM
 			return !pattern.contains("a");
 		}
 
-		// Par défaut, on suppose 24h si on ne peut pas analyser le pattern
+		// nothing to read: most of the world
 		return true;
 	}
 

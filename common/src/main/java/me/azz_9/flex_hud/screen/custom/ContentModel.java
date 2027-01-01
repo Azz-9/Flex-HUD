@@ -152,10 +152,6 @@ public final class ContentModel {
 		elements.addAll(insertionIndex, inserted);
 	}
 
-	public void insertVariable(int index, Variable<?> variable, StyleState style) {
-		elements.add(Math.clamp(index, 0, elements.size()), new VariableElement(variable.getKey(), variable, new ArrayList<>(), style));
-	}
-
 	public void insertCondition(int index, CustomCondition.Condition condition, ContentModel content, StyleState style) {
 		elements.add(Math.clamp(index, 0, elements.size()), new ConditionElement(condition, content.copy(), style));
 	}

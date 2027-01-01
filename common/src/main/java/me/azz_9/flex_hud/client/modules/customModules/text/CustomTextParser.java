@@ -336,7 +336,7 @@ public final class CustomTextParser {
 		}
 
 		private @Nullable NamedDirective findNamedDirective(int start) {
-			String lowerCaseTail = source.substring(start).toLowerCase();
+			String lowerCaseTail = source.substring(start).toLowerCase(Locale.ROOT);
 			for (NamedDirective directive : NAMED_DIRECTIVES_BY_LENGTH) {
 				if (lowerCaseTail.startsWith(directive.key())) {
 					return directive;
@@ -489,7 +489,7 @@ public final class CustomTextParser {
 				return Integer.parseInt(rawColor.substring(1), 16);
 			}
 
-			return NAMED_COLORS.get(rawColor.toLowerCase());
+			return NAMED_COLORS.get(rawColor.toLowerCase(Locale.ROOT));
 		}
 	}
 

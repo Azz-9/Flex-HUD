@@ -24,7 +24,6 @@ public final class CompiledCustomText implements AutoCloseable {
 
 	private static final RunColor DEFAULT_COLOR = new RunColor(0xffffff, false);
 
-	private final String source;
 	private final SequenceNode root;
 	private final List<CompiledVariable> variables;
 	private final List<CompiledCondition> conditions;
@@ -34,13 +33,11 @@ public final class CompiledCustomText implements AutoCloseable {
 	private @Nullable RenderData cachedRenderData;
 	private boolean closed;
 
-	private CompiledCustomText(String source,
-	                           SequenceNode root,
+	private CompiledCustomText(	                           SequenceNode root,
 	                           List<CompiledVariable> variables,
 	                           List<CompiledCondition> conditions,
 	                           Set<Variable<?>> usedVariables,
 	                           boolean hasExplicitColors) {
-		this.source = source;
 		this.root = root;
 		this.variables = List.copyOf(variables);
 		this.conditions = List.copyOf(conditions);
@@ -74,7 +71,7 @@ public final class CompiledCustomText implements AutoCloseable {
 			}
 			acquiredVariables.retainAll(buildContext.usedVariables);
 
-			return new CompiledCustomText(source, root, buildContext.variables, buildContext.conditions, buildContext.usedVariables, parsedDocument.hasExplicitColors());
+			return new CompiledCustomText(root, buildContext.variables, buildContext.conditions, buildContext.usedVariables, parsedDocument.hasExplicitColors());
 		} catch (RuntimeException | Error exception) {
 			acquiredVariables.forEach(Variable::releaseUsage);
 			throw exception;
@@ -166,10 +163,6 @@ public final class CompiledCustomText implements AutoCloseable {
 		}
 
 		return buildRenderData((text, style) -> text.codePointCount(0, text.length()));
-	}
-
-	public String getSource() {
-		return source;
 	}
 
 	@Override

@@ -9,7 +9,7 @@ import me.azz_9.flex_hud.client.DimensionTracker;
 import me.azz_9.flex_hud.client.tickables.Tickable;
 
 public abstract class Collector<Waypoint> implements Tickable {
-	private final List<Waypoint> waypoints = new ArrayList<>();
+	protected final List<Waypoint> waypoints = new ArrayList<>();
 
 	public boolean available = false;
 	private boolean joinedWorld;
@@ -30,10 +30,6 @@ public abstract class Collector<Waypoint> implements Tickable {
 
 	public boolean isJoinedWorld() {
 		return joinedWorld;
-	}
-
-	public List<Waypoint> getWaypoints() {
-		return waypoints;
 	}
 
 	@Override

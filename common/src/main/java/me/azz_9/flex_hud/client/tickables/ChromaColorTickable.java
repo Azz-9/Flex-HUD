@@ -18,10 +18,8 @@ public class ChromaColorTickable implements Tickable {
 	public void tick(Minecraft minecraft) {
 		long elapsedTime = System.currentTimeMillis() - CommonClass.getLaunchTime();
 
-		// Conversion en teinte (Hue) : 0.0 -> 1.0 correspond à 0° -> 360°
-		float hue = (elapsedTime % CYCLE_DURATION) / (float) CYCLE_DURATION; // `hue` est compris entre 0 et 1
-
-		// Génération de la couleur RGB à partir du Hue
+		// from 0 to 1, for 0° to 360°
+		float hue = (elapsedTime % CYCLE_DURATION) / (float) CYCLE_DURATION;
 		color = ARGB.color(0xff, Color.HSBtoRGB(hue, 1.0f, 1.0f));
 	}
 }
