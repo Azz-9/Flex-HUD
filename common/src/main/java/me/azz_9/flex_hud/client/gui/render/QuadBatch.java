@@ -119,20 +119,20 @@ public final class QuadBatch {
 		int left = (int) Math.floor(minX);
 		int top = (int) Math.floor(minY);
 		ScreenRectangle bounds = new ScreenRectangle(left, top, (int) Math.ceil(maxX) - left, (int) Math.ceil(maxY) - top)
-				.transformMaxBounds(pose);
+			.transformMaxBounds(pose);
 		if (scissor != null) {
 			bounds = scissor.intersection(bounds);
 		}
 
 		graphics.guiRenderState.addGuiElement(new QuadBatchRenderState(
-				pipeline,
-				textureSetup,
-				pose,
-				Arrays.copyOf(quads, count * FLOATS_PER_QUAD),
-				Arrays.copyOf(colors, count),
-				textured,
-				scissor,
-				bounds
+			pipeline,
+			textureSetup,
+			pose,
+			Arrays.copyOf(quads, count * FLOATS_PER_QUAD),
+			Arrays.copyOf(colors, count),
+			textured,
+			scissor,
+			bounds
 		));
 		count = 0;
 	}

@@ -23,11 +23,11 @@ public abstract class ClientPacketListenerMixin {
 	}
 
 	@Inject(
-			method = "handleConfigurationStart",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/multiplayer/chat/ChatListener;flushQueue()V"
-			)
+		method = "handleConfigurationStart",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/multiplayer/chat/ChatListener;flushQueue()V"
+		)
 	)
 	private void onEnterReconfiguration(ClientboundStartConfigurationPacket packet, CallbackInfo ci) {
 		PingUtils.stopPinging();
@@ -35,11 +35,11 @@ public abstract class ClientPacketListenerMixin {
 	}
 
 	@Inject(
-			method = "handleSetTime",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/network/protocol/game/ClientboundSetTimePacket;gameTime()J"
-			)
+		method = "handleSetTime",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/network/protocol/game/ClientboundSetTimePacket;gameTime()J"
+		)
 	)
 	private void handleSetTime(ClientboundSetTimePacket packet, CallbackInfo ci) {
 		TpsUtils.onServerTick(packet.gameTime());

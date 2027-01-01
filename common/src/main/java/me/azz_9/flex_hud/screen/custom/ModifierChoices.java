@@ -61,7 +61,8 @@ final class ModifierChoices {
 	}
 
 	static List<String> defaultArguments(Modifier<?, ?> modifier) {
-		if (modifier.uiMetadata().editorKind() == Modifier.EditorKind.CONDITIONAL_BRANCHES) return List.of("if_gt", "0", "");
+		if (modifier.uiMetadata().editorKind() == Modifier.EditorKind.CONDITIONAL_BRANCHES)
+			return List.of("if_gt", "0", "");
 		return modifier.uiMetadata().parameters().stream().map(parameter -> defaultValue(modifier, parameter.kind())).toList();
 	}
 

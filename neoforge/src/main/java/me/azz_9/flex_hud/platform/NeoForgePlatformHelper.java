@@ -5,7 +5,10 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.lifecycle.ClientStartedEvent;
 import net.neoforged.neoforge.client.event.lifecycle.ClientStoppingEvent;
 import net.neoforged.neoforge.client.gui.VanillaHudLayers;
@@ -46,9 +49,9 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
 
 	@Override
 	public void registerHudElement(
-			Identifier beforeThis,
-			Identifier identifier,
-			BiConsumer<GuiGraphicsExtractor, DeltaTracker> hudElement
+		Identifier beforeThis,
+		Identifier identifier,
+		BiConsumer<GuiGraphicsExtractor, DeltaTracker> hudElement
 	) {
 		eventBus.addListener((RegisterHudLayersEvent event) -> event.registerBelow(beforeThis, identifier, graphics -> hudElement.accept(graphics, graphics.deltaTracker())));
 	}

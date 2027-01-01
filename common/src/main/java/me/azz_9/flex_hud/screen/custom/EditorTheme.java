@@ -40,19 +40,19 @@ final class EditorTheme {
 		// a press between its buttons does not take the keyboard out of it
 		panel.setFocusPolicy(FocusPolicy.CLICK);
 		panel.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.ROW_GAP, Length.px(GAP))
-				.set(StyleProperties.PADDING, Sides.of(Length.px(PADDING - 1)))
-				.set(StyleProperties.BORDER, Sides.of(Border.of(Length.px(1), LineStyle.SOLID, BORDER)))
-				.set(StyleProperties.BACKGROUND_COLOR, BACKGROUND);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.ROW_GAP, Length.px(GAP))
+			.set(StyleProperties.PADDING, Sides.of(Length.px(PADDING - 1)))
+			.set(StyleProperties.BORDER, Sides.of(Border.of(Length.px(1), LineStyle.SOLID, BORDER)))
+			.set(StyleProperties.BACKGROUND_COLOR, BACKGROUND);
 	}
 
 	static Div row(FlexNode... children) {
 		Div row = new Div();
 		row.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.COLUMN_GAP, Length.px(GAP));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.COLUMN_GAP, Length.px(GAP));
 		row.addAll(children);
 		return row;
 	}
@@ -68,8 +68,8 @@ final class EditorTheme {
 		input.setMaxLength(maxLength);
 		input.setValue(value);
 		input.declaredStyle()
-				.set(StyleProperties.WIDTH, Length.px(width))
-				.set(StyleProperties.HEIGHT, Length.px(FIELD_HEIGHT));
+			.set(StyleProperties.WIDTH, Length.px(width))
+			.set(StyleProperties.HEIGHT, Length.px(FIELD_HEIGHT));
 		return input;
 	}
 

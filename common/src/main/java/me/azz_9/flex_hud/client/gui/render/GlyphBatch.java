@@ -48,17 +48,17 @@ public final class GlyphBatch {
 			@Override
 			public void acceptRenderable(TextRenderable renderable) {
 				glyphs.computeIfAbsent(new Source(renderable.guiPipeline(), renderable.textureView()), source -> new ArrayList<>())
-						.add(renderable);
+					.add(renderable);
 			}
 		});
 
 		glyphs.forEach((source, renderables) -> graphics.guiRenderState.addGuiElement(new State(
-				source.pipeline(),
-				TextureSetup.singleTextureWithLightmap(source.texture(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST)),
-				pose,
-				renderables,
-				scissor,
-				bounds
+			source.pipeline(),
+			TextureSetup.singleTextureWithLightmap(source.texture(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST)),
+			pose,
+			renderables,
+			scissor,
+			bounds
 		)));
 	}
 
@@ -66,12 +66,12 @@ public final class GlyphBatch {
 	}
 
 	private record State(
-			GuiPipeline pipeline,
-			TextureSetup textureSetup,
-			Matrix3x2fc pose,
-			List<TextRenderable> glyphs,
-			@Nullable ScreenRectangle scissorArea,
-			@Nullable ScreenRectangle bounds
+		GuiPipeline pipeline,
+		TextureSetup textureSetup,
+		Matrix3x2fc pose,
+		List<TextRenderable> glyphs,
+		@Nullable ScreenRectangle scissorArea,
+		@Nullable ScreenRectangle bounds
 	) implements GuiElementRenderState {
 
 		@Override

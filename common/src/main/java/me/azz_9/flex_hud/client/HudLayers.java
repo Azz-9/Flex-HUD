@@ -20,17 +20,17 @@ public final class HudLayers {
 	public static void register() {
 		for (HudElement hudElement : Modules.getHudElements()) {
 			Services.PLATFORM.registerHudElement(
-					hudElement.getLayer(),
-					Identifier.fromNamespaceAndPath(MOD_ID, hudElement.getID()),
-					(graphics, deltaTracker) -> render(hudElement, graphics, deltaTracker)
+				hudElement.getLayer(),
+				Identifier.fromNamespaceAndPath(MOD_ID, hudElement.getID()),
+				(graphics, deltaTracker) -> render(hudElement, graphics, deltaTracker)
 			);
 		}
 
 		// they come and go while the game runs: one layer for all of them
 		Services.PLATFORM.registerHudElement(
-				Services.PLATFORM.getChatIdentifier(),
-				Identifier.fromNamespaceAndPath(MOD_ID, "custom_modules"),
-				(graphics, deltaTracker) -> Modules.getCustomModules().forEach(module -> render(module, graphics, deltaTracker))
+			Services.PLATFORM.getChatIdentifier(),
+			Identifier.fromNamespaceAndPath(MOD_ID, "custom_modules"),
+			(graphics, deltaTracker) -> Modules.getCustomModules().forEach(module -> render(module, graphics, deltaTracker))
 		);
 	}
 

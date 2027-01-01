@@ -44,10 +44,10 @@ public final class ModuleConfigScreen extends ConfigScreen {
 	protected Div createList() {
 		Div list = super.createList();
 		list.declaredStyle()
-				.set(StyleProperties.WIDTH, Dimension.auto())
-				.set(StyleProperties.ALIGN_SELF, AlignSelf.STRETCH)
-				.set(StyleProperties.ROW_GAP, Length.px(ROW_GAP))
-				.set(StyleProperties.PADDING, Sides.of(Length.px(ModulePanel.SPACING)));
+			.set(StyleProperties.WIDTH, Dimension.auto())
+			.set(StyleProperties.ALIGN_SELF, AlignSelf.STRETCH)
+			.set(StyleProperties.ROW_GAP, Length.px(ROW_GAP))
+			.set(StyleProperties.PADDING, Sides.of(Length.px(ModulePanel.SPACING)));
 		return list;
 	}
 

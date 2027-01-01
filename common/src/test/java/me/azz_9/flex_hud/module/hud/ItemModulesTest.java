@@ -51,7 +51,7 @@ class ItemModulesTest {
 		Bootstrap.bootStrap();
 		for (Item item : List.of(Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, Items.BOW, Items.SHIELD)) {
 			item.builtInRegistryHolder().bindComponents(DataComponentMap.builder()
-					.set(DataComponents.MAX_STACK_SIZE, 1).set(DataComponents.MAX_DAMAGE, 300).set(DataComponents.DAMAGE, 0).build());
+				.set(DataComponents.MAX_STACK_SIZE, 1).set(DataComponents.MAX_DAMAGE, 300).set(DataComponents.DAMAGE, 0).build());
 		}
 		for (Item item : List.of(Items.ARROW, Items.SPECTRAL_ARROW, Items.TIPPED_ARROW, Items.DIAMOND_BLOCK)) {
 			item.builtInRegistryHolder().bindComponents(DataComponentMap.builder().set(DataComponents.MAX_STACK_SIZE, 64).build());
@@ -99,8 +99,8 @@ class ItemModulesTest {
 		FlexNode node = module.box().content();
 		for (int index : path) {
 			node = ((Div) node).children().stream()
-					.filter(child -> !(child instanceof FlexElement element) || element.computedStyle().get(StyleProperties.DISPLAY) != Display.NONE)
-					.toList().get(index);
+				.filter(child -> !(child instanceof FlexElement element) || element.computedStyle().get(StyleProperties.DISPLAY) != Display.NONE)
+				.toList().get(index);
 		}
 		Box box = node.borderBox();
 		return box.roundedX() + "," + box.roundedY();
@@ -171,11 +171,11 @@ class ItemModulesTest {
 	/** Two effects, "Speed 2" and "Fire Resistance 1": 42 and 102 pixels. */
 	@ParameterizedTest
 	@CsvSource(delimiter = ';', value = {
-			"RIGHT; RIGHT; 122x44; 104,0; 60,0",
-			"LEFT; RIGHT; 122x44; 44,0; 0,0",
-			"LEFT; LEFT; 122x44; 0,0; 20,0",
-			"RIGHT; TOP; 102x84; 84,0; 60,20",
-			"LEFT; BOTTOM; 102x84; 0,21; 0,0"
+		"RIGHT; RIGHT; 122x44; 104,0; 60,0",
+		"LEFT; RIGHT; 122x44; 44,0; 0,0",
+		"LEFT; LEFT; 122x44; 0,0; 20,0",
+		"RIGHT; TOP; 102x84; 84,0; 60,20",
+		"LEFT; BOTTOM; 102x84; 0,21; 0,0"
 	})
 	void theEffectsAreAligned(String alignment, String iconPlacement, String size, String icon, String texts) {
 		// the durations blink with the time of the world
@@ -279,7 +279,7 @@ class ItemModulesTest {
 		ModuleConfigScreen screen = (ModuleConfigScreen) module.getConfigScreen(null);
 		screen.init(640, 360);
 		screen.session().options().stream().filter(option -> option.labelKey().endsWith("anchor_mode_x")).findFirst()
-				.ifPresent(option -> setWorking(option, AnchorMode.END));
+			.ifPresent(option -> setWorking(option, AnchorMode.END));
 		assertEquals(END, module.boxes().get(3).getAnchorX());
 		assertEquals(x, module.boxes().get(3).getRoundedX());
 

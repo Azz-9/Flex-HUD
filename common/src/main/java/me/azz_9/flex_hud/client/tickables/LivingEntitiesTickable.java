@@ -48,8 +48,8 @@ public class LivingEntitiesTickable implements Tickable {
 
 	static Identifier spriteResource(Identifier sprite) {
 		return Identifier.fromNamespaceAndPath(
-				sprite.getNamespace(),
-				"textures/gui/sprites/" + sprite.getPath() + ".png"
+			sprite.getNamespace(),
+			"textures/gui/sprites/" + sprite.getPath() + ".png"
 		);
 	}
 
@@ -70,8 +70,8 @@ public class LivingEntitiesTickable implements Tickable {
 		}
 
 		return Identifier.fromNamespaceAndPath(
-				MOD_ID,
-				"hud/living_entities/" + texture.getNamespace() + "/" + path
+			MOD_ID,
+			"hud/living_entities/" + texture.getNamespace() + "/" + path
 		);
 	}
 
@@ -144,9 +144,9 @@ public class LivingEntitiesTickable implements Tickable {
 		}
 
 		cached.tamed = mob instanceof AbstractHorse horseEntity && horseEntity.isTamed() ||
-				mob instanceof TamableAnimal tameable
-						&& tameable.getOwner() != null
-						&& tameable.getOwner().getUUID().equals(player.getUUID());
+			mob instanceof TamableAnimal tameable
+				&& tameable.getOwner() != null
+				&& tameable.getOwner().getUUID().equals(player.getUUID());
 
 		cached.pet = cached.tamed && (mob instanceof Wolf || mob instanceof Cat || mob instanceof Parrot);
 
@@ -168,7 +168,7 @@ public class LivingEntitiesTickable implements Tickable {
 		Identifier id = null;
 		switch (mob) {
 			case EnderDragon enderDragon ->
-					id = Identifier.fromNamespaceAndPath(MOD_ID, "hud/living_entities/minecraft/enderdragon/dragon");
+				id = Identifier.fromNamespaceAndPath(MOD_ID, "hud/living_entities/minecraft/enderdragon/dragon");
 			case SnowGolem snowGolemEntity -> {
 				String path = "hud/living_entities/minecraft/snow_golem/snow_golem";
 				if (!snowGolemEntity.hasPumpkin())
@@ -201,8 +201,8 @@ public class LivingEntitiesTickable implements Tickable {
 					} catch (Exception exception) {
 						if (Boolean.getBoolean(LivingEntityHeadClientAudit.SYSTEM_PROPERTY)) {
 							throw new IllegalStateException(
-									"Could not resolve the head texture for " + mob.getType(),
-									exception
+								"Could not resolve the head texture for " + mob.getType(),
+								exception
 							);
 						}
 					}

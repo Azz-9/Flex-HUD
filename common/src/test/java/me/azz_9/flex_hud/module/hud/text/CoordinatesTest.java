@@ -48,7 +48,7 @@ class CoordinatesTest {
 		coordinates.show(POSITION, 45);
 
 		assertEquals(List.of("X: 12 @0,0", "Y: 73 @0,10", "Z: -49 @0,20",
-				"- @60,0", "flex_hud.coordinates.hud.direction_abbr.south_west @60,10", "+ @60,20"), texts());
+			"- @60,0", "flex_hud.coordinates.hud.direction_abbr.south_west @60,10", "+ @60,20"), texts());
 		assertEquals(30, box.getHeight());
 	}
 
@@ -58,7 +58,7 @@ class CoordinatesTest {
 		coordinates.show(POSITION, 0);
 
 		assertEquals(List.of("X: 12 @0,0", "Z: -49 @0,10",
-				" @60,0", "flex_hud.coordinates.hud.direction_abbr.south @68,5", "+ @60,10"), texts());
+			" @60,0", "flex_hud.coordinates.hud.direction_abbr.south @68,5", "+ @60,10"), texts());
 		assertEquals(20, box.getHeight());
 	}
 
@@ -79,7 +79,7 @@ class CoordinatesTest {
 
 	@ParameterizedTest
 	@CsvSource({"0, south", "22.4, south", "22.5, south_west", "90, west", "135, north_west", "180, north", "-180, north",
-			"225, north_east", "-90, east", "-45, south_east", "359, south", "765, south_west"})
+		"225, north_east", "-90, east", "-45, south_east", "359, south", "765, south_west"})
 	void theDirectionIsTheClosestOne(float yaw, String direction) {
 		set("displayMode", DisplayMode.HORIZONTAL);
 		coordinates.show(Vec3.ZERO, yaw);

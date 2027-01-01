@@ -19,7 +19,9 @@ import net.minecraft.world.scores.Objective;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import me.azz_9.flex_hud.client.modules.Modules;
@@ -40,9 +42,9 @@ public abstract class ScoreboardMixin {
 	}
 
 	@ModifyVariable(
-			method = "extractScoreboardSidebar",
-			at = @At("STORE"),
-			name = "displayObjective"
+		method = "extractScoreboardSidebar",
+		at = @At("STORE"),
+		name = "displayObjective"
 	)
 	private Objective modifyDisplayedObjective(Objective displayObjective) {
 		if (Modules.getInstance().scoreboard.isExample()) {
@@ -52,51 +54,51 @@ public abstract class ScoreboardMixin {
 	}
 
 	@ModifyExpressionValue(
-			method = "lambda$displayScoreboardSidebar$1",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/world/scores/PlayerScoreEntry;formatValue(Lnet/minecraft/network/chat/numbers/NumberFormat;)Lnet/minecraft/network/chat/MutableComponent;"
-			)
+		method = "lambda$displayScoreboardSidebar$1",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/scores/PlayerScoreEntry;formatValue(Lnet/minecraft/network/chat/numbers/NumberFormat;)Lnet/minecraft/network/chat/MutableComponent;"
+		)
 	)
 	private MutableComponent modifyScoreString(MutableComponent original) {
 		if (Modules.getInstance().scoreboard.isActive()
-				&& !Modules.getInstance().scoreboard.showsScore()) {
+			&& !Modules.getInstance().scoreboard.showsScore()) {
 			return Component.empty();
 		}
 		return original;
 	}
 
 	@ModifyExpressionValue(
-			method = "lambda$displayScoreboardSidebar$1",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/Font;width(Lnet/minecraft/network/chat/FormattedText;)I"
-			)
+		method = "lambda$displayScoreboardSidebar$1",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/Font;width(Lnet/minecraft/network/chat/FormattedText;)I"
+		)
 	)
 	private int modifyScoreWidth(int original) {
 		if (Modules.getInstance().scoreboard.isActive()
-				&& !Modules.getInstance().scoreboard.showsScore()) {
+			&& !Modules.getInstance().scoreboard.showsScore()) {
 			return 0;
 		}
 		return original;
 	}
 
 	@ModifyVariable(
-			method = "displayScoreboardSidebar",
-			at = @At("STORE"),
-			name = "headerY"
+		method = "displayScoreboardSidebar",
+		at = @At("STORE"),
+		name = "headerY"
 	)
 	private int beforeRender(
-			int headerY,
-			GuiGraphicsExtractor graphics,
-			Objective objective,
-			@Local(name = "biggestWidth") int biggestWidth,
-			@Local(name = "height") int height,
-			@Local(name = "bottom") LocalIntRef bottom,
-			@Local(name = "left") LocalIntRef left,
-			@Local(name = "right") LocalIntRef right,
-			@Local(name = "backgroundColor") LocalIntRef backgroundColor,
-			@Local(name = "headerBackgroundColor") LocalIntRef headerBackgroundColor
+		int headerY,
+		GuiGraphicsExtractor graphics,
+		Objective objective,
+		@Local(name = "biggestWidth") int biggestWidth,
+		@Local(name = "height") int height,
+		@Local(name = "bottom") LocalIntRef bottom,
+		@Local(name = "left") LocalIntRef left,
+		@Local(name = "right") LocalIntRef right,
+		@Local(name = "backgroundColor") LocalIntRef backgroundColor,
+		@Local(name = "headerBackgroundColor") LocalIntRef headerBackgroundColor
 	) {
 		Scoreboard scoreboard = Modules.getInstance().scoreboard;
 
@@ -119,22 +121,22 @@ public abstract class ScoreboardMixin {
 	}
 
 	@WrapWithCondition(
-			method = "displayScoreboardSidebar",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"
-			)
+		method = "displayScoreboardSidebar",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"
+		)
 	)
 	private boolean conditionBackground(GuiGraphicsExtractor instance, int x0, int y0, int x1, int y1, int col) {
 		return !Modules.getInstance().scoreboard.isActive() || ARGB.alpha(col) != 0;
 	}
 
 	@WrapOperation(
-			method = "displayScoreboardSidebar",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)V"
-			)
+		method = "displayScoreboardSidebar",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)V"
+		)
 	)
 	private void textShadow(GuiGraphicsExtractor instance, Font font, Component str, int x, int y, int color, boolean dropShadow, Operation<Void> original) {
 		if (Modules.getInstance().scoreboard.isActive()) {

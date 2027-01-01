@@ -33,23 +33,23 @@ class MovableBoxTest {
 
 	@ParameterizedTest
 	@CsvSource({
-			// a box of 100x20
-			"START,  10,  1,   10,  10",
-			"CENTER, 10,  1,   280, 180",
-			"END,    -10, 1,   530, 330",
-			// the anchor stays in place when the scale changes
-			"START,  10,  0.5, 10,  10",
-			"CENTER, 10,  0.5, 305, 185",
-			"END,    -10, 0.5, 580, 340",
-			"CENTER, 10,  3,   180, 160",
-			"END,    -10, 3,   330, 290",
-			// kept inside the window
-			"START,  -10, 1,   0,   0",
-			"START,  999, 1,   540, 340",
-			"CENTER, 999, 1,   540, 340",
-			"END,    10,  1,   540, 340",
-			// larger than the window in one direction
-			"END,    -10, 7,   0,   210"
+		// a box of 100x20
+		"START,  10,  1,   10,  10",
+		"CENTER, 10,  1,   280, 180",
+		"END,    -10, 1,   530, 330",
+		// the anchor stays in place when the scale changes
+		"START,  10,  0.5, 10,  10",
+		"CENTER, 10,  0.5, 305, 185",
+		"END,    -10, 0.5, 580, 340",
+		"CENTER, 10,  3,   180, 160",
+		"END,    -10, 3,   330, 290",
+		// kept inside the window
+		"START,  -10, 1,   0,   0",
+		"START,  999, 1,   540, 340",
+		"CENTER, 999, 1,   540, 340",
+		"END,    10,  1,   540, 340",
+		// larger than the window in one direction
+		"END,    -10, 7,   0,   210"
 	})
 	void theAnchorPlacesTheBox(AnchorPosition anchor, double offset, float scale, float x, float y) {
 		VanillaBox box = box(offset, anchor, scale);
@@ -99,11 +99,11 @@ class MovableBoxTest {
 	/** By the center of the box: the first quarter of the window, the last one, or between them, limits included. */
 	@ParameterizedTest
 	@CsvSource({
-			"0,   0,   START,  START",
-			"109, 79,  START,  START",
-			"110, 80,  CENTER, CENTER",
-			"430, 260, CENTER, CENTER",
-			"431, 261, END,    END"
+		"0,   0,   START,  START",
+		"109, 79,  START,  START",
+		"110, 80,  CENTER, CENTER",
+		"430, 260, CENTER, CENTER",
+		"431, 261, END,    END"
 	})
 	void theAutomaticAnchorIsTheClosestOne(double x, double y, AnchorPosition anchorX, AnchorPosition anchorY) {
 		VanillaBox box = box(0, AnchorPosition.START, 1);
@@ -118,13 +118,13 @@ class MovableBoxTest {
 
 	@ParameterizedTest
 	@CsvSource({
-			// the width is the limit of a box of 100x20: 640 / 100
-			"START,  0,    6.4",
-			"START,  40,   6",
-			"CENTER, 0,    6.4",
-			"CENTER, 40,   5.6",
-			"END,    0,    6.4",
-			"END,    -40,  6",
+		// the width is the limit of a box of 100x20: 640 / 100
+		"START,  0,    6.4",
+		"START,  40,   6",
+		"CENTER, 0,    6.4",
+		"CENTER, 40,   5.6",
+		"END,    0,    6.4",
+		"END,    -40,  6",
 	})
 	void theBoxCanGrowUntilTheWindow(AnchorPosition anchor, double offset, float scale) {
 		assertEquals(scale, box(offset, anchor, 1).computeMaxScale(), DELTA);

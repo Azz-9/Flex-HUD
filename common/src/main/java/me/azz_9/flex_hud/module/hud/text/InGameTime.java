@@ -42,8 +42,8 @@ public final class InGameTime extends TimeHudModule {
 	public @Nullable Component getTooltip() {
 		if (!Modules.getInstance().timeChanger.isEnabled()) return null;
 		return Component.translatable(
-				"flex_hud.configuration_screen.module_compatibility_warning",
-				Component.translatable("flex_hud.time_changer")
+			"flex_hud.configuration_screen.module_compatibility_warning",
+			Component.translatable("flex_hud.time_changer")
 		).withStyle(ChatFormatting.RED);
 	}
 }

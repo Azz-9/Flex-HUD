@@ -53,9 +53,9 @@ public final class PotionEffect extends TextHudModule {
 	public PotionEffect() {
 		super("potion_effect", HudPlacement.at(0, 20, END, START));
 		box().content().declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.ROW_GAP, Length.px(EFFECT_GAP));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.ROW_GAP, Length.px(EFFECT_GAP));
 	}
 
 	@Override
@@ -67,8 +67,8 @@ public final class PotionEffect extends TextHudModule {
 	protected void update(HudContext context) {
 		LocalPlayer player = MINECRAFT.player;
 		show(context, context.preview() || player == null
-				? List.of(new MobEffectInstance(MobEffects.SPEED, 1800, 1), new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200))
-				: Ordering.natural().sortedCopy(player.getActiveEffects()));
+			? List.of(new MobEffectInstance(MobEffects.SPEED, 1800, 1), new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200))
+			: Ordering.natural().sortedCopy(player.getActiveEffects()));
 	}
 
 	private void show(HudContext context, List<MobEffectInstance> effects) {
@@ -92,8 +92,8 @@ public final class PotionEffect extends TextHudModule {
 	static String format(int seconds) {
 		int minutes = seconds / 60 % 60;
 		return seconds < 3600
-				? String.format("%02d:%02d", minutes, seconds % 60)
-				: String.format("%02d:%02d:%02d", seconds / 3600, minutes, seconds % 60);
+			? String.format("%02d:%02d", minutes, seconds % 60)
+			: String.format("%02d:%02d:%02d", seconds / 3600, minutes, seconds % 60);
 	}
 
 	/** The alpha of a duration, that blinks when the effect is about to end. */
@@ -138,22 +138,22 @@ public final class PotionEffect extends TextHudModule {
 			this.effect = effect;
 			icon = new SpriteImg(Hud.getMobEffectSprite(effect));
 			icon.declaredStyle()
-					.set(StyleProperties.WIDTH, Length.px(ICON_SIZE))
-					.set(StyleProperties.HEIGHT, Length.px(ICON_SIZE))
-					.set(StyleProperties.FLEX_SHRINK, 0f);
+				.set(StyleProperties.WIDTH, Length.px(ICON_SIZE))
+				.set(StyleProperties.HEIGHT, Length.px(ICON_SIZE))
+				.set(StyleProperties.FLEX_SHRINK, 0f);
 
 			Div texts = new Div();
 			texts.declaredStyle()
-					.set(StyleProperties.DISPLAY, Display.FLEX)
-					.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-					.set(StyleProperties.FLEX_SHRINK, 0f)
-					.set(StyleProperties.ROW_GAP, Length.px(TEXT_GAP));
+				.set(StyleProperties.DISPLAY, Display.FLEX)
+				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+				.set(StyleProperties.FLEX_SHRINK, 0f)
+				.set(StyleProperties.ROW_GAP, Length.px(TEXT_GAP));
 			texts.addAll(name, duration);
 
 			declaredStyle()
-					.set(StyleProperties.DISPLAY, Display.FLEX)
-					.set(StyleProperties.FLEX_SHRINK, 0f)
-					.set(StyleProperties.GAP, Length.px(ICON_GAP));
+				.set(StyleProperties.DISPLAY, Display.FLEX)
+				.set(StyleProperties.FLEX_SHRINK, 0f)
+				.set(StyleProperties.GAP, Length.px(ICON_GAP));
 			addAll(icon, texts);
 		}
 
@@ -178,8 +178,8 @@ public final class PotionEffect extends TextHudModule {
 		/** @param side where the icon goes when it is above or below the texts */
 		private void place(IconPlacement placement, AlignItems side) {
 			declaredStyle()
-					.set(StyleProperties.FLEX_DIRECTION, placement.direction)
-					.set(StyleProperties.ALIGN_ITEMS, placement.isBeside() ? AlignItems.START : side);
+				.set(StyleProperties.FLEX_DIRECTION, placement.direction)
+				.set(StyleProperties.ALIGN_ITEMS, placement.isBeside() ? AlignItems.START : side);
 		}
 	}
 

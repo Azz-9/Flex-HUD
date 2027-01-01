@@ -42,7 +42,8 @@ public final class EntityCount extends LineHudModule implements TickableModule {
 		Vec3 center = MINECRAFT.player.position();
 		int entities = 0;
 		for (Entity entity : MINECRAFT.level.entitiesForRendering()) {
-			if (entity != MINECRAFT.player && isCounted(entity) && entity.position().closerThan(center, range.value(), yRange.value())) entities++;
+			if (entity != MINECRAFT.player && isCounted(entity) && entity.position().closerThan(center, range.value(), yRange.value()))
+				entities++;
 		}
 		count = format(entities);
 	}

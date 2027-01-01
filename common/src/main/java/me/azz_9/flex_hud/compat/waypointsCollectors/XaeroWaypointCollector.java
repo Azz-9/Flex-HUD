@@ -14,6 +14,7 @@ import xaero.hud.minimap.world.MinimapWorld;
 
 public class XaeroWaypointCollector extends Collector<Compass.XaeroWaypoint> implements Tickable {
 	private @Nullable MinimapWorld minimapWorld;
+
 	@Override
 	public void init() {
 		try {
@@ -47,10 +48,10 @@ public class XaeroWaypointCollector extends Collector<Compass.XaeroWaypoint> imp
 				for (Waypoint waypoint : set.getWaypoints()) {
 					if (waypoint.isDisabled()) continue;
 					waypoints.add(new Compass.XaeroWaypoint(
-							waypoint.getX() + 0.5,
-							waypoint.getZ() + 0.5,
-							waypoint.getWaypointColor().getHex(),
-							waypoint.getInitials()
+						waypoint.getX() + 0.5,
+						waypoint.getZ() + 0.5,
+						waypoint.getWaypointColor().getHex(),
+						waypoint.getInitials()
 					));
 				}
 			}
@@ -73,6 +74,6 @@ public class XaeroWaypointCollector extends Collector<Compass.XaeroWaypoint> imp
 	@Override
 	public boolean shouldTick() {
 		return FlexMods.isXaeroMinimapLoaded() &&
-				Modules.getInstance().compass.needsXaeroWaypoints();
+			Modules.getInstance().compass.needsXaeroWaypoints();
 	}
 }

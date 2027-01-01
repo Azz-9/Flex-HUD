@@ -10,7 +10,11 @@ import net.minecraft.util.ARGB;
 
 import org.jspecify.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 import java.util.function.Function;
 
 import me.azz_9.flex_hud.client.modules.customModules.Variable;
@@ -33,11 +37,11 @@ public final class CompiledCustomText implements AutoCloseable {
 	private @Nullable RenderData cachedRenderData;
 	private boolean closed;
 
-	private CompiledCustomText(	                           SequenceNode root,
-	                           List<CompiledVariable> variables,
-	                           List<CompiledCondition> conditions,
-	                           Set<Variable<?>> usedVariables,
-	                           boolean hasExplicitColors) {
+	private CompiledCustomText(SequenceNode root,
+							   List<CompiledVariable> variables,
+							   List<CompiledCondition> conditions,
+							   Set<Variable<?>> usedVariables,
+							   boolean hasExplicitColors) {
 		this.root = root;
 		this.variables = List.copyOf(variables);
 		this.conditions = List.copyOf(conditions);
@@ -212,10 +216,10 @@ public final class CompiledCustomText implements AutoCloseable {
 
 	private static void appendText(String text, StyleState style, List<StyledGlyph> output) {
 		text.codePoints()
-				.mapToObj(Character::toChars)
-				.map(String::new)
-				.map(codePoint -> new StyledGlyph(codePoint, style))
-				.forEach(output::add);
+			.mapToObj(Character::toChars)
+			.map(String::new)
+			.map(codePoint -> new StyledGlyph(codePoint, style))
+			.forEach(output::add);
 	}
 
 	private static void applyGradient(List<StyledGlyph> glyphs, int startColor, int endColor, WidthMeasurer widthMeasurer) {
@@ -359,14 +363,14 @@ public final class CompiledCustomText implements AutoCloseable {
 	}
 
 	private record StyleState(boolean bold,
-	                          boolean italic,
-	                          boolean underline,
-	                          boolean strikethrough,
-	                          boolean obfuscated,
-	                          List<ColorSource> colorSources) {
+							  boolean italic,
+							  boolean underline,
+							  boolean strikethrough,
+							  boolean obfuscated,
+							  List<ColorSource> colorSources) {
 
 		private static final StyleState EMPTY = new StyleState(
-				false, false, false, false, false, List.of()
+			false, false, false, false, false, List.of()
 		);
 
 		private StyleState withBold(boolean newValue) {
@@ -398,12 +402,12 @@ public final class CompiledCustomText implements AutoCloseable {
 		private StyleState toggleColorSource(ColorSource toggledColorSource) {
 			if (!colorSources.isEmpty() && colorSources.getLast().equals(toggledColorSource)) {
 				return new StyleState(
-						bold,
-						italic,
-						underline,
-						strikethrough,
-						obfuscated,
-						List.copyOf(colorSources.subList(0, colorSources.size() - 1))
+					bold,
+					italic,
+					underline,
+					strikethrough,
+					obfuscated,
+					List.copyOf(colorSources.subList(0, colorSources.size() - 1))
 				);
 			}
 
@@ -426,11 +430,11 @@ public final class CompiledCustomText implements AutoCloseable {
 
 		private Style toMinecraftStyle() {
 			return Style.EMPTY
-					.withBold(bold)
-					.withItalic(italic)
-					.withUnderlined(underline)
-					.withStrikethrough(strikethrough)
-					.withObfuscated(obfuscated);
+				.withBold(bold)
+				.withItalic(italic)
+				.withUnderlined(underline)
+				.withStrikethrough(strikethrough)
+				.withObfuscated(obfuscated);
 		}
 
 		private @Nullable ColorSource currentColorSource() {

@@ -19,11 +19,11 @@ import me.azz_9.flex_hud.client.modules.Modules;
 
 public class PingUtils {
 	private static final ScheduledExecutorService SCHEDULED_EXECUTOR_SERVICE = Executors.newSingleThreadScheduledExecutor(
-			runnable -> {
-				Thread thread = new Thread(runnable, MOD_ID + "-Ping");
-				thread.setDaemon(true);
-				return thread;
-			});
+		runnable -> {
+			Thread thread = new Thread(runnable, MOD_ID + "-Ping");
+			thread.setDaemon(true);
+			return thread;
+		});
 	private static final int PERIOD_MS = 1000;
 	private static @Nullable ScheduledFuture<?> pingFuture;
 	public static @Nullable ClientPacketListener connection;

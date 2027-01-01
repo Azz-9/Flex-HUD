@@ -142,8 +142,8 @@ final class ContentLayout {
 			case VariableElement variable -> createVariable(variable, x, style, font);
 			case ConditionElement condition -> {
 				Component label = styled(Component.translatable("flex_hud.create_module_screen.editor.condition_chip").getString()
-						+ " " + describe(condition.condition())
-						+ " -> " + condition.content().visibleText(), style);
+					+ " " + describe(condition.condition())
+					+ " -> " + condition.content().visibleText(), style);
 				yield new Piece(element, x, font.width(label) + 2 * CHIP_PADDING, label, List.of(), 0);
 			}
 		};
@@ -175,10 +175,10 @@ final class ContentLayout {
 	/** The obfuscated texts can be read here: they are being written. */
 	private static Style styleOf(StyleState style) {
 		return Style.EMPTY
-				.withBold(style.bold())
-				.withItalic(style.italic())
-				.withUnderlined(style.underline())
-				.withStrikethrough(style.strikethrough());
+			.withBold(style.bold())
+			.withItalic(style.italic())
+			.withUnderlined(style.underline())
+			.withStrikethrough(style.strikethrough());
 	}
 
 	static String describe(CustomCondition.Condition condition) {

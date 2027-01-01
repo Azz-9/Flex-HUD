@@ -124,10 +124,10 @@ final class ContentField extends FlexElement {
 		setFocusPolicy(FocusPolicy.ALL);
 		// the one of a text field
 		declaredStyle()
-				.set(StyleProperties.BACKGROUND_COLOR, TextInput.BACKGROUND_COLOR)
-				.set(StyleProperties.BORDER, Sides.of(Border.of(Length.px(1), LineStyle.SOLID, TextInput.BORDER_COLOR)))
-				.set(StyleProperties.PADDING, Sides.of(Length.zero(), Length.px(PADDING)))
-				.set(StyleProperties.CURSOR, Cursor.TEXT);
+			.set(StyleProperties.BACKGROUND_COLOR, TextInput.BACKGROUND_COLOR)
+			.set(StyleProperties.BORDER, Sides.of(Border.of(Length.px(1), LineStyle.SOLID, TextInput.BORDER_COLOR)))
+			.set(StyleProperties.PADDING, Sides.of(Length.zero(), Length.px(PADDING)))
+			.set(StyleProperties.CURSOR, Cursor.TEXT);
 		declaredStyle().on(PseudoState.FOCUS).set(StyleProperties.BORDER_COLOR, Sides.of(TextInput.BORDER_COLOR_FOCUSED));
 	}
 
@@ -385,9 +385,9 @@ final class ContentField extends FlexElement {
 				return;
 			}
 			showModifierEditor(index, new ModifierEditor(
-					modifier, ModifierChoices.defaultArguments(modifier),
-					edited -> setModifiers(index, ModifierChoices.added(variable, edited)),
-					null, this::closePopup
+				modifier, ModifierChoices.defaultArguments(modifier),
+				edited -> setModifiers(index, ModifierChoices.added(variable, edited)),
+				null, this::closePopup
 			));
 		});
 		show(picker, picker.firstField(), index, index + 1, true);
@@ -399,13 +399,13 @@ final class ContentField extends FlexElement {
 		List<ResolvedModifier<?, ?>> others = new ArrayList<>(variable.modifiers());
 		others.remove(modifierIndex);
 		showModifierEditor(index, new ModifierEditor(
-				current.modifier(), current.arguments(),
-				edited -> {
-					List<ResolvedModifier<?, ?>> modifiers = new ArrayList<>(others);
-					modifiers.add(modifierIndex, edited);
-					return setModifiers(index, modifiers);
-				},
-				() -> setModifiers(index, others), this::closePopup
+			current.modifier(), current.arguments(),
+			edited -> {
+				List<ResolvedModifier<?, ?>> modifiers = new ArrayList<>(others);
+				modifiers.add(modifierIndex, edited);
+				return setModifiers(index, modifiers);
+			},
+			() -> setModifiers(index, others), this::closePopup
 		));
 	}
 
@@ -425,17 +425,17 @@ final class ContentField extends FlexElement {
 	private void editCondition(int index) {
 		if (!(edit.element(index) instanceof ConditionElement condition)) return;
 		ConditionEditor editor = new ConditionEditor(
-				screen, condition,
-				(edited, content) -> {
-					if (!changed(edit.setCondition(index, edited, content))) return TOO_LONG;
-					closePopup();
-					return null;
-				},
-				() -> {
-					closePopup();
-					changed(edit.delete(new Range(index, index + 1)));
-				},
-				this::closePopup
+			screen, condition,
+			(edited, content) -> {
+				if (!changed(edit.setCondition(index, edited, content))) return TOO_LONG;
+				closePopup();
+				return null;
+			},
+			() -> {
+				closePopup();
+				changed(edit.delete(new Range(index, index + 1)));
+			},
+			this::closePopup
 		);
 		// the variables of the list go in its fields
 		show(editor, editor.firstField(), index, index + 1, false);
@@ -458,10 +458,10 @@ final class ContentField extends FlexElement {
 	private void show(Div panel, FlexElement firstField, int start, int end, boolean modal) {
 		closePopup();
 		FlexPopup.Builder builder = FlexPopup.builder(this, panel)
-				.area(() -> areaOf(start, end))
-				.gap(EditorTheme.OVERLAY_GAP)
-				.onClose(() -> onPopupClosed(panel))
-				.fade(100);
+			.area(() -> areaOf(start, end))
+			.gap(EditorTheme.OVERLAY_GAP)
+			.onClose(() -> onPopupClosed(panel))
+			.fade(100);
 		if (!modal) builder.modeless();
 		popup = builder.open();
 		screen.requestFocus(firstField);
@@ -585,8 +585,8 @@ final class ContentField extends FlexElement {
 
 		boolean variable = piece.element() instanceof VariableElement;
 		int background = variable
-				? selected ? VARIABLE_COLOR_SELECTED : VARIABLE_COLOR
-				: selected ? CONDITION_COLOR_SELECTED : CONDITION_COLOR;
+			? selected ? VARIABLE_COLOR_SELECTED : VARIABLE_COLOR
+			: selected ? CONDITION_COLOR_SELECTED : CONDITION_COLOR;
 		int top = y - CHIP_MARGIN;
 		int bottom = top + CHIP_HEIGHT;
 		graphics.fill(x, top, x + piece.width(), bottom, FlexColors.multiplyAlpha(opacity, background));

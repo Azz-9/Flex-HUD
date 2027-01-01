@@ -57,11 +57,11 @@ public final class MovedModuleScreen extends FlexScreen {
 		Div text = new Div();
 		text.addTextLiteral(message.getString());
 		text.declaredStyle()
-				.set(StyleProperties.MAX_WIDTH, Length.px(ModulePanel.MIN_WIDTH))
-				.set(StyleProperties.WHITE_SPACE, WhiteSpace.WRAP)
-				.set(StyleProperties.TEXT_ALIGN, TextAlign.CENTER)
-				.set(StyleProperties.MINECRAFT_COLOR, Colors.WHITE)
-				.set(StyleProperties.PADDING, Sides.of(Length.px(ModulePanel.SPACING)));
+			.set(StyleProperties.MAX_WIDTH, Length.px(ModulePanel.MIN_WIDTH))
+			.set(StyleProperties.WHITE_SPACE, WhiteSpace.WRAP)
+			.set(StyleProperties.TEXT_ALIGN, TextAlign.CENTER)
+			.set(StyleProperties.MINECRAFT_COLOR, Colors.WHITE)
+			.set(StyleProperties.PADDING, Sides.of(Length.px(ModulePanel.SPACING)));
 		return text;
 	}
 
@@ -75,9 +75,9 @@ public final class MovedModuleScreen extends FlexScreen {
 		}
 		Div row = ModulePanel.createButtonRow(buttons);
 		row.declaredStyle()
-				.set(StyleProperties.PADDING_LEFT, Length.px(ModulePanel.SPACING))
-				.set(StyleProperties.PADDING_RIGHT, Length.px(ModulePanel.SPACING))
-				.set(StyleProperties.PADDING_BOTTOM, Length.px(ModulePanel.SPACING));
+			.set(StyleProperties.PADDING_LEFT, Length.px(ModulePanel.SPACING))
+			.set(StyleProperties.PADDING_RIGHT, Length.px(ModulePanel.SPACING))
+			.set(StyleProperties.PADDING_BOTTOM, Length.px(ModulePanel.SPACING));
 		return row;
 	}
 

@@ -1,6 +1,12 @@
 package me.azz_9.flex_hud.client.modules.customModules.template;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -23,18 +29,18 @@ public class CompiledCustomTextTest {
 	void activatesAReferencedVariableImmediatelyAndReleasesItOnClose() {
 		AtomicInteger supplierCalls = new AtomicInteger();
 		Variable<Integer> variable = new Variable<>(
-				Component.literal("tracked"),
-				Component.literal("tracked"),
-				"tracked",
-				supplierCalls::incrementAndGet
+			Component.literal("tracked"),
+			Component.literal("tracked"),
+			"tracked",
+			supplierCalls::incrementAndGet
 		);
 
 		assertFalse(variable.isUsed());
 		assertNull(variable.getValue());
 
 		CompiledCustomText template = CompiledCustomText.compile(
-				"{tracked}/{tracked}",
-				key -> "tracked".equals(key) ? variable : null
+			"{tracked}/{tracked}",
+			key -> "tracked".equals(key) ? variable : null
 		);
 
 		assertTrue(variable.isUsed());
@@ -49,10 +55,10 @@ public class CompiledCustomTextTest {
 	void keepsVariableActiveUntilEveryCompiledTextReleasesIt() {
 		AtomicInteger supplierCalls = new AtomicInteger();
 		Variable<Integer> variable = new Variable<>(
-				Component.literal("shared"),
-				Component.literal("shared"),
-				"shared",
-				supplierCalls::incrementAndGet
+			Component.literal("shared"),
+			Component.literal("shared"),
+			"shared",
+			supplierCalls::incrementAndGet
 		);
 		Function<String, Variable<?>> resolver = key -> "shared".equals(key) ? variable : null;
 
@@ -70,15 +76,15 @@ public class CompiledCustomTextTest {
 	@Test
 	void initializesConditionDependenciesBeforeParsingTheirType() {
 		Variable<Integer> variable = new Variable<>(
-				Component.literal("health"),
-				Component.literal("health"),
-				"health",
-				() -> 10
+			Component.literal("health"),
+			Component.literal("health"),
+			"health",
+			() -> 10
 		);
 
 		try (CompiledCustomText template = CompiledCustomText.compile(
-				"{if:health>0|alive}",
-				key -> "health".equals(key) ? variable : null
+			"{if:health>0|alive}",
+			key -> "health".equals(key) ? variable : null
 		)) {
 			assertEquals("alive", template.getRenderDataForTests().text().getString());
 		}
@@ -94,8 +100,8 @@ public class CompiledCustomTextTest {
 		Variable<Double> variable = createVariable("player.x", value::get);
 
 		CompiledCustomText template = CompiledCustomText.compile(
-				"X: &bold{player.x:round.1}&bold!",
-				key -> "player.x".equals(key) ? variable : null
+			"X: &bold{player.x:round.1}&bold!",
+			key -> "player.x".equals(key) ? variable : null
 		);
 
 		CompiledCustomText.RenderData renderData = template.getRenderDataForTests();
@@ -115,8 +121,8 @@ public class CompiledCustomTextTest {
 
 		Variable<Integer> variable = createVariable("player.x", () -> 12);
 		CompiledCustomText template = CompiledCustomText.compile(
-				"{player.x:oops} &oops text",
-				key -> "player.x".equals(key) ? variable : null
+			"{player.x:oops} &oops text",
+			key -> "player.x".equals(key) ? variable : null
 		);
 
 		assertEquals("{player.x:oops} &oops text", template.getRenderDataForTests().text().getString());
@@ -125,8 +131,8 @@ public class CompiledCustomTextTest {
 	@Test
 	void nestedGradientsOverrideOuterGradientColors() {
 		CompiledCustomText template = CompiledCustomText.compile(
-				"[#ff0000:#00ff00,ab[#0000ff:#00ffff,cd]ef]",
-				key -> null
+			"[#ff0000:#00ff00,ab[#0000ff:#00ffff,cd]ef]",
+			key -> null
 		);
 
 		CompiledCustomText.RenderData renderData = template.getRenderDataForTests();
@@ -176,8 +182,8 @@ public class CompiledCustomTextTest {
 		AtomicReference<Integer> value = new AtomicReference<>(5);
 		Variable<Integer> variable = createVariable("player.x", value::get);
 		CompiledCustomText template = CompiledCustomText.compile(
-				"{player.x:if_lt.10.<10.0.if_gt.100.>100}",
-				key -> "player.x".equals(key) ? variable : null
+			"{player.x:if_lt.10.<10.0.if_gt.100.>100}",
+			key -> "player.x".equals(key) ? variable : null
 		);
 
 		assertEquals("<10.0", template.getRenderDataForTests().text().getString());
@@ -203,13 +209,13 @@ public class CompiledCustomTextTest {
 		Variable<Integer> armorVariable = createVariable("player.armor", armor::get);
 
 		CompiledCustomText template = CompiledCustomText.compile(
-				"{if:player.health>0&&player.food>0|Armor:{player.armor}}",
-				key -> switch (key) {
-					case "player.health" -> healthVariable;
-					case "player.food" -> foodVariable;
-					case "player.armor" -> armorVariable;
-					default -> null;
-				}
+			"{if:player.health>0&&player.food>0|Armor:{player.armor}}",
+			key -> switch (key) {
+				case "player.health" -> healthVariable;
+				case "player.food" -> foodVariable;
+				case "player.armor" -> armorVariable;
+				default -> null;
+			}
 		);
 
 		assertEquals("Armor:20", template.getRenderDataForTests().text().getString());
@@ -231,13 +237,13 @@ public class CompiledCustomTextTest {
 		Variable<Integer> armorVariable = createVariable("player.armor", armor::get);
 
 		CompiledCustomText template = CompiledCustomText.compile(
-				"{if:player.health>0||player.food>0|Ready:{player.armor}}",
-				key -> switch (key) {
-					case "player.health" -> healthVariable;
-					case "player.food" -> foodVariable;
-					case "player.armor" -> armorVariable;
-					default -> null;
-				}
+			"{if:player.health>0||player.food>0|Ready:{player.armor}}",
+			key -> switch (key) {
+				case "player.health" -> healthVariable;
+				case "player.food" -> foodVariable;
+				case "player.armor" -> armorVariable;
+				default -> null;
+			}
 		);
 
 		assertEquals("Ready:20", template.getRenderDataForTests().text().getString());
@@ -259,8 +265,8 @@ public class CompiledCustomTextTest {
 		Variable<String> gamemodeVariable = createVariable("player.gamemode", gamemode::get);
 
 		CompiledCustomText template = CompiledCustomText.compile(
-				"{if:player.gamemode=[survival && ready | stable]|OK}",
-				key -> "player.gamemode".equals(key) ? gamemodeVariable : null
+			"{if:player.gamemode=[survival && ready | stable]|OK}",
+			key -> "player.gamemode".equals(key) ? gamemodeVariable : null
 		);
 
 		assertEquals("OK", template.getRenderDataForTests().text().getString());
@@ -278,8 +284,8 @@ public class CompiledCustomTextTest {
 		Variable<Integer> healthVariable = createVariable("player.health", health::get);
 
 		CompiledCustomText template = CompiledCustomText.compile(
-				"{if:player.health:sign_str=[+10]|OK}",
-				key -> "player.health".equals(key) ? healthVariable : null
+			"{if:player.health:sign_str=[+10]|OK}",
+			key -> "player.health".equals(key) ? healthVariable : null
 		);
 
 		assertEquals("OK", template.getRenderDataForTests().text().getString());
@@ -289,8 +295,8 @@ public class CompiledCustomTextTest {
 		assertEquals("", template.getRenderDataForTests().text().getString());
 
 		assertNull(CustomCondition.parse(
-				"player.health:sign_str>0",
-				key -> "player.health".equals(key) ? healthVariable : null
+			"player.health:sign_str>0",
+			key -> "player.health".equals(key) ? healthVariable : null
 		));
 	}
 
@@ -302,12 +308,12 @@ public class CompiledCustomTextTest {
 		Variable<Integer> foodVariable = createVariable("player.food", () -> 1);
 
 		CustomCondition.Condition condition = CustomCondition.parse(
-				"player.health>0 OR player.food>0",
-				key -> switch (key) {
-					case "player.health" -> healthVariable;
-					case "player.food" -> foodVariable;
-					default -> null;
-				}
+			"player.health>0 OR player.food>0",
+			key -> switch (key) {
+				case "player.health" -> healthVariable;
+				case "player.food" -> foodVariable;
+				default -> null;
+			}
 		);
 
 		assertNotNull(condition);

@@ -70,12 +70,12 @@ class OtherModulesTest {
 
 	@ParameterizedTest
 	@CsvSource({
-			"00:00, 18000",
-			"05:59, 23983",
-			"06:00, 0",
-			"12:00, 6000",
-			"12:30, 6500",
-			"23:59, 17983"
+		"00:00, 18000",
+		"05:59, 23983",
+		"06:00, 0",
+		"12:00, 6000",
+		"12:30, 6500",
+		"23:59, 17983"
 	})
 	void theRealTimeIsInTicks(LocalTime time, long ticks) {
 		assertEquals(ticks, TimeChanger.toTicks(time));
@@ -108,11 +108,11 @@ class OtherModulesTest {
 
 	@ParameterizedTest
 	@CsvSource({
-			"80, 4.00, WHITE",
-			"59, 2.95, YELLOW",
-			"39, 1.95, GOLD",
-			"1,  0.05, RED",
-			"0,  0.00, RED"
+		"80, 4.00, WHITE",
+		"59, 2.95, YELLOW",
+		"39, 1.95, GOLD",
+		"1,  0.05, RED",
+		"0,  0.00, RED"
 	})
 	void theTimeLeftTurnsRed(int fuse, String text, ChatFormatting color) {
 		Component timeLeft = TntCountdown.timeLeft(fuse);

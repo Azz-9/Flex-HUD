@@ -94,10 +94,10 @@ final class ModifierChains {
 	}
 
 	private static void searchBestOrder(Class<?> currentType,
-	                                    List<Modifiers.ResolvedModifier<?, ?>> remaining,
-	                                    List<Modifiers.ResolvedModifier<?, ?>> path,
-	                                    int currentCost,
-	                                    BestOrder bestOrder) {
+										List<Modifiers.ResolvedModifier<?, ?>> remaining,
+										List<Modifiers.ResolvedModifier<?, ?>> path,
+										int currentCost,
+										BestOrder bestOrder) {
 		if (currentCost >= bestOrder.cost) {
 			return;
 		}

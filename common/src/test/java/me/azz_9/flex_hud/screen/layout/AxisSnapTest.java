@@ -24,21 +24,21 @@ class AxisSnapTest {
 
 	@ParameterizedTest
 	@CsvSource({
-			// the center of the window
-			"264, 270, 320",
-			"279, 270, 320",
-			"280, 280,",
-			// its sides have no line
-			"2,   0,",
-			"3,   3,",
-			"538, 540,",
-			"537, 537,",
-			// a side of the box on a side of the other one
-			"202, 200, 200",
-			"98,  100, 200",
-			"162, 160, 260",
-			"203, 203,",
-			"50,  50,",
+		// the center of the window
+		"264, 270, 320",
+		"279, 270, 320",
+		"280, 280,",
+		// its sides have no line
+		"2,   0,",
+		"3,   3,",
+		"538, 540,",
+		"537, 537,",
+		// a side of the box on a side of the other one
+		"202, 200, 200",
+		"98,  100, 200",
+		"162, 160, 260",
+		"203, 203,",
+		"50,  50,",
 	})
 	void theBoxGoesToWhatIsClose(double position, double snapped, Integer guide) {
 		assertEquals(new AxisSnap(snapped, guide), snap(position, Targets.WINDOW_AND_BOXES));

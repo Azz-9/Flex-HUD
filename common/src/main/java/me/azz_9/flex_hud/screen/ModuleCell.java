@@ -35,28 +35,28 @@ final class ModuleCell extends Div {
 	ModuleCell(Configurable module, Runnable onOpen) {
 		this.module = module;
 		declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
-				.set(StyleProperties.ROW_GAP, Length.px(GAP));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
+			.set(StyleProperties.ROW_GAP, Length.px(GAP));
 
 		SpriteImg icon = new SpriteImg(module instanceof CustomModule ? CUSTOM_MODULE_SPRITE : sprite("modules/" + module.getID()));
 		icon.declaredStyle()
-				.set(StyleProperties.WIDTH, Length.px(ICON_SIZE))
-				.set(StyleProperties.HEIGHT, Length.px(ICON_SIZE));
+			.set(StyleProperties.WIDTH, Length.px(ICON_SIZE))
+			.set(StyleProperties.HEIGHT, Length.px(ICON_SIZE));
 
 		FlexButton name = new FlexButton();
 		name.addTextLiteral(module.getName().getString());
 		name.setTooltip(module.getTooltip());
 		name.declaredStyle()
-				.set(StyleProperties.FLEX_GROW, 1f)
-				.set(StyleProperties.WIDTH, Length.zero());
+			.set(StyleProperties.FLEX_GROW, 1f)
+			.set(StyleProperties.WIDTH, Length.zero());
 		Clicks.onPress(name, onOpen);
 
 		buttons.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.ALIGN_SELF, AlignSelf.STRETCH)
-				.set(StyleProperties.COLUMN_GAP, Length.px(GAP));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.ALIGN_SELF, AlignSelf.STRETCH)
+			.set(StyleProperties.COLUMN_GAP, Length.px(GAP));
 		buttons.add(name);
 		addAll(icon, buttons);
 	}

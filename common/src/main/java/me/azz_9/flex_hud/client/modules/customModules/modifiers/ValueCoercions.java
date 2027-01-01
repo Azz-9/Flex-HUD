@@ -24,12 +24,12 @@ public final class ValueCoercions {
 
 	public static boolean isNumericType(Class<?> type) {
 		return type == Byte.class
-				|| type == Short.class
-				|| type == Integer.class
-				|| type == Long.class
-				|| type == Float.class
-				|| type == Double.class
-				|| type == BigDecimal.class;
+			|| type == Short.class
+			|| type == Integer.class
+			|| type == Long.class
+			|| type == Float.class
+			|| type == Double.class
+			|| type == BigDecimal.class;
 	}
 
 	public static Object coerce(@Nullable Object value, Class<?> targetType) {
@@ -91,9 +91,9 @@ public final class ValueCoercions {
 		}
 
 		if (value instanceof Byte
-				|| value instanceof Short
-				|| value instanceof Integer
-				|| value instanceof Long) {
+			|| value instanceof Short
+			|| value instanceof Integer
+			|| value instanceof Long) {
 			return BigDecimal.valueOf(((Number) value).longValue());
 		}
 

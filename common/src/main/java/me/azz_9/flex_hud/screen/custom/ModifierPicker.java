@@ -53,16 +53,16 @@ final class ModifierPicker extends Div {
 		search.events().addEventListener(InputEvent.class, event -> showModifiers());
 
 		list.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.ROW_GAP, Length.px(1))
-				.set(StyleProperties.WIDTH, Length.px(width))
-				.set(StyleProperties.MAX_HEIGHT, Length.px(LIST_HEIGHT))
-				.set(StyleProperties.OVERFLOW_Y, Overflow.AUTO)
-				.set(StyleProperties.PADDING_RIGHT, Length.px(1))
-				.set(StyleProperties.SCROLL_BEHAVIOR, ScrollBehavior.SMOOTH)
-				.set(StyleProperties.SCROLLBAR_WIDTH, ScrollbarWidth.THIN)
-				.set(StyleProperties.SCROLLBAR_COLOR, EditorTheme.SCROLLBAR);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.ROW_GAP, Length.px(1))
+			.set(StyleProperties.WIDTH, Length.px(width))
+			.set(StyleProperties.MAX_HEIGHT, Length.px(LIST_HEIGHT))
+			.set(StyleProperties.OVERFLOW_Y, Overflow.AUTO)
+			.set(StyleProperties.PADDING_RIGHT, Length.px(1))
+			.set(StyleProperties.SCROLL_BEHAVIOR, ScrollBehavior.SMOOTH)
+			.set(StyleProperties.SCROLLBAR_WIDTH, ScrollbarWidth.THIN)
+			.set(StyleProperties.SCROLLBAR_COLOR, EditorTheme.SCROLLBAR);
 
 		EditorTheme.applyPanel(this);
 		addAll(EditorTheme.label(Component.translatable("flex_hud.create_module_screen.editor.add_modifier")), search, list);
@@ -98,9 +98,9 @@ final class ModifierPicker extends Div {
 		EditorButton entry = new EditorButton(nameOf(modifier), () -> onPick.accept(modifier));
 		entry.setTooltip(modifier.uiMetadata().getDescription(modifier.key()));
 		entry.declaredStyle()
-				.set(StyleProperties.HEIGHT, Length.px(ENTRY_HEIGHT))
-				.set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.START)
-				.set(StyleProperties.PADDING, Sides.of(Length.zero(), Length.px(ENTRY_PADDING - 1)));
+			.set(StyleProperties.HEIGHT, Length.px(ENTRY_HEIGHT))
+			.set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.START)
+			.set(StyleProperties.PADDING, Sides.of(Length.zero(), Length.px(ENTRY_PADDING - 1)));
 		return entry;
 	}
 }

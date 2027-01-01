@@ -19,11 +19,11 @@ public class Modifier<I, R> {
 	private final UiMetadata uiMetadata;
 
 	public Modifier(String key,
-	                Function<String, @Nullable List<String>> parser,
-	                Class<I> inputType,
-	                Class<R> outputType,
-	                BiFunction<I, List<String>, R> modifierFunction,
-	                UiMetadata uiMetadata) {
+					Function<String, @Nullable List<String>> parser,
+					Class<I> inputType,
+					Class<R> outputType,
+					BiFunction<I, List<String>, R> modifierFunction,
+					UiMetadata uiMetadata) {
 		this.key = Objects.requireNonNull(key, "key");
 		this.parser = Objects.requireNonNull(parser, "parser");
 		this.inputType = Objects.requireNonNull(inputType, "inputType");
@@ -66,9 +66,9 @@ public class Modifier<I, R> {
 	}
 
 	public record UiMetadata(EditorKind editorKind,
-	                         List<ParameterDefinition> parameters,
-	                         Function<List<String>, String> rawFormatter,
-	                         Function<List<String>, String> displayFormatter) {
+							 List<ParameterDefinition> parameters,
+							 Function<List<String>, String> rawFormatter,
+							 Function<List<String>, String> displayFormatter) {
 		public UiMetadata {
 			Objects.requireNonNull(editorKind, "editorKind");
 			Objects.requireNonNull(parameters, "parameters");

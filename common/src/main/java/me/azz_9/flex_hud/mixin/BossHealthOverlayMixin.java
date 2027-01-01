@@ -31,11 +31,11 @@ public abstract class BossHealthOverlayMixin {
 	}
 
 	@Inject(
-			method = "extractRenderState",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;nextStratum()V"
-			)
+		method = "extractRenderState",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;nextStratum()V"
+		)
 	)
 	private void beforeRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		BossBar bossBar = Modules.getInstance().bossBar;
@@ -46,9 +46,9 @@ public abstract class BossHealthOverlayMixin {
 	}
 
 	@ModifyVariable(
-			method = "extractRenderState",
-			at = @At("STORE"),
-			name = "screenWidth"
+		method = "extractRenderState",
+		at = @At("STORE"),
+		name = "screenWidth"
 	)
 	private int modifyScreenWidth(int screenWidth) {
 		if (Modules.getInstance().bossBar.isActive()) {
@@ -63,11 +63,11 @@ public abstract class BossHealthOverlayMixin {
 	}
 
 	@Inject(
-			method = "extractRenderState",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/util/profiling/ProfilerFiller;pop()V"
-			)
+		method = "extractRenderState",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/util/profiling/ProfilerFiller;pop()V"
+		)
 	)
 	private void afterRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (Modules.getInstance().bossBar.isActive()) {
@@ -77,11 +77,11 @@ public abstract class BossHealthOverlayMixin {
 
 	// the example of the layout editor
 	@ModifyExpressionValue(
-			method = "extractRenderState",
-			at = @At(
-					value = "INVOKE",
-					target = "Ljava/util/Map;isEmpty()Z"
-			)
+		method = "extractRenderState",
+		at = @At(
+			value = "INVOKE",
+			target = "Ljava/util/Map;isEmpty()Z"
+		)
 	)
 	private boolean modifyIsEmpty(boolean original) {
 		if (Modules.getInstance().bossBar.isExample()) {
@@ -91,11 +91,11 @@ public abstract class BossHealthOverlayMixin {
 	}
 
 	@ModifyExpressionValue(
-			method = "extractRenderState",
-			at = @At(
-					value = "INVOKE",
-					target = "Ljava/util/Map;values()Ljava/util/Collection;"
-			)
+		method = "extractRenderState",
+		at = @At(
+			value = "INVOKE",
+			target = "Ljava/util/Map;values()Ljava/util/Collection;"
+		)
 	)
 	private Collection<LerpingBossEvent> modifyEvents(Collection<LerpingBossEvent> original) {
 		if (Modules.getInstance().bossBar.isExample()) {

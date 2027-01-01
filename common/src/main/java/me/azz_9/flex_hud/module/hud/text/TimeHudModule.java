@@ -32,8 +32,8 @@ abstract class TimeHudModule extends LineHudModule {
 	TimeHudModule(String id, HudPlacement defaultPlacement, String defaultFormat) {
 		super(id, defaultPlacement);
 		textFormat = config().builder("textFormat", Codec.STRING, defaultFormat)
-				.sanitizer(format -> ClockUtils.isTimeFormat(format) ? format : defaultFormat)
-				.build();
+			.sanitizer(format -> ClockUtils.isTimeFormat(format) ? format : defaultFormat)
+			.build();
 	}
 
 	abstract LocalTime time(HudContext context);
@@ -55,8 +55,8 @@ abstract class TimeHudModule extends LineHudModule {
 		super.addOptions(options);
 		options.add(BooleanOption.builder(twentyFourHours).label(label("24-hour_format")));
 		options.add(StringOption.builder(textFormat)
-				.label("flex_hud.clock.config.text_format")
-				.tooltip("flex_hud.clock.config.text_format.tooltip")
-				.validate(ClockUtils::isTimeFormat, Component.translatable("flex_hud.clock.config.text_format.invalid")));
+			.label("flex_hud.clock.config.text_format")
+			.tooltip("flex_hud.clock.config.text_format.tooltip")
+			.validate(ClockUtils::isTimeFormat, Component.translatable("flex_hud.clock.config.text_format.invalid")));
 	}
 }

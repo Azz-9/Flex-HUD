@@ -18,14 +18,14 @@ final class IconButton extends FlexButton {
 	IconButton(Identifier sprite) {
 		icon = new SpriteImg(sprite);
 		icon.declaredStyle()
-				.set(StyleProperties.WIDTH, Length.px(ICON_SIZE))
-				.set(StyleProperties.HEIGHT, Length.px(ICON_SIZE))
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.POINTER_EVENTS, false);
+			.set(StyleProperties.WIDTH, Length.px(ICON_SIZE))
+			.set(StyleProperties.HEIGHT, Length.px(ICON_SIZE))
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.POINTER_EVENTS, false);
 		add(icon);
 		declaredStyle()
-				.set(StyleProperties.WIDTH, Length.px(SIZE))
-				.set(StyleProperties.FLEX_SHRINK, 0f);
+			.set(StyleProperties.WIDTH, Length.px(SIZE))
+			.set(StyleProperties.FLEX_SHRINK, 0f);
 	}
 
 	void setSprite(Identifier sprite) {

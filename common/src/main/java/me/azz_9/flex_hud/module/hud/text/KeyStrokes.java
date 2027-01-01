@@ -64,8 +64,8 @@ public final class KeyStrokes extends TextHudModule {
 	private final ConfigEntry<Boolean> useArrow = config().boolEntry("useArrow", false);
 
 	private final Div buttons = row(
-			new Button("LMB", options -> options.keyAttack, CpsUtils::getLeftCps),
-			new Button("RMB", options -> options.keyUse, CpsUtils::getRightCps)
+		new Button("LMB", options -> options.keyAttack, CpsUtils::getLeftCps),
+		new Button("RMB", options -> options.keyUse, CpsUtils::getRightCps)
 	);
 
 	/** That of the module, for the keys to mix it with that of a pressed key. */
@@ -76,22 +76,22 @@ public final class KeyStrokes extends TextHudModule {
 
 		Div keys = new Div();
 		keys.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
-				.set(StyleProperties.WIDTH, Length.px(ROW_WIDTH + GAP * 2))
-				.set(StyleProperties.HEIGHT, Length.px(HEIGHT))
-				.set(StyleProperties.PADDING, Sides.of(Length.px(GAP)))
-				.set(StyleProperties.ROW_GAP, Length.px(GAP));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
+			.set(StyleProperties.WIDTH, Length.px(ROW_WIDTH + GAP * 2))
+			.set(StyleProperties.HEIGHT, Length.px(HEIGHT))
+			.set(StyleProperties.PADDING, Sides.of(Length.px(GAP)))
+			.set(StyleProperties.ROW_GAP, Length.px(GAP));
 		keys.addAll(
-				new MovementKey("▲", options -> options.keyUp),
-				row(
-						new MovementKey("◀", options -> options.keyLeft),
-						new MovementKey("▼", options -> options.keyDown),
-						new MovementKey("▶", options -> options.keyRight)
-				),
-				new JumpKey(),
-				buttons
+			new MovementKey("▲", options -> options.keyUp),
+			row(
+				new MovementKey("◀", options -> options.keyLeft),
+				new MovementKey("▼", options -> options.keyDown),
+				new MovementKey("▶", options -> options.keyRight)
+			),
+			new JumpKey(),
+			buttons
 		);
 		box().content().add(keys);
 	}
@@ -99,9 +99,9 @@ public final class KeyStrokes extends TextHudModule {
 	private static Div row(Key... keys) {
 		Div row = new Div();
 		row.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				// what the keys leave: a pixel more between the buttons
-				.set(StyleProperties.COLUMN_GAP, Length.px((ROW_WIDTH - keys.length * keys[0].width) / (keys.length - 1f)));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			// what the keys leave: a pixel more between the buttons
+			.set(StyleProperties.COLUMN_GAP, Length.px((ROW_WIDTH - keys.length * keys[0].width) / (keys.length - 1f)));
 		row.addAll(keys);
 		return row;
 	}
@@ -168,9 +168,9 @@ public final class KeyStrokes extends TextHudModule {
 			this.height = height;
 			this.mapping = mapping;
 			declaredStyle()
-					.set(StyleProperties.WIDTH, Length.px(width))
-					.set(StyleProperties.HEIGHT, Length.px(height))
-					.set(StyleProperties.FLEX_SHRINK, 0f);
+				.set(StyleProperties.WIDTH, Length.px(width))
+				.set(StyleProperties.HEIGHT, Length.px(height))
+				.set(StyleProperties.FLEX_SHRINK, 0f);
 		}
 
 		final KeyMapping mapping() {

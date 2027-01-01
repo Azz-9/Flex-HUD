@@ -48,7 +48,8 @@ class ContentModelTest {
 		for (InlineElement element : model.elements()) {
 			String content = switch (element) {
 				case TextElement text -> text.text();
-				case VariableElement variable -> variable.key() + variable.modifiers().stream().map(Modifiers::formatRaw).toList();
+				case VariableElement variable ->
+					variable.key() + variable.modifiers().stream().map(Modifiers::formatRaw).toList();
 				case ConditionElement condition -> condition.condition().format() + describe(condition.content());
 			};
 			StyleState style = element.style();
@@ -71,15 +72,15 @@ class ContentModelTest {
 
 	@ParameterizedTest
 	@ValueSource(strings = {
-			"plain text",
-			"&boldbold&bold text",
-			"{player.x:round.1} / {player.y}",
-			"{player.name:replace.\\..a:upper}",
-			"&#ff0000red&#ff0000 and [#ff0000:#00ff00,a [#0000ff:#00ffff,b] c]",
-			"&chroma{client.fps}&chroma",
-			"{if:player.health<5&&player.food>3|&#ff0000low: {player.health}&#ff0000}",
-			"{player.x:if_gt.0.a\\.b}",
-			"\\{not a variable\\} \\[ \\] \\& \\\\"
+		"plain text",
+		"&boldbold&bold text",
+		"{player.x:round.1} / {player.y}",
+		"{player.name:replace.\\..a:upper}",
+		"&#ff0000red&#ff0000 and [#ff0000:#00ff00,a [#0000ff:#00ffff,b] c]",
+		"&chroma{client.fps}&chroma",
+		"{if:player.health<5&&player.food>3|&#ff0000low: {player.health}&#ff0000}",
+		"{player.x:if_gt.0.a\\.b}",
+		"\\{not a variable\\} \\[ \\] \\& \\\\"
 	})
 	void aTextIsWrittenAsItWasRead(String text) {
 		assertEquals(text, ContentModel.parse(text).serialize());

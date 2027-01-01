@@ -81,23 +81,23 @@ public final class CustomModuleScreen extends SavableScreen {
 		variables = new VariablesPanel(content::insertVariable);
 
 		nameFeedback.declaredStyle()
-				.set(StyleProperties.HEIGHT, Length.px(GAP))
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
-				.set(StyleProperties.OVERFLOW_X, Overflow.AUTO_CONTENT_MINECRAFT_SCROLL)
-				.set(StyleProperties.FONT_STYLE, FontStyle.ITALIC)
-				.set(StyleProperties.MINECRAFT_COLOR, Colors.RED);
+			.set(StyleProperties.HEIGHT, Length.px(GAP))
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
+			.set(StyleProperties.OVERFLOW_X, Overflow.AUTO_CONTENT_MINECRAFT_SCROLL)
+			.set(StyleProperties.FONT_STYLE, FontStyle.ITALIC)
+			.set(StyleProperties.MINECRAFT_COLOR, Colors.RED);
 
 		session()
-				.track(new TrackedText(savedName, name::value, this::restoreName, () -> nameProblem() == null && !name.value().isBlank()))
-				.track(new TrackedText(savedText, content::text, content::setText, () -> !content.text().isEmpty()));
+			.track(new TrackedText(savedName, name::value, this::restoreName, () -> nameProblem() == null && !name.value().isBlank()))
+			.track(new TrackedText(savedText, content::text, content::setText, () -> !content.text().isEmpty()));
 	}
 
 	private static void applyFieldSize(FlexElement field) {
 		field.declaredStyle()
-				.set(StyleProperties.WIDTH, Length.percent(100))
-				.set(StyleProperties.HEIGHT, Length.px(LINE_HEIGHT))
-				.set(StyleProperties.FLEX_SHRINK, 0f);
+			.set(StyleProperties.WIDTH, Length.percent(100))
+			.set(StyleProperties.HEIGHT, Length.px(LINE_HEIGHT))
+			.set(StyleProperties.FLEX_SHRINK, 0f);
 	}
 
 	// the parts of the screen
@@ -106,25 +106,25 @@ public final class CustomModuleScreen extends SavableScreen {
 	protected void onInitContent(Div parent) {
 		Div fields = new Div();
 		fields.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.FLEX_GROW, 1f)
-				.set(StyleProperties.MIN_WIDTH, Length.zero())
-				.set(StyleProperties.PADDING, Sides.of(Length.vh(TOP), Length.px(GAP), Length.zero(), Length.px(GAP)));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.FLEX_GROW, 1f)
+			.set(StyleProperties.MIN_WIDTH, Length.zero())
+			.set(StyleProperties.PADDING, Sides.of(Length.vh(TOP), Length.px(GAP), Length.zero(), Length.px(GAP)));
 		Div previewLine = createLine("flex_hud.create_module_screen.preview");
 		previewLine.declaredStyle().set(StyleProperties.MARGIN_TOP, Length.px(GAP));
 		fields.addAll(
-				createLine("flex_hud.create_module_screen.module_name"), name, nameFeedback,
-				createContentLine(), content,
-				previewLine, preview
+			createLine("flex_hud.create_module_screen.module_name"), name, nameFeedback,
+			createContentLine(), content,
+			previewLine, preview
 		);
 
 		Div columns = new Div();
 		columns.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_GROW, 1f)
-				.set(StyleProperties.FLEX_BASIS, Length.zero())
-				.set(StyleProperties.MIN_HEIGHT, Length.zero());
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_GROW, 1f)
+			.set(StyleProperties.FLEX_BASIS, Length.zero())
+			.set(StyleProperties.MIN_HEIGHT, Length.zero());
 		columns.addAll(variables, fields);
 		parent.add(columns);
 	}
@@ -133,12 +133,12 @@ public final class CustomModuleScreen extends SavableScreen {
 		Div line = new Div();
 		line.addText(label);
 		line.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
-				.set(StyleProperties.HEIGHT, Length.px(LINE_HEIGHT))
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.COLUMN_GAP, Length.px(CONDITION_GAP))
-				.set(StyleProperties.MINECRAFT_COLOR, Colors.WHITE);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
+			.set(StyleProperties.HEIGHT, Length.px(LINE_HEIGHT))
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.COLUMN_GAP, Length.px(CONDITION_GAP))
+			.set(StyleProperties.MINECRAFT_COLOR, Colors.WHITE);
 		return line;
 	}
 
@@ -146,9 +146,9 @@ public final class CustomModuleScreen extends SavableScreen {
 		FlexButton condition = new FlexButton();
 		condition.addText("flex_hud.create_module_screen.editor.add_condition");
 		condition.declaredStyle()
-				.set(StyleProperties.WIDTH, Dimension.auto())
-				.set(StyleProperties.HEIGHT, Length.px(CONDITION_HEIGHT))
-				.set(StyleProperties.PADDING, Sides.of(Length.zero(), Length.px(CONDITION_PADDING)));
+			.set(StyleProperties.WIDTH, Dimension.auto())
+			.set(StyleProperties.HEIGHT, Length.px(CONDITION_HEIGHT))
+			.set(StyleProperties.PADDING, Sides.of(Length.zero(), Length.px(CONDITION_PADDING)));
 		Clicks.onPress(condition, content::insertCondition);
 		// it goes in place of the selection, and its popup gets the keyboard
 		EditorTheme.keepFocus(condition);

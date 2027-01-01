@@ -76,7 +76,8 @@ class EditLayoutScreenTest {
 	void restoreTheModules() {
 		screen.removed();
 		for (MovableHud module : Modules.getMovableModules()) enabled(module).resetToDefault();
-		for (String id : List.of("boss_bar", "hotbar")) FlexHudConfig.FILE.group(id).entries().values().forEach(ConfigEntry::resetToDefault);
+		for (String id : List.of("boss_bar", "hotbar"))
+			FlexHudConfig.FILE.group(id).entries().values().forEach(ConfigEntry::resetToDefault);
 	}
 
 	@SuppressWarnings("unchecked")
@@ -86,9 +87,9 @@ class EditLayoutScreenTest {
 
 	private static MovableBox place(String id, HudPlacement placement) {
 		MovableBox placed = Modules.getMovableModules().stream()
-				.filter(module -> module.getID().equals(id))
-				.findFirst().orElseThrow()
-				.getMovableBoxes().getFirst();
+			.filter(module -> module.getID().equals(id))
+			.findFirst().orElseThrow()
+			.getMovableBoxes().getFirst();
 		placed.setPlacement(placement);
 		return placed;
 	}
@@ -146,16 +147,17 @@ class EditLayoutScreenTest {
 	private List<Guide> shownGuides() {
 		screen.root().updateLayout();
 		return ((Div) screen.root().child(0)).children().stream()
-				.filter(Guide.class::isInstance).map(Guide.class::cast)
-				.filter(guide -> ScreenGeometry.boundsOnScreen(guide) != null)
-				.filter(guide -> guide.usedStyle().get(StyleProperties.VISIBLE))
-				.toList();
+			.filter(Guide.class::isInstance).map(Guide.class::cast)
+			.filter(guide -> ScreenGeometry.boundsOnScreen(guide) != null)
+			.filter(guide -> guide.usedStyle().get(StyleProperties.VISIBLE))
+			.toList();
 	}
 
 	private Rect boundsOfTheBox() {
 		screen.root().updateLayout();
 		for (FlexNode child : ((Div) screen.root().child(0)).children()) {
-			if (child instanceof LayoutBox layoutBox && layoutBox.box() == box) return Objects.requireNonNull(ScreenGeometry.boundsOnScreen(layoutBox));
+			if (child instanceof LayoutBox layoutBox && layoutBox.box() == box)
+				return Objects.requireNonNull(ScreenGeometry.boundsOnScreen(layoutBox));
 		}
 		throw new AssertionError("no box");
 	}

@@ -37,8 +37,8 @@ final class ModifierEditor extends EditorPanel {
 
 	/** @param onApply returns the translation key of what prevents the change, or null when it is done */
 	ModifierEditor(
-			Modifier<?, ?> modifier, List<String> arguments,
-			Function<ResolvedModifier<?, ?>, @Nullable String> onApply, @Nullable Runnable onDelete, Runnable onCancel
+		Modifier<?, ?> modifier, List<String> arguments,
+		Function<ResolvedModifier<?, ?>, @Nullable String> onApply, @Nullable Runnable onDelete, Runnable onCancel
 	) {
 		super(modifier.uiMetadata().getName(modifier.key()), onDelete, onCancel);
 		this.modifier = modifier;
@@ -53,9 +53,9 @@ final class ModifierEditor extends EditorPanel {
 	private void addDescription() {
 		Div description = EditorTheme.label(modifier.uiMetadata().getDescription(modifier.key()));
 		description.declaredStyle()
-				.set(StyleProperties.COLOR, EditorTheme.SECONDARY_COLOR)
-				.set(StyleProperties.WHITE_SPACE, WhiteSpace.WRAP)
-				.set(StyleProperties.MAX_WIDTH, Length.px(MAX_DESCRIPTION_WIDTH));
+			.set(StyleProperties.COLOR, EditorTheme.SECONDARY_COLOR)
+			.set(StyleProperties.WHITE_SPACE, WhiteSpace.WRAP)
+			.set(StyleProperties.MAX_WIDTH, Length.px(MAX_DESCRIPTION_WIDTH));
 		addContent(description);
 	}
 
@@ -69,8 +69,8 @@ final class ModifierEditor extends EditorPanel {
 			field.setValidator(ModifierChoices.typed(modifier, kind));
 			// as wide as the popup
 			field.declaredStyle()
-					.set(StyleProperties.MIN_WIDTH, Length.percent(100))
-					.set(StyleProperties.MARGIN_TOP, Length.px(LABEL_GAP));
+				.set(StyleProperties.MIN_WIDTH, Length.percent(100))
+				.set(StyleProperties.MARGIN_TOP, Length.px(LABEL_GAP));
 			fields.add(field);
 
 			Div part = EditorTheme.label(parameters.get(i).getName(modifier.key()));
@@ -90,9 +90,9 @@ final class ModifierEditor extends EditorPanel {
 
 	private void addBranches(List<String> arguments) {
 		branchRows.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.ROW_GAP, Length.px(EditorTheme.GAP));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.ROW_GAP, Length.px(EditorTheme.GAP));
 		List<String> values = arguments.isEmpty() ? ModifierChoices.defaultArguments(modifier) : arguments;
 		for (int i = 0; i + 2 < values.size(); i += 3) addBranch(values.get(i), values.get(i + 1), values.get(i + 2));
 		addContent(branchRows, EditorTheme.row(new EditorButton(Component.literal("+"), this::addDefaultBranch)));
@@ -130,7 +130,8 @@ final class ModifierEditor extends EditorPanel {
 	private List<String> arguments() {
 		List<String> arguments = new ArrayList<>();
 		for (TextInput field : fields) arguments.add(field.value());
-		for (Branch branch : branches) arguments.addAll(List.of(branch.operator, branch.threshold.value(), branch.result.value()));
+		for (Branch branch : branches)
+			arguments.addAll(List.of(branch.operator, branch.threshold.value(), branch.result.value()));
 		return arguments;
 	}
 

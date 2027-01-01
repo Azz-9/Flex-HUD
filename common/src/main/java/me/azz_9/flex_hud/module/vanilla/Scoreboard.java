@@ -65,13 +65,13 @@ public final class Scoreboard extends VanillaHudModule {
 		if (example == null) {
 			net.minecraft.world.scores.Scoreboard scoreboard = new net.minecraft.world.scores.Scoreboard();
 			example = new Objective(
-					scoreboard,
-					"health",
-					ObjectiveCriteria.HEALTH,
-					Component.literal("Health"),
-					ObjectiveCriteria.HEALTH.getDefaultRenderType(),
-					false,
-					null
+				scoreboard,
+				"health",
+				ObjectiveCriteria.HEALTH,
+				Component.literal("Health"),
+				ObjectiveCriteria.HEALTH.getDefaultRenderType(),
+				false,
+				null
 			);
 			for (String player : List.of("Player1", "Player2", "Player3")) {
 				scoreboard.getOrCreatePlayerScore(() -> player, example);

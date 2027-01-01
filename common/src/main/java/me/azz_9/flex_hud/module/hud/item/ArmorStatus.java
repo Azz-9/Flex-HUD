@@ -69,8 +69,8 @@ public final class ArmorStatus extends TextHudModule {
 
 	public ArmorStatus() {
 		super("armor_status", Arrays.stream(Piece.values())
-				.map(piece -> HudPlacement.at(2, -30 + piece.ordinal() * (ItemImg.SIZE + VERTICAL_GAP), START, CENTER))
-				.toList());
+			.map(piece -> HudPlacement.at(2, -30 + piece.ordinal() * (ItemImg.SIZE + VERTICAL_GAP), START, CENTER))
+			.toList());
 	}
 
 	private boolean isUsed(Piece piece) {
@@ -108,8 +108,8 @@ public final class ArmorStatus extends TextHudModule {
 		LocalPlayer player = context.preview() ? null : MINECRAFT.player;
 		boolean inWorld = MINECRAFT.level != null;
 		boolean withArrows = player == null
-				|| isUsed(Piece.MAIN_HAND) && shootsArrows(player.getMainHandItem())
-				|| isUsed(Piece.OFF_HAND) && shootsArrows(player.getOffhandItem());
+			|| isUsed(Piece.MAIN_HAND) && shootsArrows(player.getMainHandItem())
+			|| isUsed(Piece.OFF_HAND) && shootsArrows(player.getOffhandItem());
 
 		for (Piece piece : Piece.VALUES) {
 			ItemLine line = lines.get(piece.ordinal());
@@ -156,8 +156,8 @@ public final class ArmorStatus extends TextHudModule {
 		if (!piece.isArrow()) return ItemUtils.getStackCount(stack, inventory);
 		if (separateArrowTypes.value()) return ItemUtils.getItemCount(piece.example.get(), inventory);
 		return ItemUtils.getItemCount(Items.ARROW, inventory)
-				+ ItemUtils.getItemCount(Items.SPECTRAL_ARROW, inventory)
-				+ ItemUtils.getItemCount(Items.TIPPED_ARROW, inventory);
+			+ ItemUtils.getItemCount(Items.SPECTRAL_ARROW, inventory)
+			+ ItemUtils.getItemCount(Items.TIPPED_ARROW, inventory);
 	}
 
 	/** Puts the lines in the boxes the player asked for, with the items on the side of the closest edge of the window. */
@@ -172,10 +172,10 @@ public final class ArmorStatus extends TextHudModule {
 		boolean vertical = apart || displayMode.value() == DisplayMode.VERTICAL;
 		Div content = box().content();
 		content.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, vertical ? FlexDirection.COLUMN : FlexDirection.ROW)
-				.set(StyleProperties.ALIGN_ITEMS, vertical ? alignment.value().toAlignItems(box().getAnchorX()) : AlignItems.START)
-				.set(StyleProperties.GAP, vertical ? COLUMN_GAP : ROW_GAP);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, vertical ? FlexDirection.COLUMN : FlexDirection.ROW)
+			.set(StyleProperties.ALIGN_ITEMS, vertical ? alignment.value().toAlignItems(box().getAnchorX()) : AlignItems.START)
+			.set(StyleProperties.GAP, vertical ? COLUMN_GAP : ROW_GAP);
 		boolean itemAfterText = vertical && isInRightHalf(box());
 		for (int i = 0; i < lines.size(); i++) {
 			lines.get(i).setItemAfterText(apart ? isInRightHalf(boxes().get(i)) : itemAfterText);
@@ -203,8 +203,8 @@ public final class ArmorStatus extends TextHudModule {
 		BooleanOption independentOption = options.add(BooleanOption.builder(independent).label(label("move_each_pieces_independently")));
 		EnumOption<DisplayMode> modeOption = options.add(EnumOption.builder(displayMode).label(label("orientation")).dependsOn(independentOption, false));
 		options.add(EnumOption.builder(alignment).label(label("alignment"))
-				.dependsOn(independentOption, false)
-				.dependsOn(modeOption, DisplayMode.VERTICAL));
+			.dependsOn(independentOption, false)
+			.dependsOn(modeOption, DisplayMode.VERTICAL));
 	}
 
 	/** The order is the one of the boxes in the config file: it cannot change. */

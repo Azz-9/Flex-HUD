@@ -35,12 +35,12 @@ public class BiomeDisplayTest {
 		}
 
 		assertTrue(
-				missingBiomes.isEmpty(),
-				() -> "Missing colors for biomes:\n" +
-						missingBiomes.stream()
-								.map(biome -> "- " + biome.identifier().getPath())
-								.sorted()
-								.collect(Collectors.joining("\n")) + "\n"
+			missingBiomes.isEmpty(),
+			() -> "Missing colors for biomes:\n" +
+				missingBiomes.stream()
+					.map(biome -> "- " + biome.identifier().getPath())
+					.sorted()
+					.collect(Collectors.joining("\n")) + "\n"
 		);
 	}
 }

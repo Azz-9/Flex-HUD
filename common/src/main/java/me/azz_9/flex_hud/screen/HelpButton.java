@@ -40,13 +40,13 @@ public final class HelpButton extends FlexClickableDiv {
 		this.lineKeys = lineKeys;
 		setNarrationLabel("flex_hud.help_widget");
 		declaredStyle()
-				.set(StyleProperties.POSITION, Position.ABSOLUTE)
-				.set(StyleProperties.LEFT, Length.px(MARGIN))
-				.set(StyleProperties.BOTTOM, Length.px(MARGIN))
-				.set(StyleProperties.WIDTH, Length.px(SIZE))
-				.set(StyleProperties.HEIGHT, Length.px(SIZE))
-				.set(StyleProperties.CURSOR, Cursor.POINTER)
-				.set(StyleProperties.BACKGROUND_IMAGE, BackgroundImage.of(SPRITE));
+			.set(StyleProperties.POSITION, Position.ABSOLUTE)
+			.set(StyleProperties.LEFT, Length.px(MARGIN))
+			.set(StyleProperties.BOTTOM, Length.px(MARGIN))
+			.set(StyleProperties.WIDTH, Length.px(SIZE))
+			.set(StyleProperties.HEIGHT, Length.px(SIZE))
+			.set(StyleProperties.CURSOR, Cursor.POINTER)
+			.set(StyleProperties.BACKGROUND_IMAGE, BackgroundImage.of(SPRITE));
 	}
 
 	@Override
@@ -55,13 +55,13 @@ public final class HelpButton extends FlexClickableDiv {
 
 		Div help = new Div();
 		help.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.ROW_GAP, Length.px(LINE_GAP))
-				.set(StyleProperties.WIDTH, Length.px(HELP_WIDTH))
-				.set(StyleProperties.PADDING, Sides.of(Length.px(HELP_PADDING)))
-				.set(StyleProperties.WHITE_SPACE, WhiteSpace.WRAP)
-				.set(StyleProperties.BACKGROUND_COLOR, Colors.BLACK_TRANSPARENT);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.ROW_GAP, Length.px(LINE_GAP))
+			.set(StyleProperties.WIDTH, Length.px(HELP_WIDTH))
+			.set(StyleProperties.PADDING, Sides.of(Length.px(HELP_PADDING)))
+			.set(StyleProperties.WHITE_SPACE, WhiteSpace.WRAP)
+			.set(StyleProperties.BACKGROUND_COLOR, Colors.BLACK_TRANSPARENT);
 		for (String key : lineKeys) {
 			Div line = new Div();
 			line.addText(key);

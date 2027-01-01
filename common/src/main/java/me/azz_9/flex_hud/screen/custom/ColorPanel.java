@@ -45,11 +45,11 @@ final class ColorPanel extends Div {
 	static ColorPanel color(ColorSummary current, Consumer<List<ColorLayer>> onChange, Runnable onDone) {
 		ColorPanel panel = new ColorPanel(onChange);
 		panel.add(buttonRow(
-				panel.createNoColorButton(onDone),
-				new EditorButton("flex_hud.create_module_screen.editor.chroma", () -> {
-					onChange.accept(List.of(ChromaColorLayer.INSTANCE));
-					onDone.run();
-				})
+			panel.createNoColorButton(onDone),
+			new EditorButton("flex_hud.create_module_screen.editor.chroma", () -> {
+				onChange.accept(List.of(ChromaColorLayer.INSTANCE));
+				onDone.run();
+			})
 		));
 		panel.showPicker(primary(current), color -> onChange.accept(List.of(new StaticColorLayer(color))));
 		return panel;
@@ -86,9 +86,9 @@ final class ColorPanel extends Div {
 		FlexColorPicker newPicker = new FlexColorPicker(Colors.BLACK | color, false);
 		// as wide as the buttons above it, when they need more than it does
 		newPicker.declaredStyle()
-				.set(StyleProperties.PADDING, Sides.of(Length.zero()))
-				.set(StyleProperties.WIDTH, Dimension.auto())
-				.set(StyleProperties.MIN_WIDTH, Length.px(PICKER_WIDTH));
+			.set(StyleProperties.PADDING, Sides.of(Length.zero()))
+			.set(StyleProperties.WIDTH, Dimension.auto())
+			.set(StyleProperties.MIN_WIDTH, Length.px(PICKER_WIDTH));
 		newPicker.events().addEventListener(InputEvent.class, event -> onPick.accept(newPicker.color() & RGB));
 		picker = add(newPicker);
 	}
@@ -129,11 +129,11 @@ final class ColorPanel extends Div {
 			private End(@Translatable String label, int color) {
 				button = new EditorButton(label, () -> edit(this));
 				swatch.declaredStyle()
-						.set(StyleProperties.POSITION, Position.ABSOLUTE)
-						.set(StyleProperties.LEFT, Length.px(1))
-						.set(StyleProperties.RIGHT, Length.px(1))
-						.set(StyleProperties.BOTTOM, Length.px(1))
-						.set(StyleProperties.HEIGHT, Length.px(SWATCH_HEIGHT));
+					.set(StyleProperties.POSITION, Position.ABSOLUTE)
+					.set(StyleProperties.LEFT, Length.px(1))
+					.set(StyleProperties.RIGHT, Length.px(1))
+					.set(StyleProperties.BOTTOM, Length.px(1))
+					.set(StyleProperties.HEIGHT, Length.px(SWATCH_HEIGHT));
 				button.declaredStyle().set(StyleProperties.POSITION, Position.RELATIVE);
 				button.add(swatch);
 				setColor(color);

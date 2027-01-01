@@ -46,9 +46,9 @@ public class FabricPlatformHelper implements IPlatformHelper {
 	@Override
 	public void registerHudElement(Identifier beforeThis, Identifier identifier, BiConsumer<GuiGraphicsExtractor, DeltaTracker> hudElement) {
 		HudElementRegistry.attachElementBefore(
-				beforeThis,
-				identifier,
-				graphics -> hudElement.accept(graphics, graphics.deltaTracker())
+			beforeThis,
+			identifier,
+			graphics -> hudElement.accept(graphics, graphics.deltaTracker())
 		);
 	}
 

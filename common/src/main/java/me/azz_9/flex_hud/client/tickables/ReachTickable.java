@@ -25,8 +25,8 @@ public class ReachTickable implements Tickable {
 
 	public static void calculateReach(Player playerAttacking, Entity entityAttacked) {
 		if (entityAttacked instanceof LivingEntity &&
-				MINECRAFT.hitResult != null && MINECRAFT.hitResult.getType() == HitResult.Type.ENTITY &&
-				MINECRAFT.getCameraEntity() != null) {
+			MINECRAFT.hitResult != null && MINECRAFT.hitResult.getType() == HitResult.Type.ENTITY &&
+			MINECRAFT.getCameraEntity() != null) {
 
 			Vec3 lerpedPos = MINECRAFT.getCameraEntity().getPosition(1);
 			float eyeHeight = MINECRAFT.getCameraEntity().getEyeHeight(playerAttacking.getPose());
@@ -49,10 +49,10 @@ public class ReachTickable implements Tickable {
 		Vec3 eyePos = player.getEyePosition();
 
 		Either<BlockHitResult, Collection<EntityHitResult>> result = ProjectileUtil.getHitEntitiesAlong(
-				player,
-				player.getAttackRangeWith(weapon),
-				e -> PiercingWeapon.canHitEntity(player, e),
-				ClipContext.Block.COLLIDER
+			player,
+			player.getAttackRangeWith(weapon),
+			e -> PiercingWeapon.canHitEntity(player, e),
+			ClipContext.Block.COLLIDER
 		);
 		if (result.right().isEmpty()) {
 			return;

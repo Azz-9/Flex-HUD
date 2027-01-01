@@ -15,11 +15,11 @@ import snownee.jade.impl.ui.BoxElementImpl;
 public abstract class BoxElementImplMixin {
 
 	@ModifyExpressionValue(
-			method = "updateExpectedRect",
-			at = @At(
-					value = "INVOKE",
-					target = "Lsnownee/jade/util/ClientProxy;getBossBarRect()Lsnownee/jade/api/ui/Rect2f;"
-			)
+		method = "updateExpectedRect",
+		at = @At(
+			value = "INVOKE",
+			target = "Lsnownee/jade/util/ClientProxy;getBossBarRect()Lsnownee/jade/api/ui/Rect2f;"
+		)
 	)
 	private Rect2f modifyBossBarRect(Rect2f original) {
 		BossBar bossBar = Modules.getInstance().bossBar;
@@ -34,10 +34,10 @@ public abstract class BoxElementImplMixin {
 
 		VanillaBox box = bossBar.box();
 		return new Rect2f(
-				box.getRoundedX(),
-				box.getRoundedY(),
-				box.getWidth() * box.getScale(),
-				box.getHeight() * box.getScale()
+			box.getRoundedX(),
+			box.getRoundedY(),
+			box.getWidth() * box.getScale(),
+			box.getHeight() * box.getScale()
 		);
 	}
 }

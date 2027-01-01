@@ -24,12 +24,12 @@ class CachedNumberLabelTest {
 
 	@ParameterizedTest
 	@CsvSource({
-			"-0.0, 0, 0",
-			"-0.3, 0, 0",
-			"-0.04, 1, 0.0",
-			"-0.3, 1, -0.3",
-			"-0.6, 0, -1",
-			"12.34, 1, 12.3"
+		"-0.0, 0, 0",
+		"-0.3, 0, 0",
+		"-0.04, 1, 0.0",
+		"-0.3, 1, -0.3",
+		"-0.6, 0, -1",
+		"12.34, 1, 12.3"
 	})
 	void aNumberThatIsRoundedToZeroHasNoSign(float value, int decimals, String expected) {
 		assertEquals(new CachedLabel(Component.literal(expected)).width(), label.get(value, decimals).width());

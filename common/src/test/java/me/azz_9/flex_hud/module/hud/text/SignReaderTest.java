@@ -34,28 +34,28 @@ public class SignReaderTest {
 		}
 
 		assertTrue(
-				missingTextures.isEmpty(),
-				() -> "Missing sign textures:\n - "
-						+ String.join("\n - ", missingTextures)
+			missingTextures.isEmpty(),
+			() -> "Missing sign textures:\n - "
+				+ String.join("\n - ", missingTextures)
 		);
 	}
 
 	private static boolean resourceExists(Identifier location) {
 		String classpathPath = "assets/"
-				+ location.getNamespace()
-				+ "/"
-				+ location.getPath();
+			+ location.getNamespace()
+			+ "/"
+			+ location.getPath();
 
 		URL resource = SignReaderTest.class
-				.getClassLoader()
-				.getResource(classpathPath);
+			.getClassLoader()
+			.getResource(classpathPath);
 
 		return resource != null;
 	}
 
 	private static void checkTexture(
-			Identifier texture,
-			List<String> missingTextures
+		Identifier texture,
+		List<String> missingTextures
 	) {
 		if (!resourceExists(texture)) {
 			missingTextures.add(texture.toString());
@@ -67,7 +67,7 @@ public class SignReaderTest {
 
 		for (Field field : WoodType.class.getDeclaredFields()) {
 			if (Modifier.isStatic(field.getModifiers())
-					&& field.getType() == WoodType.class) {
+				&& field.getType() == WoodType.class) {
 				woodTypes.add((WoodType) field.get(null));
 			}
 		}

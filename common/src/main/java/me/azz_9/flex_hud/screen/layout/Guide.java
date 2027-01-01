@@ -19,14 +19,14 @@ final class Guide extends Div {
 	private Guide(StyleProperty<Dimension> side, StyleProperty<Dimension> thickness, StyleProperty<Dimension> length) {
 		this.side = side;
 		declaredStyle()
-				.set(StyleProperties.POSITION, Position.ABSOLUTE)
-				.set(StyleProperties.TOP, Length.zero())
-				.set(StyleProperties.LEFT, Length.zero())
-				.set(thickness, Length.px(1))
-				.set(length, Length.percent(100))
-				.set(StyleProperties.BACKGROUND_COLOR, COLOR)
-				.set(StyleProperties.POINTER_EVENTS, false)
-				.set(StyleProperties.VISIBLE, false);
+			.set(StyleProperties.POSITION, Position.ABSOLUTE)
+			.set(StyleProperties.TOP, Length.zero())
+			.set(StyleProperties.LEFT, Length.zero())
+			.set(thickness, Length.px(1))
+			.set(length, Length.percent(100))
+			.set(StyleProperties.BACKGROUND_COLOR, COLOR)
+			.set(StyleProperties.POINTER_EVENTS, false)
+			.set(StyleProperties.VISIBLE, false);
 	}
 
 	static Guide vertical() {

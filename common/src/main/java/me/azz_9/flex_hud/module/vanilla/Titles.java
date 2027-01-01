@@ -37,8 +37,8 @@ public final class Titles extends VanillaHudModule {
 
 	public Titles() {
 		super("titles",
-				HudPlacement.at(0, TITLE_Y, CENTER, CENTER),
-				HudPlacement.at(0, TITLE_Y + SUBTITLE_DISTANCE, CENTER, CENTER));
+			HudPlacement.at(0, TITLE_Y, CENTER, CENTER),
+			HudPlacement.at(0, TITLE_Y + SUBTITLE_DISTANCE, CENTER, CENTER));
 	}
 
 	public VanillaBox titleBox() {
@@ -75,9 +75,9 @@ public final class Titles extends VanillaHudModule {
 		int backgroundColor = ARGB.multiplyAlpha(background.color(), alpha / 255f);
 		if (ARGB.alpha(backgroundColor) != 0 && width != 0) {
 			graphics.fill(
-					-BackgroundLook.PADDING, -BackgroundLook.PADDING,
-					width + BackgroundLook.PADDING, font.lineHeight + BackgroundLook.PADDING,
-					backgroundColor
+				-BackgroundLook.PADDING, -BackgroundLook.PADDING,
+				width + BackgroundLook.PADDING, font.lineHeight + BackgroundLook.PADDING,
+				backgroundColor
 			);
 		}
 		graphics.text(font, text, 0, 0, ARGB.color(alpha, look.color()), look.hasShadow());

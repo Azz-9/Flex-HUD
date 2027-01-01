@@ -33,9 +33,9 @@ public final class Cps extends LineHudModule {
 		boolean right = showRightClick.value();
 		if (!left && !right) return "";
 		return (left ? CpsUtils.getLeftCps() : "")
-				+ (left && right ? " | " : "")
-				+ (right ? CpsUtils.getRightCps() : "")
-				+ (showSuffix.value() ? " CPS" : "");
+			+ (left && right ? " | " : "")
+			+ (right ? CpsUtils.getRightCps() : "")
+			+ (showSuffix.value() ? " CPS" : "");
 	}
 
 	@Override

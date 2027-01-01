@@ -39,9 +39,9 @@ public final class ReloadListeners {
 	/** Runs on the client thread, once every resource is loaded. */
 	private static void register(String name, Runnable onReload) {
 		Services.PLATFORM.registerReloadListener(
-				Identifier.fromNamespaceAndPath(MOD_ID, name),
-				(store, prepareExecutor, reloadSynchronizer, applyExecutor) ->
-						reloadSynchronizer.wait(Unit.INSTANCE).thenRunAsync(onReload, applyExecutor)
+			Identifier.fromNamespaceAndPath(MOD_ID, name),
+			(store, prepareExecutor, reloadSynchronizer, applyExecutor) ->
+				reloadSynchronizer.wait(Unit.INSTANCE).thenRunAsync(onReload, applyExecutor)
 		);
 	}
 }

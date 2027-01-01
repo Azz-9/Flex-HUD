@@ -34,8 +34,8 @@ public abstract class BoxedHudModule<B extends MovableBox> extends Module implem
 		anchorModeX = config().enumEntry("anchorModeX", AnchorMode.AUTO);
 		anchorModeY = config().enumEntry("anchorModeY", AnchorMode.AUTO);
 		boxes = IntStream.range(0, defaultPlacements.size())
-				.mapToObj(i -> factory.create(config(), defaultPlacements.size() == 1 ? "" : "-" + i, defaultPlacements.get(i)))
-				.toList();
+			.mapToObj(i -> factory.create(config(), defaultPlacements.size() == 1 ? "" : "-" + i, defaultPlacements.get(i)))
+			.toList();
 	}
 
 	/** The box of the module, or the first one. */
@@ -62,9 +62,9 @@ public abstract class BoxedHudModule<B extends MovableBox> extends Module implem
 		options.add(BooleanOption.builder(hideInF3).label("flex_hud.global.config.hide_in_f3"));
 		// the boxes stay where they are, but are measured from another side of the window
 		options.add(EnumOption.builder(anchorModeX).label("flex_hud.global.config.anchor_mode_x"))
-				.addWorkingValueListener(mode -> boxes.forEach(box -> box.setX(box.getX(), mode)));
+			.addWorkingValueListener(mode -> boxes.forEach(box -> box.setX(box.getX(), mode)));
 		options.add(EnumOption.builder(anchorModeY).label("flex_hud.global.config.anchor_mode_y"))
-				.addWorkingValueListener(mode -> boxes.forEach(box -> box.setY(box.getY(), mode)));
+			.addWorkingValueListener(mode -> boxes.forEach(box -> box.setY(box.getY(), mode)));
 		for (B box : boxes) options.track(new PlacementChanges(box));
 	}
 

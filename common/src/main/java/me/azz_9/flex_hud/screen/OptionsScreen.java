@@ -74,9 +74,9 @@ public final class OptionsScreen extends FlexScreen {
 	@Override
 	protected void onInit() {
 		root().declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
-				.set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.CENTER);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
+			.set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.CENTER);
 		menu = root().add(new Menu());
 	}
 
@@ -140,21 +140,21 @@ public final class OptionsScreen extends FlexScreen {
 
 		private Menu() {
 			declaredStyle()
-					.set(StyleProperties.POSITION, Position.RELATIVE)
-					.set(StyleProperties.DISPLAY, Display.FLEX)
-					.set(StyleProperties.COLUMN_GAP, Length.px(BUTTON_GAP))
-					.set(StyleProperties.OPACITY, 0f)
-					.transition(new Transition<>(StyleProperties.OPACITY, OPENING_DURATION, Ease.EASE_OUT_QUAD));
+				.set(StyleProperties.POSITION, Position.RELATIVE)
+				.set(StyleProperties.DISPLAY, Display.FLEX)
+				.set(StyleProperties.COLUMN_GAP, Length.px(BUTTON_GAP))
+				.set(StyleProperties.OPACITY, 0f)
+				.transition(new Transition<>(StyleProperties.OPACITY, OPENING_DURATION, Ease.EASE_OUT_QUAD));
 
 			logo.declaredStyle()
-					.set(StyleProperties.POSITION, Position.ABSOLUTE)
-					.set(StyleProperties.BOTTOM, Length.px(IconButton.SIZE + LOGO_GAP))
-					.set(StyleProperties.LEFT, Length.percent(50))
-					.set(StyleProperties.MARGIN_LEFT, Length.px(-LOGO_SIZE / 2f))
-					.set(StyleProperties.WIDTH, Length.px(LOGO_SIZE))
-					.set(StyleProperties.HEIGHT, Length.px(LOGO_SIZE))
-					.set(StyleProperties.TRANSFORM, Transform.builder().translateY(Length.px(LOGO_RISE)).build())
-					.transition(new Transition<>(StyleProperties.TRANSFORM, OPENING_DURATION, Ease.EASE_OUT_QUAD));
+				.set(StyleProperties.POSITION, Position.ABSOLUTE)
+				.set(StyleProperties.BOTTOM, Length.px(IconButton.SIZE + LOGO_GAP))
+				.set(StyleProperties.LEFT, Length.percent(50))
+				.set(StyleProperties.MARGIN_LEFT, Length.px(-LOGO_SIZE / 2f))
+				.set(StyleProperties.WIDTH, Length.px(LOGO_SIZE))
+				.set(StyleProperties.HEIGHT, Length.px(LOGO_SIZE))
+				.set(StyleProperties.TRANSFORM, Transform.builder().translateY(Length.px(LOGO_RISE)).build())
+				.transition(new Transition<>(StyleProperties.TRANSFORM, OPENING_DURATION, Ease.EASE_OUT_QUAD));
 
 			Clicks.onPress(enableButton, this::toggleMod);
 
@@ -169,16 +169,16 @@ public final class OptionsScreen extends FlexScreen {
 
 			disabledWarning.addText("flex_hud.options_screen.mod_is_disabled_warning");
 			disabledWarning.declaredStyle()
-					.set(StyleProperties.MINECRAFT_COLOR, Colors.RED)
-					.set(StyleProperties.FONT_STYLE, FontStyle.ITALIC)
-					.set(StyleProperties.TEXT_ALIGN, TextAlign.CENTER);
+				.set(StyleProperties.MINECRAFT_COLOR, Colors.RED)
+				.set(StyleProperties.FONT_STYLE, FontStyle.ITALIC)
+				.set(StyleProperties.TEXT_ALIGN, TextAlign.CENTER);
 			placeBelow(disabledWarning, WARNING_GAP);
 
 			updateButton.addText("flex_hud.options_screen.update");
 			placeBelow(updateButton, UPDATE_GAP);
 			updateButton.declaredStyle()
-					.set(StyleProperties.LEFT, Length.px(IconButton.SIZE + BUTTON_GAP))
-					.set(StyleProperties.WIDTH, Length.px(MAIN_BUTTON_WIDTH));
+				.set(StyleProperties.LEFT, Length.px(IconButton.SIZE + BUTTON_GAP))
+				.set(StyleProperties.WIDTH, Length.px(MAIN_BUTTON_WIDTH));
 			Clicks.onPress(updateButton, OptionsScreen.this::openUpdate);
 
 			addAll(logo, enableButton, modulesButton, layoutButton, disabledWarning, updateButton);
@@ -188,10 +188,10 @@ public final class OptionsScreen extends FlexScreen {
 
 		private static void placeBelow(FlexElement element, int gap) {
 			element.declaredStyle()
-					.set(StyleProperties.POSITION, Position.ABSOLUTE)
-					.set(StyleProperties.TOP, Length.px(IconButton.SIZE + gap))
-					.set(StyleProperties.LEFT, Length.zero())
-					.set(StyleProperties.WIDTH, Length.percent(100));
+				.set(StyleProperties.POSITION, Position.ABSOLUTE)
+				.set(StyleProperties.TOP, Length.px(IconButton.SIZE + gap))
+				.set(StyleProperties.LEFT, Length.zero())
+				.set(StyleProperties.WIDTH, Length.percent(100));
 		}
 
 		/** To be called once the menu has been laid out: a transition needs a state to start from. */

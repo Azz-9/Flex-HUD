@@ -20,8 +20,8 @@ public class TickRegistry {
 			if (tickable.shouldTick())
 				if (Constants.DEBUG) {
 					PerfTester.testTick(
-							tickable.getClass().getSimpleName(),
-							() -> tickable.tick(minecraft)
+						tickable.getClass().getSimpleName(),
+						() -> tickable.tick(minecraft)
 					);
 				} else {
 					tickable.tick(minecraft);

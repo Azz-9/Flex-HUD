@@ -51,29 +51,29 @@ final class VariablesPanel extends Div {
 		search.setHint("flex_hud.create_module_screen.searchbar_placeholder");
 		search.events().addEventListener(InputEvent.class, event -> showVariables());
 		search.declaredStyle()
-				.set(StyleProperties.WIDTH, Length.percent(100))
-				.set(StyleProperties.HEIGHT, Length.px(SEARCH_HEIGHT))
-				.set(StyleProperties.FLEX_SHRINK, 0f);
+			.set(StyleProperties.WIDTH, Length.percent(100))
+			.set(StyleProperties.HEIGHT, Length.px(SEARCH_HEIGHT))
+			.set(StyleProperties.FLEX_SHRINK, 0f);
 
 		list.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.START)
-				.set(StyleProperties.ROW_GAP, Length.px(ENTRY_GAP))
-				.set(StyleProperties.PADDING, Sides.of(Length.px(ENTRY_GAP), Length.px(MARGIN)))
-				.set(StyleProperties.FLEX_GROW, 1f)
-				.set(StyleProperties.FLEX_BASIS, Length.zero())
-				.set(StyleProperties.MIN_HEIGHT, Length.zero())
-				.set(StyleProperties.OVERFLOW_Y, Overflow.AUTO)
-				.set(StyleProperties.SCROLL_BEHAVIOR, ScrollBehavior.SMOOTH)
-				.set(StyleProperties.BACKGROUND_COLOR, LIST_BACKGROUND);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.START)
+			.set(StyleProperties.ROW_GAP, Length.px(ENTRY_GAP))
+			.set(StyleProperties.PADDING, Sides.of(Length.px(ENTRY_GAP), Length.px(MARGIN)))
+			.set(StyleProperties.FLEX_GROW, 1f)
+			.set(StyleProperties.FLEX_BASIS, Length.zero())
+			.set(StyleProperties.MIN_HEIGHT, Length.zero())
+			.set(StyleProperties.OVERFLOW_Y, Overflow.AUTO)
+			.set(StyleProperties.SCROLL_BEHAVIOR, ScrollBehavior.SMOOTH)
+			.set(StyleProperties.BACKGROUND_COLOR, LIST_BACKGROUND);
 
 		declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.ROW_GAP, Length.px(MARGIN))
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.PADDING, Sides.of(Length.px(MARGIN), Length.zero(), Length.zero(), Length.px(MARGIN)));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.ROW_GAP, Length.px(MARGIN))
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.PADDING, Sides.of(Length.px(MARGIN), Length.zero(), Length.zero(), Length.px(MARGIN)));
 		addAll(search, list);
 		reload();
 	}
@@ -100,9 +100,9 @@ final class VariablesPanel extends Div {
 	private static boolean matches(Variable<?> variable, String query) {
 		String key = variable.getKey().toLowerCase(Locale.ROOT);
 		return key.contains(query)
-				|| key.replace(".", "").contains(query)
-				|| variable.getName().getString().toLowerCase(Locale.ROOT).contains(query)
-				|| variable.getDescription().getString().toLowerCase(Locale.ROOT).contains(query);
+			|| key.replace(".", "").contains(query)
+			|| variable.getName().getString().toLowerCase(Locale.ROOT).contains(query)
+			|| variable.getDescription().getString().toLowerCase(Locale.ROOT).contains(query);
 	}
 
 	private FlexElement createEntry(Variable<?> variable) {
@@ -110,20 +110,20 @@ final class VariablesPanel extends Div {
 		entry.addTextLiteral(variable.getName().getString());
 		entry.setTooltip(variable.getDescription());
 		entry.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.HEIGHT, Length.px(ENTRY_HEIGHT))
-				.set(StyleProperties.PADDING, Sides.of(Length.zero(), Length.px(ENTRY_PADDING - 1)))
-				.set(StyleProperties.BACKGROUND_COLOR, ENTRY_COLOR)
-				.set(StyleProperties.BORDER, Sides.of(Border.of(Length.px(1), LineStyle.SOLID, ENTRY_BORDER)))
-				.set(StyleProperties.CURSOR, Cursor.POINTER)
-				.transition(
-					new Transition<>(StyleProperties.BORDER_TOP_COLOR, 200),
-					new Transition<>(StyleProperties.BORDER_RIGHT_COLOR, 200),
-					new Transition<>(StyleProperties.BORDER_BOTTOM_COLOR, 200),
-					new Transition<>(StyleProperties.BORDER_LEFT_COLOR, 200)
-				);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.HEIGHT, Length.px(ENTRY_HEIGHT))
+			.set(StyleProperties.PADDING, Sides.of(Length.zero(), Length.px(ENTRY_PADDING - 1)))
+			.set(StyleProperties.BACKGROUND_COLOR, ENTRY_COLOR)
+			.set(StyleProperties.BORDER, Sides.of(Border.of(Length.px(1), LineStyle.SOLID, ENTRY_BORDER)))
+			.set(StyleProperties.CURSOR, Cursor.POINTER)
+			.transition(
+				new Transition<>(StyleProperties.BORDER_TOP_COLOR, 200),
+				new Transition<>(StyleProperties.BORDER_RIGHT_COLOR, 200),
+				new Transition<>(StyleProperties.BORDER_BOTTOM_COLOR, 200),
+				new Transition<>(StyleProperties.BORDER_LEFT_COLOR, 200)
+			);
 		entry.declaredStyle().on(PseudoState.HOVER).set(StyleProperties.BORDER_COLOR, Sides.of(ENTRY_BORDER_HOVERED));
 		entry.declaredStyle().on(PseudoState.FOCUS_VISIBLE).set(StyleProperties.BORDER_COLOR, Sides.of(Colors.WHITE));
 		Clicks.onPress(entry, () -> onPick.accept(variable));

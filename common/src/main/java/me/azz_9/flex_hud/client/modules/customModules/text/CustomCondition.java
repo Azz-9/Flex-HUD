@@ -341,9 +341,9 @@ public final class CustomCondition {
 			for (int index = 1; index < terms.size(); index++) {
 				Term term = terms.get(index);
 				builder.append(' ')
-						.append(connectorFormatter.apply(term.connector()))
-						.append(' ')
-						.append(term.clause().displayText());
+					.append(connectorFormatter.apply(term.connector()))
+					.append(' ')
+					.append(term.clause().displayText());
 			}
 			return builder.toString();
 		}

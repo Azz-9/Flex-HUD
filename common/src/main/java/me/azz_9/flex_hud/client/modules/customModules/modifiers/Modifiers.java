@@ -35,43 +35,43 @@ public class Modifiers {
 	private static void registerBigDecimalModifiers() {
 		register(BigDecimal.class, BigDecimal.class, "abs", BigDecimal::abs);
 		registerRegex(
-				BigDecimal.class, BigDecimal.class,
-				"round", Pattern.compile("round\\.(\\d{1,2})"),
-				(val, arguments) -> val.setScale(Integer.parseInt(arguments.getFirst()), RoundingMode.HALF_UP),
-				uiFixed("round",
-						List.of(parameter("digits", Modifier.ParameterKind.INTEGER)),
-						arguments -> formatFixedRaw("round", List.of(parameter("digits", Modifier.ParameterKind.INTEGER)), arguments))
+			BigDecimal.class, BigDecimal.class,
+			"round", Pattern.compile("round\\.(\\d{1,2})"),
+			(val, arguments) -> val.setScale(Integer.parseInt(arguments.getFirst()), RoundingMode.HALF_UP),
+			uiFixed("round",
+				List.of(parameter("digits", Modifier.ParameterKind.INTEGER)),
+				arguments -> formatFixedRaw("round", List.of(parameter("digits", Modifier.ParameterKind.INTEGER)), arguments))
 		);
 		registerRegex(
-				BigDecimal.class, BigDecimal.class,
-				"floor", Pattern.compile("floor\\.(\\d{1,2})"),
-				(val, arguments) -> val.setScale(Integer.parseInt(arguments.getFirst()), RoundingMode.FLOOR),
-				uiFixed("floor",
-						List.of(parameter("digits", Modifier.ParameterKind.INTEGER)),
-						arguments -> formatFixedRaw("floor", List.of(parameter("digits", Modifier.ParameterKind.INTEGER)), arguments))
+			BigDecimal.class, BigDecimal.class,
+			"floor", Pattern.compile("floor\\.(\\d{1,2})"),
+			(val, arguments) -> val.setScale(Integer.parseInt(arguments.getFirst()), RoundingMode.FLOOR),
+			uiFixed("floor",
+				List.of(parameter("digits", Modifier.ParameterKind.INTEGER)),
+				arguments -> formatFixedRaw("floor", List.of(parameter("digits", Modifier.ParameterKind.INTEGER)), arguments))
 		);
 		registerRegex(
-				BigDecimal.class, BigDecimal.class,
-				"ceil", Pattern.compile("ceil\\.(\\d{1,2})"),
-				(val, arguments) -> val.setScale(Integer.parseInt(arguments.getFirst()), RoundingMode.CEILING),
-				uiFixed("ceil",
-						List.of(parameter("digits", Modifier.ParameterKind.INTEGER)),
-						arguments -> formatFixedRaw("ceil", List.of(parameter("digits", Modifier.ParameterKind.INTEGER)), arguments))
+			BigDecimal.class, BigDecimal.class,
+			"ceil", Pattern.compile("ceil\\.(\\d{1,2})"),
+			(val, arguments) -> val.setScale(Integer.parseInt(arguments.getFirst()), RoundingMode.CEILING),
+			uiFixed("ceil",
+				List.of(parameter("digits", Modifier.ParameterKind.INTEGER)),
+				arguments -> formatFixedRaw("ceil", List.of(parameter("digits", Modifier.ParameterKind.INTEGER)), arguments))
 		);
 		register(BigDecimal.class, BigDecimal.class, "negate", BigDecimal::negate);
 		registerRegex(
-				BigDecimal.class, BigDecimal.class,
-				"clamp", Pattern.compile("clamp\\.(-?\\d+)\\.(-?\\d+)"),
-				(val, arguments) -> val.min(new BigDecimal(arguments.getFirst())).max(new BigDecimal(arguments.get(1))),
-				uiFixed("clamp",
-						List.of(
-								parameter("min", Modifier.ParameterKind.DECIMAL),
-								parameter("max", Modifier.ParameterKind.DECIMAL)
-						),
-						arguments -> formatFixedRaw("clamp", List.of(
-								parameter("min", Modifier.ParameterKind.DECIMAL),
-								parameter("max", Modifier.ParameterKind.DECIMAL)
-						), arguments))
+			BigDecimal.class, BigDecimal.class,
+			"clamp", Pattern.compile("clamp\\.(-?\\d+)\\.(-?\\d+)"),
+			(val, arguments) -> val.min(new BigDecimal(arguments.getFirst())).max(new BigDecimal(arguments.get(1))),
+			uiFixed("clamp",
+				List.of(
+					parameter("min", Modifier.ParameterKind.DECIMAL),
+					parameter("max", Modifier.ParameterKind.DECIMAL)
+				),
+				arguments -> formatFixedRaw("clamp", List.of(
+					parameter("min", Modifier.ParameterKind.DECIMAL),
+					parameter("max", Modifier.ParameterKind.DECIMAL)
+				), arguments))
 		);
 		registerRegex(BigDecimal.class, BigDecimal.class, "min", Pattern.compile("min\\.(-?\\d+)"), (val, arguments) -> val.min(new BigDecimal(arguments.getFirst())), uiFixed("min", List.of(parameter("value", Modifier.ParameterKind.DECIMAL)), arguments -> formatFixedRaw("min", List.of(parameter("value", Modifier.ParameterKind.DECIMAL)), arguments)));
 		registerRegex(BigDecimal.class, BigDecimal.class, "max", Pattern.compile("max\\.(-?\\d+)"), (val, arguments) -> val.max(new BigDecimal(arguments.getFirst())), uiFixed("max", List.of(parameter("value", Modifier.ParameterKind.DECIMAL)), arguments -> formatFixedRaw("max", List.of(parameter("value", Modifier.ParameterKind.DECIMAL)), arguments)));
@@ -115,20 +115,20 @@ public class Modifiers {
 	}
 
 	private static <I, R> void registerCustom(Class<I> inputType,
-	                                          Class<R> outputType,
-	                                          String key,
-	                                          Function<String, @Nullable List<String>> parser,
-	                                          BiFunction<I, List<String>, R> modifierFunction,
-	                                          Modifier.UiMetadata uiMetadata) {
+											  Class<R> outputType,
+											  String key,
+											  Function<String, @Nullable List<String>> parser,
+											  BiFunction<I, List<String>, R> modifierFunction,
+											  Modifier.UiMetadata uiMetadata) {
 		MODIFIERS.add(new Modifier<>(key, parser, inputType, outputType, modifierFunction, uiMetadata));
 	}
 
 	private static <I, R> void registerRegex(Class<I> inputType,
-	                                         Class<R> outputType,
-	                                         String key,
-	                                         Pattern regex,
-	                                         BiFunction<I, List<String>, R> modifierFunction,
-	                                         Modifier.UiMetadata uiMetadata) {
+											 Class<R> outputType,
+											 String key,
+											 Pattern regex,
+											 BiFunction<I, List<String>, R> modifierFunction,
+											 Modifier.UiMetadata uiMetadata) {
 		registerCustom(inputType, outputType, key, raw -> matchRegex(regex, raw), modifierFunction, uiMetadata);
 	}
 
@@ -285,8 +285,8 @@ public class Modifiers {
 			cursor = thresholdEnd + 1;
 			int nextBranchStart = findNextConditionalBranchStart(rawInput, cursor);
 			String resultText = nextBranchStart == -1
-					? rawInput.substring(cursor)
-					: rawInput.substring(cursor, nextBranchStart - 1);
+				? rawInput.substring(cursor)
+				: rawInput.substring(cursor, nextBranchStart - 1);
 
 			arguments.add(operator.key);
 			arguments.add(threshold);
@@ -308,30 +308,30 @@ public class Modifiers {
 
 	private static Modifier.UiMetadata uiNone(String key) {
 		return new Modifier.UiMetadata(
-				Modifier.EditorKind.NONE,
-				List.of(),
-				arguments -> key,
-				arguments -> ""
+			Modifier.EditorKind.NONE,
+			List.of(),
+			arguments -> key,
+			arguments -> ""
 		);
 	}
 
 	private static Modifier.UiMetadata uiFixed(String key,
-	                                           List<Modifier.ParameterDefinition> parameters,
-	                                           Function<List<String>, String> rawFormatter) {
+											   List<Modifier.ParameterDefinition> parameters,
+											   Function<List<String>, String> rawFormatter) {
 		return new Modifier.UiMetadata(
-				parameters.isEmpty() ? Modifier.EditorKind.NONE : Modifier.EditorKind.FIXED_FIELDS,
-				parameters,
-				rawFormatter,
-				Modifiers::formatDisplayArguments
+			parameters.isEmpty() ? Modifier.EditorKind.NONE : Modifier.EditorKind.FIXED_FIELDS,
+			parameters,
+			rawFormatter,
+			Modifiers::formatDisplayArguments
 		);
 	}
 
 	private static Modifier.UiMetadata uiConditional() {
 		return new Modifier.UiMetadata(
-				Modifier.EditorKind.CONDITIONAL_BRANCHES,
-				List.of(parameter("branches", Modifier.ParameterKind.CONDITIONAL_BRANCHES)),
-				Modifiers::formatConditionalBranches,
-				Modifiers::formatConditionalDisplay
+			Modifier.EditorKind.CONDITIONAL_BRANCHES,
+			List.of(parameter("branches", Modifier.ParameterKind.CONDITIONAL_BRANCHES)),
+			Modifiers::formatConditionalBranches,
+			Modifiers::formatConditionalDisplay
 		);
 	}
 
@@ -340,8 +340,8 @@ public class Modifiers {
 	}
 
 	private static String formatFixedRaw(String key,
-	                                     List<Modifier.ParameterDefinition> parameters,
-	                                     List<String> arguments) {
+										 List<Modifier.ParameterDefinition> parameters,
+										 List<String> arguments) {
 		StringBuilder builder = new StringBuilder(key);
 		for (int i = 0; i < Math.min(parameters.size(), arguments.size()); i++) {
 			builder.append('.').append(escapeParameter(arguments.get(i), parameters.get(i).kind()));
@@ -375,8 +375,8 @@ public class Modifiers {
 		}
 
 		return String.join(", ", arguments.stream()
-				.map(argument -> argument.equals(" ") ? "' '" : argument)
-				.toList());
+			.map(argument -> argument.equals(" ") ? "' '" : argument)
+			.toList());
 	}
 
 	private static String formatConditionalBranches(List<String> arguments) {
@@ -391,10 +391,10 @@ public class Modifiers {
 			}
 
 			builder.append(arguments.get(i))
-					.append('.')
-					.append(arguments.get(i + 1))
-					.append('.')
-					.append(escapeText(arguments.get(i + 2)));
+				.append('.')
+				.append(arguments.get(i + 1))
+				.append('.')
+				.append(escapeText(arguments.get(i + 2)));
 		}
 		return builder.isEmpty() ? "if_gt.0." : builder.toString();
 	}

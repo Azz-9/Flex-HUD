@@ -21,10 +21,10 @@ final class ItemLine extends Div {
 
 	ItemLine(int gap) {
 		declaredStyle()
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.HEIGHT, Length.px(ItemImg.SIZE))
-				.set(StyleProperties.COLUMN_GAP, Length.px(gap));
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.HEIGHT, Length.px(ItemImg.SIZE))
+			.set(StyleProperties.COLUMN_GAP, Length.px(gap));
 		addAll(item, text);
 		hide();
 	}

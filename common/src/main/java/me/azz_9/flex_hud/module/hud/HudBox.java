@@ -29,13 +29,13 @@ public final class HudBox extends MovableBox {
 		super(config, keySuffix, defaultPlacement);
 
 		overlay.root().declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.START);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.START);
 		// the background goes around the box: it does not move what is in it
 		content.declaredStyle()
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.PADDING, Sides.of(Length.px(BackgroundLook.PADDING)))
-				.set(StyleProperties.MARGIN, Sides.of(Length.px(-BackgroundLook.PADDING)));
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.PADDING, Sides.of(Length.px(BackgroundLook.PADDING)))
+			.set(StyleProperties.MARGIN, Sides.of(Length.px(-BackgroundLook.PADDING)));
 		overlay.root().add(content);
 	}
 

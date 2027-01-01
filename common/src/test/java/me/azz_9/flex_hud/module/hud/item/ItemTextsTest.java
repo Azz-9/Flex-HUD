@@ -31,11 +31,11 @@ class ItemTextsTest {
 
 	@ParameterizedTest
 	@CsvSource({
-			"0, false, false, DAY_CLEAR",
-			"12749, true, false, DAY_RAIN",
-			"12750, false, false, NIGHT_CLEAR",
-			"47000, true, true, NIGHT_THUNDER",
-			"47251, true, true, DAY_THUNDER"
+		"0, false, false, DAY_CLEAR",
+		"12749, true, false, DAY_RAIN",
+		"12750, false, false, NIGHT_CLEAR",
+		"47000, true, true, NIGHT_THUNDER",
+		"47251, true, true, DAY_THUNDER"
 	})
 	void theIconOfTheWeatherIsNotTheSameAtNight(long time, boolean raining, boolean thundering, WeatherDisplay.Weather expected) {
 		assertEquals(expected, WeatherDisplay.Weather.of(time, raining, thundering));
@@ -45,8 +45,8 @@ class ItemTextsTest {
 		text.measure();
 		FlexOverlay overlay = new FlexOverlay();
 		overlay.root().declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.START);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.START);
 		overlay.root().add(text);
 		overlay.root().resize(640, 360);
 		overlay.root().updateLayout();

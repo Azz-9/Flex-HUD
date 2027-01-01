@@ -21,12 +21,12 @@ import me.azz_9.flex_hud.client.tickables.ReachTickable;
 public abstract class MultiPlayerGameModeMixin {
 
 	@Inject(
-			method = "attack",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/multiplayer/ClientPacketListener;send(Lnet/minecraft/network/protocol/Packet;)V",
-					ordinal = 0
-			)
+		method = "attack",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/multiplayer/ClientPacketListener;send(Lnet/minecraft/network/protocol/Packet;)V",
+			ordinal = 0
+		)
 	)
 	private void onAttack(Player player, Entity entity, CallbackInfo ci) {
 		if (!Modules.getInstance().reach.isActive()) {

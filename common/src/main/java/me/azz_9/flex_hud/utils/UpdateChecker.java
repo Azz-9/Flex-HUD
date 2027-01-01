@@ -69,39 +69,39 @@ public final class UpdateChecker {
 		String gameVersion = SharedConstants.getCurrentVersion().id();
 
 		HttpRequest request = HttpRequest.newBuilder(URI.create(
-						"https://api.modrinth.com/v2/project/" + PROJECT_SLUG + "/version"
-								+ "?loaders=" + toQueryArray(loader)
-								+ "&game_versions=" + toQueryArray(gameVersion)))
-				.header("User-Agent", "Azz-9/Flex-HUD/" + currentVersion)
-				.timeout(Duration.ofSeconds(10))
-				.build();
+				"https://api.modrinth.com/v2/project/" + PROJECT_SLUG + "/version"
+					+ "?loaders=" + toQueryArray(loader)
+					+ "&game_versions=" + toQueryArray(gameVersion)))
+			.header("User-Agent", "Azz-9/Flex-HUD/" + currentVersion)
+			.timeout(Duration.ofSeconds(10))
+			.build();
 
 		CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofString())
-				.thenAccept(response -> {
-					if (response.statusCode() != 200) {
-						FlexHudLogger.warn("Update check failed with HTTP status {}", response.statusCode());
-						return;
+			.thenAccept(response -> {
+				if (response.statusCode() != 200) {
+					FlexHudLogger.warn("Update check failed with HTTP status {}", response.statusCode());
+					return;
+				}
+				String latestVersion = currentVersion;
+				String latestVersionId = null;
+				for (JsonElement element : JsonParser.parseString(response.body()).getAsJsonArray()) {
+					JsonObject version = element.getAsJsonObject();
+					String versionNumber = version.get("version_number").getAsString();
+					if (isNewer(versionNumber, latestVersion)) {
+						latestVersion = versionNumber;
+						latestVersionId = version.get("id").getAsString();
 					}
-					String latestVersion = currentVersion;
-					String latestVersionId = null;
-					for (JsonElement element : JsonParser.parseString(response.body()).getAsJsonArray()) {
-						JsonObject version = element.getAsJsonObject();
-						String versionNumber = version.get("version_number").getAsString();
-						if (isNewer(versionNumber, latestVersion)) {
-							latestVersion = versionNumber;
-							latestVersionId = version.get("id").getAsString();
-						}
-					}
-					if (latestVersionId != null) {
-						// the id is used because a version number can be shared between loaders
-						latestVersionPage = URI.create(MOD_PAGE + "/version/" + latestVersionId);
-						FlexHudLogger.info("A new version of Flex HUD is available: {}", latestVersion);
-					}
-				})
-				.exceptionally(throwable -> {
-					FlexHudLogger.info("Update check failed: {}", throwable.toString());
-					return null;
-				});
+				}
+				if (latestVersionId != null) {
+					// the id is used because a version number can be shared between loaders
+					latestVersionPage = URI.create(MOD_PAGE + "/version/" + latestVersionId);
+					FlexHudLogger.info("A new version of Flex HUD is available: {}", latestVersion);
+				}
+			})
+			.exceptionally(throwable -> {
+				FlexHudLogger.info("Update check failed: {}", throwable.toString());
+				return null;
+			});
 	}
 
 	private static String toQueryArray(String value) {
@@ -121,7 +121,7 @@ public final class UpdateChecker {
 
 	private static int[] parse(String version) {
 		return Arrays.stream(version.split("-", 2)[0].split("\\."))
-				.mapToInt(Integer::parseInt)
-				.toArray();
+			.mapToInt(Integer::parseInt)
+			.toArray();
 	}
 }

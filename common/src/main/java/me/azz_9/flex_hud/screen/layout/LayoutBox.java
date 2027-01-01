@@ -76,10 +76,10 @@ final class LayoutBox extends Div {
 
 		setFocusPolicy(FocusPolicy.ALL);
 		declaredStyle()
-				.set(StyleProperties.POSITION, Position.ABSOLUTE)
-				.set(StyleProperties.BACKGROUND_COLOR, COLOR)
-				.set(StyleProperties.BORDER, border(BORDER_COLOR))
-				.set(StyleProperties.CURSOR, Cursor.MOVE);
+			.set(StyleProperties.POSITION, Position.ABSOLUTE)
+			.set(StyleProperties.BACKGROUND_COLOR, COLOR)
+			.set(StyleProperties.BORDER, border(BORDER_COLOR))
+			.set(StyleProperties.CURSOR, Cursor.MOVE);
 		declaredStyle().on(PseudoState.HOVER).set(StyleProperties.BORDER, border(BORDER_COLOR_HIGHLIGHTED));
 		declaredStyle().on(PseudoState.FOCUS).set(StyleProperties.BORDER, border(BORDER_COLOR_HIGHLIGHTED));
 		add(handle);
@@ -103,12 +103,12 @@ final class LayoutBox extends Div {
 		int width = (int) Math.ceil(box.getScaledWidth());
 		int height = (int) Math.ceil(box.getScaledHeight());
 		declaredStyle()
-				.set(StyleProperties.LEFT, Length.px(box.getRoundedX()))
-				.set(StyleProperties.TOP, Length.px(box.getRoundedY()))
-				.set(StyleProperties.WIDTH, Length.px(width))
-				.set(StyleProperties.HEIGHT, Length.px(height))
-				// a large box does not hide those that it contains
-				.set(StyleProperties.Z_INDEX, -width * height);
+			.set(StyleProperties.LEFT, Length.px(box.getRoundedX()))
+			.set(StyleProperties.TOP, Length.px(box.getRoundedY()))
+			.set(StyleProperties.WIDTH, Length.px(width))
+			.set(StyleProperties.HEIGHT, Length.px(height))
+			// a large box does not hide those that it contains
+			.set(StyleProperties.Z_INDEX, -width * height);
 		// not while it is held: it would jump to another corner
 		if (gesture != Gesture.RESIZE) handle.chooseCorner(width, height);
 		handle.follow(width, height);
@@ -195,14 +195,15 @@ final class LayoutBox extends Div {
 				grabX = press.mouseX() - box.getRoundedX();
 				grabY = press.mouseY() - box.getRoundedY();
 			}
-			case DragEvent drag when gesture == Gesture.DRAG -> screen.drag(this, drag.mouseX() - grabX, drag.mouseY() - grabY);
+			case DragEvent drag when gesture == Gesture.DRAG ->
+				screen.drag(this, drag.mouseX() - grabX, drag.mouseY() - grabY);
 			case MouseUpEvent release when release.leftClick() && gesture == Gesture.DRAG -> end();
 			case KeyDownEvent key when isArrow(key) && (gesture == null || gesture == Gesture.ARROW_KEYS) -> {
 				if (gesture == null) begin(Gesture.ARROW_KEYS);
 				heldArrows.add(key.keyCode());
 				moveTo(
-						box.getRoundedX() + heldDirection(InputConstants.KEY_LEFT, InputConstants.KEY_RIGHT),
-						box.getRoundedY() + heldDirection(InputConstants.KEY_UP, InputConstants.KEY_DOWN)
+					box.getRoundedX() + heldDirection(InputConstants.KEY_LEFT, InputConstants.KEY_RIGHT),
+					box.getRoundedY() + heldDirection(InputConstants.KEY_UP, InputConstants.KEY_DOWN)
 				);
 			}
 			case KeyUpEvent key when gesture == Gesture.ARROW_KEYS -> {
@@ -251,15 +252,15 @@ final class LayoutBox extends Div {
 
 		private Handle() {
 			declaredStyle()
-					.set(StyleProperties.POSITION, Position.ABSOLUTE)
-					.set(StyleProperties.WIDTH, Length.px(SIZE))
-					.set(StyleProperties.HEIGHT, Length.px(SIZE))
-					.set(StyleProperties.BACKGROUND_COLOR, COLOR);
+				.set(StyleProperties.POSITION, Position.ABSOLUTE)
+				.set(StyleProperties.WIDTH, Length.px(SIZE))
+				.set(StyleProperties.HEIGHT, Length.px(SIZE))
+				.set(StyleProperties.BACKGROUND_COLOR, COLOR);
 			value.declaredStyle()
-					.set(StyleProperties.POSITION, Position.ABSOLUTE)
-					.set(StyleProperties.TOP, Length.zero())
-					.set(StyleProperties.MINECRAFT_COLOR, Colors.WHITE)
-					.set(StyleProperties.POINTER_EVENTS, false);
+				.set(StyleProperties.POSITION, Position.ABSOLUTE)
+				.set(StyleProperties.TOP, Length.zero())
+				.set(StyleProperties.MINECRAFT_COLOR, Colors.WHITE)
+				.set(StyleProperties.POINTER_EVENTS, false);
 			add(value);
 		}
 
@@ -287,9 +288,9 @@ final class LayoutBox extends Div {
 
 		private void follow(int width, int height) {
 			declaredStyle()
-					.set(StyleProperties.LEFT, Length.px((right ? width : 0) - SIZE / 2 - BORDER_WIDTH))
-					.set(StyleProperties.TOP, Length.px((bottom ? height : 0) - SIZE / 2 - BORDER_WIDTH))
-					.set(StyleProperties.CURSOR, right == bottom ? Cursor.NWSE_RESIZE : Cursor.NESW_RESIZE);
+				.set(StyleProperties.LEFT, Length.px((right ? width : 0) - SIZE / 2 - BORDER_WIDTH))
+				.set(StyleProperties.TOP, Length.px((bottom ? height : 0) - SIZE / 2 - BORDER_WIDTH))
+				.set(StyleProperties.CURSOR, right == bottom ? Cursor.NWSE_RESIZE : Cursor.NESW_RESIZE);
 
 			boolean valueShown = gesture == Gesture.RESIZE && MINECRAFT.hasShiftDown();
 			value.declaredStyle().set(StyleProperties.VISIBLE, valueShown);
@@ -304,9 +305,9 @@ final class LayoutBox extends Div {
 			}
 			Dimension distance = Length.px(SIZE + VALUE_GAP);
 			value.declaredStyle()
-					.set(StyleProperties.LEFT, right ? distance : Dimension.auto())
-					.set(StyleProperties.RIGHT, right ? Dimension.auto() : distance)
-					.set(StyleProperties.TRANSFORM, Transform.builder().scale(VALUE_SCALE).origin(Length.percent(right ? 0 : 100), Length.zero()).build());
+				.set(StyleProperties.LEFT, right ? distance : Dimension.auto())
+				.set(StyleProperties.RIGHT, right ? Dimension.auto() : distance)
+				.set(StyleProperties.TRANSFORM, Transform.builder().scale(VALUE_SCALE).origin(Length.percent(right ? 0 : 100), Length.zero()).build());
 		}
 
 		@Override
@@ -319,7 +320,8 @@ final class LayoutBox extends Div {
 					grabX = (float) (press.mouseX() - cornerX());
 					grabY = (float) (press.mouseY() - cornerY());
 				}
-				case DragEvent drag when gesture == Gesture.RESIZE -> resizeTo(drag.mouseX() - grabX, drag.mouseY() - grabY);
+				case DragEvent drag when gesture == Gesture.RESIZE ->
+					resizeTo(drag.mouseX() - grabX, drag.mouseY() - grabY);
 				case MouseUpEvent release when release.leftClick() && gesture == Gesture.RESIZE -> end();
 				default -> {
 				}

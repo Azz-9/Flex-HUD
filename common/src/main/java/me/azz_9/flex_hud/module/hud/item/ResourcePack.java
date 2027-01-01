@@ -63,18 +63,18 @@ public final class ResourcePack extends TextHudModule implements TickableModule 
 		super("resource_pack", HudPlacement.at(0, 100, END, START));
 
 		icon.declaredStyle()
-				.set(StyleProperties.WIDTH, Length.px(ICON_SIZE))
-				.set(StyleProperties.HEIGHT, Length.px(ICON_SIZE))
-				.set(StyleProperties.FLEX_SHRINK, 0f);
+			.set(StyleProperties.WIDTH, Length.px(ICON_SIZE))
+			.set(StyleProperties.HEIGHT, Length.px(ICON_SIZE))
+			.set(StyleProperties.FLEX_SHRINK, 0f);
 		texts.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.ROW_GAP, Length.px(GAP));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.ROW_GAP, Length.px(GAP));
 		texts.addAll(title, description);
 		box().content().declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.COLUMN_GAP, Length.px(GAP));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.COLUMN_GAP, Length.px(GAP));
 		box().content().addAll(icon, texts);
 	}
 
@@ -138,8 +138,8 @@ public final class ResourcePack extends TextHudModule implements TickableModule 
 		boolean withDescription = showDescription.value();
 		description.declaredStyle().set(StyleProperties.DISPLAY, withDescription ? Display.BLOCK : Display.NONE);
 		texts.declaredStyle()
-				.set(StyleProperties.JUSTIFY_CONTENT, withDescription ? JustifyContent.START : JustifyContent.CENTER)
-				.set(StyleProperties.MARGIN_TOP, Length.px(withDescription ? GAP : 0));
+			.set(StyleProperties.JUSTIFY_CONTENT, withDescription ? JustifyContent.START : JustifyContent.CENTER)
+			.set(StyleProperties.MARGIN_TOP, Length.px(withDescription ? GAP : 0));
 
 		int color = textColor(context);
 		title.setColor(color, hasShadow());

@@ -61,11 +61,11 @@ class StripModulesTest {
 
 	@ParameterizedTest
 	@CsvSource({
-			"SMALL, false, 210x30",
-			"SMALL, true, 210x38",
-			"MEDIUM, false, 210x38",
-			"LARGE, false, 210x42",
-			"LARGE, true, 210x50"
+		"SMALL, false, 210x30",
+		"SMALL, true, 210x38",
+		"MEDIUM, false, 210x38",
+		"LARGE, false, 210x42",
+		"LARGE, true, 210x50"
 	})
 	void theCompassIsAsHighAsWhatItShows(String iconsSize, String showDegrees, String expected) {
 		choose(Modules.getInstance(false).compass);
@@ -77,10 +77,10 @@ class StripModulesTest {
 
 	@ParameterizedTest
 	@CsvSource({
-			"true, false, 42x150",
-			"false, false, 34x150",
-			"true, true, 49x150",
-			"false, true, 40x150"
+		"true, false, 42x150",
+		"false, false, 34x150",
+		"true, true, 49x150",
+		"false, true, 40x150"
 	})
 	void thePitchDisplayIsAsWideAsWhatItShows(String showMarker, String showDegrees, String expected) {
 		choose(Modules.getInstance(false).pitchDisplay);

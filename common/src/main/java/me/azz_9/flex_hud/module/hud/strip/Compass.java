@@ -67,18 +67,18 @@ public final class Compass extends TextHudModule {
 	private static final int ICON_SIZE = 9;
 
 	private static final Identifier JOURNEYMAP_DEFAULT_ICON =
-			Identifier.fromNamespaceAndPath(MOD_ID, "textures/gui/sprites/hud/journeymap_default_icon.png");
+		Identifier.fromNamespaceAndPath(MOD_ID, "textures/gui/sprites/hud/journeymap_default_icon.png");
 	private static final int JOURNEYMAP_DEFAULT_ICON_SIZE = 13;
 
 	/** Indexed by angle / 45. */
 	private static final CachedLabel[] CARDINALS = Stream
-			.of("south", "south_west", "west", "north_west", "north", "north_east", "east", "south_east")
-			.map(direction -> new CachedLabel(Component.translatable("flex_hud.compass.hud.direction_abbr." + direction)))
-			.toArray(CachedLabel[]::new);
+		.of("south", "south_west", "west", "north_west", "north", "north_east", "east", "south_east")
+		.map(direction -> new CachedLabel(Component.translatable("flex_hud.compass.hud.direction_abbr." + direction)))
+		.toArray(CachedLabel[]::new);
 	/** Indexed by angle / 15. The multiples of 45 are cardinal points and are not used. */
 	private static final CachedLabel[] INTERMEDIATE_ANGLES = IntStream.range(0, 24)
-			.mapToObj(step -> new CachedLabel(Component.literal(String.valueOf(step * 15))))
-			.toArray(CachedLabel[]::new);
+		.mapToObj(step -> new CachedLabel(Component.literal(String.valueOf(step * 15))))
+		.toArray(CachedLabel[]::new);
 	private static final Map<Identifier, Boolean> existingResources = new HashMap<>();
 
 	private final ConfigEntry<Boolean> showMarker = config().boolEntry("showMarker", true);
@@ -162,15 +162,15 @@ public final class Compass extends TextHudModule {
 		degrees.addOptions(options, label("show_degrees"), label("degrees_decimals"));
 		options.add(BooleanOption.builder(showIntermediatePoint).label(label("show_intermediate_point")));
 		options.add(BooleanOption.builder(showXaerosMapWaypoints).label(label("show_xaeros_map_waypoints"))
-				.dependsOn(FlexMods::isXaeroMinimapLoaded)
-				.tooltip(shown -> FlexMods.isXaeroMinimapLoaded() ? null : label("show_xaeros_map_waypoints.not_installed_tooltip")));
+			.dependsOn(FlexMods::isXaeroMinimapLoaded)
+			.tooltip(shown -> FlexMods.isXaeroMinimapLoaded() ? null : label("show_xaeros_map_waypoints.not_installed_tooltip")));
 		options.add(BooleanOption.builder(showJourneyMapWaypoints).label(label("show_journey_map_waypoints"))
-				.dependsOn(FlexMods::isJourneyMapLoaded)
-				.tooltip(shown -> FlexMods.isJourneyMapLoaded() ? null : label("show_journey_map_waypoints.not_installed_tooltip")));
+			.dependsOn(FlexMods::isJourneyMapLoaded)
+			.tooltip(shown -> FlexMods.isJourneyMapLoaded() ? null : label("show_journey_map_waypoints.not_installed_tooltip")));
 		options.add(BooleanOption.builder(overrideLocatorBar).label(label("override_locator_bar")));
 		BooleanOption mobs = options.add(BooleanOption.builder(showMobs).label(label("show_mobs")));
 		BooleanOption tamed = options.add(BooleanOption.builder(showTamedEntitiesPoint).label(label("show_tamed_entities_point"))
-				.dependsOn(mobs, false));
+			.dependsOn(mobs, false));
 		options.add(BooleanOption.builder(showOnlyPets).label(label("show_only_pets")).dependsOn(mobs, false).dependsOn(tamed));
 		options.add(EnumOption.builder(iconsSize).label(label("icons_size")));
 	}
@@ -180,7 +180,8 @@ public final class Compass extends TextHudModule {
 	}
 
 	/** A waypoint of JourneyMap that is turned on, in the dimension of the player, with the middle of its block. */
-	public record JourneyMapWaypoint(double x, double z, int color, @Nullable Identifier icon, int iconWidth, int iconHeight) {
+	public record JourneyMapWaypoint(double x, double z, int color, @Nullable Identifier icon, int iconWidth,
+	                                 int iconHeight) {
 	}
 
 	/** The top of some icons, without the degrees, and their scale. */
@@ -320,8 +321,10 @@ public final class Compass extends TextHudModule {
 			// the icons of both are in the same atlas: they are drawn at once
 			icons.submitSprites(graphics);
 
-			if (showXaerosMapWaypoints.value() && FlexMods.isXaeroMinimapLoaded()) drawXaeroWaypoints(graphics, position);
-			if (showJourneyMapWaypoints.value() && FlexMods.isJourneyMapLoaded()) drawJourneyMapWaypoints(graphics, position);
+			if (showXaerosMapWaypoints.value() && FlexMods.isXaeroMinimapLoaded())
+				drawXaeroWaypoints(graphics, position);
+			if (showJourneyMapWaypoints.value() && FlexMods.isJourneyMapLoaded())
+				drawJourneyMapWaypoints(graphics, position);
 		}
 
 		/** The angle between where the player looks and a point. */
@@ -374,7 +377,7 @@ public final class Compass extends TextHudModule {
 				pose.translate(x - iconWidth * place.scale() / 2, place.y() + degreesHeight);
 				pose.scale(place.scale());
 				graphics.blit(GuiPipeline.TEXTURED, icon, 0, 0, 0, 0, iconWidth, iconHeight, iconWidth, iconHeight,
-						ARGB.color(AngleStrip.alpha(x, WIDTH), waypoint.color()));
+					ARGB.color(AngleStrip.alpha(x, WIDTH), waypoint.color()));
 				pose.popMatrix();
 			}
 		}
@@ -408,7 +411,7 @@ public final class Compass extends TextHudModule {
 
 				icons.sprite(atlas.getSprite(sprite), x, y, size, size, ARGB.color(alpha, iconColor));
 				addPitchArrow(atlas, waypoint.pitchDirectionToCamera(level, MINECRAFT.gameRenderer, partialTickSupplier),
-						x, y, place.scale(), ARGB.color(alpha, FlexColors.WHITE));
+					x, y, place.scale(), ARGB.color(alpha, FlexColors.WHITE));
 			});
 		}
 
@@ -452,10 +455,10 @@ public final class Compass extends TextHudModule {
 		/** What the game does for its locator bar, with a projection that is only computed once for all the mobs. */
 		private TrackedWaypoint.PitchDirection pitchDirectionTo(Vec3 position, Vec3 cameraPosition) {
 			projection.transformProject(
-					(float) (position.x() - cameraPosition.x()),
-					(float) (position.y() - cameraPosition.y()),
-					(float) (position.z() - cameraPosition.z()),
-					projected
+				(float) (position.x() - cameraPosition.x()),
+				(float) (position.y() - cameraPosition.y()),
+				(float) (position.z() - cameraPosition.z()),
+				projected
 			);
 
 			boolean behind = projected.z > 1;

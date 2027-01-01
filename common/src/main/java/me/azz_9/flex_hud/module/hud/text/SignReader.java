@@ -65,8 +65,8 @@ public final class SignReader extends HudModule implements TickableModule {
 
 	private static Sign example() {
 		return new Sign(SignShape.STANDING, getSignTexture(WoodType.OAK), false, List.of(
-				Component.empty(),
-				Component.translatable("flex_hud.sign_reader.placeholder_content")
+			Component.empty(),
+			Component.translatable("flex_hud.sign_reader.placeholder_content")
 		), AbstractSignRenderer.DARK_TEXT_COLORS.pick(DyeColor.BLACK), null);
 	}
 
@@ -89,35 +89,35 @@ public final class SignReader extends HudModule implements TickableModule {
 		}
 
 		return new Sign(
-				hanging ? SignShape.HANGING : SignShape.STANDING,
-				hanging ? getHangingSignTexture(signBlock.type()) : getSignTexture(signBlock.type()),
-				side == SignTextSlot.FRONT,
-				text.getMessages(false),
-				text.hasGlowingText() ? AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(color) : darkColor,
-				outlineColor
+			hanging ? SignShape.HANGING : SignShape.STANDING,
+			hanging ? getHangingSignTexture(signBlock.type()) : getSignTexture(signBlock.type()),
+			side == SignTextSlot.FRONT,
+			text.getMessages(false),
+			text.hasGlowingText() ? AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(color) : darkColor,
+			outlineColor
 		);
 	}
 
 	static Identifier getSignTexture(WoodType woodType) {
 		return Identifier.parse(woodType.name())
-				.withPrefix("textures/block/")
-				.withSuffix("_sign.png");
+			.withPrefix("textures/block/")
+			.withSuffix("_sign.png");
 	}
 
 	static Identifier getHangingSignTexture(WoodType woodType) {
 		return Identifier.parse(woodType.name())
-				.withPrefix("textures/block/")
-				.withSuffix("_hanging_sign.png");
+			.withPrefix("textures/block/")
+			.withSuffix("_hanging_sign.png");
 	}
 
 	/** @param outlineColor null when the text does not glow */
 	private record Sign(
-			SignShape shape,
-			Identifier texture,
-			boolean front,
-			List<Component> lines,
-			int textColor,
-			@Nullable Integer outlineColor
+		SignShape shape,
+		Identifier texture,
+		boolean front,
+		List<Component> lines,
+		int textColor,
+		@Nullable Integer outlineColor
 	) {
 	}
 
@@ -159,8 +159,8 @@ public final class SignReader extends HudModule implements TickableModule {
 			shown = sign;
 			if (sign == null) return;
 			declaredStyle()
-					.set(StyleProperties.WIDTH, Length.px(sign.shape().width))
-					.set(StyleProperties.HEIGHT, Length.px(sign.shape().height));
+				.set(StyleProperties.WIDTH, Length.px(sign.shape().width))
+				.set(StyleProperties.HEIGHT, Length.px(sign.shape().height));
 		}
 
 		@Override
@@ -173,9 +173,9 @@ public final class SignReader extends HudModule implements TickableModule {
 			pose.pushMatrix();
 			pose.translate(contentBox().roundedX(), contentBox().roundedY());
 			graphics.blit(GuiPipeline.TEXTURED, shown.texture(), 0, 0,
-					shown.front() ? shape.frontU : shape.backU, shown.front() ? shape.frontV : shape.backV,
-					shape.width, shape.height, shape.textureSize, shape.textureSize,
-					FlexColors.WHITE);
+				shown.front() ? shape.frontU : shape.backU, shown.front() ? shape.frontV : shape.backV,
+				shape.width, shape.height, shape.textureSize, shape.textureSize,
+				FlexColors.WHITE);
 			renderLines(graphics, shown);
 			pose.popMatrix();
 		}

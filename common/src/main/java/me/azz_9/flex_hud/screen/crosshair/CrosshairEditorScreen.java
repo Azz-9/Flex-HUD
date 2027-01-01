@@ -69,25 +69,25 @@ public final class CrosshairEditorScreen extends FlexScreen {
 		this.option = option;
 		canvas = new CrosshairCanvas(option, () -> color, undoManager::addAction);
 		side.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.WIDTH, Length.px(SIDE_WIDTH));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.WIDTH, Length.px(SIDE_WIDTH));
 	}
 
 	@Override
 	protected void onInit() {
 		root().declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
-				.set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.CENTER)
-				.set(StyleProperties.BACKGROUND_COLOR, Colors.BLACK_TRANSPARENT);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
+			.set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.CENTER)
+			.set(StyleProperties.BACKGROUND_COLOR, Colors.BLACK_TRANSPARENT);
 
 		Div main = new Div();
 		main.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER);
 		main.addAll(canvas, createDoneButton());
 
 		side.removeAll();
@@ -95,17 +95,17 @@ public final class CrosshairEditorScreen extends FlexScreen {
 
 		Div panel = new Div();
 		panel.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.COLUMN_GAP, Length.px(PADDING))
-				.set(StyleProperties.PADDING, Sides.of(Length.px(PADDING)))
-				.set(StyleProperties.BACKGROUND_COLOR, PANEL_COLOR);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.COLUMN_GAP, Length.px(PADDING))
+			.set(StyleProperties.PADDING, Sides.of(Length.px(PADDING)))
+			.set(StyleProperties.BACKGROUND_COLOR, PANEL_COLOR);
 		panel.addAll(main, side);
 
 		root().addAll(panel, new HelpButton(
-				"flex_hud.crosshair_editor.help_widget.line1",
-				"flex_hud.crosshair_editor.help_widget.line2",
-				"flex_hud.crosshair_editor.help_widget.line3",
-				"flex_hud.crosshair_editor.help_widget.line4"
+			"flex_hud.crosshair_editor.help_widget.line1",
+			"flex_hud.crosshair_editor.help_widget.line2",
+			"flex_hud.crosshair_editor.help_widget.line3",
+			"flex_hud.crosshair_editor.help_widget.line4"
 		));
 		fitWindow();
 	}
@@ -127,9 +127,9 @@ public final class CrosshairEditorScreen extends FlexScreen {
 		FlexButton done = new FlexButton();
 		done.addText("gui.done");
 		done.declaredStyle()
-				.set(StyleProperties.WIDTH, Length.percent(100))
-				.set(StyleProperties.MAX_WIDTH, Length.px(DONE_WIDTH))
-				.set(StyleProperties.MARGIN_TOP, Length.px(DONE_MARGIN + PADDING));
+			.set(StyleProperties.WIDTH, Length.percent(100))
+			.set(StyleProperties.MAX_WIDTH, Length.px(DONE_WIDTH))
+			.set(StyleProperties.MARGIN_TOP, Length.px(DONE_MARGIN + PADDING));
 		Clicks.onPress(done, this::onClose);
 		return done;
 	}
@@ -141,22 +141,22 @@ public final class CrosshairEditorScreen extends FlexScreen {
 		FlexClickableDiv button = new FlexClickableDiv();
 		button.setNarrationLabel("flex_hud.crosshair_editor.color");
 		button.declaredStyle()
-				.set(StyleProperties.WIDTH, Length.px(COLOR_BUTTON_SIZE))
-				.set(StyleProperties.HEIGHT, Length.px(COLOR_BUTTON_SIZE))
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.CURSOR, Cursor.POINTER)
-				.set(StyleProperties.BACKGROUND_COLOR, color)
-				.set(StyleProperties.BORDER, Sides.of(COLOR_BORDER));
+			.set(StyleProperties.WIDTH, Length.px(COLOR_BUTTON_SIZE))
+			.set(StyleProperties.HEIGHT, Length.px(COLOR_BUTTON_SIZE))
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.CURSOR, Cursor.POINTER)
+			.set(StyleProperties.BACKGROUND_COLOR, color)
+			.set(StyleProperties.BORDER, Sides.of(COLOR_BORDER));
 		button.declaredStyle().on(PseudoState.HOVER).set(StyleProperties.BORDER, Sides.of(COLOR_BORDER_HOVERED));
 		Clicks.onPress(button, () -> openColorPicker(button));
 
 		Div row = new Div();
 		row.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.COLUMN_GAP, Length.px(PADDING))
-				.set(StyleProperties.MARGIN_TOP, Length.px(SIDE_GAP - PADDING));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.COLUMN_GAP, Length.px(PADDING))
+			.set(StyleProperties.MARGIN_TOP, Length.px(SIDE_GAP - PADDING));
 		row.addAll(label, button);
 		return row;
 	}
@@ -175,9 +175,9 @@ public final class CrosshairEditorScreen extends FlexScreen {
 		FlexButton clear = new FlexButton();
 		clear.addText("flex_hud.crosshair_editor.clear");
 		clear.declaredStyle()
-				.set(StyleProperties.WIDTH, Length.px(SIDE_WIDTH))
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.MARGIN_TOP, Length.px(SIDE_GAP));
+			.set(StyleProperties.WIDTH, Length.px(SIDE_WIDTH))
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.MARGIN_TOP, Length.px(SIDE_GAP));
 		Clicks.onPress(clear, () -> replaceTexture(CrosshairTexture.empty()));
 		return clear;
 	}
@@ -186,21 +186,21 @@ public final class CrosshairEditorScreen extends FlexScreen {
 		Div title = new Div();
 		title.addText("flex_hud.crosshair_editor.presets");
 		title.declaredStyle()
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.MARGIN_TOP, Length.px(SIDE_GAP))
-				.set(StyleProperties.MARGIN_BOTTOM, Length.px(2));
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.MARGIN_TOP, Length.px(SIDE_GAP))
+			.set(StyleProperties.MARGIN_BOTTOM, Length.px(2));
 		return title;
 	}
 
 	private FlexElement createPresets() {
 		Div presets = new Div();
 		presets.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.FLEX_GROW, 1f)
-				.set(StyleProperties.MIN_HEIGHT, Length.zero())
-				.set(StyleProperties.OVERFLOW_Y, Overflow.AUTO)
-				.set(StyleProperties.SCROLL_BEHAVIOR, ScrollBehavior.SMOOTH);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.FLEX_GROW, 1f)
+			.set(StyleProperties.MIN_HEIGHT, Length.zero())
+			.set(StyleProperties.OVERFLOW_Y, Overflow.AUTO)
+			.set(StyleProperties.SCROLL_BEHAVIOR, ScrollBehavior.SMOOTH);
 		for (int[][] texture : CrosshairTexture.PRESETS) {
 			FlexElement preset = new Preset(texture);
 			Clicks.onPress(preset, () -> replaceTexture(texture));
@@ -242,10 +242,10 @@ public final class CrosshairEditorScreen extends FlexScreen {
 			this.texture = texture;
 			setNarrationLabel("flex_hud.crosshair_editor.presets");
 			declaredStyle()
-					.set(StyleProperties.HEIGHT, Length.px(SIZE))
-					.set(StyleProperties.FLEX_SHRINK, 0f)
-					.set(StyleProperties.CURSOR, Cursor.POINTER)
-					.set(StyleProperties.BACKGROUND_COLOR, COLOR);
+				.set(StyleProperties.HEIGHT, Length.px(SIZE))
+				.set(StyleProperties.FLEX_SHRINK, 0f)
+				.set(StyleProperties.CURSOR, Cursor.POINTER)
+				.set(StyleProperties.BACKGROUND_COLOR, COLOR);
 			declaredStyle().on(PseudoState.HOVER).set(StyleProperties.BACKGROUND_COLOR, COLOR_HOVERED);
 			declaredStyle().on(PseudoState.FOCUS_VISIBLE).set(StyleProperties.BACKGROUND_COLOR, COLOR_HOVERED);
 		}

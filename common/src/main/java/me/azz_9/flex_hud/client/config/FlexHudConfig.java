@@ -15,9 +15,9 @@ import me.azz_9.flex_lib.config.ModConfig;
  */
 public final class FlexHudConfig {
 	public static final ModConfig FILE = ModConfig.create(MOD_ID, MOD_ID + "/" + MOD_ID + ".json")
-			.legacyFile(MOD_ID + ".json")
-			.migrate(ConfigMigrations::convertOldFormat)
-			.migrate(ConfigMigrations::renameOldKeys);
+		.legacyFile(MOD_ID + ".json")
+		.migrate(ConfigMigrations::convertOldFormat)
+		.migrate(ConfigMigrations::renameOldKeys);
 
 	private static final Codec<Integer> OPAQUE_COLOR = Codec.INT.xmap(ARGB::opaque, argb -> argb & 0xffffff);
 

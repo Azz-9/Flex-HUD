@@ -41,8 +41,8 @@ public final class PitchDisplay extends TextHudModule {
 
 	/** From -135 to 135, every 45 degrees. */
 	private static final CachedLabel[] ANGLES = IntStream.rangeClosed(-3, 3)
-			.mapToObj(step -> new CachedLabel(Component.literal(String.valueOf(step * 45))))
-			.toArray(CachedLabel[]::new);
+		.mapToObj(step -> new CachedLabel(Component.literal(String.valueOf(step * 45))))
+		.toArray(CachedLabel[]::new);
 
 	private final ConfigEntry<Boolean> displayWhenElytraIsEquipped = config().boolEntry("displayWhenElytraIsEquipped", false);
 	private final ConfigEntry<Boolean> showMarker = config().boolEntry("showMarker", true);
@@ -62,7 +62,7 @@ public final class PitchDisplay extends TextHudModule {
 		if (context.preview()) return true;
 		LocalPlayer player = MINECRAFT.player;
 		return player != null
-				&& (!displayWhenElytraIsEquipped.value() || player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA));
+			&& (!displayWhenElytraIsEquipped.value() || player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA));
 	}
 
 	@Override

@@ -56,15 +56,15 @@ final class CrosshairCanvas extends FlexElement {
 		this.brush = brush;
 		this.onStroke = onStroke;
 		declaredStyle()
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.CURSOR, Cursor.POINTER);
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.CURSOR, Cursor.POINTER);
 	}
 
 	void setPixelSize(int newPixelSize) {
 		pixelSize = newPixelSize;
 		declaredStyle()
-				.set(StyleProperties.WIDTH, Length.px(CrosshairTexture.SIZE * pixelSize))
-				.set(StyleProperties.HEIGHT, Length.px(CrosshairTexture.SIZE * pixelSize));
+			.set(StyleProperties.WIDTH, Length.px(CrosshairTexture.SIZE * pixelSize))
+			.set(StyleProperties.HEIGHT, Length.px(CrosshairTexture.SIZE * pixelSize));
 	}
 
 	@Override
@@ -126,7 +126,7 @@ final class CrosshairCanvas extends FlexElement {
 				int pixelLeft = left + x * pixelSize;
 				int pixelTop = top + y * pixelSize;
 				shapes.rect(pixelLeft + dotMargin, pixelTop + dotMargin, pixelLeft + pixelSize - dotMargin, pixelTop + pixelSize - dotMargin,
-						center ? EMPTY_COLOR_CENTER : EMPTY_COLOR, false, 0, 0);
+					center ? EMPTY_COLOR_CENTER : EMPTY_COLOR, false, 0, 0);
 			}
 		}
 		CrosshairTexture.draw(shapes, option.workingValue(), left, top, pixelSize, opacity);

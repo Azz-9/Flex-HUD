@@ -48,12 +48,12 @@ public class JourneyMapWaypointCollector extends Collector<Compass.JourneyMapWay
 
 				BlockPos pos = wp.getBlockPos();
 				waypoints.add(new Compass.JourneyMapWaypoint(
-						pos.getX() + 0.5,
-						pos.getZ() + 0.5,
-						wp.getColor(),
-						wp.getIconIdentifier(),
-						wp.getIconTextureWidth(),
-						wp.getIconTextureHeight()
+					pos.getX() + 0.5,
+					pos.getZ() + 0.5,
+					wp.getColor(),
+					wp.getIconIdentifier(),
+					wp.getIconTextureWidth(),
+					wp.getIconTextureHeight()
 				));
 			}
 		} catch (Throwable ignored) {
@@ -75,6 +75,6 @@ public class JourneyMapWaypointCollector extends Collector<Compass.JourneyMapWay
 	@Override
 	public boolean shouldTick() {
 		return FlexMods.isJourneyMapLoaded() &&
-				Modules.getInstance().compass.needsJourneyMapWaypoints();
+			Modules.getInstance().compass.needsJourneyMapWaypoints();
 	}
 }

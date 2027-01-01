@@ -21,14 +21,14 @@ public abstract class RowButton extends FlexClickableDiv {
 
 	static void applyStyle(FlexClickableDiv button) {
 		button.declaredStyle()
-				.set(StyleProperties.WIDTH, Length.px(SIZE))
-				.set(StyleProperties.HEIGHT, Length.px(SIZE))
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.CURSOR, Cursor.POINTER);
+			.set(StyleProperties.WIDTH, Length.px(SIZE))
+			.set(StyleProperties.HEIGHT, Length.px(SIZE))
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.CURSOR, Cursor.POINTER);
 		button.declaredStyle().on(PseudoState.FOCUS_VISIBLE).set(StyleProperties.BOX_SHADOW, new BoxShadow(0, 0, 0, 1, Colors.WHITE));
 		button.declaredStyle().on(PseudoState.DISABLED)
-				.set(StyleProperties.CURSOR, Cursor.NOT_ALLOWED)
-				.set(StyleProperties.OPACITY, DISABLED_OPACITY);
+			.set(StyleProperties.CURSOR, Cursor.NOT_ALLOWED)
+			.set(StyleProperties.OPACITY, DISABLED_OPACITY);
 	}
 
 	final void press() {

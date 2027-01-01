@@ -24,8 +24,8 @@ public interface Configurable extends Activable {
 
 	default List<String> getKeywords() {
 		return Lists.newArrayList(
-				getName().getString().toLowerCase(Locale.ROOT),
-				getID().toLowerCase(Locale.ROOT)
+			getName().getString().toLowerCase(Locale.ROOT),
+			getID().toLowerCase(Locale.ROOT)
 		);
 	}
 }

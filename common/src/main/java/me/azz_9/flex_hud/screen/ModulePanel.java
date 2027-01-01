@@ -28,22 +28,22 @@ final class ModulePanel extends Div {
 
 	ModulePanel() {
 		declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.MIN_WIDTH, Length.px(MIN_WIDTH))
-				.set(StyleProperties.MAX_WIDTH, Length.percent(100))
-				.set(StyleProperties.MIN_HEIGHT, Length.zero())
-				.set(StyleProperties.BACKGROUND_COLOR, Colors.BLACK_SEMI_TRANSPARENT);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.MIN_WIDTH, Length.px(MIN_WIDTH))
+			.set(StyleProperties.MAX_WIDTH, Length.percent(100))
+			.set(StyleProperties.MIN_HEIGHT, Length.zero())
+			.set(StyleProperties.BACKGROUND_COLOR, Colors.BLACK_SEMI_TRANSPARENT);
 	}
 
 	/** Puts the panel in the middle of {@code screen}. */
 	void addTo(Div screen) {
 		screen.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
-				.set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.CENTER)
-				.set(StyleProperties.PADDING, Sides.of(Length.px(SCREEN_MARGIN)));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
+			.set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.CENTER)
+			.set(StyleProperties.PADDING, Sides.of(Length.px(SCREEN_MARGIN)));
 		screen.add(this);
 	}
 
@@ -51,19 +51,19 @@ final class ModulePanel extends Div {
 		Div header = new Div();
 		header.addTextLiteral(title.getString());
 		header.declaredStyle()
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.TEXT_ALIGN, TextAlign.CENTER)
-				.set(StyleProperties.MINECRAFT_COLOR, Colors.WHITE)
-				.set(StyleProperties.PADDING, Sides.of(Length.px(SPACING)))
-				.set(StyleProperties.BORDER_BOTTOM, SEPARATOR);
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.TEXT_ALIGN, TextAlign.CENTER)
+			.set(StyleProperties.MINECRAFT_COLOR, Colors.WHITE)
+			.set(StyleProperties.PADDING, Sides.of(Length.px(SPACING)))
+			.set(StyleProperties.BORDER_BOTTOM, SEPARATOR);
 		add(header);
 	}
 
 	void addFooter(FlexElement... buttons) {
 		Div footer = createButtonRow(List.of(buttons));
 		footer.declaredStyle()
-				.set(StyleProperties.PADDING, Sides.of(Length.px(SPACING)))
-				.set(StyleProperties.BORDER_TOP, SEPARATOR);
+			.set(StyleProperties.PADDING, Sides.of(Length.px(SPACING)))
+			.set(StyleProperties.BORDER_TOP, SEPARATOR);
 		add(footer);
 	}
 
@@ -71,13 +71,13 @@ final class ModulePanel extends Div {
 	static Div createButtonRow(List<? extends FlexElement> buttons) {
 		Div row = new Div();
 		row.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.COLUMN_GAP, Length.px(SPACING));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.COLUMN_GAP, Length.px(SPACING));
 		for (FlexElement button : buttons) {
 			button.declaredStyle()
-					.set(StyleProperties.FLEX_GROW, 1f)
-					.set(StyleProperties.WIDTH, Length.zero());
+				.set(StyleProperties.FLEX_GROW, 1f)
+				.set(StyleProperties.WIDTH, Length.zero());
 			row.add(button);
 		}
 		return row;

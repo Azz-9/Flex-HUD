@@ -52,8 +52,8 @@ final class StyledText extends FlexElement {
 		Font font = MINECRAFT.font;
 		// a single line is cut between two letters, not between two words
 		List<FormattedText> split = maxLines == 1 && font.width(text) > maxWidth
-				? List.of(text, FormattedText.EMPTY)
-				: font.getSplitter().splitLines(text, maxWidth, Style.EMPTY);
+			? List.of(text, FormattedText.EMPTY)
+			: font.getSplitter().splitLines(text, maxWidth, Style.EMPTY);
 		List<FormattedText> shown = new ArrayList<>(split.subList(0, Math.min(split.size(), maxLines)));
 		if (split.size() > maxLines) {
 			int width = maxWidth - font.width(CommonComponents.ELLIPSIS);
@@ -62,8 +62,8 @@ final class StyledText extends FlexElement {
 		lines = Language.getInstance().getVisualOrder(shown);
 
 		declaredStyle()
-				.set(StyleProperties.WIDTH, Length.px(lines.stream().mapToInt(font::width).max().orElse(0)))
-				.set(StyleProperties.HEIGHT, Length.px(lines.size() * font.lineHeight));
+			.set(StyleProperties.WIDTH, Length.px(lines.stream().mapToInt(font::width).max().orElse(0)))
+			.set(StyleProperties.HEIGHT, Length.px(lines.size() * font.lineHeight));
 	}
 
 	/** The color of what has none in the text. */

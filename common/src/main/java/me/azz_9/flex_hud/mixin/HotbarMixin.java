@@ -11,7 +11,6 @@ import net.minecraft.world.entity.player.Player;
 
 import org.joml.Matrix3x2fStack;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.*;
 
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.module.vanilla.Hotbar;
@@ -38,8 +37,8 @@ public abstract class HotbarMixin {
 		// move the top left corner of the vanilla hotbar to the origin
 		matrices.pushMatrix();
 		matrices.translate(
-				Hotbar.WIDTH / 2 - graphics.guiWidth() / 2,
-				Hotbar.HEIGHT - graphics.guiHeight()
+			Hotbar.WIDTH / 2 - graphics.guiWidth() / 2,
+			Hotbar.HEIGHT - graphics.guiHeight()
 		);
 		original.call(graphics);
 		matrices.popMatrix();

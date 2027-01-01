@@ -62,9 +62,9 @@ public final class Crosshair extends Module {
 	private static final class Pipelines {
 		/** The blending of the crosshair of the game, whose pipeline needs a texture. */
 		private static final GuiPipeline INVERTING = GuiPipeline.of(new GuiRenderPipelineVariant(
-				"flex_hud_crosshair_no_tex",
-				false,
-				new ColorTargetState(new BlendFunction(BlendFactor.ONE_MINUS_DST_COLOR, BlendFactor.ONE_MINUS_SRC_COLOR, BlendFactor.ONE, BlendFactor.ZERO))
+			"flex_hud_crosshair_no_tex",
+			false,
+			new ColorTargetState(new BlendFunction(BlendFactor.ONE_MINUS_DST_COLOR, BlendFactor.ONE_MINUS_SRC_COLOR, BlendFactor.ONE, BlendFactor.ZERO))
 		));
 	}
 }

@@ -10,7 +10,8 @@ import net.minecraft.resources.Identifier;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 import me.azz_9.flex_hud.Constants;
 import me.azz_9.flex_hud.client.debug.PerfTester;
@@ -22,23 +23,23 @@ public abstract class CrosshairMixin {
 
 	// applied after the default order (1000) to wrap the other mods replacing this call without calling the original
 	@WrapOperation(
-			method = "extractCrosshair",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
-					ordinal = 0
-			),
-			order = 1100
+		method = "extractCrosshair",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
+			ordinal = 0
+		),
+		order = 1100
 	)
 	private void replaceCrosshair(
-			GuiGraphicsExtractor graphics,
-			GuiPipeline guiPipeline,
-			Identifier location,
-			int x,
-			int y,
-			int width,
-			int height,
-			Operation<Void> original
+		GuiGraphicsExtractor graphics,
+		GuiPipeline guiPipeline,
+		Identifier location,
+		int x,
+		int y,
+		int width,
+		int height,
+		Operation<Void> original
 	) {
 		Crosshair crosshair = Modules.getInstance().crosshair;
 
@@ -54,38 +55,38 @@ public abstract class CrosshairMixin {
 	}
 
 	@ModifyArg(
-			method = "extractCrosshair",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
-					ordinal = 1
-			),
-			index = 0
+		method = "extractCrosshair",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
+			ordinal = 1
+		),
+		index = 0
 	)
 	private GuiPipeline modifyFullAttackIndicatorPipeline(GuiPipeline original) {
 		return flex_hud$getAttackIndicatorPipeline(original);
 	}
 
 	@ModifyArg(
-			method = "extractCrosshair",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
-					ordinal = 2
-			),
-			index = 0
+		method = "extractCrosshair",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
+			ordinal = 2
+		),
+		index = 0
 	)
 	private GuiPipeline modifyAttackIndicatorBackgroundPipeline(GuiPipeline original) {
 		return flex_hud$getAttackIndicatorPipeline(original);
 	}
 
 	@ModifyArg(
-			method = "extractCrosshair",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V"
-			),
-			index = 0
+		method = "extractCrosshair",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V"
+		),
+		index = 0
 	)
 	private GuiPipeline modifyAttackIndicatorProgressPipeline(GuiPipeline original) {
 		return flex_hud$getAttackIndicatorPipeline(original);

@@ -14,14 +14,14 @@ import org.jspecify.annotations.Nullable;
  * Immutable snapshot of a {@link QuadBatch}.
  */
 record QuadBatchRenderState(
-		GuiPipeline pipeline,
-		TextureSetup textureSetup,
-		Matrix3x2fc pose,
-		float[] quads,
-		int[] colors,
-		boolean textured,
-		@Nullable ScreenRectangle scissorArea,
-		@Nullable ScreenRectangle bounds
+	GuiPipeline pipeline,
+	TextureSetup textureSetup,
+	Matrix3x2fc pose,
+	float[] quads,
+	int[] colors,
+	boolean textured,
+	@Nullable ScreenRectangle scissorArea,
+	@Nullable ScreenRectangle bounds
 ) implements GuiElementRenderState {
 
 	@Override

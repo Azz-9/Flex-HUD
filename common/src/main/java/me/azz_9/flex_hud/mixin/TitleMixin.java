@@ -14,7 +14,9 @@ import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
@@ -46,12 +48,12 @@ public abstract class TitleMixin {
 
 	// title
 	@ModifyArgs(
-			method = "extractTitle",
-			at = @At(
-					value = "INVOKE",
-					target = "Lorg/joml/Matrix3x2fStack;translate(FF)Lorg/joml/Matrix3x2f;",
-					ordinal = 0
-			)
+		method = "extractTitle",
+		at = @At(
+			value = "INVOKE",
+			target = "Lorg/joml/Matrix3x2fStack;translate(FF)Lorg/joml/Matrix3x2f;",
+			ordinal = 0
+		)
 	)
 	private void removeVanillaTranslation(Args args) {
 		if (Modules.getInstance().titles.isActive()) {
@@ -61,12 +63,12 @@ public abstract class TitleMixin {
 	}
 
 	@ModifyArgs(
-			method = "extractTitle",
-			at = @At(
-					value = "INVOKE",
-					target = "Lorg/joml/Matrix3x2fStack;scale(FF)Lorg/joml/Matrix3x2f;",
-					ordinal = 0
-			)
+		method = "extractTitle",
+		at = @At(
+			value = "INVOKE",
+			target = "Lorg/joml/Matrix3x2fStack;scale(FF)Lorg/joml/Matrix3x2f;",
+			ordinal = 0
+		)
 	)
 	private void scaleAndTranslateTitle(Args args, GuiGraphicsExtractor graphics) {
 		Titles titles = Modules.getInstance().titles;
@@ -91,23 +93,23 @@ public abstract class TitleMixin {
 	}
 
 	@WrapOperation(
-			method = "extractTitle",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;textWithBackdrop(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIII)V",
-					ordinal = 0
-			)
+		method = "extractTitle",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;textWithBackdrop(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIII)V",
+			ordinal = 0
+		)
 	)
 	private void modifyTitle(
-			GuiGraphicsExtractor instance,
-			Font font,
-			Component str,
-			int textX,
-			int textY,
-			int textWidth,
-			int textColor,
-			Operation<Void> original,
-			@Local(name = "alpha") int alpha
+		GuiGraphicsExtractor instance,
+		Font font,
+		Component str,
+		int textX,
+		int textY,
+		int textWidth,
+		int textColor,
+		Operation<Void> original,
+		@Local(name = "alpha") int alpha
 	) {
 		Titles titles = Modules.getInstance().titles;
 		if (titles.isActive()) {
@@ -122,12 +124,12 @@ public abstract class TitleMixin {
 	// subtitle
 
 	@ModifyArgs(
-			method = "extractTitle",
-			at = @At(
-					value = "INVOKE",
-					target = "Lorg/joml/Matrix3x2fStack;scale(FF)Lorg/joml/Matrix3x2f;",
-					ordinal = 1
-			)
+		method = "extractTitle",
+		at = @At(
+			value = "INVOKE",
+			target = "Lorg/joml/Matrix3x2fStack;scale(FF)Lorg/joml/Matrix3x2f;",
+			ordinal = 1
+		)
 	)
 	private void scaleAndTranslateSubtitle(Args args, GuiGraphicsExtractor graphics) {
 		Titles titles = Modules.getInstance().titles;
@@ -152,23 +154,23 @@ public abstract class TitleMixin {
 	}
 
 	@WrapOperation(
-			method = "extractTitle",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;textWithBackdrop(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIII)V",
-					ordinal = 1
-			)
+		method = "extractTitle",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;textWithBackdrop(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIII)V",
+			ordinal = 1
+		)
 	)
 	private void modifySubtitle(
-			GuiGraphicsExtractor instance,
-			Font font,
-			Component str,
-			int textX,
-			int textY,
-			int textWidth,
-			int textColor,
-			Operation<Void> original,
-			@Local(name = "alpha") int alpha
+		GuiGraphicsExtractor instance,
+		Font font,
+		Component str,
+		int textX,
+		int textY,
+		int textWidth,
+		int textColor,
+		Operation<Void> original,
+		@Local(name = "alpha") int alpha
 	) {
 		Titles titles = Modules.getInstance().titles;
 		if (titles.isActive()) {
@@ -191,12 +193,12 @@ public abstract class TitleMixin {
 
 		if (titles.isExample()) {
 			flex_hud$savedTitleState = new TitleState(
-					title,
-					subtitle,
-					titleTime,
-					titleFadeInTime,
-					titleStayTime,
-					titleFadeOutTime
+				title,
+				subtitle,
+				titleTime,
+				titleFadeInTime,
+				titleStayTime,
+				titleFadeOutTime
 			);
 
 			title = Titles.EXAMPLE_TITLE;
@@ -227,12 +229,12 @@ public abstract class TitleMixin {
 
 	@Unique
 	private record TitleState(
-			@Nullable Component title,
-			@Nullable Component subtitle,
-			int titleTime,
-			int fadeInTime,
-			int stayTime,
-			int fadeOutTime
+		@Nullable Component title,
+		@Nullable Component subtitle,
+		int titleTime,
+		int fadeInTime,
+		int stayTime,
+		int fadeOutTime
 	) {
 	}
 }

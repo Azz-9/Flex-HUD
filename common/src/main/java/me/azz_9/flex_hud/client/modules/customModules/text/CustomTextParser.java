@@ -4,7 +4,12 @@ import static java.util.Objects.requireNonNull;
 
 import org.jspecify.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.function.Function;
 
 import me.azz_9.flex_hud.client.modules.customModules.CustomModuleSyntax;
@@ -96,9 +101,9 @@ public final class CustomTextParser {
 	}
 
 	public record VariableNode(String rawPlaceholder,
-	                           String key,
-	                           Variable<?> variable,
-	                           List<Modifiers.ResolvedModifier<?, ?>> modifiers) implements Node {
+							   String key,
+							   Variable<?> variable,
+							   List<Modifiers.ResolvedModifier<?, ?>> modifiers) implements Node {
 		public VariableNode {
 			requireNonNull(rawPlaceholder, "rawPlaceholder");
 			requireNonNull(key, "key");
@@ -108,7 +113,7 @@ public final class CustomTextParser {
 	}
 
 	public record ConditionNode(String rawInstruction, CustomCondition.Condition condition,
-	                            SequenceNode content) implements Node {
+								SequenceNode content) implements Node {
 		public ConditionNode {
 			requireNonNull(rawInstruction, "rawInstruction");
 			requireNonNull(condition, "condition");

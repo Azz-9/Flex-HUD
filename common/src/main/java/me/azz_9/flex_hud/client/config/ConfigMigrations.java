@@ -13,14 +13,14 @@ import java.util.Map;
 final class ConfigMigrations {
 
 	private static final List<RenamedKey> RENAMED_KEYS = List.of(
-			// one position per piece of armor since 1.3
-			new RenamedKey("armor_status", "offsetX", "offsetX-0"),
-			new RenamedKey("armor_status", "offsetY", "offsetY-0"),
-			new RenamedKey("armor_status", "anchorX", "anchorX-0"),
-			new RenamedKey("armor_status", "anchorY", "anchorY-0"),
-			new RenamedKey("armor_status", "scale", "scale-0"),
-			// renamed in 1.4
-			new RenamedKey("coordinates", "directionAbreviation", "directionAbbreviation")
+		// one position per piece of armor since 1.3
+		new RenamedKey("armor_status", "offsetX", "offsetX-0"),
+		new RenamedKey("armor_status", "offsetY", "offsetY-0"),
+		new RenamedKey("armor_status", "anchorX", "anchorX-0"),
+		new RenamedKey("armor_status", "anchorY", "anchorY-0"),
+		new RenamedKey("armor_status", "scale", "scale-0"),
+		// renamed in 1.4
+		new RenamedKey("coordinates", "directionAbreviation", "directionAbbreviation")
 	);
 
 	private ConfigMigrations() {

@@ -47,10 +47,10 @@ final class StyleToolbar extends Div {
 		EditorTheme.applyPanel(this);
 		setFocusPolicy(FocusPolicy.NONE);
 		declaredStyle()
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.ROW)
-				.set(StyleProperties.COLUMN_GAP, Length.px(EditorTheme.GAP))
-				.set(StyleProperties.POSITION, Position.FIXED)
-				.set(StyleProperties.Z_INDEX, Z_INDEX);
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.ROW)
+			.set(StyleProperties.COLUMN_GAP, Length.px(EditorTheme.GAP))
+			.set(StyleProperties.POSITION, Position.FIXED)
+			.set(StyleProperties.Z_INDEX, Z_INDEX);
 		styleButtons.values().forEach(this::add);
 		addAll(colorButton, gradientButton);
 		// nor does what is between them
@@ -103,7 +103,7 @@ final class StyleToolbar extends Div {
 		float centered = (selection.left() + selection.right() - box.width()) / 2;
 		float maxLeft = root().viewportWidth() - box.width() - SCREEN_MARGIN;
 		declaredStyle()
-				.set(StyleProperties.LEFT, Length.px(Math.round(Math.max(SCREEN_MARGIN, Math.min(centered, maxLeft)))))
-				.set(StyleProperties.TOP, Length.px(Math.round(above >= SCREEN_MARGIN ? above : selection.bottom() + EditorTheme.OVERLAY_GAP)));
+			.set(StyleProperties.LEFT, Length.px(Math.round(Math.max(SCREEN_MARGIN, Math.min(centered, maxLeft)))))
+			.set(StyleProperties.TOP, Length.px(Math.round(above >= SCREEN_MARGIN ? above : selection.bottom() + EditorTheme.OVERLAY_GAP)));
 	}
 }

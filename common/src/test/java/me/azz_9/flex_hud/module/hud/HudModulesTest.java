@@ -81,21 +81,21 @@ class HudModulesTest {
 
 	@ParameterizedTest
 	@CsvSource({
-			"fps, 100 FPS",
-			"ping, 20 ms",
-			"server_address, play.hypixel.net",
-			"memory_usage, Mem: 50%",
-			"cpu_usage, CPU: 50%",
-			"gpu_usage, GPU: 50%",
-			"day_counter, flex_hud.day_counter.hud.prefix 5",
-			"light_level, flex_hud.light_level: 7",
-			"cps, 0 | 0 CPS",
-			"biome_display, Biome: plains",
-			"nether_coordinates, Nether: 1 -6",
-			"entity_count, flex_hud.entity_count.text.entities",
-			"toggle_sprint, Sprinting (Toggled)",
-			"toggle_sneak, Sneaking (Toggled)",
-			"full_inventory_indicator, flex_hud.full_inventory_indicator.label"
+		"fps, 100 FPS",
+		"ping, 20 ms",
+		"server_address, play.hypixel.net",
+		"memory_usage, Mem: 50%",
+		"cpu_usage, CPU: 50%",
+		"gpu_usage, GPU: 50%",
+		"day_counter, flex_hud.day_counter.hud.prefix 5",
+		"light_level, flex_hud.light_level: 7",
+		"cps, 0 | 0 CPS",
+		"biome_display, Biome: plains",
+		"nether_coordinates, Nether: 1 -6",
+		"entity_count, flex_hud.entity_count.text.entities",
+		"toggle_sprint, Sprinting (Toggled)",
+		"toggle_sneak, Sneaking (Toggled)",
+		"full_inventory_indicator, flex_hud.full_inventory_indicator.label"
 	})
 	void theLayoutEditorShowsAnExample(String id, String expected) {
 		HudModule module = module(id);
@@ -118,8 +118,8 @@ class HudModulesTest {
 		List<ConfigOption<?>> options = screen.session().options();
 		// the place of the box is chosen in the layout editor
 		long inConfig = FlexHudConfig.FILE.group(module.getID()).entries().keySet().stream()
-				.filter(key -> !(module instanceof BoxedHudModule<?>) || !key.matches("(offsetX|offsetY|anchorX|anchorY|scale)(-\\d)?"))
-				.count();
+			.filter(key -> !(module instanceof BoxedHudModule<?>) || !key.matches("(offsetX|offsetY|anchorX|anchorY|scale)(-\\d)?"))
+			.count();
 		assertEquals(inConfig, options.size());
 	}
 
@@ -136,7 +136,7 @@ class HudModulesTest {
 	private static JsonObject translations(String language) throws IOException {
 		String path = "/assets/flex_hud/lang/" + language + ".json";
 		try (InputStream stream = Objects.requireNonNull(HudModulesTest.class.getResourceAsStream(path), path);
-				Reader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+			 Reader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
 			return JsonParser.parseReader(reader).getAsJsonObject();
 		}
 	}

@@ -5,7 +5,8 @@ package me.azz_9.flex_hud.module.hud;
  * Where a box of the HUD is: the side of the window each axis is measured from, the distance to it, and the scale. The
  * static methods work on one axis, with sizes in GUI pixels, that of the box being already scaled.
  */
-public record HudPlacement(double offsetX, double offsetY, AnchorPosition anchorX, AnchorPosition anchorY, float scale) {
+public record HudPlacement(double offsetX, double offsetY, AnchorPosition anchorX, AnchorPosition anchorY,
+                           float scale) {
 
 	/** At scale 1. */
 	public static HudPlacement at(double offsetX, double offsetY, AnchorPosition anchorX, AnchorPosition anchorY) {

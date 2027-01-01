@@ -2,7 +2,9 @@ package me.azz_9.flex_hud.client.modules.customModules;
 
 import static java.util.Objects.requireNonNull;
 import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
-import static me.azz_9.flex_hud.client.modules.customModules.Variables.UpdateFrequency.*;
+import static me.azz_9.flex_hud.client.modules.customModules.Variables.UpdateFrequency.FRAME;
+import static me.azz_9.flex_hud.client.modules.customModules.Variables.UpdateFrequency.ON_JOIN_WORLD;
+import static me.azz_9.flex_hud.client.modules.customModules.Variables.UpdateFrequency.TICK;
 
 import net.minecraft.SharedConstants;
 import net.minecraft.client.player.LocalPlayer;
@@ -16,7 +18,12 @@ import org.jspecify.annotations.Nullable;
 
 import java.time.LocalTime;
 import java.time.temporal.ChronoField;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
 import me.azz_9.flex_hud.Constants;
@@ -120,9 +127,9 @@ public class Variables {
 		register("client.render_distance", () -> MINECRAFT.options.renderDistance().get(), TICK);
 		register("client.resource_pack", () -> {
 			List<Pack> selectedPacks = MINECRAFT.getResourcePackRepository().getSelectedPacks()
-					.stream()
-					.filter(pack -> !pack.isRequired() || pack.getId().equals("vanilla"))
-					.toList();
+				.stream()
+				.filter(pack -> !pack.isRequired() || pack.getId().equals("vanilla"))
+				.toList();
 			if (selectedPacks.isEmpty()) {
 				return Component.translatable("resourcePack.vanilla.name").getString();
 			} else {
@@ -169,10 +176,10 @@ public class Variables {
 
 	private static <T> void register(String key, Supplier<T> supplier, UpdateFrequency updateFrequency) {
 		Variable<T> variable = new Variable<>(
-				Component.translatable(VARIABLE_NAME_BASE_KEY + "." + key),
-				Component.translatable(VARIABLE_DESCRIPTION_BASE_KEY + "." + key),
-				key,
-				supplier
+			Component.translatable(VARIABLE_NAME_BASE_KEY + "." + key),
+			Component.translatable(VARIABLE_DESCRIPTION_BASE_KEY + "." + key),
+			key,
+			supplier
 		);
 		VARIABLES.put(key, variable);
 		requireNonNull(UPDATE_VARIABLES.get(updateFrequency)).add(variable);
@@ -241,10 +248,10 @@ public class Variables {
 
 	private static PlayerDirection direction(String key, String xSign, String zSign) {
 		return new PlayerDirection(
-				Component.translatable("flex_hud.coordinates.hud.direction." + key).getString(),
-				Component.translatable("flex_hud.coordinates.hud.direction_abbr." + key).getString(),
-				xSign,
-				zSign
+			Component.translatable("flex_hud.coordinates.hud.direction." + key).getString(),
+			Component.translatable("flex_hud.coordinates.hud.direction_abbr." + key).getString(),
+			xSign,
+			zSign
 		);
 	}
 

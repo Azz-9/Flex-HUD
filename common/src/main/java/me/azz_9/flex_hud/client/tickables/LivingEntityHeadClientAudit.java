@@ -78,8 +78,8 @@ public final class LivingEntityHeadClientAudit {
 		}
 		if (!uncreatableEntityTypes.isEmpty()) {
 			FlexHudLogger.warn(
-					"Mob head client audit skipped entity factories that cannot be invoked directly:\n - {}",
-					String.join("\n - ", uncreatableEntityTypes)
+				"Mob head client audit skipped entity factories that cannot be invoked directly:\n - {}",
+				String.join("\n - ", uncreatableEntityTypes)
 			);
 		}
 

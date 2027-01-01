@@ -6,7 +6,11 @@ import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import me.azz_9.flex_hud.FlexHudLogger;
 import me.azz_9.flex_hud.client.gui.Colors;
@@ -80,25 +84,25 @@ public class PerfTester {
 			printHeader("Frames", frameResults.stream().mapToDouble(PerfResult::averageNs).sum(), FRAME_BUDGET_NS);
 
 			frameResults.stream()
-					.sorted(Comparator.comparingDouble(PerfResult::averageNs))
-					.forEach(PerfTester::print);
+				.sorted(Comparator.comparingDouble(PerfResult::averageNs))
+				.forEach(PerfTester::print);
 		}
 
 		if (!tickResults.isEmpty()) {
 			printHeader("Ticks", tickResults.stream().mapToDouble(PerfResult::averageNs).sum(), TICK_BUDGET_NS);
 
 			tickResults.stream()
-					.sorted(Comparator.comparingDouble(PerfResult::averageNs))
-					.forEach(PerfTester::print);
+				.sorted(Comparator.comparingDouble(PerfResult::averageNs))
+				.forEach(PerfTester::print);
 		}
 
 		FlexHudLogger.debug("");
 	}
 
 	private static List<PerfResult> createResults(
-			Map<String, List<Long>> timesByModule,
-			double budgetNs,
-			int maxTime
+		Map<String, List<Long>> timesByModule,
+		double budgetNs,
+		int maxTime
 	) {
 		List<PerfResult> results = new ArrayList<>();
 
@@ -110,9 +114,9 @@ public class PerfTester {
 			}
 
 			double averageNs = times.stream()
-					.mapToLong(Long::longValue)
-					.average()
-					.orElse(0.0);
+				.mapToLong(Long::longValue)
+				.average()
+				.orElse(0.0);
 
 			results.add(new PerfResult(entry.getKey(), maxTime, averageNs, budgetNs));
 		}
@@ -128,12 +132,12 @@ public class PerfTester {
 		int color = getColor(percentage, 1);
 
 		Component text = Component.literal("=== " + name + ": ")
-				.append(Component.literal(String.format("%.2fµs", totalAverageUs)).withColor(color))
-				.append(", ")
-				.append(Component.literal(String.format("%.4fms", totalAverageMs)).withColor(color))
-				.append(" - ")
-				.append(Component.literal(String.format("%.4f%%", percentage)).withColor(color))
-				.append(" ===");
+			.append(Component.literal(String.format("%.2fµs", totalAverageUs)).withColor(color))
+			.append(", ")
+			.append(Component.literal(String.format("%.4fms", totalAverageMs)).withColor(color))
+			.append(" - ")
+			.append(Component.literal(String.format("%.4f%%", percentage)).withColor(color))
+			.append(" ===");
 
 		if (MINECRAFT.player != null) {
 			MINECRAFT.player.sendSystemMessage(text);
@@ -148,11 +152,11 @@ public class PerfTester {
 		double percentage = result.averageNs() / result.budgetNs() * 100.0;
 
 		Component text = Component.literal(String.format("%s: avg ", result.module()))
-				.append(Component.literal(String.format("%.2fµs", averageUs)).withColor(getColor(averageUs, result.maxTime)))
-				.append(", ")
-				.append(Component.literal(String.format("%.4fms", averageMs)).withColor(getColor(averageUs, result.maxTime)))
-				.append(" - ")
-				.append(Component.literal(String.format("%.4f%%", percentage)).withColor(getColor(averageUs, result.maxTime)));
+			.append(Component.literal(String.format("%.2fµs", averageUs)).withColor(getColor(averageUs, result.maxTime)))
+			.append(", ")
+			.append(Component.literal(String.format("%.4fms", averageMs)).withColor(getColor(averageUs, result.maxTime)))
+			.append(" - ")
+			.append(Component.literal(String.format("%.4f%%", percentage)).withColor(getColor(averageUs, result.maxTime)));
 
 		if (MINECRAFT.player != null) {
 			MINECRAFT.player.sendSystemMessage(text);
@@ -167,10 +171,10 @@ public class PerfTester {
 	}
 
 	private record PerfResult(
-			String module,
-			int maxTime,
-			double averageNs,
-			double budgetNs
+		String module,
+		int maxTime,
+		double averageNs,
+		double budgetNs
 	) {
 	}
 }

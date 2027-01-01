@@ -25,7 +25,7 @@ public final class Reach extends LineHudModule implements TickableModule {
 	@Override
 	public void tick() {
 		reach = String.format("%." + digits.value() + "f", ReachTickable.getReach())
-				+ " " + translate("flex_hud.reach.hud.unit");
+			+ " " + translate("flex_hud.reach.hud.unit");
 	}
 
 	@Override

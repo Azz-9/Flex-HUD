@@ -14,8 +14,8 @@ public final class FontState {
 	public static int current() {
 		// these two options change the glyph widths without reloading the resources
 		return reloadCount << 2
-				| (MINECRAFT.options.forceUnicodeFont().get() ? 1 : 0)
-				| (MINECRAFT.options.japaneseGlyphVariants().get() ? 2 : 0);
+			| (MINECRAFT.options.forceUnicodeFont().get() ? 1 : 0)
+			| (MINECRAFT.options.japaneseGlyphVariants().get() ? 2 : 0);
 	}
 
 	public static void onResourceReload() {

@@ -85,14 +85,14 @@ public final class ModulesListScreen extends FlexScreen {
 	@Override
 	protected void onInit() {
 		root().declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN);
 		root().addAll(
-				createTitle(), bar,
-				createSeparator(SEPARATOR_LIGHT), createSeparator(SEPARATOR_DARK),
-				list,
-				createSeparator(SEPARATOR_DARK), createSeparator(SEPARATOR_LIGHT),
-				createDoneButton()
+			createTitle(), bar,
+			createSeparator(SEPARATOR_LIGHT), createSeparator(SEPARATOR_DARK),
+			list,
+			createSeparator(SEPARATOR_DARK), createSeparator(SEPARATOR_LIGHT),
+			createDoneButton()
 		);
 		showColumns();
 		showModules();
@@ -118,11 +118,11 @@ public final class ModulesListScreen extends FlexScreen {
 		Div line = new Div();
 		line.addTextLiteral(title.getString());
 		line.declaredStyle()
-				.set(StyleProperties.MARGIN_TOP, Length.px(TITLE_TOP))
-				.set(StyleProperties.HEIGHT, Length.px(TITLE_HEIGHT))
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.TEXT_ALIGN, TextAlign.CENTER)
-				.set(StyleProperties.MINECRAFT_COLOR, Colors.WHITE);
+			.set(StyleProperties.MARGIN_TOP, Length.px(TITLE_TOP))
+			.set(StyleProperties.HEIGHT, Length.px(TITLE_HEIGHT))
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.TEXT_ALIGN, TextAlign.CENTER)
+			.set(StyleProperties.MINECRAFT_COLOR, Colors.WHITE);
 		return line;
 	}
 
@@ -137,11 +137,11 @@ public final class ModulesListScreen extends FlexScreen {
 		search.events().addEventListener(InputEvent.class, event -> showModules());
 
 		bar.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.CENTER)
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.PADDING, Sides.of(Length.zero(), Length.px(BAR_MARGIN)))
-				.set(StyleProperties.MARGIN_BOTTOM, Length.px(BAR_BOTTOM));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.CENTER)
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.PADDING, Sides.of(Length.zero(), Length.px(BAR_MARGIN)))
+			.set(StyleProperties.MARGIN_BOTTOM, Length.px(BAR_BOTTOM));
 		bar.addAll(createButton, createBarGap(), search, createBarGap());
 	}
 
@@ -149,46 +149,46 @@ public final class ModulesListScreen extends FlexScreen {
 	private static Div createBarGap() {
 		Div gap = new Div();
 		gap.declaredStyle()
-				.set(StyleProperties.MARGIN_LEFT, Length.px(BAR_MARGIN))
-				.set(StyleProperties.FLEX_BASIS, Length.vw(5))
-				.set(StyleProperties.FLEX_SHRINK, 1000f);
+			.set(StyleProperties.MARGIN_LEFT, Length.px(BAR_MARGIN))
+			.set(StyleProperties.FLEX_BASIS, Length.vw(5))
+			.set(StyleProperties.FLEX_SHRINK, 1000f);
 		return gap;
 	}
 
 	private static Div createSeparator(int color) {
 		Div line = new Div();
 		line.declaredStyle()
-				.set(StyleProperties.HEIGHT, Length.px(1))
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.BACKGROUND_COLOR, color);
+			.set(StyleProperties.HEIGHT, Length.px(1))
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.BACKGROUND_COLOR, color);
 		return line;
 	}
 
 	private void setUpList() {
 		list.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.GRID)
-				.set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.CENTER)
-				.set(StyleProperties.ALIGN_CONTENT, AlignContent.START)
-				.set(StyleProperties.COLUMN_GAP, Length.px(COLUMN_GAP))
-				.set(StyleProperties.ROW_GAP, Length.px(ROW_GAP))
-				.set(StyleProperties.PADDING, Sides.of(Length.px(LIST_TOP), Length.zero(), Length.px(LIST_BOTTOM), Length.zero()))
-				.set(StyleProperties.FLEX_GROW, 1f)
-				.set(StyleProperties.FLEX_BASIS, Length.zero())
-				.set(StyleProperties.MIN_HEIGHT, Length.zero())
-				.set(StyleProperties.OVERFLOW_Y, Overflow.AUTO)
-				.set(StyleProperties.SCROLL_BEHAVIOR, ScrollBehavior.SMOOTH)
-				.set(StyleProperties.SCROLLBAR_GUTTER, ScrollbarGutter.STABLE_BOTH_EDGES)
-				.set(StyleProperties.BACKGROUND_COLOR, LIST_BACKGROUND);
+			.set(StyleProperties.DISPLAY, Display.GRID)
+			.set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.CENTER)
+			.set(StyleProperties.ALIGN_CONTENT, AlignContent.START)
+			.set(StyleProperties.COLUMN_GAP, Length.px(COLUMN_GAP))
+			.set(StyleProperties.ROW_GAP, Length.px(ROW_GAP))
+			.set(StyleProperties.PADDING, Sides.of(Length.px(LIST_TOP), Length.zero(), Length.px(LIST_BOTTOM), Length.zero()))
+			.set(StyleProperties.FLEX_GROW, 1f)
+			.set(StyleProperties.FLEX_BASIS, Length.zero())
+			.set(StyleProperties.MIN_HEIGHT, Length.zero())
+			.set(StyleProperties.OVERFLOW_Y, Overflow.AUTO)
+			.set(StyleProperties.SCROLL_BEHAVIOR, ScrollBehavior.SMOOTH)
+			.set(StyleProperties.SCROLLBAR_GUTTER, ScrollbarGutter.STABLE_BOTH_EDGES)
+			.set(StyleProperties.BACKGROUND_COLOR, LIST_BACKGROUND);
 	}
 
 	private FlexButton createDoneButton() {
 		FlexButton button = new FlexButton();
 		button.addText("gui.done");
 		button.declaredStyle()
-				.set(StyleProperties.WIDTH, Length.px(DONE_WIDTH))
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.ALIGN_SELF, AlignSelf.CENTER)
-				.set(StyleProperties.MARGIN, Sides.of(Length.px(DONE_TOP), Length.zero(), Length.px(DONE_BOTTOM), Length.zero()));
+			.set(StyleProperties.WIDTH, Length.px(DONE_WIDTH))
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.ALIGN_SELF, AlignSelf.CENTER)
+			.set(StyleProperties.MARGIN, Sides.of(Length.px(DONE_TOP), Length.zero(), Length.px(DONE_BOTTOM), Length.zero()));
 		Clicks.onPress(button, this::onClose);
 		return button;
 	}
@@ -226,9 +226,9 @@ public final class ModulesListScreen extends FlexScreen {
 		int sides = width - columnsWidth - 2 * (SCROLLBAR_GAP + (int) ScrollbarWidth.AUTO.size());
 		int left = sides / 2;
 		list.declaredStyle()
-				.set(StyleProperties.GRID_TEMPLATE_COLUMNS, TrackList.of(Track.repeat(columns, TrackSize.px(CELL_WIDTH))))
-				.set(StyleProperties.BORDER_LEFT, Border.of(Length.px(left), LineStyle.SOLID, FlexColors.TRANSPARENT))
-				.set(StyleProperties.BORDER_RIGHT, Border.of(Length.px(sides - left), LineStyle.SOLID, FlexColors.TRANSPARENT));
+			.set(StyleProperties.GRID_TEMPLATE_COLUMNS, TrackList.of(Track.repeat(columns, TrackSize.px(CELL_WIDTH))))
+			.set(StyleProperties.BORDER_LEFT, Border.of(Length.px(left), LineStyle.SOLID, FlexColors.TRANSPARENT))
+			.set(StyleProperties.BORDER_RIGHT, Border.of(Length.px(sides - left), LineStyle.SOLID, FlexColors.TRANSPARENT));
 	}
 
 	// the modules

@@ -52,14 +52,14 @@ public final class BossBar extends VanillaHudModule {
 	public LerpingBossEvent example() {
 		if (example == null) {
 			example = new LerpingBossEvent(
-					UUID.nameUUIDFromBytes((MOD_ID + ":bossbar_placeholder").getBytes(StandardCharsets.UTF_8)),
-					getName(),
-					1,
-					BossEvent.BossBarColor.PURPLE,
-					BossEvent.BossBarOverlay.PROGRESS,
-					false,
-					false,
-					false
+				UUID.nameUUIDFromBytes((MOD_ID + ":bossbar_placeholder").getBytes(StandardCharsets.UTF_8)),
+				getName(),
+				1,
+				BossEvent.BossBarColor.PURPLE,
+				BossEvent.BossBarOverlay.PROGRESS,
+				false,
+				false,
+				false
 			);
 		}
 		return example;

@@ -83,16 +83,16 @@ public abstract class MovableBox {
 
 	public final void setX(double x, AnchorMode mode) {
 		AnchorPosition anchor = mode.isFixed()
-				? mode.toAnchorPosition()
-				: HudPlacement.closestAnchor(x, getScaledWidth(), windowWidth());
+			? mode.toAnchorPosition()
+			: HudPlacement.closestAnchor(x, getScaledWidth(), windowWidth());
 		offsetX.setValue(HudPlacement.offsetOf(x, anchor, getScaledWidth(), windowWidth()));
 		anchorX.setValue(anchor);
 	}
 
 	public final void setY(double y, AnchorMode mode) {
 		AnchorPosition anchor = mode.isFixed()
-				? mode.toAnchorPosition()
-				: HudPlacement.closestAnchor(y, getScaledHeight(), windowHeight());
+			? mode.toAnchorPosition()
+			: HudPlacement.closestAnchor(y, getScaledHeight(), windowHeight());
 		offsetY.setValue(HudPlacement.offsetOf(y, anchor, getScaledHeight(), windowHeight()));
 		anchorY.setValue(anchor);
 	}
@@ -102,8 +102,8 @@ public abstract class MovableBox {
 		float otherX = HudPlacement.clampedPosition(other.offsetX(), other.anchorX(), getWidth() * other.scale(), windowWidth());
 		float otherY = HudPlacement.clampedPosition(other.offsetY(), other.anchorY(), getHeight() * other.scale(), windowHeight());
 		return Math.round(otherX) == getRoundedX()
-				&& Math.round(otherY) == getRoundedY()
-				&& Math.abs(other.scale() - getScale()) <= SCALE_EPSILON;
+			&& Math.round(otherY) == getRoundedY()
+			&& Math.abs(other.scale() - getScale()) <= SCALE_EPSILON;
 	}
 
 	/** The scale at which the box reaches a side of the window. */

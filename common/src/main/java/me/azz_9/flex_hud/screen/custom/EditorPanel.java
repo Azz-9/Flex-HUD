@@ -25,16 +25,18 @@ abstract class EditorPanel extends Div {
 
 		buttons = EditorTheme.row();
 		buttons.declaredStyle().set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.END);
-		if (onDelete != null) buttons.add(new EditorButton("flex_hud.create_module_screen.editor.delete_modifier", onDelete));
+		if (onDelete != null)
+			buttons.add(new EditorButton("flex_hud.create_module_screen.editor.delete_modifier", onDelete));
 		buttons.addAll(
-				new EditorButton("flex_hud.create_module_screen.editor.apply", this::confirm),
-				new EditorButton("flex_hud.global.config.cancel", onCancel)
+			new EditorButton("flex_hud.create_module_screen.editor.apply", this::confirm),
+			new EditorButton("flex_hud.global.config.cancel", onCancel)
 		);
 		addAll(EditorTheme.label(title), buttons);
 
 		events().addEventListener(KeyDownEvent.class, event -> {
 			// with the Tab key, the player went to a button to press it
-			if (!event.isConfirmation() || event.target() instanceof EditorButton button && button.isFocusVisible()) return;
+			if (!event.isConfirmation() || event.target() instanceof EditorButton button && button.isFocusVisible())
+				return;
 			event.preventDefault();
 			confirm();
 		});
@@ -59,10 +61,10 @@ abstract class EditorPanel extends Div {
 
 		error = EditorTheme.label(Component.translatable(problem));
 		error.declaredStyle()
-				.set(StyleProperties.COLOR, EditorTheme.ERROR_COLOR)
-				.set(StyleProperties.WHITE_SPACE, WhiteSpace.WRAP)
-				// it does not make the popup wider
-				.set(StyleProperties.WIDTH, Length.px(contentBox().width()));
+			.set(StyleProperties.COLOR, EditorTheme.ERROR_COLOR)
+			.set(StyleProperties.WHITE_SPACE, WhiteSpace.WRAP)
+			// it does not make the popup wider
+			.set(StyleProperties.WIDTH, Length.px(contentBox().width()));
 		addContent(error);
 	}
 }

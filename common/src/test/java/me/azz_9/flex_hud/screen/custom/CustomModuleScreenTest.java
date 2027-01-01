@@ -159,15 +159,15 @@ class CustomModuleScreenTest {
 
 	private EditorButton button(String label) {
 		return all(screen.root(), EditorButton.class).stream()
-				.filter(button -> button.accessibleName().getString().equals(label))
-				.findFirst().orElseThrow(() -> new AssertionError("no button " + label));
+			.filter(button -> button.accessibleName().getString().equals(label))
+			.findFirst().orElseThrow(() -> new AssertionError("no button " + label));
 	}
 
 	private FlexElement variable(String key) {
 		String variableName = Variables.getAllVariables().get(key).getName().getString();
 		return all(only(VariablesPanel.class), FlexClickableDiv.class).stream()
-				.filter(entry -> entry.accessibleName().getString().equals(variableName))
-				.findFirst().orElseThrow();
+			.filter(entry -> entry.accessibleName().getString().equals(variableName))
+			.findFirst().orElseThrow();
 	}
 
 	// what the player does
@@ -361,7 +361,7 @@ class CustomModuleScreenTest {
 		pressChip(Target.ELEMENT, 0);
 		press("Add clause");
 		List<EditorButton> removeButtons = all(only(ConditionEditor.class), EditorButton.class).stream()
-				.filter(button -> button.accessibleName().getString().equals("x")).toList();
+			.filter(button -> button.accessibleName().getString().equals("x")).toList();
 		assertEquals(2, removeButtons.size());
 		Rect first = ScreenGeometry.boundsOnScreen(removeButtons.getFirst());
 		Rect last = ScreenGeometry.boundsOnScreen(removeButtons.getLast());

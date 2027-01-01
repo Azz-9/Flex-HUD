@@ -13,16 +13,16 @@ public class ConfigMigrationsTest {
 	@Test
 	void valueOfARenamedKeyIsKept() {
 		assertMigrated(
-				"{\"coordinates\": {\"showY\": true, \"directionAbreviation\": false}}",
-				"{\"coordinates\": {\"showY\": true, \"directionAbbreviation\": false}}"
+			"{\"coordinates\": {\"showY\": true, \"directionAbreviation\": false}}",
+			"{\"coordinates\": {\"showY\": true, \"directionAbbreviation\": false}}"
 		);
 	}
 
 	@Test
 	void newKeyWinsOverTheOldOne() {
 		assertMigrated(
-				"{\"coordinates\": {\"directionAbreviation\": false, \"directionAbbreviation\": true}}",
-				"{\"coordinates\": {\"directionAbbreviation\": true}}"
+			"{\"coordinates\": {\"directionAbreviation\": false, \"directionAbbreviation\": true}}",
+			"{\"coordinates\": {\"directionAbbreviation\": true}}"
 		);
 	}
 
@@ -35,8 +35,8 @@ public class ConfigMigrationsTest {
 	@Test
 	void thePositionOfTheArmorIsKept() {
 		assertMigrated(
-				"{\"armor_status\": {\"offsetX\": 5.0, \"scale\": 2.0}, \"cps\": {\"offsetX\": 1.0}}",
-				"{\"armor_status\": {\"offsetX-0\": 5.0, \"scale-0\": 2.0}, \"cps\": {\"offsetX\": 1.0}}"
+			"{\"armor_status\": {\"offsetX\": 5.0, \"scale\": 2.0}, \"cps\": {\"offsetX\": 1.0}}",
+			"{\"armor_status\": {\"offsetX-0\": 5.0, \"scale-0\": 2.0}, \"cps\": {\"offsetX\": 1.0}}"
 		);
 	}
 

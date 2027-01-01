@@ -45,8 +45,8 @@ final class ConditionEditor extends EditorPanel {
 
 	/** @param onApply returns the translation key of what prevents the change, or null when it is done */
 	ConditionEditor(
-			FlexScreen screen, ConditionElement condition,
-			BiFunction<Condition, ContentModel, @Nullable String> onApply, Runnable onDelete, Runnable onCancel
+		FlexScreen screen, ConditionElement condition,
+		BiFunction<Condition, ContentModel, @Nullable String> onApply, Runnable onDelete, Runnable onCancel
 	) {
 		super(Component.translatable("flex_hud.create_module_screen.editor.condition"), onDelete, onCancel);
 		this.screen = screen;
@@ -54,16 +54,16 @@ final class ConditionEditor extends EditorPanel {
 
 		content = new ContentField(screen, condition.content().serialize(), MAX_CONTENT_LENGTH);
 		content.declaredStyle()
-				.set(StyleProperties.HEIGHT, Length.px(EditorTheme.FIELD_HEIGHT))
-				.set(StyleProperties.MARGIN_TOP, Length.px(LABEL_GAP));
+			.set(StyleProperties.HEIGHT, Length.px(EditorTheme.FIELD_HEIGHT))
+			.set(StyleProperties.MARGIN_TOP, Length.px(LABEL_GAP));
 		content.setNarrationLabel("flex_hud.create_module_screen.editor.condition_content");
 		variableTarget = content;
 		followFocus(content);
 
 		rowList.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
-				.set(StyleProperties.ROW_GAP, Length.px(EditorTheme.GAP));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
+			.set(StyleProperties.ROW_GAP, Length.px(EditorTheme.GAP));
 		for (CustomCondition.Term term : condition.condition().terms()) {
 			CustomCondition.Clause clause = term.clause();
 			addRow(new Row(term.connector(), clause.operand().format(), clause.operator(), clause.threshold()));
@@ -73,13 +73,13 @@ final class ConditionEditor extends EditorPanel {
 		Div contentPart = EditorTheme.label(Component.translatable("flex_hud.create_module_screen.editor.condition_content"));
 		contentPart.add(content);
 		addContent(
-				rowList,
-				EditorTheme.row(new EditorButton("flex_hud.create_module_screen.editor.add_condition_clause", this::addClause)),
-				contentPart
+			rowList,
+			EditorTheme.row(new EditorButton("flex_hud.create_module_screen.editor.add_condition_clause", this::addClause)),
+			contentPart
 		);
 		declaredStyle()
-				.set(StyleProperties.MIN_WIDTH, Length.px(MIN_WIDTH))
-				.set(StyleProperties.MAX_WIDTH, Length.px(MAX_WIDTH));
+			.set(StyleProperties.MIN_WIDTH, Length.px(MIN_WIDTH))
+			.set(StyleProperties.MAX_WIDTH, Length.px(MAX_WIDTH));
 	}
 
 	private void followFocus(ContentField field) {
@@ -157,16 +157,16 @@ final class ConditionEditor extends EditorPanel {
 		private static final Pattern TYPED_NUMBER = Pattern.compile("-?\\d*(\\.\\d*)?");
 
 		private static final List<CustomCondition.Operator> NUMBER_OPERATORS = List.of(
-				CustomCondition.Operator.GREATER_THAN,
-				CustomCondition.Operator.LOWER_THAN,
-				CustomCondition.Operator.EQUAL,
-				CustomCondition.Operator.GREATER_OR_EQUAL,
-				CustomCondition.Operator.LOWER_OR_EQUAL,
-				CustomCondition.Operator.NOT_EQUAL
+			CustomCondition.Operator.GREATER_THAN,
+			CustomCondition.Operator.LOWER_THAN,
+			CustomCondition.Operator.EQUAL,
+			CustomCondition.Operator.GREATER_OR_EQUAL,
+			CustomCondition.Operator.LOWER_OR_EQUAL,
+			CustomCondition.Operator.NOT_EQUAL
 		);
 		private static final List<CustomCondition.Operator> TEXT_OPERATORS = List.of(
-				CustomCondition.Operator.EQUAL,
-				CustomCondition.Operator.NOT_EQUAL
+			CustomCondition.Operator.EQUAL,
+			CustomCondition.Operator.NOT_EQUAL
 		);
 
 		private CustomCondition.Connector connector;
@@ -187,17 +187,17 @@ final class ConditionEditor extends EditorPanel {
 			variable = ContentField.ofOneVariable(screen, asContent(operand), MAX_VARIABLE_LENGTH);
 			variable.setNarrationLabel("flex_hud.create_module_screen.editor.condition");
 			variable.declaredStyle()
-					.set(StyleProperties.HEIGHT, Length.px(EditorTheme.FIELD_HEIGHT))
-					.set(StyleProperties.MIN_WIDTH, Length.px(MIN_VARIABLE_WIDTH))
-					.set(StyleProperties.FLEX_GROW, 1f);
+				.set(StyleProperties.HEIGHT, Length.px(EditorTheme.FIELD_HEIGHT))
+				.set(StyleProperties.MIN_WIDTH, Length.px(MIN_VARIABLE_WIDTH))
+				.set(StyleProperties.FLEX_GROW, 1f);
 			variable.setOnChange(this::followVariable);
 			followFocus(variable);
 
 			declaredStyle()
-					.set(StyleProperties.DISPLAY, Display.FLEX)
-					.set(StyleProperties.COLUMN_GAP, Length.px(EditorTheme.GAP));
+				.set(StyleProperties.DISPLAY, Display.FLEX)
+				.set(StyleProperties.COLUMN_GAP, Length.px(EditorTheme.GAP));
 			addAll(connectorButton, variable, operatorButton, this.threshold,
-					new EditorButton(Component.literal("x"), () -> removeRow(this)).withSize(REMOVE_WIDTH, EditorTheme.FIELD_HEIGHT));
+				new EditorButton(Component.literal("x"), () -> removeRow(this)).withSize(REMOVE_WIDTH, EditorTheme.FIELD_HEIGHT));
 			followVariable();
 		}
 

@@ -83,10 +83,10 @@ public final class ContentModel {
 
 	private static void appendLiteral(String text, StyleState style, List<InlineElement> output) {
 		text.codePoints()
-				.mapToObj(Character::toChars)
-				.map(String::new)
-				.map(character -> new TextElement(character, style))
-				.forEach(output::add);
+			.mapToObj(Character::toChars)
+			.map(String::new)
+			.map(character -> new TextElement(character, style))
+			.forEach(output::add);
 	}
 
 	private static StyleState applyDirective(CustomTextParser.Directive directive, StyleState style) {
@@ -146,9 +146,9 @@ public final class ContentModel {
 		int insertionIndex = Math.clamp(index, 0, elements.size());
 		List<InlineElement> inserted = new ArrayList<>();
 		text.codePoints()
-				.mapToObj(Character::toChars)
-				.map(String::new)
-				.forEach(character -> inserted.add(new TextElement(character, style)));
+			.mapToObj(Character::toChars)
+			.map(String::new)
+			.forEach(character -> inserted.add(new TextElement(character, style)));
 		elements.addAll(insertionIndex, inserted);
 	}
 
@@ -445,11 +445,11 @@ public final class ContentModel {
 	}
 
 	public record StyleState(boolean bold,
-	                         boolean italic,
-	                         boolean underline,
-	                         boolean strikethrough,
-	                         boolean obfuscated,
-	                         List<ColorLayer> colorLayers) {
+							 boolean italic,
+							 boolean underline,
+							 boolean strikethrough,
+							 boolean obfuscated,
+							 List<ColorLayer> colorLayers) {
 		public static final StyleState EMPTY = new StyleState(false, false, false, false, false, List.of());
 
 		public StyleState {
@@ -503,10 +503,10 @@ public final class ContentModel {
 	}
 
 	public record BooleanState(boolean bold,
-	                           boolean italic,
-	                           boolean underline,
-	                           boolean strikethrough,
-	                           boolean obfuscated) {
+							   boolean italic,
+							   boolean underline,
+							   boolean strikethrough,
+							   boolean obfuscated) {
 		public static final BooleanState EMPTY = new BooleanState(false, false, false, false, false);
 	}
 
@@ -630,13 +630,13 @@ public final class ContentModel {
 	}
 
 	public record SelectionSummary(TriState bold,
-	                               TriState italic,
-	                               TriState underline,
-	                               TriState strikethrough,
-	                               TriState obfuscated,
-	                               ColorSummary colorSummary) {
+								   TriState italic,
+								   TriState underline,
+								   TriState strikethrough,
+								   TriState obfuscated,
+								   ColorSummary colorSummary) {
 		public static final SelectionSummary EMPTY = new SelectionSummary(
-				TriState.OFF, TriState.OFF, TriState.OFF, TriState.OFF, TriState.OFF, ColorSummary.none()
+			TriState.OFF, TriState.OFF, TriState.OFF, TriState.OFF, TriState.OFF, ColorSummary.none()
 		);
 
 		public TriState of(StyleFlag style) {
@@ -674,12 +674,12 @@ public final class ContentModel {
 
 			private SelectionSummary build() {
 				return new SelectionSummary(
-						toTriState(bold),
-						toTriState(italic),
-						toTriState(underline),
-						toTriState(strikethrough),
-						toTriState(obfuscated),
-						buildColorSummary()
+					toTriState(bold),
+					toTriState(italic),
+					toTriState(underline),
+					toTriState(strikethrough),
+					toTriState(obfuscated),
+					buildColorSummary()
 				);
 			}
 
@@ -723,8 +723,8 @@ public final class ContentModel {
 	}
 
 	public record ColorSummary(ColorSummaryKind kind,
-	                           @Nullable Integer primaryColor,
-	                           @Nullable Integer secondaryColor) {
+							   @Nullable Integer primaryColor,
+							   @Nullable Integer secondaryColor) {
 		public static ColorSummary none() {
 			return new ColorSummary(ColorSummaryKind.NONE, null, null);
 		}

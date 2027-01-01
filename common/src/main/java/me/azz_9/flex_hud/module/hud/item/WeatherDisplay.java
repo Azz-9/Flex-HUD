@@ -34,8 +34,8 @@ public final class WeatherDisplay extends BackgroundHudModule {
 	public WeatherDisplay() {
 		super("weather_display", HudPlacement.at(-4, -4, END, END));
 		icon.declaredStyle()
-				.set(StyleProperties.WIDTH, Length.px(ICON_SIZE))
-				.set(StyleProperties.HEIGHT, Length.px(ICON_SIZE));
+			.set(StyleProperties.WIDTH, Length.px(ICON_SIZE))
+			.set(StyleProperties.HEIGHT, Length.px(ICON_SIZE));
 		box().content().add(icon);
 	}
 
@@ -50,8 +50,8 @@ public final class WeatherDisplay extends BackgroundHudModule {
 	protected void update(HudContext context) {
 		ClientLevel level = MINECRAFT.level;
 		Weather weather = context.preview() || level == null
-				? Weather.DAY_CLEAR
-				: Weather.of(level.getOverworldClockTime(), level.isRaining(), level.isThundering());
+			? Weather.DAY_CLEAR
+			: Weather.of(level.getOverworldClockTime(), level.isRaining(), level.isThundering());
 		if (weather == shown) return;
 		shown = weather;
 		icon.setSprite(weather.sprite);
@@ -61,8 +61,8 @@ public final class WeatherDisplay extends BackgroundHudModule {
 	public @Nullable Component getTooltip() {
 		if (!Modules.getInstance().weatherChanger.isEnabled()) return null;
 		return Component.translatable(
-				"flex_hud.configuration_screen.module_compatibility_warning",
-				Component.translatable("flex_hud.weather_changer")
+			"flex_hud.configuration_screen.module_compatibility_warning",
+			Component.translatable("flex_hud.weather_changer")
 		).withStyle(ChatFormatting.RED);
 	}
 

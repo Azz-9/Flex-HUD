@@ -41,9 +41,9 @@ public final class ServerAddress extends TextHudModule {
 		super("server_address", HudPlacement.at(200, 2, START, START));
 
 		icon.declaredStyle()
-				.set(StyleProperties.WIDTH, Length.px(ICON_SIZE))
-				.set(StyleProperties.HEIGHT, Length.px(ICON_SIZE))
-				.set(StyleProperties.MARGIN_RIGHT, Length.px(ICON_GAP));
+			.set(StyleProperties.WIDTH, Length.px(ICON_SIZE))
+			.set(StyleProperties.HEIGHT, Length.px(ICON_SIZE))
+			.set(StyleProperties.MARGIN_RIGHT, Length.px(ICON_GAP));
 		box().content().declaredStyle().set(StyleProperties.DISPLAY, Display.FLEX);
 		box().content().addAll(icon, address);
 	}

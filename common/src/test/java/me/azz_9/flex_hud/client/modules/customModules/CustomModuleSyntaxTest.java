@@ -11,8 +11,8 @@ public class CustomModuleSyntaxTest {
 	@Test
 	void splitUnescapedKeepsEscapedDelimitersInsideParts() {
 		assertEquals(
-				List.of("player.name", "replace.\\:._", "upper"),
-				CustomModuleSyntax.splitUnescaped("player.name:replace.\\:._:upper", ':')
+			List.of("player.name", "replace.\\:._", "upper"),
+			CustomModuleSyntax.splitUnescaped("player.name:replace.\\:._:upper", ':')
 		);
 	}
 

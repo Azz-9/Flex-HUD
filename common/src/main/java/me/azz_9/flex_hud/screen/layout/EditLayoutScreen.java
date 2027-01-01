@@ -46,11 +46,11 @@ public final class EditLayoutScreen extends SavableScreen {
 		// the boxes can also be grabbed over the buttons at the bottom
 		content.declaredStyle().set(StyleProperties.Z_INDEX, 1);
 		content.add(new HelpButton(
-				"flex_hud.move_module_screen.help_widget.line1",
-				"flex_hud.move_module_screen.help_widget.line2",
-				"flex_hud.move_module_screen.help_widget.line3",
-				"flex_hud.move_module_screen.help_widget.line4",
-				"flex_hud.move_module_screen.help_widget.line5"
+			"flex_hud.move_module_screen.help_widget.line1",
+			"flex_hud.move_module_screen.help_widget.line2",
+			"flex_hud.move_module_screen.help_widget.line3",
+			"flex_hud.move_module_screen.help_widget.line4",
+			"flex_hud.move_module_screen.help_widget.line5"
 		));
 		boxes.forEach(content::add);
 		content.addAll(verticalGuide, horizontalGuide);
@@ -123,10 +123,10 @@ public final class EditLayoutScreen extends SavableScreen {
 
 	private List<AxisSnap.Span> others(LayoutBox moved, ToDoubleFunction<MovableBox> start, ToDoubleFunction<MovableBox> size) {
 		return boxes.stream()
-				.filter(other -> other != moved)
-				.map(LayoutBox::box)
-				.map(box -> new AxisSnap.Span(start.applyAsDouble(box), start.applyAsDouble(box) + Math.ceil(size.applyAsDouble(box))))
-				.toList();
+			.filter(other -> other != moved)
+			.map(LayoutBox::box)
+			.map(box -> new AxisSnap.Span(start.applyAsDouble(box), start.applyAsDouble(box) + Math.ceil(size.applyAsDouble(box))))
+			.toList();
 	}
 
 	void onChange() {

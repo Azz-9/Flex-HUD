@@ -65,9 +65,9 @@ final class ModulePreview extends FlexElement {
 		super.render(graphics, opacity);
 		if (compiled == null) return;
 		graphics.text(
-				Minecraft.getInstance().font, compiled.getRenderData().text(),
-				contentBox().roundedX(), contentBox().roundedY(),
-				FlexColors.whiteWithAlpha(opacity), true
+			Minecraft.getInstance().font, compiled.getRenderData().text(),
+			contentBox().roundedX(), contentBox().roundedY(),
+			FlexColors.whiteWithAlpha(opacity), true
 		);
 	}
 }

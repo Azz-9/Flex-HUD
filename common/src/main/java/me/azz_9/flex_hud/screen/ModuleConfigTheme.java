@@ -44,9 +44,9 @@ final class ModuleConfigTheme {
 	private static final Identifier RESET_HOVERED = sprite("reset/focused");
 
 	static final ConfigTheme THEME = ConfigTheme.builder(ConfigTheme.vanilla())
-			.control(BooleanOption.class, ToggleControl::new)
-			.row(ModuleConfigTheme::createRow)
-			.build();
+		.control(BooleanOption.class, ToggleControl::new)
+		.row(ModuleConfigTheme::createRow)
+		.build();
 
 	private ModuleConfigTheme() {
 	}
@@ -61,20 +61,20 @@ final class ModuleConfigTheme {
 		Div label = new Div();
 		label.addText(option.labelKey());
 		label.declaredStyle()
-				.set(StyleProperties.FLEX_GROW, 1f)
-				.set(StyleProperties.MIN_WIDTH, Length.zero())
-				.set(StyleProperties.OVERFLOW_X, Overflow.AUTO_CONTENT_MINECRAFT_SCROLL);
+			.set(StyleProperties.FLEX_GROW, 1f)
+			.set(StyleProperties.MIN_WIDTH, Length.zero())
+			.set(StyleProperties.OVERFLOW_X, Overflow.AUTO_CONTENT_MINECRAFT_SCROLL);
 
 		control.declaredStyle().set(StyleProperties.FLEX_SHRINK, 0f);
 
 		Div main = new Div();
 		main.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
-				.set(StyleProperties.FLEX_GROW, 1f)
-				.set(StyleProperties.MIN_WIDTH, Length.zero())
-				.set(StyleProperties.COLUMN_GAP, Length.px(GAP))
-				.set(StyleProperties.PADDING_LEFT, Length.px(LABEL_PADDING));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
+			.set(StyleProperties.FLEX_GROW, 1f)
+			.set(StyleProperties.MIN_WIDTH, Length.zero())
+			.set(StyleProperties.COLUMN_GAP, Length.px(GAP))
+			.set(StyleProperties.PADDING_LEFT, Length.px(LABEL_PADDING));
 		main.addAll(label, control);
 		if (control instanceof RowButton button) {
 			extendToRow(button, main);
@@ -88,10 +88,10 @@ final class ModuleConfigTheme {
 
 		Div row = new Div();
 		row.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.COLUMN_GAP, Length.px(GAP));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
+			.set(StyleProperties.FLEX_SHRINK, 0f)
+			.set(StyleProperties.COLUMN_GAP, Length.px(GAP));
 		row.addAll(main, reset);
 
 		Runnable restyle = () -> {
@@ -116,12 +116,12 @@ final class ModuleConfigTheme {
 			if (event.leftClick() && event.target() != button) button.press();
 		});
 		main.declaredStyle()
-				.set(StyleProperties.CURSOR, Cursor.POINTER)
-				.transition(new Transition<>(StyleProperties.BACKGROUND_COLOR, HOVER_DURATION, Ease.EASE_OUT_QUAD));
+			.set(StyleProperties.CURSOR, Cursor.POINTER)
+			.transition(new Transition<>(StyleProperties.BACKGROUND_COLOR, HOVER_DURATION, Ease.EASE_OUT_QUAD));
 		main.declaredStyle().on(PseudoState.HOVER).set(StyleProperties.BACKGROUND_COLOR, HOVER_COLOR);
 		main.declaredStyle().on(PseudoState.DISABLED)
-				.set(StyleProperties.CURSOR, Cursor.NOT_ALLOWED)
-				.set(StyleProperties.BACKGROUND_COLOR, 0);
+			.set(StyleProperties.CURSOR, Cursor.NOT_ALLOWED)
+			.set(StyleProperties.BACKGROUND_COLOR, 0);
 	}
 
 	private static FlexClickableDiv iconButton(Identifier sprite, Identifier hoveredSprite) {

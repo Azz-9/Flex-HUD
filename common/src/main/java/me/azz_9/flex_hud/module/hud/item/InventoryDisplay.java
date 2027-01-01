@@ -61,11 +61,11 @@ public final class InventoryDisplay extends HudModule {
 			slots.add(item);
 		}
 		name.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.WIDTH, Length.percent(100))
-				.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
-				.set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.CENTER)
-				.set(StyleProperties.MINECRAFT_COLOR, FlexColors.WHITE);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.WIDTH, Length.percent(100))
+			.set(StyleProperties.ALIGN_ITEMS, AlignItems.CENTER)
+			.set(StyleProperties.JUSTIFY_CONTENT, JustifyContent.CENTER)
+			.set(StyleProperties.MINECRAFT_COLOR, FlexColors.WHITE);
 		name.add(nameText);
 		box().content().add(slots);
 	}
@@ -87,8 +87,8 @@ public final class InventoryDisplay extends HudModule {
 		for (int i = 0; i < items.size(); i++) {
 			ItemImg item = items.get(i);
 			item.setStack(player == null
-					? PlaceholderStacks.of(Items.DIAMOND_BLOCK)
-					: player.getInventory().getItem(Inventory.SELECTION_SIZE + i));
+				? PlaceholderStacks.of(Items.DIAMOND_BLOCK)
+				: player.getInventory().getItem(Inventory.SELECTION_SIZE + i));
 			item.setCountText(player == null ? PREVIEW_COUNT : null);
 		}
 	}
@@ -115,12 +115,12 @@ public final class InventoryDisplay extends HudModule {
 
 		private Slots() {
 			declaredStyle()
-					.set(StyleProperties.WIDTH, Length.px(WIDTH))
-					.set(StyleProperties.HEIGHT, Length.px(HEIGHT))
-					.set(StyleProperties.PADDING, Sides.of(Length.px(GAP)))
-					.set(StyleProperties.DISPLAY, Display.FLEX)
-					.set(StyleProperties.FLEX_WRAP, FlexWrap.WRAP)
-					.set(StyleProperties.GAP, Length.px(GAP));
+				.set(StyleProperties.WIDTH, Length.px(WIDTH))
+				.set(StyleProperties.HEIGHT, Length.px(HEIGHT))
+				.set(StyleProperties.PADDING, Sides.of(Length.px(GAP)))
+				.set(StyleProperties.DISPLAY, Display.FLEX)
+				.set(StyleProperties.FLEX_WRAP, FlexWrap.WRAP)
+				.set(StyleProperties.GAP, Length.px(GAP));
 		}
 
 		@Override
@@ -129,9 +129,9 @@ public final class InventoryDisplay extends HudModule {
 			int alpha = Math.round(backgroundOpacity.value() * opacity);
 			if (alpha == 0) return;
 			graphics.blit(
-					GuiPipeline.TEXTURED, AbstractContainerScreen.INVENTORY_LOCATION,
-					contentBox().roundedX() - GAP, contentBox().roundedY() - GAP, TEXTURE_X, TEXTURE_Y,
-					WIDTH, HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE, ARGB.white(alpha)
+				GuiPipeline.TEXTURED, AbstractContainerScreen.INVENTORY_LOCATION,
+				contentBox().roundedX() - GAP, contentBox().roundedY() - GAP, TEXTURE_X, TEXTURE_Y,
+				WIDTH, HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE, ARGB.white(alpha)
 			);
 		}
 	}

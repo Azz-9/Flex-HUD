@@ -71,8 +71,8 @@ public final class Coordinates extends TextHudModule {
 	protected void update(HudContext context) {
 		LocalPlayer player = context.preview() ? null : MINECRAFT.player;
 		show(
-				player == null ? PREVIEW_POSITION : player.position(),
-				player == null ? PREVIEW_YAW : player.getVisualRotationYInDegrees()
+			player == null ? PREVIEW_POSITION : player.position(),
+			player == null ? PREVIEW_YAW : player.getVisualRotationYInDegrees()
 		);
 	}
 
@@ -88,12 +88,12 @@ public final class Coordinates extends TextHudModule {
 		String zText = roundedZ.text(position.z, numberOfDigits.value());
 		Direction direction = Direction.of(yaw);
 		String directionText = translate((directionAbbreviation.value()
-				? "flex_hud.coordinates.hud.direction_abbr."
-				: "flex_hud.coordinates.hud.direction.") + direction.key);
+			? "flex_hud.coordinates.hud.direction_abbr."
+			: "flex_hud.coordinates.hud.direction.") + direction.key);
 
 		if (newShape.mode == DisplayMode.HORIZONTAL) {
 			horizontal.setText("(" + xText + (newShape.withY ? "; " + yText : "") + "; " + zText + ")"
-					+ (newShape.withDirection ? " " + directionText : ""));
+				+ (newShape.withDirection ? " " + directionText : ""));
 			return;
 		}
 		x.setText(xText);
@@ -116,14 +116,14 @@ public final class Coordinates extends TextHudModule {
 		}
 
 		content.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.COLUMN_GAP, Length.px(DIRECTION_GAP));
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.COLUMN_GAP, Length.px(DIRECTION_GAP));
 		content.add(shape.withY ? column(x, y, z) : column(x, z));
 		if (shape.withDirection) {
 			// with only two lines, the direction is between them
 			facing.declaredStyle().set(StyleProperties.MARGIN, shape.withY
-					? Sides.of(Length.zero())
-					: Sides.of(Length.px(-LINE_HEIGHT / 2f), Length.zero(), Length.px(-LINE_HEIGHT / 2f), Length.px(DIRECTION_INDENT)));
+				? Sides.of(Length.zero())
+				: Sides.of(Length.px(-LINE_HEIGHT / 2f), Length.zero(), Length.px(-LINE_HEIGHT / 2f), Length.px(DIRECTION_INDENT)));
 			content.add(column(axisX, facing, axisZ));
 		}
 	}
@@ -131,8 +131,8 @@ public final class Coordinates extends TextHudModule {
 	private static Div column(Line... lines) {
 		Div column = new Div();
 		column.declaredStyle()
-				.set(StyleProperties.DISPLAY, Display.FLEX)
-				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN);
+			.set(StyleProperties.DISPLAY, Display.FLEX)
+			.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN);
 		column.addAll(lines);
 		return column;
 	}
