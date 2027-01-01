@@ -1,0 +1,79 @@
+package me.azz_9.flex_hud.compat.waypointsCollectors;
+
+import org.jspecify.annotations.Nullable;
+
+import me.azz_9.flex_hud.client.modules.Modules;
+import me.azz_9.flex_hud.client.tickables.Tickable;
+import me.azz_9.flex_hud.module.hud.strip.Compass;
+import me.azz_9.flex_lib.platform.FlexMods;
+import xaero.common.minimap.waypoints.Waypoint;
+import xaero.hud.minimap.BuiltInHudModules;
+import xaero.hud.minimap.module.MinimapSession;
+import xaero.hud.minimap.waypoint.set.WaypointSet;
+import xaero.hud.minimap.world.MinimapWorld;
+
+public class XaeroWaypointCollector extends Collector<Compass.XaeroWaypoint> implements Tickable {
+	private @Nullable MinimapWorld minimapWorld;
+
+	@Override
+	public void init() {
+		try {
+			MinimapSession session = BuiltInHudModules.MINIMAP.getCurrentSession();
+			if (session == null) {
+				available = false;
+				return;
+			}
+
+			minimapWorld = session.getWorldManager().getCurrentWorld();
+			available = minimapWorld != null;
+		} catch (Throwable t) {
+			available = false;
+		}
+	}
+
+	@Override
+	public void initCompassList() {
+		Modules.getInstance().compass.setXaeroWaypoints(waypoints);
+	}
+
+	@Override
+	public void updateWaypoints() {
+		if (!available || minimapWorld == null) return;
+
+		waypoints.clear();
+
+		try {
+			Iterable<WaypointSet> sets = minimapWorld.getIterableWaypointSets();
+			for (WaypointSet set : sets) {
+				for (Waypoint waypoint : set.getWaypoints()) {
+					if (waypoint.isDisabled()) continue;
+					waypoints.add(new Compass.XaeroWaypoint(
+						waypoint.getX() + 0.5,
+						waypoint.getZ() + 0.5,
+						waypoint.getWaypointColor().getHex(),
+						waypoint.getInitials()
+					));
+				}
+			}
+		} catch (Throwable ignored) {
+		}
+	}
+
+	@Override
+	public void onJoinWorld() {
+		super.onJoinWorld();
+		init();
+	}
+
+	@Override
+	public void onLeaveWorld() {
+		super.onLeaveWorld();
+		available = false;
+	}
+
+	@Override
+	public boolean shouldTick() {
+		return FlexMods.isXaeroMinimapLoaded() &&
+			Modules.getInstance().compass.needsXaeroWaypoints();
+	}
+}

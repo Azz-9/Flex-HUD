@@ -13,7 +13,7 @@
 	"flex_hud.create_module_screen.module_name": "Module name",
 	"flex_hud.create_module_screen.module_content": "Module content",
 	"flex_hud.create_module_screen.module_name.name_already_used": "This name is already used by another custom module",
-	"flex_hud.create_module_screen.module_name.blank_name": "Cannot use a blank name",
+	"flex_hud.create_module_screen.module_name.forbidden_character": "This name cannot contain \\ / : * ? \" < > |",
 	"flex_hud.create_module_screen.preview": "Preview",
 	"flex_hud.create_module_screen.searchbar_placeholder": "Search...",
 
@@ -26,15 +26,9 @@
 	"flex_hud.options_screen.mod_is_disabled_warning": "⚠ The mod is disabled !",
 	"flex_hud.options_screen.update": "Update available",
 
-	"flex_hud.color_entry_widget": "Color entry",
-	"flex_hud.gradient_widget": "Color gradient",
-	"flex_hud.hue_bar": "Hue bar",
 
-	"flex_hud.integer_field": "Integer field",
 
-	"flex_hud.text_field": "Text Field",
 
-	"flex_hud.open_editor": "Open editor",
 	"flex_hud.crosshair_editor": "Crosshair editor",
 	"flex_hud.crosshair_editor.color": "Color",
 	"flex_hud.crosshair_editor.clear": "Clear",
@@ -63,9 +57,6 @@
 	"flex_hud.enum.durability_type.no": "No",
 	"flex_hud.enum.durability_type.percentage": "Percentage",
 	"flex_hud.enum.durability_type.value": "Value",
-	"flex_hud.enum.ping_type.sound": "Sound",
-	"flex_hud.enum.ping_type.message": "Message",
-	"flex_hud.enum.ping_type.both": "Both",
 	"flex_hud.enum.speedometer.units.knots": "knots",
 	"flex_hud.enum.speedometer.units.kph": "km/h",
 	"flex_hud.enum.speedometer.units.mph": "mph",
@@ -83,16 +74,7 @@
 	"flex_hud.enum.cpu_usage.source.minecraft.tooltip": "Usage of the game only. 100% means that all the cores are fully used, so a low value does not mean that the CPU is not limiting your FPS.",
 
 	"flex_hud.global.config.enabled": "Enabled",
-	"flex_hud.global.config.quit_and_discard": "Quit & discard changes",
-	"flex_hud.global.config.callback.message_title": "Changes not saved",
-	"flex_hud.global.config.callback.message_content": "Are you sure you want to cancel your changes? Your changes will not be saved!",
-	"flex_hud.global.hours": "hours",
-	"flex_hud.global.minutes": "minutes",
-	"flex_hud.global.seconds": "seconds",
-	"flex_hud.global.config.save_and_quit": "Save and quit",
 	"flex_hud.global.config.cancel": "Cancel",
-	"flex_hud.global.config.min": "Min",
-	"flex_hud.global.config.max": "Max",
 	"flex_hud.global.config.text_shadow": "Text shadow",
 	"flex_hud.global.config.chroma_text_color": "Chroma text color",
 	"flex_hud.global.config.text_color": "Text color",
@@ -121,7 +103,6 @@
 	"flex_hud.armor_status.config.orientation": "Orientation",
 	"flex_hud.armor_status.config.alignment": "Alignment",
 	"flex_hud.armor_status.config.move_each_pieces_independently": "Move each item independently",
-	"flex_hud.armor_status.config.text_position": "Text position",
 	"flex_hud.armor_status.piece.helmet": "Helmet",
 	"flex_hud.armor_status.piece.chestplate": "Chestplate",
 	"flex_hud.armor_status.piece.leggings": "Leggings",
@@ -136,6 +117,8 @@
 	"flex_hud.clock.config.enable": "Show clock",
 	"flex_hud.clock.config.24-hour_format": "24-hour format",
 	"flex_hud.clock.config.text_format": "Text format",
+	"flex_hud.clock.config.text_format.tooltip": "hh: hours\nmm: minutes\nss: seconds",
+	"flex_hud.clock.config.text_format.invalid": "This format cannot be used",
 
 	"flex_hud.coordinates": "Coordinates",
 	"flex_hud.coordinates.config.enable": "Show coordinates",
@@ -207,7 +190,7 @@
 
 	"flex_hud.server_address": "Server address",
 	"flex_hud.server_address.config.enable": "Show server address",
-	"flex_hud.server_address.config.hide_when_offline": "Hide ping when offline",
+	"flex_hud.server_address.config.hide_when_offline": "Hide address when offline",
 	"flex_hud.server_address.config.show_server_icon": "Show server icon",
 
 	"flex_hud.speedometer": "Speedometer",
@@ -233,11 +216,12 @@
 	"flex_hud.crosshair": "Crosshair",
 	"flex_hud.crosshair.config.enable": "Enable custom crosshair",
 	"flex_hud.crosshair.config.custom_texture": "Custom texture",
+	"flex_hud.crosshair.config.scale": "Size",
 	"flex_hud.crosshair.config.disable_blending": "Disable blending",
 
-	"flex_hud.bossbar": "Boss bar",
-	"flex_hud.bossbar.config.enable": "Enable custom bossbar",
-	"flex_hud.bossbar.config.show_bossbar": "Show boss bar",
+	"flex_hud.boss_bar": "Boss bar",
+	"flex_hud.boss_bar.config.enable": "Enable custom bossbar",
+	"flex_hud.boss_bar.config.show_bossbar": "Show boss bar",
 
 	"flex_hud.resource_pack": "Resource pack",
 	"flex_hud.resource_pack.config.enable": "Show resource pack",
@@ -371,7 +355,6 @@
 
 	"flex_hud.reach.hud.unit": "blocks",
 
-	"flex_hud.shrieker_warning_level.hud.prefix": "Warning level",
 
 	"flex_hud.sign_reader.placeholder_content": "text",
 
@@ -407,7 +390,7 @@
 	"flex_hud.custom_modules.variable.description.nether.player.z": "Nether-relative Z coordinate: divided by 8 in the Overworld, multiplied by 8 in the Nether, or the raw coordinate in other dimensions.",
 	"flex_hud.custom_modules.variable.name.player.chunk.x": "Chunk X",
 	"flex_hud.custom_modules.variable.description.player.chunk.x": "X index of the chunk the player is currently standing in.",
-	"flex_hud.custom_modules.variable.name.player.chunk.z": "Chunk z",
+	"flex_hud.custom_modules.variable.name.player.chunk.z": "Chunk Z",
 	"flex_hud.custom_modules.variable.description.player.chunk.z": "Z index of the chunk the player is currently standing in.",
 	"flex_hud.custom_modules.variable.name.player.direction": "Direction",
 	"flex_hud.custom_modules.variable.description.player.direction": "Cardinal direction the player is facing (North, South, East or West).",
@@ -518,7 +501,7 @@
 	"flex_hud.create_module_screen.editor.condition_connector.or": "OR",
 	"flex_hud.create_module_screen.editor.condition_content": "Content if true",
 	"flex_hud.create_module_screen.editor.invalid_condition": "This condition is invalid. Check variable keys, operators and numeric thresholds.",
-	"flex_hud.create_module_screen.editor.delete_condition": "Delete",
+	"flex_hud.create_module_screen.editor.too_long": "This would make the content too long.",
 	"flex_hud.create_module_screen.editor.no_color": "No color",
 	"flex_hud.create_module_screen.editor.chroma": "Chroma",
 	"flex_hud.create_module_screen.editor.gradient_start": "Start",

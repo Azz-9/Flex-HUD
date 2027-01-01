@@ -1,7 +1,7 @@
 {
 	"required": true,
 	"minVersion": "0.8",
-	"package": "me.Azz_9.flex_hud.compat.jade.mixin",
+	"package": "me.azz_9.flex_hud.compat.jade.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [],
 	"client": [

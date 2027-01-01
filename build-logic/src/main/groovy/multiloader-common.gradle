@@ -61,6 +61,8 @@ processResources {
 			'neoforge_version_range'       : neoforge_version_range,
 			'neoforge_loader_version_range': neoforge_loader_version_range,
 			'java_version'                 : java_version,
+			'flex_lib_fabric_range'        : flex_lib_fabric_range,
+			'flex_lib_neoforge_range'      : flex_lib_neoforge_range,
 			'issues'                       : issues,
 			'sources'                      : sources
 	]
@@ -83,7 +85,7 @@ processResources {
 publishing {
 	publications {
 		register('mavenJava', MavenPublication) {
-			groupId = "me.Azz_9.flex_hud"
+			groupId = "me.azz_9.flex_hud"
 			artifactId = "${mod_id}-${project.name}"
 			version = project.mod_version
 
