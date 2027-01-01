@@ -27,6 +27,9 @@ public final class HelpButton extends FlexClickableDiv {
 	private static final int HELP_WIDTH = 200;
 	private static final int HELP_PADDING = 4;
 	private static final int LINE_GAP = 3;
+	private static final int POPUP_GAP = 6;
+	private static final int ARROW_SIZE = 6;
+	private static final long FADE_DURATION = 300;
 
 	private final String[] lineKeys;
 
@@ -62,7 +65,6 @@ public final class HelpButton extends FlexClickableDiv {
 			line.addText(key);
 			help.add(line);
 		}
-		FlexPopup.open(this, help, () -> {
-		});
+		FlexPopup.builder(this, help).gap(POPUP_GAP).arrow(ARROW_SIZE).fade(FADE_DURATION).open();
 	}
 }

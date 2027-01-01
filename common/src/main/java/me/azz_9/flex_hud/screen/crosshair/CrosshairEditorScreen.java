@@ -35,6 +35,7 @@ import me.azz_9.flex_lib.client.style.property.FlexDirection;
 import me.azz_9.flex_lib.client.style.property.JustifyContent;
 import me.azz_9.flex_lib.client.style.property.LineStyle;
 import me.azz_9.flex_lib.client.style.property.Overflow;
+import me.azz_9.flex_lib.client.style.property.ScrollBehavior;
 
 /**
  * Where the player draws a crosshair, pixel by pixel. The changes go to the option at once: the screen that opened this
@@ -198,7 +199,8 @@ public final class CrosshairEditorScreen extends FlexScreen {
 				.set(StyleProperties.FLEX_DIRECTION, FlexDirection.COLUMN)
 				.set(StyleProperties.FLEX_GROW, 1f)
 				.set(StyleProperties.MIN_HEIGHT, Length.zero())
-				.set(StyleProperties.OVERFLOW_Y, Overflow.AUTO);
+				.set(StyleProperties.OVERFLOW_Y, Overflow.AUTO)
+				.set(StyleProperties.SCROLL_BEHAVIOR, ScrollBehavior.SMOOTH);
 		for (int[][] texture : CrosshairTexture.PRESETS) {
 			FlexElement preset = new Preset(texture);
 			Clicks.onPress(preset, () -> replaceTexture(texture));
