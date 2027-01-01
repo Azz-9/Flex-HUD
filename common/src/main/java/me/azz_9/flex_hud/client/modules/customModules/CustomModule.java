@@ -57,7 +57,7 @@ public final class CustomModule extends TextHudModule {
 	}
 
 	@Override
-	protected void updateContent(HudContext context) {
+	protected void update(HudContext context) {
 		RenderData data = compiledText.getRenderData();
 		if (data != shown) {
 			shown = data;

@@ -38,12 +38,13 @@ public final class HudBox implements MovableModule {
 	private int fontState;
 	private boolean visible = true;
 
-	HudBox(ConfigGroup config, HudPlacement defaultPlacement) {
-		offsetX = config.doubleEntry("offsetX", defaultPlacement.offsetX());
-		offsetY = config.doubleEntry("offsetY", defaultPlacement.offsetY());
-		anchorX = config.enumEntry("anchorX", defaultPlacement.anchorX());
-		anchorY = config.enumEntry("anchorY", defaultPlacement.anchorY());
-		scale = config.floatEntry("scale", defaultPlacement.scale());
+	/** @param keySuffix what the keys of this box end with in the config, for a module that has several */
+	HudBox(ConfigGroup config, String keySuffix, HudPlacement defaultPlacement) {
+		offsetX = config.doubleEntry("offsetX" + keySuffix, defaultPlacement.offsetX());
+		offsetY = config.doubleEntry("offsetY" + keySuffix, defaultPlacement.offsetY());
+		anchorX = config.enumEntry("anchorX" + keySuffix, defaultPlacement.anchorX());
+		anchorY = config.enumEntry("anchorY" + keySuffix, defaultPlacement.anchorY());
+		scale = config.floatEntry("scale" + keySuffix, defaultPlacement.scale());
 
 		overlay.root().declaredStyle()
 				.set(StyleProperties.DISPLAY, Display.FLEX)

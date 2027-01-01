@@ -158,7 +158,7 @@ public abstract class AbstractMovableModule extends AbstractModule implements Mo
 
 	@Override
 	public List<DimensionHud> getMovableBoxes() {
-		return dimensionHudList.stream().filter(DimensionHud::isEnabled).toList();
+		return dimensionHudList;
 	}
 
 	public List<DimensionHud> getDimensionHudList() {

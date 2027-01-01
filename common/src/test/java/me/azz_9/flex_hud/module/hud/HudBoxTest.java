@@ -24,7 +24,7 @@ class HudBoxTest {
 	void createBox() {
 		FakeMinecraft.install(640, 360);
 		config = FlexHudConfig.FILE.group("test_box");
-		box = new HudBox(config, HudPlacement.at(-10, 5, END, START));
+		box = new HudBox(config, "", HudPlacement.at(-10, 5, END, START));
 		text = box.content().addTextLiteral("12345");
 		box.layout(640, 360);
 	}

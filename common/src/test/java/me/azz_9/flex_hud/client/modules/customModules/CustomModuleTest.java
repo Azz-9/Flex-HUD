@@ -69,7 +69,7 @@ class CustomModuleTest {
 	}
 
 	private List<FlexNode> parts() {
-		module.updateContent(IN_GAME);
+		module.update(IN_GAME);
 		box().layout(640, 360);
 		return box().content().children();
 	}

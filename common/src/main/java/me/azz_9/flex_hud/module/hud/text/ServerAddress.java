@@ -54,7 +54,7 @@ public final class ServerAddress extends TextHudModule {
 	}
 
 	@Override
-	protected void updateContent(HudContext context) {
+	protected void update(HudContext context) {
 		ServerData server = MINECRAFT.getCurrentServer();
 		if (context.preview()) {
 			show("play.hypixel.net", PREVIEW_ICON);

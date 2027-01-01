@@ -47,7 +47,7 @@ public final class BiomeDisplay extends TextHudModule {
 	}
 
 	@Override
-	protected void updateContent(HudContext context) {
+	protected void update(HudContext context) {
 		ResourceKey<Biome> biome = biome(context);
 		prefix.setText(biome == null ? "" : "Biome: ");
 		name.setText(biome == null ? "" : biome.identifier().getPath());

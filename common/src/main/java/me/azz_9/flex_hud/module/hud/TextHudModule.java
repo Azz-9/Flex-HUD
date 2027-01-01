@@ -1,33 +1,45 @@
 package me.azz_9.flex_hud.module.hud;
 
 import net.minecraft.locale.Language;
-import net.minecraft.util.ARGB;
+
+import java.util.List;
 
 import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_hud.client.tickables.ChromaColorTickable;
 import me.azz_9.flex_hud.module.ModuleOptions;
-import me.azz_9.flex_lib.client.FlexColors;
 import me.azz_9.flex_lib.client.config.options.BooleanOption;
 import me.azz_9.flex_lib.client.config.options.ColorOption;
 import me.azz_9.flex_lib.config.ConfigEntry;
 
 /** A module made of texts: the player chooses their color, their shadow and what is behind them. */
-public abstract class TextHudModule extends HudModule {
+public abstract class TextHudModule extends BackgroundHudModule {
 
-	private static final float BACKGROUND_ALPHA = 0.5f;
+	private static final int DEFAULT_COLOR = 0xffffffff;
 
 	private final ConfigEntry<Boolean> shadow = config().boolEntry("shadow", true);
 	private final ConfigEntry<Boolean> chroma = config().boolEntry("chroma_color", false);
-	private final ConfigEntry<Integer> color = FlexHudConfig.colorEntry(config(), "color", 0xffffffff);
-	private final ConfigEntry<Boolean> drawBackground = config().boolEntry("drawBackground", false);
-	private final ConfigEntry<Integer> backgroundColor = FlexHudConfig.colorEntry(config(), "backgroundColor", 0xff313131);
+	private final ConfigEntry<Integer> color;
 
 	protected TextHudModule(String id, HudPlacement defaultPlacement) {
 		this(id, defaultPlacement, false);
 	}
 
 	protected TextHudModule(String id, HudPlacement defaultPlacement, boolean enabledByDefault) {
-		super(id, defaultPlacement, enabledByDefault);
+		this(id, List.of(defaultPlacement), enabledByDefault, DEFAULT_COLOR, false);
+	}
+
+	protected TextHudModule(String id, HudPlacement defaultPlacement, int defaultColor, boolean backgroundByDefault) {
+		this(id, List.of(defaultPlacement), false, defaultColor, backgroundByDefault);
+	}
+
+	/** A module with one box for each placement. */
+	protected TextHudModule(String id, List<HudPlacement> defaultPlacements) {
+		this(id, defaultPlacements, false, DEFAULT_COLOR, false);
+	}
+
+	private TextHudModule(String id, List<HudPlacement> defaultPlacements, boolean enabledByDefault, int defaultColor, boolean backgroundByDefault) {
+		super(id, defaultPlacements, enabledByDefault, backgroundByDefault);
+		color = FlexHudConfig.colorEntry(config(), "color", defaultColor);
 	}
 
 	/**
@@ -43,6 +55,10 @@ public abstract class TextHudModule extends HudModule {
 		return chroma.value() ? ChromaColorTickable.getColor() : color.value();
 	}
 
+	protected final boolean hasShadow() {
+		return shadow.value();
+	}
+
 	/** The opacity of this frame, background included. */
 	protected float opacity(HudContext context) {
 		return 1;
@@ -53,25 +69,23 @@ public abstract class TextHudModule extends HudModule {
 		text.setColor(argb, shadow.value());
 	}
 
-	/** Puts the current values in the box. The texts take the color and the shadow of the box. */
-	protected abstract void updateContent(HudContext context);
-
+	/** The texts take the color and the shadow of the box. */
 	@Override
-	protected final void update(HudContext context) {
-		HudText.applyColor(box().content().declaredStyle(), textColor(context), shadow.value());
-		box().setBackground(drawBackground.value() ? ARGB.color(BACKGROUND_ALPHA, backgroundColor.value()) : FlexColors.TRANSPARENT);
-		box().setOpacity(opacity(context));
+	protected void applyLook(HudBox box, HudContext context) {
+		super.applyLook(box, context);
+		HudText.applyColor(box.content().declaredStyle(), textColor(context), shadow.value());
+		box.setOpacity(opacity(context));
+	}
 
-		updateContent(context);
+	protected void addTextOptions(ModuleOptions options) {
+		options.add(BooleanOption.builder(shadow).label("flex_hud.global.config.text_shadow"));
+		BooleanOption chromaOption = options.add(BooleanOption.builder(chroma).label("flex_hud.global.config.chroma_text_color"));
+		options.add(ColorOption.builder(color).label("flex_hud.global.config.text_color").dependsOn(chromaOption, false));
 	}
 
 	@Override
 	protected void addOptions(ModuleOptions options) {
-		options.add(BooleanOption.builder(shadow).label("flex_hud.global.config.text_shadow"));
-		BooleanOption chromaOption = options.add(BooleanOption.builder(chroma).label("flex_hud.global.config.chroma_text_color"));
-		options.add(ColorOption.builder(color).label("flex_hud.global.config.text_color").dependsOn(chromaOption, false));
-		BooleanOption backgroundOption = options.add(BooleanOption.builder(drawBackground).label("flex_hud.global.config.show_background"));
-		options.add(ColorOption.builder(backgroundColor).label("flex_hud.global.config.background_color").dependsOn(backgroundOption));
+		addTextOptions(options);
 		super.addOptions(options);
 	}
 }

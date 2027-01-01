@@ -24,12 +24,13 @@ import me.azz_9.flex_hud.client.modules.notHud.DurabilityPing;
 import me.azz_9.flex_hud.client.modules.notHud.TimeChanger;
 import me.azz_9.flex_hud.client.modules.notHud.TntCountdown;
 import me.azz_9.flex_hud.client.modules.notHud.WeatherChanger;
+import me.azz_9.flex_hud.module.hud.item.*;
 import me.azz_9.flex_hud.module.hud.text.*;
 
 public class Modules {
 	public ConfigBoolean isEnabled = new ConfigBoolean(true);
 	//hud
-	public ArmorStatus armorStatus = new ArmorStatus(2, -30, START, CENTER);
+	public ArmorStatus armorStatus = new ArmorStatus();
 	public Cps cps = new Cps();
 	public Clock clock = new Clock();
 	public Fps fps = new Fps();
@@ -47,23 +48,23 @@ public class Modules {
 	public Speedometer speedometer = new Speedometer();
 	public Reach reach = new Reach();
 	public Playtime playtime = new Playtime();
-	public ResourcePack resourcePack = new ResourcePack(0, 100, END, START);
-	public PotionEffect potionEffect = new PotionEffect(0, 20, END, START);
+	public ResourcePack resourcePack = new ResourcePack();
+	public PotionEffect potionEffect = new PotionEffect();
 	public Crosshair crosshair = new Crosshair();
 	public BossBar bossBar = new BossBar(0, 35, CENTER, START);
-	public WeatherDisplay weatherDisplay = new WeatherDisplay(-4, -4, END, END);
-	public KeyStrokes keyStrokes = new KeyStrokes(-5, 68, END, START);
+	public WeatherDisplay weatherDisplay = new WeatherDisplay();
+	public KeyStrokes keyStrokes = new KeyStrokes();
 	public SignReader signReader = new SignReader(2, 60, START, CENTER);
-	public FullInventoryIndicator fullInventoryIndicator = new FullInventoryIndicator(2, 96, START, CENTER);
+	public FullInventoryIndicator fullInventoryIndicator = new FullInventoryIndicator();
 	public LightLevel lightLevel = new LightLevel();
 	public InGameTime inGameTime = new InGameTime();
 	public Distance distance = new Distance();
-	public HeldItem heldItem = new HeldItem(0, -80, CENTER, END);
+	public HeldItem heldItem = new HeldItem();
 	public EntityCount entityCount = new EntityCount();
 	public ToggleSprint toggleSprint = new ToggleSprint();
 	public ToggleSneak toggleSneak = new ToggleSneak();
 	public Scoreboard scoreboard = new Scoreboard(0, 0, END, CENTER);
-	public InventoryDisplay inventoryDisplay = new InventoryDisplay(0, -50, CENTER, END);
+	public InventoryDisplay inventoryDisplay = new InventoryDisplay();
 	public Titles titles = new Titles(0, -22.5, CENTER, CENTER);
 	public Tps tps = new Tps();
 	// -0.5 to be rounded to the same pixel as the vanilla hotbar when the screen width is odd

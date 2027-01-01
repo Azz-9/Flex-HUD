@@ -68,7 +68,7 @@ public final class Coordinates extends TextHudModule {
 	}
 
 	@Override
-	protected void updateContent(HudContext context) {
+	protected void update(HudContext context) {
 		LocalPlayer player = context.preview() ? null : MINECRAFT.player;
 		show(
 				player == null ? PREVIEW_POSITION : player.position(),

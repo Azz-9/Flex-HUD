@@ -14,6 +14,7 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.font.TextRenderable;
 import net.minecraft.client.gui.font.glyphs.BakedGlyph;
 import net.minecraft.client.gui.font.glyphs.EffectGlyph;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundEngine;
 import net.minecraft.client.sounds.SoundManager;
@@ -70,6 +71,15 @@ public final class FakeMinecraft extends Minecraft {
 		UNSAFE.putInt(installed.window, offset(Window.class, "guiScaledHeight"), guiHeight);
 		CommonClass.MINECRAFT = installed;
 		return installed;
+	}
+
+	/** Until the next {@link #leaveWorld}, there is a world, of which nothing can be read. */
+	public void enterWorld() {
+		level = allocate(ClientLevel.class);
+	}
+
+	public void leaveWorld() {
+		level = null;
 	}
 
 	@Override

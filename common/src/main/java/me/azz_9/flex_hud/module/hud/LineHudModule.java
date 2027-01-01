@@ -12,11 +12,15 @@ public abstract class LineHudModule extends TextHudModule {
 		super(id, defaultPlacement);
 	}
 
+	protected LineHudModule(String id, HudPlacement defaultPlacement, int defaultColor) {
+		super(id, defaultPlacement, defaultColor, false);
+	}
+
 	/** The text of this frame. Nothing is shown when it is empty. */
 	protected abstract String text(HudContext context);
 
 	@Override
-	protected final void updateContent(HudContext context) {
+	protected final void update(HudContext context) {
 		String text = text(context);
 		if (text.equals(shown)) return;
 		shown = text;

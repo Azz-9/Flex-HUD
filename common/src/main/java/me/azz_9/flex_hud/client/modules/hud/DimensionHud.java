@@ -1,17 +1,12 @@
 package me.azz_9.flex_hud.client.modules.hud;
 
-import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import me.azz_9.flex_hud.client.binding.BoolBinding;
 import me.azz_9.flex_hud.client.config.ConfigRegistry;
 import me.azz_9.flex_hud.client.config.option.ConfigDouble;
 import me.azz_9.flex_hud.client.config.option.ConfigEnum;
 import me.azz_9.flex_hud.client.config.option.ConfigFloat;
-import me.azz_9.flex_hud.client.modules.hud.renderable.MultiRenderable;
 
 public class DimensionHud implements MovableModule {
 	private final ConfigDouble offsetX, offsetY;
@@ -19,10 +14,6 @@ public class DimensionHud implements MovableModule {
 	private final ConfigFloat scale;
 
 	private int width, height;
-	private BoolBinding enabledBinding;
-	private boolean displayed;
-
-	private final List<MultiRenderable> multiRenderables = new ArrayList<>();
 
 	public DimensionHud(double defaultOffsetX, double defaultOffsetY, AbstractMovableModule.AnchorPosition defaultAnchorX, AbstractMovableModule.AnchorPosition defaultAnchorY) {
 		this.offsetX = new ConfigDouble(defaultOffsetX);
@@ -30,9 +21,6 @@ public class DimensionHud implements MovableModule {
 		this.anchorX = new ConfigEnum<>(AbstractMovableModule.AnchorPosition.class, defaultAnchorX);
 		this.anchorY = new ConfigEnum<>(AbstractMovableModule.AnchorPosition.class, defaultAnchorY);
 		this.scale = new ConfigFloat(1.0f);
-
-		this.enabledBinding = () -> true;
-		this.displayed = true;
 	}
 
 	public double getOffsetX() {
@@ -79,14 +67,6 @@ public class DimensionHud implements MovableModule {
 		this.height = height;
 	}
 
-	public boolean isEnabled() {
-		return enabledBinding.get();
-	}
-
-	public void bindEnabled(BoolBinding binding) {
-		this.enabledBinding = binding;
-	}
-
 	public void setOffsetX(double offsetX) {
 		this.offsetX.setValue(offsetX);
 	}
@@ -105,34 +85,6 @@ public class DimensionHud implements MovableModule {
 
 	public void setScale(float scale) {
 		this.scale.setValue(scale);
-	}
-
-	public boolean isDisplayed() {
-		return displayed && enabledBinding.get();
-	}
-
-	public void setDisplayed(boolean displayed) {
-		this.displayed = displayed;
-	}
-
-	public void clearMultiRenderables() {
-		multiRenderables.clear();
-	}
-
-	public void addMultiRenderable(MultiRenderable multiRenderable) {
-		this.multiRenderables.add(multiRenderable);
-	}
-
-	public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
-		if (isDisplayed()) {
-			for (MultiRenderable multiRenderable : multiRenderables) {
-				multiRenderable.render(graphics, deltaTracker);
-			}
-		}
-	}
-
-	public List<MultiRenderable> getMultiRenderables() {
-		return multiRenderables;
 	}
 
 	public static void register(String id, List<DimensionHud> dimensionHuds) {

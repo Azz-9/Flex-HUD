@@ -94,11 +94,12 @@ class HudModulesTest {
 			"nether_coordinates, Nether: 1 -6",
 			"entity_count, flex_hud.entity_count.text.entities",
 			"toggle_sprint, Sprinting (Toggled)",
-			"toggle_sneak, Sneaking (Toggled)"
+			"toggle_sneak, Sneaking (Toggled)",
+			"full_inventory_indicator, flex_hud.full_inventory_indicator.label"
 	})
 	void theLayoutEditorShowsAnExample(String id, String expected) {
 		HudModule module = module(id);
-		module.update(PREVIEW);
+		module.prepare(PREVIEW);
 		module.box().layout(640, 360);
 
 		assertEquals(expected, textOf(module.box().content()));
@@ -117,7 +118,7 @@ class HudModulesTest {
 		List<ConfigOption<?>> options = screen.session().options();
 		// the place of the box is chosen in the layout editor
 		long inConfig = FlexHudConfig.FILE.group(module.getID()).entries().keySet().stream()
-				.filter(key -> !List.of("offsetX", "offsetY", "anchorX", "anchorY", "scale").contains(key))
+				.filter(key -> !key.matches("(offsetX|offsetY|anchorX|anchorY|scale)(-\\d)?"))
 				.count();
 		assertEquals(inConfig, options.size());
 	}

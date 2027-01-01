@@ -32,7 +32,7 @@ public abstract class AbstractBackgroundModule extends AbstractMovableModule {
 
 	public void drawBackground(int index, GuiGraphicsExtractor graphics, int width, int height, float alphaMultiplier) {
 		DimensionHud dimensionHud = getDimensionHudList().get(index);
-		if (drawBackground.getValue() && dimensionHud.isDisplayed() && width != 0 && height != 0) {
+		if (drawBackground.getValue() && width != 0 && height != 0) {
 			graphics.fill(
 					-BACKGROUND_PADDING, -BACKGROUND_PADDING,
 					width + BACKGROUND_PADDING, height + BACKGROUND_PADDING,
