@@ -6,6 +6,7 @@ import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.client.GameNarrator;
 import net.minecraft.client.InputType;
+import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.OptionInstance;
@@ -63,6 +64,7 @@ public final class FakeMinecraft extends Minecraft {
 			UNSAFE.putObject(game, offset(Minecraft.class, "font"), new Font(new FixedWidthFont()));
 			UNSAFE.putObject(game, offset(Minecraft.class, "gui"), allocate(Gui.class));
 			UNSAFE.putObject(game, offset(Minecraft.class, "mouseHandler"), allocate(FakeMouseHandler.class));
+			UNSAFE.putObject(game, offset(Minecraft.class, "keyboardHandler"), allocate(FakeKeyboardHandler.class));
 			UNSAFE.putObject(game, offset(Minecraft.class, "soundManager"), allocate(SilentSoundManager.class));
 			UNSAFE.putObject(game, offset(Minecraft.class, "narrator"), allocate(SilentNarrator.class));
 			UNSAFE.putObject(game, offset(Minecraft.class, "options"), fontOptions());
@@ -142,6 +144,25 @@ public final class FakeMinecraft extends Minecraft {
 
 		@Override
 		public void onTextInputFocusChange(Object owner, boolean focused) {
+		}
+	}
+
+	/** With a clipboard of its own: the one of the computer is left alone. */
+	private static final class FakeKeyboardHandler extends KeyboardHandler {
+		private @Nullable String clipboard;
+
+		private FakeKeyboardHandler() {
+			super(null);
+		}
+
+		@Override
+		public String getClipboard() {
+			return clipboard == null ? "" : clipboard;
+		}
+
+		@Override
+		public void setClipboard(String text) {
+			clipboard = text;
 		}
 	}
 

@@ -522,6 +522,7 @@
 	"flex_hud.create_module_screen.editor.condition_connector.or": "OR",
 	"flex_hud.create_module_screen.editor.condition_content": "Content if true",
 	"flex_hud.create_module_screen.editor.invalid_condition": "This condition is invalid. Check variable keys, operators and numeric thresholds.",
+	"flex_hud.create_module_screen.editor.too_long": "This would make the content too long.",
 	"flex_hud.create_module_screen.editor.delete_condition": "Delete",
 	"flex_hud.create_module_screen.editor.no_color": "No color",
 	"flex_hud.create_module_screen.editor.chroma": "Chroma",

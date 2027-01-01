@@ -643,6 +643,16 @@ public final class ContentModel {
 				TriState.OFF, TriState.OFF, TriState.OFF, TriState.OFF, TriState.OFF, ColorSummary.none()
 		);
 
+		public TriState of(StyleFlag style) {
+			return switch (style) {
+				case BOLD -> bold;
+				case ITALIC -> italic;
+				case UNDERLINE -> underline;
+				case STRIKETHROUGH -> strikethrough;
+				case OBFUSCATED -> obfuscated;
+			};
+		}
+
 		static final class Builder {
 			private @Nullable Boolean bold;
 			private @Nullable Boolean italic;

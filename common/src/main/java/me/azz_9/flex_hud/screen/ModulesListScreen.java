@@ -10,11 +10,11 @@ import java.util.stream.IntStream;
 import me.azz_9.flex_hud.client.config.Configurable;
 import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_hud.client.gui.Colors;
-import me.azz_9.flex_hud.client.gui.screens.CreateModuleScreen;
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModule;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModuleFiles;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModuleRegistry;
+import me.azz_9.flex_hud.screen.custom.CustomModuleScreen;
 import me.azz_9.flex_lib.client.FlexColors;
 import me.azz_9.flex_lib.client.component.Div;
 import me.azz_9.flex_lib.client.component.button.FlexButton;
@@ -129,7 +129,7 @@ public final class ModulesListScreen extends FlexScreen {
 		FlexButton createButton = new FlexButton();
 		createButton.addText("flex_hud.configuration_screen.create_module");
 		createButton.declaredStyle().set(StyleProperties.WIDTH, Length.px(BAR_BUTTON_WIDTH));
-		Clicks.onPress(createButton, () -> minecraft.gui.setScreen(new CreateModuleScreen(this)));
+		Clicks.onPress(createButton, () -> minecraft.gui.setScreen(new CustomModuleScreen(this, null)));
 
 		search.setHint("flex_hud.configuration_screen.searchbar_placeholder");
 		search.declaredStyle().set(StyleProperties.WIDTH, Length.px(SEARCH_WIDTH));
@@ -245,7 +245,7 @@ public final class ModulesListScreen extends FlexScreen {
 	private ModuleCell createCell(Configurable module) {
 		ModuleCell cell = new ModuleCell(module, () -> minecraft.gui.setScreen(module.getConfigScreen(this)));
 		if (module instanceof CustomModule customModule) {
-			cell.addEditButton(() -> minecraft.gui.setScreen(new CreateModuleScreen(this, customModule)));
+			cell.addEditButton(() -> minecraft.gui.setScreen(new CustomModuleScreen(this, customModule)));
 			cell.addDeleteButton(() -> delete(customModule));
 		}
 		return cell;

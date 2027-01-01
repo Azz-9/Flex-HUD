@@ -4,7 +4,7 @@ import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
 
 import java.util.function.Supplier;
 
-import me.azz_9.flex_hud.client.gui.screens.CreateModuleScreen;
+import me.azz_9.flex_hud.screen.custom.CustomModuleScreen;
 
 public class SafeSupplier<T> implements Supplier<T> {
 
@@ -31,7 +31,7 @@ public class SafeSupplier<T> implements Supplier<T> {
 		try {
 			return supplier.get();
 		} catch (Exception e) {
-			if (MINECRAFT.gui.screen() instanceof CreateModuleScreen) {
+			if (MINECRAFT.gui.screen() instanceof CustomModuleScreen) {
 				return placeholderValue;
 			}
 			return fallbackValue;
