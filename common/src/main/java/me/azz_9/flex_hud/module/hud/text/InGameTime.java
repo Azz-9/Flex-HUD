@@ -5,7 +5,6 @@ import static me.azz_9.flex_hud.module.hud.AnchorPosition.END;
 import static me.azz_9.flex_hud.module.hud.AnchorPosition.START;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 
 import org.jspecify.annotations.Nullable;
@@ -40,11 +39,11 @@ public final class InGameTime extends TimeHudModule {
 	}
 
 	@Override
-	public @Nullable Tooltip getTooltip() {
+	public @Nullable Component getTooltip() {
 		if (!Modules.getInstance().timeChanger.isEnabled()) return null;
-		return Tooltip.create(Component.translatable(
+		return Component.translatable(
 				"flex_hud.configuration_screen.module_compatibility_warning",
 				Component.translatable("flex_hud.time_changer")
-		).withStyle(ChatFormatting.RED));
+		).withStyle(ChatFormatting.RED);
 	}
 }

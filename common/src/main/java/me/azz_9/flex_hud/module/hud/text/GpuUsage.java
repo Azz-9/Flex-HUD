@@ -2,7 +2,6 @@ package me.azz_9.flex_hud.module.hud.text;
 
 import static me.azz_9.flex_hud.module.hud.AnchorPosition.START;
 
-import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 
 import me.azz_9.flex_hud.client.tickables.GpuUsageTickable;
@@ -18,8 +17,8 @@ public final class GpuUsage extends LineHudModule {
 	}
 
 	@Override
-	public Tooltip getTooltip() {
-		return Tooltip.create(Component.translatable("flex_hud.gpu_usage.tooltip"));
+	public Component getTooltip() {
+		return Component.translatable("flex_hud.gpu_usage.tooltip");
 	}
 
 	@Override

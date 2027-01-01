@@ -209,10 +209,6 @@ public class CreateModuleScreen extends AbstractSavableScreen {
 			feedbackTextWidget.setMessage(formatFeedback(Component.translatable("flex_hud.create_module_screen.module_name.name_already_used")));
 			return;
 		}
-
-		if (PARENT instanceof ModulesListScreen modulesListScreen) {
-			modulesListScreen.refreshModulesList();
-		}
 	}
 
 	private static Component formatFeedback(MutableComponent text) {

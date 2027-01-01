@@ -5,7 +5,6 @@ import static me.azz_9.flex_hud.Constants.MOD_ID;
 import static me.azz_9.flex_hud.module.hud.AnchorPosition.END;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -59,12 +58,12 @@ public final class WeatherDisplay extends BackgroundHudModule {
 	}
 
 	@Override
-	public @Nullable Tooltip getTooltip() {
+	public @Nullable Component getTooltip() {
 		if (!Modules.getInstance().weatherChanger.isEnabled()) return null;
-		return Tooltip.create(Component.translatable(
+		return Component.translatable(
 				"flex_hud.configuration_screen.module_compatibility_warning",
 				Component.translatable("flex_hud.weather_changer")
-		).withStyle(ChatFormatting.RED));
+		).withStyle(ChatFormatting.RED);
 	}
 
 	enum Weather {

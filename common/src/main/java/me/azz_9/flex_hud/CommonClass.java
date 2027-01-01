@@ -9,7 +9,7 @@ import me.azz_9.flex_hud.client.ClientEvents;
 import me.azz_9.flex_hud.client.HudLayers;
 import me.azz_9.flex_hud.client.Keybinds;
 import me.azz_9.flex_hud.client.ReloadListeners;
-import me.azz_9.flex_hud.client.gui.screens.OptionsScreen;
+import me.azz_9.flex_hud.screen.OptionsScreen;
 import me.azz_9.flex_lib.client.config.gui.FlexConfigs;
 import me.azz_9.flex_lib.platform.FlexMods;
 

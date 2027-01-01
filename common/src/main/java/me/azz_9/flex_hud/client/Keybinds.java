@@ -12,7 +12,7 @@ import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
 import me.azz_9.flex_hud.client.debug.PerfTester;
-import me.azz_9.flex_hud.client.gui.screens.OptionsScreen;
+import me.azz_9.flex_hud.screen.OptionsScreen;
 import me.azz_9.flex_lib.client.FlexKeybinds;
 
 /** The keybinds of the mod, in the controls of the game. */

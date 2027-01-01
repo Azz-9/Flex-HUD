@@ -2,7 +2,6 @@ package me.azz_9.flex_hud.client.config;
 
 import com.google.common.collect.Lists;
 
-import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -16,7 +15,7 @@ public interface Configurable extends Activable {
 
 	String getID();
 
-	default @Nullable Tooltip getTooltip() {
+	default @Nullable Component getTooltip() {
 		return null;
 	}
 
