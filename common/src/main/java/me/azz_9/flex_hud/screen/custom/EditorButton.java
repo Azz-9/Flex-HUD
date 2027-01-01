@@ -10,6 +10,7 @@ import me.azz_9.flex_lib.client.component.FlexText;
 import me.azz_9.flex_lib.client.style.PseudoState;
 import me.azz_9.flex_lib.client.style.Sides;
 import me.azz_9.flex_lib.client.style.StyleProperties;
+import me.azz_9.flex_lib.client.style.Transition;
 import me.azz_9.flex_lib.client.style.length.Length;
 import me.azz_9.flex_lib.client.style.property.AlignItems;
 import me.azz_9.flex_lib.client.style.property.Border;
@@ -41,7 +42,14 @@ final class EditorButton extends FlexClickableDiv {
 				.set(StyleProperties.HEIGHT, Length.px(HEIGHT))
 				.set(StyleProperties.PADDING, Sides.of(Length.zero(), Length.px(PADDING)))
 				.set(StyleProperties.BORDER, Sides.of(Border.of(Length.px(1), LineStyle.SOLID, EditorTheme.BORDER)))
-				.set(StyleProperties.CURSOR, Cursor.POINTER);
+				.set(StyleProperties.CURSOR, Cursor.POINTER)
+				.transition(
+					new Transition<>(StyleProperties.BORDER_TOP_COLOR, 200),
+					new Transition<>(StyleProperties.BORDER_RIGHT_COLOR, 200),
+					new Transition<>(StyleProperties.BORDER_BOTTOM_COLOR, 200),
+					new Transition<>(StyleProperties.BORDER_LEFT_COLOR, 200),
+					new Transition<>(StyleProperties.BACKGROUND_COLOR, 200)
+				);
 		setColor(COLOR);
 		declaredStyle().on(PseudoState.HOVER).set(StyleProperties.BACKGROUND_COLOR, COLOR_HOVERED);
 		declaredStyle().on(PseudoState.FOCUS_VISIBLE).set(StyleProperties.BORDER_COLOR, Sides.of(Colors.WHITE));

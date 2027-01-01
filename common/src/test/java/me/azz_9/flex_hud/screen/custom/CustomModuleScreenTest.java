@@ -135,6 +135,8 @@ class CustomModuleScreenTest {
 	private static <T> List<T> all(Div parent, Class<T> type) {
 		List<T> found = new ArrayList<>();
 		for (FlexNode child : parent.children()) {
+			// a popup that fades out is already gone for the player
+			if (child instanceof FlexPopup popup && !popup.isOpen()) continue;
 			if (type.isInstance(child)) found.add(type.cast(child));
 			if (child instanceof Div div) found.addAll(all(div, type));
 		}
@@ -337,6 +339,34 @@ class CustomModuleScreenTest {
 		String after = content().text();
 		assertTrue(after.contains("#ffffff") && after.contains(hex(only(FlexColorPicker.class))), after);
 		assertFalse(after.contains("#55ffff"), after);
+	}
+
+	@Test
+	void theButtonsAboveThePickerAreAsWideAsIt() {
+		open("ab");
+		for (String toolbarButton : List.of("Col", "Grad")) {
+			pressContent(1, true);
+			press(toolbarButton);
+			List<EditorButton> buttons = all(only(ColorPanel.class), EditorButton.class);
+			Rect picker = ScreenGeometry.boundsOnScreen(only(FlexColorPicker.class));
+			assertEquals(picker.left(), ScreenGeometry.boundsOnScreen(buttons.getFirst()).left(), 0.01, toolbarButton);
+			assertEquals(picker.right(), ScreenGeometry.boundsOnScreen(buttons.getLast()).right(), 0.01, toolbarButton);
+			escape();
+		}
+	}
+
+	@Test
+	void theButtonsOfTheConditionsAreInColumns() {
+		open("{if:player.health>5|ok}");
+		pressChip(Target.ELEMENT, 0);
+		press("Add clause");
+		List<EditorButton> removeButtons = all(only(ConditionEditor.class), EditorButton.class).stream()
+				.filter(button -> button.accessibleName().getString().equals("x")).toList();
+		assertEquals(2, removeButtons.size());
+		Rect first = ScreenGeometry.boundsOnScreen(removeButtons.getFirst());
+		Rect last = ScreenGeometry.boundsOnScreen(removeButtons.getLast());
+		assertEquals(first.left(), last.left(), 0.01);
+		assertEquals(first.right(), last.right(), 0.01);
 	}
 
 	@Test

@@ -59,6 +59,7 @@ final class ModifierPicker extends Div {
 				.set(StyleProperties.WIDTH, Length.px(width))
 				.set(StyleProperties.MAX_HEIGHT, Length.px(LIST_HEIGHT))
 				.set(StyleProperties.OVERFLOW_Y, Overflow.AUTO)
+				.set(StyleProperties.PADDING_RIGHT, Length.px(1))
 				.set(StyleProperties.SCROLL_BEHAVIOR, ScrollBehavior.SMOOTH)
 				.set(StyleProperties.SCROLLBAR_WIDTH, ScrollbarWidth.THIN)
 				.set(StyleProperties.SCROLLBAR_COLOR, EditorTheme.SCROLLBAR);

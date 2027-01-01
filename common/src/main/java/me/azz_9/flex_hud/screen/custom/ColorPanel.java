@@ -44,7 +44,7 @@ final class ColorPanel extends Div {
 	/** @param onDone called when there is nothing left to choose */
 	static ColorPanel color(ColorSummary current, Consumer<List<ColorLayer>> onChange, Runnable onDone) {
 		ColorPanel panel = new ColorPanel(onChange);
-		panel.add(EditorTheme.row(
+		panel.add(buttonRow(
 				panel.createNoColorButton(onDone),
 				new EditorButton("flex_hud.create_module_screen.editor.chroma", () -> {
 					onChange.accept(List.of(ChromaColorLayer.INSTANCE));
@@ -66,6 +66,12 @@ final class ColorPanel extends Div {
 	private static int primary(ColorSummary summary) {
 		Integer color = summary.primaryColor();
 		return color == null ? DEFAULT_START : color;
+	}
+
+	/** Its buttons take the whole width of the panel. */
+	private static Div buttonRow(EditorButton... buttons) {
+		for (EditorButton button : buttons) button.declaredStyle().set(StyleProperties.FLEX_GROW, 1f);
+		return EditorTheme.row(buttons);
 	}
 
 	private EditorButton createNoColorButton(Runnable onDone) {
@@ -97,7 +103,7 @@ final class ColorPanel extends Div {
 			this.panel = panel;
 			start = new End("flex_hud.create_module_screen.editor.gradient_start", startColor);
 			end = new End("flex_hud.create_module_screen.editor.gradient_end", endColor);
-			panel.add(EditorTheme.row(start.button, end.button, panel.createNoColorButton(onDone)));
+			panel.add(buttonRow(start.button, end.button, panel.createNoColorButton(onDone)));
 			apply();
 			edit(start);
 		}
@@ -128,9 +134,7 @@ final class ColorPanel extends Div {
 						.set(StyleProperties.RIGHT, Length.px(1))
 						.set(StyleProperties.BOTTOM, Length.px(1))
 						.set(StyleProperties.HEIGHT, Length.px(SWATCH_HEIGHT));
-				button.declaredStyle()
-						.set(StyleProperties.POSITION, Position.RELATIVE)
-						.set(StyleProperties.FLEX_GROW, 1f);
+				button.declaredStyle().set(StyleProperties.POSITION, Position.RELATIVE);
 				button.add(swatch);
 				setColor(color);
 			}

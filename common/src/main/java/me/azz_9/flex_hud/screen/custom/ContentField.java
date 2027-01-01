@@ -9,7 +9,9 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.TextCursorUtils;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
 
 import org.jspecify.annotations.Nullable;
 
@@ -270,7 +272,10 @@ final class ContentField extends FlexElement {
 	private void press(MouseDownEvent event) {
 		closePopup();
 		Hit hit = layout().hit(toLine(event.mouseX(), event.mouseY()));
-		if (hit != null && open(hit)) return;
+		if (hit != null && open(hit)) {
+			playClickSound();
+			return;
+		}
 
 		if (event.detail() >= 2) {
 			edit.selectWord(hit == null ? edit.model().size() : hit.index());
@@ -281,6 +286,10 @@ final class ContentField extends FlexElement {
 		// the selection goes on out of the field
 		event.setPointerCapture();
 		selecting = true;
+	}
+
+	private void playClickSound() {
+		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 	}
 
 	/** Opens what is clicked, if it opens something. */
@@ -451,7 +460,8 @@ final class ContentField extends FlexElement {
 		FlexPopup.Builder builder = FlexPopup.builder(this, panel)
 				.area(() -> areaOf(start, end))
 				.gap(EditorTheme.OVERLAY_GAP)
-				.onClose(() -> onPopupClosed(panel));
+				.onClose(() -> onPopupClosed(panel))
+				.fade(100);
 		if (!modal) builder.modeless();
 		popup = builder.open();
 		screen.requestFocus(firstField);

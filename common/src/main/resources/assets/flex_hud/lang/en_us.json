@@ -390,7 +390,7 @@
 	"flex_hud.custom_modules.variable.description.nether.player.z": "Nether-relative Z coordinate: divided by 8 in the Overworld, multiplied by 8 in the Nether, or the raw coordinate in other dimensions.",
 	"flex_hud.custom_modules.variable.name.player.chunk.x": "Chunk X",
 	"flex_hud.custom_modules.variable.description.player.chunk.x": "X index of the chunk the player is currently standing in.",
-	"flex_hud.custom_modules.variable.name.player.chunk.z": "Chunk z",
+	"flex_hud.custom_modules.variable.name.player.chunk.z": "Chunk Z",
 	"flex_hud.custom_modules.variable.description.player.chunk.z": "Z index of the chunk the player is currently standing in.",
 	"flex_hud.custom_modules.variable.name.player.direction": "Direction",
 	"flex_hud.custom_modules.variable.description.player.direction": "Cardinal direction the player is facing (North, South, East or West).",
