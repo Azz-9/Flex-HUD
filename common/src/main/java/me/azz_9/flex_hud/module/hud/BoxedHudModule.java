@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 import me.azz_9.flex_hud.client.modules.hud.MovableHud;
-import me.azz_9.flex_hud.client.modules.hud.MovableModule;
 import me.azz_9.flex_hud.module.Module;
 import me.azz_9.flex_hud.module.ModuleOptions;
 import me.azz_9.flex_lib.client.config.TrackableChanges;
@@ -102,7 +101,7 @@ public abstract class BoxedHudModule<B extends MovableBox> extends Module implem
 	}
 
 	@Override
-	public final List<? extends MovableModule> getMovableBoxes() {
+	public final List<? extends MovableBox> getMovableBoxes() {
 		return usedBoxes();
 	}
 

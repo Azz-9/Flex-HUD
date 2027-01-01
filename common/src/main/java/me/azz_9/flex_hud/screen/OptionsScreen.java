@@ -14,12 +14,11 @@ import org.jspecify.annotations.Nullable;
 
 import java.net.URI;
 
-import me.azz_9.flex_hud.CommonClass;
 import me.azz_9.flex_hud.client.Keybinds;
 import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_hud.client.gui.Colors;
-import me.azz_9.flex_hud.client.gui.screens.EditLayoutScreen;
 import me.azz_9.flex_hud.client.modules.Modules;
+import me.azz_9.flex_hud.screen.layout.EditLayoutScreen;
 import me.azz_9.flex_hud.utils.UpdateChecker;
 import me.azz_9.flex_lib.client.animation.Ease;
 import me.azz_9.flex_lib.client.component.Div;
@@ -97,7 +96,6 @@ public final class OptionsScreen extends FlexScreen {
 
 	private void openLayoutEditor() {
 		minecraft.gui.setScreen(new EditLayoutScreen(this));
-		CommonClass.isEditingLayout = true;
 	}
 
 	private void openUpdate() {

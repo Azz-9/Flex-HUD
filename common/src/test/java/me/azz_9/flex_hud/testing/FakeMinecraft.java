@@ -44,6 +44,8 @@ public final class FakeMinecraft extends Minecraft {
 	private static @Nullable FakeMinecraft installed;
 
 	private Window window;
+	private boolean shiftDown;
+	private boolean controlDown;
 
 	private FakeMinecraft() {
 		super(null);
@@ -72,6 +74,7 @@ public final class FakeMinecraft extends Minecraft {
 		}
 		UNSAFE.putInt(installed.window, offset(Window.class, "guiScaledWidth"), guiWidth);
 		UNSAFE.putInt(installed.window, offset(Window.class, "guiScaledHeight"), guiHeight);
+		installed.holdKeys(false, false);
 		CommonClass.MINECRAFT = installed;
 		return installed;
 	}
@@ -103,9 +106,20 @@ public final class FakeMinecraft extends Minecraft {
 		return InputType.MOUSE;
 	}
 
+	/** Until the next {@link #install}. */
+	public void holdKeys(boolean shift, boolean control) {
+		shiftDown = shift;
+		controlDown = control;
+	}
+
 	@Override
 	public boolean hasShiftDown() {
-		return false;
+		return shiftDown;
+	}
+
+	@Override
+	public boolean hasControlDown() {
+		return controlDown;
 	}
 
 	@Override
