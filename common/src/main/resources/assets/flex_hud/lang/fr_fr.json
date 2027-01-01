@@ -148,8 +148,8 @@
 	"flex_hud.coordinates.config.number_of_digits": "Nombre de décimales",
 	"flex_hud.coordinates.config.orientation": "Orientation",
 
-	"flex_hud.nether_coordinates": "Nether coordinates",
-	"flex_hud.nether_coordinates.config.enable": "Show nether coordinates",
+	"flex_hud.nether_coordinates": "Coordonnées du Nether",
+	"flex_hud.nether_coordinates.config.enable": "Afficher les coordonnées du Nether",
 	"flex_hud.nether_coordinates.config.only_show_in_overworld": "Afficher que dans l'overworld",
 
 	"flex_hud.cps": "CPS",
@@ -292,7 +292,7 @@
 	"flex_hud.held_item.config.show_durability": "Afficher la durabilité",
 
 	"flex_hud.biome_display": "Affichage biome",
-	"flex_hud.biome_display.config.enable": "Afficher les biome",
+	"flex_hud.biome_display.config.enable": "Afficher le biome",
 	"flex_hud.biome_display.config.biome_specific_color": "Couleur spécifique au biome",
 
 	"flex_hud.pitch_display": "Affichage de l'inclinaison",
