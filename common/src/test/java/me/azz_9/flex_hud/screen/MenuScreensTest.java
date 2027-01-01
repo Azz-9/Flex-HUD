@@ -167,6 +167,16 @@ class MenuScreensTest {
 		}
 	}
 
+	@Test
+	void theWheelScrollsTheListFromTheSidesOfTheWindow() {
+		for (int x : new int[]{2, WIDTH - 2}) {
+			double before = scrolledDiv().scrollState().targetScrollY();
+			list.mouseMoved(x, HEIGHT / 2.0);
+			list.mouseScrolled(x, HEIGHT / 2.0, 0, -1);
+			assertTrue(scrolledDiv().scrollState().targetScrollY() > before);
+		}
+	}
+
 	/** The game builds the screen again when the player comes back to it. */
 	@Test
 	void theListIsWhereItWasAfterTheScreenOfAModule() {

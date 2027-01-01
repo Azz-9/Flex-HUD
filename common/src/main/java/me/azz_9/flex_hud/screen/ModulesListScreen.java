@@ -15,6 +15,7 @@ import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModule;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModuleFiles;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModuleRegistry;
+import me.azz_9.flex_lib.client.FlexColors;
 import me.azz_9.flex_lib.client.component.Div;
 import me.azz_9.flex_lib.client.component.button.FlexButton;
 import me.azz_9.flex_lib.client.component.button.FlexCycleButton;
@@ -30,12 +31,15 @@ import me.azz_9.flex_lib.client.style.grid.TrackSize;
 import me.azz_9.flex_lib.client.style.length.Length;
 import me.azz_9.flex_lib.client.style.property.AlignContent;
 import me.azz_9.flex_lib.client.style.property.AlignSelf;
+import me.azz_9.flex_lib.client.style.property.Border;
 import me.azz_9.flex_lib.client.style.property.Display;
 import me.azz_9.flex_lib.client.style.property.FlexDirection;
 import me.azz_9.flex_lib.client.style.property.JustifyContent;
+import me.azz_9.flex_lib.client.style.property.LineStyle;
 import me.azz_9.flex_lib.client.style.property.Overflow;
 import me.azz_9.flex_lib.client.style.property.ScrollBehavior;
 import me.azz_9.flex_lib.client.style.property.ScrollbarGutter;
+import me.azz_9.flex_lib.client.style.property.ScrollbarWidth;
 import me.azz_9.flex_lib.client.style.property.TextAlign;
 
 /** All the modules, to open their options, and to make new ones. */
@@ -56,6 +60,7 @@ public final class ModulesListScreen extends FlexScreen {
 	private static final int ROW_GAP = 5;
 	private static final int LIST_TOP = 2;
 	private static final int LIST_BOTTOM = 7;
+	private static final int SCROLLBAR_GAP = 8;
 	/** What the columns leave on the sides, where the scrollbar is. */
 	private static final int LIST_MARGIN = 30;
 
@@ -211,8 +216,18 @@ public final class ModulesListScreen extends FlexScreen {
 		layOutColumns(columns);
 	}
 
+	/**
+	 * The scrollbar is next to the columns. What is on the sides is a border that is not seen, rather than a narrower
+	 * list: the wheel works there too.
+	 */
 	private void layOutColumns(int columns) {
-		list.declaredStyle().set(StyleProperties.GRID_TEMPLATE_COLUMNS, TrackList.of(Track.repeat(columns, TrackSize.px(CELL_WIDTH))));
+		int columnsWidth = columns * (CELL_WIDTH + COLUMN_GAP) - COLUMN_GAP;
+		int sides = width - columnsWidth - 2 * (SCROLLBAR_GAP + (int) ScrollbarWidth.AUTO.size());
+		int left = sides / 2;
+		list.declaredStyle()
+				.set(StyleProperties.GRID_TEMPLATE_COLUMNS, TrackList.of(Track.repeat(columns, TrackSize.px(CELL_WIDTH))))
+				.set(StyleProperties.BORDER_LEFT, Border.of(Length.px(left), LineStyle.SOLID, FlexColors.TRANSPARENT))
+				.set(StyleProperties.BORDER_RIGHT, Border.of(Length.px(sides - left), LineStyle.SOLID, FlexColors.TRANSPARENT));
 	}
 
 	// the modules
