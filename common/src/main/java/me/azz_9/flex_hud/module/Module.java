@@ -16,19 +16,25 @@ import me.azz_9.flex_lib.config.ConfigGroup;
  */
 public abstract class Module implements Configurable {
 
-	private final String id;
+	private String id;
 	private final ConfigGroup config;
 	private final ConfigEntry<Boolean> enabled;
 
-	protected Module(String id) {
+	protected Module(String id, boolean enabledByDefault) {
 		this.id = id;
 		this.config = FlexHudConfig.FILE.group(id);
-		this.enabled = config.boolEntry("enabled", false);
+		this.enabled = config.boolEntry("enabled", enabledByDefault);
 	}
 
 	@Override
 	public final String getID() {
 		return id;
+	}
+
+	/** Gives the module another id, for those the player names. Its options keep their values. */
+	protected final void rename(String newId) {
+		config.rename(newId);
+		id = newId;
 	}
 
 	@Override
@@ -46,6 +52,11 @@ public abstract class Module implements Configurable {
 		return "flex_hud." + id + ".config." + option;
 	}
 
+	/** The label of the option that turns the module on. */
+	protected String enabledLabel() {
+		return label("enable");
+	}
+
 	@Override
 	public boolean isEnabled() {
 		return enabled.value();
@@ -61,7 +72,7 @@ public abstract class Module implements Configurable {
 
 	@Override
 	public final Screen getConfigScreen(Screen parent) {
-		ModuleOptions options = new ModuleOptions(enabled, label("enable"));
+		ModuleOptions options = new ModuleOptions(enabled, enabledLabel());
 		addOptions(options);
 		return new ModuleConfigScreen(getName(), parent, options);
 	}

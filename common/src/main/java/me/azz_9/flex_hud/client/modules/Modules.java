@@ -30,12 +30,12 @@ public class Modules {
 	public ConfigBoolean isEnabled = new ConfigBoolean(true);
 	//hud
 	public ArmorStatus armorStatus = new ArmorStatus(2, -30, START, CENTER);
-	public Cps cps = new Cps(-80, 2, END, START);
+	public Cps cps = new Cps();
 	public Clock clock = new Clock();
 	public Fps fps = new Fps();
 	public Coordinates coordinates = new Coordinates();
-	public BiomeDisplay biomeDisplay = new BiomeDisplay(2, 45, START, START);
-	public NetherCoordinates netherCoordinates = new NetherCoordinates(2, 60, START, START);
+	public BiomeDisplay biomeDisplay = new BiomeDisplay();
+	public NetherCoordinates netherCoordinates = new NetherCoordinates();
 	public Compass compass = new Compass(0, 0, CENTER, START);
 	public PitchDisplay pitchDisplay = new PitchDisplay(0, 0, END, CENTER);
 	public DayCounter dayCounter = new DayCounter();
@@ -44,7 +44,7 @@ public class Modules {
 	public MemoryUsage memoryUsage = new MemoryUsage();
 	public CpuUsage cpuUsage = new CpuUsage();
 	public GpuUsage gpuUsage = new GpuUsage();
-	public Speedometer speedometer = new Speedometer(2, 70, START, START);
+	public Speedometer speedometer = new Speedometer();
 	public Reach reach = new Reach();
 	public Playtime playtime = new Playtime();
 	public ResourcePack resourcePack = new ResourcePack(0, 100, END, START);
@@ -56,10 +56,10 @@ public class Modules {
 	public SignReader signReader = new SignReader(2, 60, START, CENTER);
 	public FullInventoryIndicator fullInventoryIndicator = new FullInventoryIndicator(2, 96, START, CENTER);
 	public LightLevel lightLevel = new LightLevel();
-	public InGameTime inGameTime = new InGameTime(-5, 2, END, START);
+	public InGameTime inGameTime = new InGameTime();
 	public Distance distance = new Distance();
 	public HeldItem heldItem = new HeldItem(0, -80, CENTER, END);
-	public EntityCount entityCount = new EntityCount(0, -65, CENTER, END);
+	public EntityCount entityCount = new EntityCount();
 	public ToggleSprint toggleSprint = new ToggleSprint();
 	public ToggleSneak toggleSneak = new ToggleSneak();
 	public Scoreboard scoreboard = new Scoreboard(0, 0, END, CENTER);
@@ -154,7 +154,6 @@ public class Modules {
 
 	public static void addCustomModule(CustomModule module) {
 		getInstance().customModules.add(module);
-		getInstance().modules.add(module);
 		getInstance().hudElements.add(module);
 		getInstance().movableModules.add(module);
 		getInstance().configurables.add(module);
@@ -162,7 +161,6 @@ public class Modules {
 
 	public static void removeCustomModule(CustomModule module) {
 		getInstance().customModules.remove(module);
-		getInstance().modules.remove(module);
 		getInstance().hudElements.remove(module);
 		getInstance().movableModules.remove(module);
 		getInstance().configurables.remove(module);

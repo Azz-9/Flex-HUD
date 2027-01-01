@@ -36,6 +36,7 @@ public final class HudBox implements MovableModule {
 	private final FlexOverlay overlay = new FlexOverlay();
 	private final Div content = new Div();
 	private int fontState;
+	private boolean visible = true;
 
 	HudBox(ConfigGroup config, HudPlacement defaultPlacement) {
 		offsetX = config.doubleEntry("offsetX", defaultPlacement.offsetX());
@@ -65,6 +66,11 @@ public final class HudBox implements MovableModule {
 		content.declaredStyle().set(StyleProperties.BACKGROUND_COLOR, argb);
 	}
 
+	public void setOpacity(float opacity) {
+		content.declaredStyle().set(StyleProperties.OPACITY, opacity);
+		visible = opacity > 0;
+	}
+
 	/** Gives the box the size of its content, without drawing it. */
 	public void layout(int windowWidth, int windowHeight) {
 		FlexRoot root = overlay.root();
@@ -82,7 +88,7 @@ public final class HudBox implements MovableModule {
 		}
 		// before the drawing: the anchors need the size
 		layout(graphics.guiWidth(), graphics.guiHeight());
-		if (getWidth() == 0 || getHeight() == 0) return;
+		if (!visible || getWidth() == 0 || getHeight() == 0) return;
 
 		Matrix3x2fStack pose = graphics.pose();
 		pose.pushMatrix();

@@ -12,10 +12,9 @@ import org.jspecify.annotations.Nullable;
 import me.azz_9.flex_hud.module.ModuleOptions;
 import me.azz_9.flex_hud.module.hud.HudContext;
 import me.azz_9.flex_hud.module.hud.HudPlacement;
+import me.azz_9.flex_hud.module.hud.HudText;
 import me.azz_9.flex_hud.module.hud.TextHudModule;
 import me.azz_9.flex_hud.utils.FaviconUtils;
-import me.azz_9.flex_lib.client.component.Div;
-import me.azz_9.flex_lib.client.component.FlexText;
 import me.azz_9.flex_lib.client.component.image.TextureImg;
 import me.azz_9.flex_lib.client.config.options.BooleanOption;
 import me.azz_9.flex_lib.client.style.StyleProperties;
@@ -36,9 +35,7 @@ public final class ServerAddress extends TextHudModule {
 	private final ConfigEntry<Boolean> showServerIcon = config().boolEntry("showServerIcon", true);
 
 	private final TextureImg icon = new TextureImg(UNKNOWN_ICON);
-	private final Div address = new Div();
-	private final FlexText addressText = address.addTextLiteral("");
-	private String shownAddress = "";
+	private final HudText address = new HudText();
 
 	public ServerAddress() {
 		super("server_address", HudPlacement.at(200, 2, START, START));
@@ -78,10 +75,7 @@ public final class ServerAddress extends TextHudModule {
 		}
 		icon.declaredStyle().set(StyleProperties.DISPLAY, withIcon ? Display.BLOCK : Display.NONE);
 		address.declaredStyle().set(StyleProperties.MARGIN_TOP, Length.px(withIcon ? (ICON_SIZE - MINECRAFT.font.lineHeight) / 2 : 0));
-
-		if (newAddress.equals(shownAddress)) return;
-		shownAddress = newAddress;
-		addressText.setTextLiteral(newAddress);
+		address.setText(newAddress);
 	}
 
 	@Override

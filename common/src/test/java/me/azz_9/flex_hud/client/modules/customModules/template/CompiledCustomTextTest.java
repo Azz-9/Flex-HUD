@@ -103,7 +103,7 @@ public class CompiledCustomTextTest {
 
 		assertEquals("X: 12.3!", renderData.text().getString());
 		assertEquals(3, siblings.size());
-		assertFalse(renderData.hasOwnColors());
+		assertTrue(renderData.runs().stream().allMatch(run -> run.color() == null));
 		assertFalse(siblings.getFirst().getStyle().isBold());
 		assertTrue(siblings.get(1).getStyle().isBold());
 		assertFalse(siblings.getLast().getStyle().isBold());
@@ -133,7 +133,7 @@ public class CompiledCustomTextTest {
 		List<Component> siblings = renderData.text().getSiblings();
 
 		assertEquals("abcdef", renderData.text().getString());
-		assertTrue(renderData.hasOwnColors());
+		assertTrue(renderData.runs().stream().noneMatch(run -> run.color() == null));
 		assertEquals(6, siblings.size());
 
 		TextColor bColor = colorOf(siblings.get(1).getStyle());
@@ -154,10 +154,19 @@ public class CompiledCustomTextTest {
 		List<Component> siblings = renderData.text().getSiblings();
 
 		assertEquals("ABCD", renderData.text().getString());
-		assertTrue(renderData.hasOwnColors());
+		assertTrue(renderData.runs().stream().noneMatch(run -> run.color() == null));
 		assertEquals(2, siblings.size());
 		assertEquals(0x55ff55, colorOf(siblings.getFirst().getStyle()).getValue());
 		assertEquals(0xffffff, colorOf(siblings.getLast().getStyle()).getValue());
+	}
+
+	/** The color of the chroma changes at each tick. */
+	@Test
+	void theTextIsNotMadeAgainWhileTheValuesAreTheSame() {
+		CompiledCustomText template = CompiledCustomText.compile("&chromaAB", key -> null);
+
+		assertSame(template.getRenderData(), template.getRenderData());
+		assertTrue(template.getRenderData().runs().getFirst().color().chroma());
 	}
 
 	@Test

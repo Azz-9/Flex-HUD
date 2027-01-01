@@ -4,7 +4,6 @@ package me.azz_9.flex_hud.client.modules.customModules;
 import java.util.HashSet;
 import java.util.Set;
 
-import me.azz_9.flex_hud.client.config.ConfigRegistry;
 import me.azz_9.flex_hud.client.modules.Modules;
 
 public class CustomModuleRegistry {
@@ -15,8 +14,6 @@ public class CustomModuleRegistry {
 
 	public static void register(CustomModule module) throws IllegalStateException {
 		checkNotRegistered(module.getID());
-		// its options take the values they have in the config
-		ConfigRegistry.bindAll();
 		Modules.addCustomModule(module);
 		registered.add(module.getID());
 	}
@@ -24,7 +21,6 @@ public class CustomModuleRegistry {
 	public static void unregister(CustomModule module) {
 		Modules.removeCustomModule(module);
 		registered.remove(module.getID());
-		ConfigRegistry.unregisterModule(module.getID());
 		module.unload();
 	}
 

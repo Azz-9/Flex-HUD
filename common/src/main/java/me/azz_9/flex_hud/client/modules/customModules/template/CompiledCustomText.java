@@ -6,7 +6,7 @@ import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.network.chat.TextColor;
+import net.minecraft.util.ARGB;
 
 import org.jspecify.annotations.Nullable;
 
@@ -22,7 +22,7 @@ import me.azz_9.flex_hud.client.tickables.ChromaColorTickable;
 
 public final class CompiledCustomText implements AutoCloseable {
 
-	private static final int DEFAULT_STYLED_TEXT_COLOR = 0xffffff;
+	private static final RunColor DEFAULT_COLOR = new RunColor(0xffffff, false);
 
 	private final String source;
 	private final SequenceNode root;
@@ -30,7 +30,6 @@ public final class CompiledCustomText implements AutoCloseable {
 	private final List<CompiledCondition> conditions;
 	private final List<Variable<?>> usedVariables;
 	private final boolean hasExplicitColors;
-	private final boolean hasDynamicColors;
 
 	private @Nullable RenderData cachedRenderData;
 	private boolean closed;
@@ -40,15 +39,13 @@ public final class CompiledCustomText implements AutoCloseable {
 	                           List<CompiledVariable> variables,
 	                           List<CompiledCondition> conditions,
 	                           Set<Variable<?>> usedVariables,
-	                           boolean hasExplicitColors,
-	                           boolean hasDynamicColors) {
+	                           boolean hasExplicitColors) {
 		this.source = source;
 		this.root = root;
 		this.variables = List.copyOf(variables);
 		this.conditions = List.copyOf(conditions);
 		this.usedVariables = List.copyOf(usedVariables);
 		this.hasExplicitColors = hasExplicitColors;
-		this.hasDynamicColors = hasDynamicColors;
 	}
 
 	public static CompiledCustomText compile(String source) {
@@ -77,7 +74,7 @@ public final class CompiledCustomText implements AutoCloseable {
 			}
 			acquiredVariables.retainAll(buildContext.usedVariables);
 
-			return new CompiledCustomText(source, root, buildContext.variables, buildContext.conditions, buildContext.usedVariables, parsedDocument.hasExplicitColors(), parsedDocument.hasDynamicColors());
+			return new CompiledCustomText(source, root, buildContext.variables, buildContext.conditions, buildContext.usedVariables, parsedDocument.hasExplicitColors());
 		} catch (RuntimeException | Error exception) {
 			acquiredVariables.forEach(Variable::releaseUsage);
 			throw exception;
@@ -143,8 +140,9 @@ public final class CompiledCustomText implements AutoCloseable {
 		};
 	}
 
+	/** The text with the current values: the same object while they do not change. */
 	public RenderData getRenderData() {
-		boolean shouldRebuild = hasDynamicColors || cachedRenderData == null;
+		boolean shouldRebuild = cachedRenderData == null;
 		for (CompiledVariable variable : variables) {
 			shouldRebuild |= variable.refreshIfNeeded();
 		}
@@ -187,40 +185,36 @@ public final class CompiledCustomText implements AutoCloseable {
 		List<StyledGlyph> glyphs = new ArrayList<>();
 		root.render(StyleState.EMPTY, glyphs, widthMeasurer);
 
-		List<StyledRun> runs = mergeRuns(glyphs);
-		MutableComponent text = Component.empty();
-		int width = 0;
-		for (StyledRun run : runs) {
-			if (!run.text().isEmpty()) {
-				Style minecraftStyle = run.style().toMinecraftStyle(hasExplicitColors);
-				text.append(Component.literal(run.text()).setStyle(minecraftStyle));
-				width += widthMeasurer.measure(run.text(), run.style().toMeasurementStyle());
-			}
-		}
-
-		return new RenderData(text, width, hasExplicitColors);
+		return new RenderData(mergeRuns(glyphs));
 	}
 
-	private static List<StyledRun> mergeRuns(List<StyledGlyph> glyphs) {
+	private List<Run> mergeRuns(List<StyledGlyph> glyphs) {
 		if (glyphs.isEmpty()) {
 			return List.of();
 		}
 
-		List<StyledRun> runs = new ArrayList<>();
+		List<Run> runs = new ArrayList<>();
 		StringBuilder builder = new StringBuilder();
 		StyleState currentStyle = glyphs.getFirst().style();
 
 		for (StyledGlyph glyph : glyphs) {
 			if (!glyph.style().equals(currentStyle)) {
-				runs.add(new StyledRun(builder.toString(), currentStyle));
+				runs.add(new Run(builder.toString(), currentStyle.toMinecraftStyle(), color(currentStyle)));
 				builder.setLength(0);
 				currentStyle = glyph.style();
 			}
 			builder.append(glyph.text());
 		}
 
-		runs.add(new StyledRun(builder.toString(), currentStyle));
-		return runs;
+		runs.add(new Run(builder.toString(), currentStyle.toMinecraftStyle(), color(currentStyle)));
+		return List.copyOf(runs);
+	}
+
+	/** Once a part of the text has a color, those that have none are white instead of having the color of the module. */
+	private @Nullable RunColor color(StyleState style) {
+		ColorSource source = style.currentColorSource();
+		if (source != null) return source.color();
+		return hasExplicitColors ? DEFAULT_COLOR : null;
 	}
 
 	private static void appendText(String text, StyleState style, List<StyledGlyph> output) {
@@ -239,7 +233,7 @@ public final class CompiledCustomText implements AutoCloseable {
 		int totalWidth = 0;
 		List<Integer> widths = new ArrayList<>(glyphs.size());
 		for (StyledGlyph glyph : glyphs) {
-			int width = widthMeasurer.measure(glyph.text(), glyph.style().toMeasurementStyle());
+			int width = widthMeasurer.measure(glyph.text(), glyph.style().toMinecraftStyle());
 			widths.add(width);
 			totalWidth += width;
 		}
@@ -276,10 +270,34 @@ public final class CompiledCustomText implements AutoCloseable {
 		return red << 16 | green << 8 | blue;
 	}
 
-	public record RenderData(Component text, int width, boolean hasOwnColors) {
+	/** The parts of the text, from left to right, each with its style. */
+	public record RenderData(List<Run> runs) {
+
+		/** The whole text, with the color of the chroma now. */
+		public Component text() {
+			MutableComponent text = Component.empty();
+			for (Run run : runs) {
+				Style style = run.color == null ? run.style : run.style.withColor(run.color.argb() & 0xffffff);
+				text.append(Component.literal(run.text).setStyle(style));
+			}
+			return text;
+		}
 	}
 
-	private record StyledRun(String text, StyleState style) {
+	/**
+	 * A part of the text with only one style.
+	 *
+	 * @param style without its color
+	 * @param color null for that of the module
+	 */
+	public record Run(String text, Style style, @Nullable RunColor color) {
+	}
+
+	/** @param chroma whether the color changes all the time, instead of being {@code rgb} */
+	public record RunColor(int rgb, boolean chroma) {
+		public int argb() {
+			return chroma ? ChromaColorTickable.getColor() : ARGB.opaque(rgb);
+		}
 	}
 
 	private record StyledGlyph(String text, StyleState style) {
@@ -409,35 +427,17 @@ public final class CompiledCustomText implements AutoCloseable {
 			return new StyleState(bold, italic, underline, strikethrough, obfuscated, List.copyOf(newColorSources));
 		}
 
-		private StyleState withoutColorSource() {
-			return new StyleState(bold, italic, underline, strikethrough, obfuscated, List.of());
-		}
-
 		private StyleState reset() {
 			return EMPTY;
 		}
 
-		private Style toMinecraftStyle(boolean forceDefaultColor) {
-			Style style = Style.EMPTY
+		private Style toMinecraftStyle() {
+			return Style.EMPTY
 					.withBold(bold)
 					.withItalic(italic)
 					.withUnderlined(underline)
 					.withStrikethrough(strikethrough)
 					.withObfuscated(obfuscated);
-
-			ColorSource colorSource = currentColorSource();
-			Integer rgb = colorSource != null
-					? colorSource.resolveRgb(forceDefaultColor)
-					: (forceDefaultColor ? DEFAULT_STYLED_TEXT_COLOR : null);
-			if (rgb != null) {
-				style = style.withColor(TextColor.fromRgb(rgb));
-			}
-
-			return style;
-		}
-
-		private Style toMeasurementStyle() {
-			return withoutColorSource().toMinecraftStyle(false);
 		}
 
 		private @Nullable ColorSource currentColorSource() {
@@ -445,32 +445,25 @@ public final class CompiledCustomText implements AutoCloseable {
 		}
 	}
 
-	private sealed interface ColorSource permits DefaultColorSource, StaticColorSource, DynamicColorSource, GradientPlaceholderColorSource {
-		@Nullable Integer resolveRgb(boolean forceDefaultColor);
-	}
-
-	private enum DefaultColorSource implements ColorSource {
-		INSTANCE;
-
-		@Override
-		public @Nullable Integer resolveRgb(boolean forceDefaultColor) {
-			return forceDefaultColor ? DEFAULT_STYLED_TEXT_COLOR : null;
-		}
+	private sealed interface ColorSource permits StaticColorSource, DynamicColorSource, GradientPlaceholderColorSource {
+		RunColor color();
 	}
 
 	private record StaticColorSource(int rgb) implements ColorSource {
 		@Override
-		public Integer resolveRgb(boolean forceDefaultColor) {
-			return rgb;
+		public RunColor color() {
+			return new RunColor(rgb, false);
 		}
 	}
 
 	private enum DynamicColorSource implements ColorSource {
 		INSTANCE;
 
+		private static final RunColor CHROMA = new RunColor(0, true);
+
 		@Override
-		public Integer resolveRgb(boolean forceDefaultColor) {
-			return ChromaColorTickable.getColor() & 0x00ffffff;
+		public RunColor color() {
+			return CHROMA;
 		}
 	}
 
@@ -478,7 +471,7 @@ public final class CompiledCustomText implements AutoCloseable {
 		INSTANCE;
 
 		@Override
-		public @Nullable Integer resolveRgb(boolean forceDefaultColor) {
+		public RunColor color() {
 			throw new IllegalStateException("Gradient placeholders must be resolved before rendering.");
 		}
 	}

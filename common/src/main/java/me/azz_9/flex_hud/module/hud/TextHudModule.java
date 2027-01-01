@@ -9,16 +9,12 @@ import me.azz_9.flex_hud.module.ModuleOptions;
 import me.azz_9.flex_lib.client.FlexColors;
 import me.azz_9.flex_lib.client.config.options.BooleanOption;
 import me.azz_9.flex_lib.client.config.options.ColorOption;
-import me.azz_9.flex_lib.client.style.Style;
-import me.azz_9.flex_lib.client.style.StyleProperties;
-import me.azz_9.flex_lib.client.style.property.TextShadow;
 import me.azz_9.flex_lib.config.ConfigEntry;
 
 /** A module made of texts: the player chooses their color, their shadow and what is behind them. */
 public abstract class TextHudModule extends HudModule {
 
 	private static final float BACKGROUND_ALPHA = 0.5f;
-	private static final TextShadow NO_SHADOW = new TextShadow(0, 0, FlexColors.TRANSPARENT);
 
 	private final ConfigEntry<Boolean> shadow = config().boolEntry("shadow", true);
 	private final ConfigEntry<Boolean> chroma = config().boolEntry("chroma_color", false);
@@ -27,7 +23,11 @@ public abstract class TextHudModule extends HudModule {
 	private final ConfigEntry<Integer> backgroundColor = FlexHudConfig.colorEntry(config(), "backgroundColor", 0xff313131);
 
 	protected TextHudModule(String id, HudPlacement defaultPlacement) {
-		super(id, defaultPlacement);
+		this(id, defaultPlacement, false);
+	}
+
+	protected TextHudModule(String id, HudPlacement defaultPlacement, boolean enabledByDefault) {
+		super(id, defaultPlacement, enabledByDefault);
 	}
 
 	/**
@@ -43,20 +43,24 @@ public abstract class TextHudModule extends HudModule {
 		return chroma.value() ? ChromaColorTickable.getColor() : color.value();
 	}
 
+	/** The opacity of this frame, background included. */
+	protected float opacity(HudContext context) {
+		return 1;
+	}
+
+	/** Gives a text another color than that of the module. */
+	protected final void setColor(HudText text, int argb) {
+		text.setColor(argb, shadow.value());
+	}
+
 	/** Puts the current values in the box. The texts take the color and the shadow of the box. */
 	protected abstract void updateContent(HudContext context);
 
 	@Override
 	protected final void update(HudContext context) {
-		Style style = box().content().declaredStyle();
-		int textColor = textColor(context);
-		if (shadow.value()) {
-			style.set(StyleProperties.MINECRAFT_COLOR, textColor);
-		} else {
-			style.set(StyleProperties.COLOR, textColor);
-			style.set(StyleProperties.TEXT_SHADOW, NO_SHADOW);
-		}
+		HudText.applyColor(box().content().declaredStyle(), textColor(context), shadow.value());
 		box().setBackground(drawBackground.value() ? ARGB.color(BACKGROUND_ALPHA, backgroundColor.value()) : FlexColors.TRANSPARENT);
+		box().setOpacity(opacity(context));
 
 		updateContent(context);
 	}

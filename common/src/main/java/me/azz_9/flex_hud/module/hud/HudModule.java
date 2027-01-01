@@ -26,7 +26,11 @@ public abstract class HudModule extends Module implements MovableHud {
 	private final ConfigEntry<AnchorMode> anchorModeY = config().enumEntry("anchorModeY", AnchorMode.AUTO);
 
 	protected HudModule(String id, HudPlacement defaultPlacement) {
-		super(id);
+		this(id, defaultPlacement, false);
+	}
+
+	protected HudModule(String id, HudPlacement defaultPlacement, boolean enabledByDefault) {
+		super(id, enabledByDefault);
 		box = new HudBox(config(), defaultPlacement);
 	}
 

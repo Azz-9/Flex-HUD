@@ -3,7 +3,6 @@ package me.azz_9.flex_hud.client.config;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -29,7 +28,6 @@ public class ConfigRegistryTest {
 	@AfterEach
 	void unregister() {
 		ConfigRegistry.unregisterModule("test_a");
-		ConfigRegistry.unregisterModule("test_b");
 	}
 
 	@Test
@@ -50,18 +48,6 @@ public class ConfigRegistryTest {
 		assertFalse(ConfigRegistry.isRegistered("test_a", "flag"));
 		assertEquals(List.of("number"), List.copyOf(FlexHudConfig.FILE.group("test_a").entries().keySet()));
 		assertThrows(IllegalStateException.class, () -> ConfigRegistry.unregister("test_a", "number"));
-	}
-
-	@Test
-	void aRenamedModuleKeepsItsValues() {
-		number.setValue(8);
-		ConfigRegistry.bindAll();
-		number.setValue(8);
-		ConfigRegistry.renameModule("test_a", "test_b");
-
-		assertFalse(FlexHudConfig.FILE.groups().containsKey("test_a"));
-		assertTrue(ConfigRegistry.isRegistered("test_b", "number"));
-		assertEquals(8, FlexHudConfig.FILE.group("test_b").entries().get("number").value());
 	}
 
 	@Test

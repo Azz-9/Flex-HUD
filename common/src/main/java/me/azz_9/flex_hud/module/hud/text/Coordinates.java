@@ -15,9 +15,9 @@ import me.azz_9.flex_hud.client.modules.hud.DisplayMode;
 import me.azz_9.flex_hud.module.ModuleOptions;
 import me.azz_9.flex_hud.module.hud.HudContext;
 import me.azz_9.flex_hud.module.hud.HudPlacement;
+import me.azz_9.flex_hud.module.hud.HudText;
 import me.azz_9.flex_hud.module.hud.TextHudModule;
 import me.azz_9.flex_lib.client.component.Div;
-import me.azz_9.flex_lib.client.component.FlexText;
 import me.azz_9.flex_lib.client.config.options.BooleanOption;
 import me.azz_9.flex_lib.client.config.options.EnumOption;
 import me.azz_9.flex_lib.client.config.options.IntSliderOption;
@@ -174,22 +174,13 @@ public final class Coordinates extends TextHudModule {
 	private record Shape(DisplayMode mode, boolean withY, boolean withDirection) {
 	}
 
-	private static final class Line extends Div {
-		private final FlexText text = addTextLiteral("");
-		private String shown = "";
-
+	private static final class Line extends HudText {
 		private Line() {
 			setHeight(LINE_HEIGHT);
 		}
 
 		private void setHeight(int height) {
 			declaredStyle().set(StyleProperties.HEIGHT, Length.px(height));
-		}
-
-		private void setText(String newText) {
-			if (newText.equals(shown)) return;
-			shown = newText;
-			text.setTextLiteral(newText);
 		}
 	}
 

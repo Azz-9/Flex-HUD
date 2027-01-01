@@ -89,6 +89,10 @@ class HudModulesTest {
 			"gpu_usage, GPU: 50%",
 			"day_counter, flex_hud.day_counter.hud.prefix 5",
 			"light_level, flex_hud.light_level: 7",
+			"cps, 0 | 0 CPS",
+			"biome_display, Biome: plains",
+			"nether_coordinates, Nether: 1 -6",
+			"entity_count, flex_hud.entity_count.text.entities",
 			"toggle_sprint, Sprinting (Toggled)",
 			"toggle_sneak, Sneaking (Toggled)"
 	})

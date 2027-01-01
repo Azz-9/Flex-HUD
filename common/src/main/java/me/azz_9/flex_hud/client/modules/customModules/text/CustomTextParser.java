@@ -74,7 +74,7 @@ public final class CustomTextParser {
 		return new Parser(source, variableResolver).parse();
 	}
 
-	public record ParsedDocument(SequenceNode root, boolean hasExplicitColors, boolean hasDynamicColors) {
+	public record ParsedDocument(SequenceNode root, boolean hasExplicitColors) {
 		public ParsedDocument {
 			requireNonNull(root, "root");
 		}
@@ -166,7 +166,6 @@ public final class CustomTextParser {
 
 		private int index;
 		private boolean hasExplicitColors;
-		private boolean hasDynamicColors;
 
 		private Parser(String source, Function<String, @Nullable Variable<?>> variableResolver) {
 			this.source = requireNonNull(source, "source");
@@ -174,7 +173,7 @@ public final class CustomTextParser {
 		}
 
 		private ParsedDocument parse() {
-			return new ParsedDocument(parseSequence(false), hasExplicitColors, hasDynamicColors);
+			return new ParsedDocument(parseSequence(false), hasExplicitColors);
 		}
 
 		private SequenceNode parseSequence(boolean stopAtRightBracket) {
@@ -288,7 +287,6 @@ public final class CustomTextParser {
 			String rawContent = inner.substring(separator + 1);
 			ParsedDocument parsedContent = CustomTextParser.parse(rawContent, variableResolver);
 			hasExplicitColors |= parsedContent.hasExplicitColors();
-			hasDynamicColors |= parsedContent.hasDynamicColors();
 			return new ConditionNode(rawInstruction, condition, parsedContent.root());
 		}
 
@@ -306,8 +304,6 @@ public final class CustomTextParser {
 			if (namedDirective != null) {
 				index += 1 + namedDirective.key().length();
 				hasExplicitColors |= namedDirective.directive() instanceof ColorDirective;
-				hasDynamicColors |= namedDirective.directive() instanceof ColorDirective colorDirective
-						&& colorDirective.kind() == ColorDirectiveKind.CHROMA;
 				return new DirectiveNode(namedDirective.directive());
 			}
 
@@ -316,8 +312,6 @@ public final class CustomTextParser {
 				if (singleCharDirective != null && hasSingleCharBoundary(start + 2)) {
 					index += 2;
 					hasExplicitColors |= singleCharDirective instanceof ColorDirective;
-					hasDynamicColors |= singleCharDirective instanceof ColorDirective colorDirective
-							&& colorDirective.kind() == ColorDirectiveKind.CHROMA;
 					return new DirectiveNode(singleCharDirective);
 				}
 			}

@@ -33,23 +33,11 @@ public final class ConfigRegistry {
 		}
 	}
 
-	/** Takes the module, and what was saved for it, out of the config. */
-	public static void unregisterModule(String moduleName) {
+	/** Takes the module, and what was saved for it, out of the config: for the tests. */
+	static void unregisterModule(String moduleName) {
 		MODULES.remove(moduleName);
 		ConfigGroup group = FlexHudConfig.FILE.groups().get(moduleName);
 		if (group != null) group.remove();
-	}
-
-	public static void renameModule(String oldModuleName, String newModuleName) {
-		if (oldModuleName.equals(newModuleName)) return;
-
-		bindAll();
-		Map<String, AbstractConfigObject<?>> module = MODULES.get(oldModuleName);
-		if (module == null) return;
-
-		FlexHudConfig.FILE.group(oldModuleName).rename(newModuleName);
-		MODULES.remove(oldModuleName);
-		MODULES.put(newModuleName, module);
 	}
 
 	public static boolean isRegistered(String moduleName, String key) {

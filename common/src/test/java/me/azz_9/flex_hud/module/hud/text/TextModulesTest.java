@@ -10,6 +10,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import java.time.LocalTime;
+
 import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.module.hud.HudBox;
@@ -74,6 +76,24 @@ class TextModulesTest {
 	@CsvSource({"0, 0:00:00", "59999, 0:00:59", "3600000, 1:00:00", "90061000, 25:01:01"})
 	void thePlaytimeHasNoDays(long millis, String expected) {
 		assertEquals(expected, Playtime.format(millis));
+	}
+
+	@ParameterizedTest
+	@CsvSource({"0, 06:00", "6000, 12:00", "17999, 23:59:56", "18000, 00:00", "23999, 05:59:56", "24000, 06:00", "1200000, 06:00"})
+	void theDayOfTheWorldStartsAtSix(long worldTicks, LocalTime expected) {
+		assertEquals(expected, InGameTime.timeOf(worldTicks));
+	}
+
+	@ParameterizedTest
+	@CsvSource({"15.9, -0.1, false, Nether: 1 -1", "-8, 8, false, Nether: -1 1", "1.5, -0.1, true, Overworld: 12 -1"})
+	void aBlockOfTheNetherIsEightOfTheOverworld(double x, double z, boolean inNether, String expected) {
+		assertEquals(expected, NetherCoordinates.text(x, z, inNether));
+	}
+
+	@ParameterizedTest
+	@CsvSource({"MPS, 5.612", "KPH, 20.2032", "MPH, 12.553686", "KNOT, 10.908859"})
+	void theSpeedIsConverted(SpeedUnit unit, double expected) {
+		assertEquals(expected, unit.convert(0.2806), 0.00001);
 	}
 
 	@ParameterizedTest
