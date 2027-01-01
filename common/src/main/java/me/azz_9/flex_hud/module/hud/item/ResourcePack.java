@@ -132,6 +132,9 @@ public final class ResourcePack extends TextHudModule implements TickableModule 
 
 	@Override
 	protected void update(HudContext context) {
+		title.measure();
+		description.measure();
+
 		boolean withDescription = showDescription.value();
 		description.declaredStyle().set(StyleProperties.DISPLAY, withDescription ? Display.BLOCK : Display.NONE);
 		texts.declaredStyle()

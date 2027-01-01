@@ -50,6 +50,7 @@ public final class FakeMinecraft extends Minecraft {
 	private Window window;
 	private boolean shiftDown;
 	private boolean controlDown;
+	private int charWidth;
 
 	private FakeMinecraft() {
 		super(null);
@@ -61,7 +62,7 @@ public final class FakeMinecraft extends Minecraft {
 		if (installed == null) {
 			FakeMinecraft game = allocate(FakeMinecraft.class);
 			game.window = allocate(Window.class);
-			UNSAFE.putObject(game, offset(Minecraft.class, "font"), new Font(new FixedWidthFont()));
+			UNSAFE.putObject(game, offset(Minecraft.class, "font"), new Font(new FixedWidthFont(game)));
 			UNSAFE.putObject(game, offset(Minecraft.class, "gui"), allocate(Gui.class));
 			UNSAFE.putObject(game, offset(Minecraft.class, "mouseHandler"), allocate(FakeMouseHandler.class));
 			UNSAFE.putObject(game, offset(Minecraft.class, "keyboardHandler"), allocate(FakeKeyboardHandler.class));
@@ -80,6 +81,7 @@ public final class FakeMinecraft extends Minecraft {
 		UNSAFE.putInt(installed.window, offset(Window.class, "guiScaledWidth"), guiWidth);
 		UNSAFE.putInt(installed.window, offset(Window.class, "guiScaledHeight"), guiHeight);
 		installed.holdKeys(false, false);
+		installed.setCharWidth(CHAR_WIDTH);
 		CommonClass.MINECRAFT = installed;
 		return installed;
 	}
@@ -90,6 +92,11 @@ public final class FakeMinecraft extends Minecraft {
 		UNSAFE.putObject(options, offset(Options.class, "forceUnicodeFont"), OptionInstance.createBoolean("", false));
 		UNSAFE.putObject(options, offset(Options.class, "japaneseGlyphVariants"), OptionInstance.createBoolean("", false));
 		return options;
+	}
+
+	/** The font of another resource pack, until the next {@link #install}. */
+	public void setCharWidth(int width) {
+		charWidth = width;
 	}
 
 	/** Until the next {@link #leaveWorld}, there is a world, of which nothing can be read. */
@@ -205,7 +212,7 @@ public final class FakeMinecraft extends Minecraft {
 		}
 	}
 
-	private record FixedWidthFont() implements Font.Provider, GlyphSource {
+	private record FixedWidthFont(FakeMinecraft game) implements Font.Provider, GlyphSource {
 		@Override
 		public GlyphSource glyphs(FontDescription description) {
 			return this;
@@ -218,19 +225,19 @@ public final class FakeMinecraft extends Minecraft {
 
 		@Override
 		public BakedGlyph getGlyph(int codepoint) {
-			return new PlainGlyph();
+			return new PlainGlyph(game.charWidth);
 		}
 
 		@Override
 		public BakedGlyph getRandomGlyph(RandomSource random, int width) {
-			return new PlainGlyph();
+			return new PlainGlyph(game.charWidth);
 		}
 	}
 
-	private record PlainGlyph() implements BakedGlyph {
+	private record PlainGlyph(int width) implements BakedGlyph {
 		@Override
 		public GlyphInfo info() {
-			return GlyphInfo.simple(CHAR_WIDTH);
+			return GlyphInfo.simple(width);
 		}
 
 		@Override

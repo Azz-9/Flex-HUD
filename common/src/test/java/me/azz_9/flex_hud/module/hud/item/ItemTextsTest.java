@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import me.azz_9.flex_hud.client.gui.render.FontState;
 import me.azz_9.flex_hud.testing.FakeMinecraft;
 import me.azz_9.flex_lib.client.screen.FlexOverlay;
 import me.azz_9.flex_lib.client.style.StyleProperties;
@@ -41,6 +42,7 @@ class ItemTextsTest {
 	}
 
 	private static void assertSize(int width, int height, StyledText text) {
+		text.measure();
 		FlexOverlay overlay = new FlexOverlay();
 		overlay.root().declaredStyle()
 				.set(StyleProperties.DISPLAY, Display.FLEX)
@@ -51,6 +53,21 @@ class ItemTextsTest {
 		assertEquals(width, text.borderBox().width());
 		assertEquals(height, text.borderBox().height());
 		overlay.root().remove(text);
+	}
+
+	/** A module that is on when the game starts has its text before the font is loaded. */
+	@Test
+	void aTextIsMeasuredAgainWhenTheFontChanges() {
+		FakeMinecraft game = FakeMinecraft.install(640, 360);
+		StyledText description = new StyledText(60, 2);
+		game.setCharWidth(8);
+		description.setText(Component.literal("aaaa bbbb"));
+		assertSize(4 * 8, 18, description);
+
+		game.setCharWidth(FakeMinecraft.CHAR_WIDTH);
+		FontState.onResourceReload();
+
+		assertSize(9 * 6, 9, description);
 	}
 
 	@Test

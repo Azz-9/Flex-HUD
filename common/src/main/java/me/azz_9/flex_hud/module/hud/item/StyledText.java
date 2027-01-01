@@ -14,6 +14,7 @@ import net.minecraft.util.FormattedCharSequence;
 import java.util.ArrayList;
 import java.util.List;
 
+import me.azz_9.flex_hud.client.gui.render.FontState;
 import me.azz_9.flex_lib.client.FlexColors;
 import me.azz_9.flex_lib.client.component.FlexElement;
 import me.azz_9.flex_lib.client.style.StyleProperties;
@@ -25,6 +26,8 @@ final class StyledText extends FlexElement {
 	private final int maxWidth;
 	private final int maxLines;
 
+	private Component text = Component.empty();
+	private int measuredFontState = -1;
 	private List<FormattedCharSequence> lines = List.of();
 	private int color;
 	private boolean shadow;
@@ -35,7 +38,17 @@ final class StyledText extends FlexElement {
 		declaredStyle().set(StyleProperties.FLEX_SHRINK, 0f);
 	}
 
-	void setText(Component text) {
+	void setText(Component newText) {
+		text = newText;
+		measuredFontState = -1;
+	}
+
+	/** To call before the layout: the text can be given before the font is loaded, and the font can change after. */
+	void measure() {
+		int fontState = FontState.current();
+		if (fontState == measuredFontState) return;
+		measuredFontState = fontState;
+
 		Font font = MINECRAFT.font;
 		// a single line is cut between two letters, not between two words
 		List<FormattedText> split = maxLines == 1 && font.width(text) > maxWidth
