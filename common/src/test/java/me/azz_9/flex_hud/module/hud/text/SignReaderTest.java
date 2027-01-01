@@ -1,4 +1,4 @@
-package me.azz_9.flex_hud.client.modules.hud.custom;
+package me.azz_9.flex_hud.module.hud.text;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

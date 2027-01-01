@@ -8,6 +8,8 @@ import net.minecraft.client.GameNarrator;
 import net.minecraft.client.InputType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
+import net.minecraft.client.OptionInstance;
+import net.minecraft.client.Options;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GlyphSource;
 import net.minecraft.client.gui.Gui;
@@ -58,6 +60,7 @@ public final class FakeMinecraft extends Minecraft {
 			UNSAFE.putObject(game, offset(Minecraft.class, "mouseHandler"), allocate(FakeMouseHandler.class));
 			UNSAFE.putObject(game, offset(Minecraft.class, "soundManager"), allocate(SilentSoundManager.class));
 			UNSAFE.putObject(game, offset(Minecraft.class, "narrator"), allocate(SilentNarrator.class));
+			UNSAFE.putObject(game, offset(Minecraft.class, "options"), fontOptions());
 			try {
 				Field instance = Minecraft.class.getDeclaredField("instance");
 				instance.setAccessible(true);
@@ -71,6 +74,14 @@ public final class FakeMinecraft extends Minecraft {
 		UNSAFE.putInt(installed.window, offset(Window.class, "guiScaledHeight"), guiHeight);
 		CommonClass.MINECRAFT = installed;
 		return installed;
+	}
+
+	/** Only those that change the width of the texts. Neither has its name, that is not read. */
+	private static Options fontOptions() {
+		Options options = allocate(Options.class);
+		UNSAFE.putObject(options, offset(Options.class, "forceUnicodeFont"), OptionInstance.createBoolean("", false));
+		UNSAFE.putObject(options, offset(Options.class, "japaneseGlyphVariants"), OptionInstance.createBoolean("", false));
+		return options;
 	}
 
 	/** Until the next {@link #leaveWorld}, there is a world, of which nothing can be read. */

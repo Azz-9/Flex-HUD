@@ -1,7 +1,5 @@
 package me.azz_9.flex_hud.client.modules.hud;
 
-import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
-
 import net.minecraft.util.ARGB;
 
 import me.azz_9.flex_hud.client.config.ConfigRegistry;
@@ -21,29 +19,6 @@ public abstract class AbstractTextModule extends AbstractBackgroundModule {
 		ConfigRegistry.register(getID(), "shadow", shadow);
 		ConfigRegistry.register(getID(), "chroma_color", chromaColor);
 		ConfigRegistry.register(getID(), "color", color);
-	}
-
-	protected void updateWidth(String text) {
-		int textWidth = MINECRAFT.font.width(text);
-		if (textWidth > getWidth()) {
-			setWidth(textWidth);
-		}
-	}
-
-	protected void updateWidth(String text, int startX) {
-		int textWidth = MINECRAFT.font.width(text);
-		if (startX + textWidth > getWidth()) {
-			setWidth(startX + textWidth);
-		}
-	}
-
-	protected void setWidth(String text) {
-		setWidth(MINECRAFT.font.width(text));
-	}
-
-	protected void setWidth(String text, int startX) {
-		int textWidth = MINECRAFT.font.width(text);
-		setWidth(startX + textWidth);
 	}
 
 	public int getColor() {

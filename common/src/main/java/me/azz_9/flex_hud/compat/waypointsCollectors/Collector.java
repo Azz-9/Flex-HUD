@@ -6,10 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import me.azz_9.flex_hud.client.DimensionTracker;
-import me.azz_9.flex_hud.client.modules.hud.custom.Compass;
 import me.azz_9.flex_hud.client.tickables.Tickable;
 
-public abstract class Collector<Waypoint extends Compass.ModdedWaypoint> implements Tickable {
+public abstract class Collector<Waypoint> implements Tickable {
 	private final List<Waypoint> waypoints = new ArrayList<>();
 
 	public boolean available = false;

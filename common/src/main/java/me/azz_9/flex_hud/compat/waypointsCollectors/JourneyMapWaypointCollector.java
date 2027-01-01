@@ -10,8 +10,8 @@ import java.util.List;
 import journeymap.api.v2.client.IClientAPI;
 import journeymap.api.v2.common.waypoint.Waypoint;
 import me.azz_9.flex_hud.client.modules.Modules;
-import me.azz_9.flex_hud.client.modules.hud.custom.Compass;
 import me.azz_9.flex_hud.client.tickables.Tickable;
+import me.azz_9.flex_hud.module.hud.strip.Compass;
 import me.azz_9.flex_lib.platform.FlexMods;
 
 public class JourneyMapWaypointCollector extends Collector<Compass.JourneyMapWaypoint> implements Tickable {
@@ -44,22 +44,19 @@ public class JourneyMapWaypointCollector extends Collector<Compass.JourneyMapWay
 			IClientAPI api = JourneyMapIntegration.getAPI();
 			if (api == null) return;
 
+			String dimension = MINECRAFT.level.dimension().identifier().toString();
 			List<? extends Waypoint> all = api.getAllWaypoints();
 			for (Waypoint wp : all) {
-				if (!wp.isEnabled()) continue;
+				if (!wp.isEnabled() || !wp.getDimensions().contains(dimension)) continue;
 
 				BlockPos pos = wp.getBlockPos();
-				int color = wp.getColor();
-
 				waypoints.add(new Compass.JourneyMapWaypoint(
-						pos.getX(),
-						pos.getZ(),
-						color,
-						!wp.isEnabled(),
+						pos.getX() + 0.5,
+						pos.getZ() + 0.5,
+						wp.getColor(),
 						wp.getIconIdentifier(),
 						wp.getIconTextureWidth(),
-						wp.getIconTextureHeight(),
-						wp.getDimensions().contains(MINECRAFT.level.dimension().identifier().toString())
+						wp.getIconTextureHeight()
 				));
 			}
 		} catch (Throwable ignored) {
@@ -85,7 +82,6 @@ public class JourneyMapWaypointCollector extends Collector<Compass.JourneyMapWay
 	@Override
 	public boolean shouldTick() {
 		return FlexMods.isJourneyMapLoaded() &&
-				Modules.getInstance().compass.isEnabled() &&
-				Modules.getInstance().compass.showJourneyMapWaypoints.getValue();
+				Modules.getInstance().compass.needsJourneyMapWaypoints();
 	}
 }

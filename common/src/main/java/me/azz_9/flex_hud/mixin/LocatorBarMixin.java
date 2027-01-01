@@ -15,16 +15,14 @@ public abstract class LocatorBarMixin {
 
 	@Inject(method = "extractBackground", at = @At("HEAD"), cancellable = true)
 	private void extractBackground(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-		if (Modules.getInstance().compass.isActive() &&
-				Modules.getInstance().compass.overrideLocatorBar.getValue()) {
+		if (Modules.getInstance().compass.replacesLocatorBar()) {
 			ci.cancel();
 		}
 	}
 
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
 	private void extractRenderState(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-		if (Modules.getInstance().compass.isActive() &&
-				Modules.getInstance().compass.overrideLocatorBar.getValue()) {
+		if (Modules.getInstance().compass.replacesLocatorBar()) {
 			ci.cancel();
 		}
 	}

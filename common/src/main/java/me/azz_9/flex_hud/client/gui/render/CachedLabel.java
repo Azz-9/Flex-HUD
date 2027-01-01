@@ -6,6 +6,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
+import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.Nullable;
 
 
@@ -39,5 +40,14 @@ public final class CachedLabel {
 
 	public void draw(GuiGraphicsExtractor graphics, int color, boolean shadow) {
 		graphics.text(MINECRAFT.font, component.getVisualOrderText(), 0, 0, color, shadow);
+	}
+
+	public void draw(GuiGraphicsExtractor graphics, float x, float y, float scale, int color, boolean shadow) {
+		Matrix3x2fStack pose = graphics.pose();
+		pose.pushMatrix();
+		pose.translate(x, y);
+		pose.scale(scale);
+		draw(graphics, color, shadow);
+		pose.popMatrix();
 	}
 }

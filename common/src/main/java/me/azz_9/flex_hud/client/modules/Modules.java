@@ -18,13 +18,14 @@ import me.azz_9.flex_hud.client.config.option.ConfigInteger;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModule;
 import me.azz_9.flex_hud.client.modules.hud.HudElement;
 import me.azz_9.flex_hud.client.modules.hud.MovableHud;
-import me.azz_9.flex_hud.client.modules.hud.custom.*;
 import me.azz_9.flex_hud.client.modules.hud.vanilla.*;
 import me.azz_9.flex_hud.client.modules.notHud.DurabilityPing;
 import me.azz_9.flex_hud.client.modules.notHud.TimeChanger;
 import me.azz_9.flex_hud.client.modules.notHud.TntCountdown;
 import me.azz_9.flex_hud.client.modules.notHud.WeatherChanger;
 import me.azz_9.flex_hud.module.hud.item.*;
+import me.azz_9.flex_hud.module.hud.strip.Compass;
+import me.azz_9.flex_hud.module.hud.strip.PitchDisplay;
 import me.azz_9.flex_hud.module.hud.text.*;
 
 public class Modules {
@@ -37,8 +38,8 @@ public class Modules {
 	public Coordinates coordinates = new Coordinates();
 	public BiomeDisplay biomeDisplay = new BiomeDisplay();
 	public NetherCoordinates netherCoordinates = new NetherCoordinates();
-	public Compass compass = new Compass(0, 0, CENTER, START);
-	public PitchDisplay pitchDisplay = new PitchDisplay(0, 0, END, CENTER);
+	public Compass compass = new Compass();
+	public PitchDisplay pitchDisplay = new PitchDisplay();
 	public DayCounter dayCounter = new DayCounter();
 	public Ping ping = new Ping();
 	public ServerAddress serverAddress = new ServerAddress();
@@ -54,7 +55,7 @@ public class Modules {
 	public BossBar bossBar = new BossBar(0, 35, CENTER, START);
 	public WeatherDisplay weatherDisplay = new WeatherDisplay();
 	public KeyStrokes keyStrokes = new KeyStrokes();
-	public SignReader signReader = new SignReader(2, 60, START, CENTER);
+	public SignReader signReader = new SignReader();
 	public FullInventoryIndicator fullInventoryIndicator = new FullInventoryIndicator();
 	public LightLevel lightLevel = new LightLevel();
 	public InGameTime inGameTime = new InGameTime();

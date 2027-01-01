@@ -9,8 +9,8 @@ import me.azz_9.flex_hud.client.gui.render.FontState;
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModulePreview;
 import me.azz_9.flex_hud.client.modules.customModules.Variables;
-import me.azz_9.flex_hud.client.modules.hud.custom.Compass;
 import me.azz_9.flex_hud.client.tickables.LivingEntitiesTickable;
+import me.azz_9.flex_hud.module.hud.strip.Compass;
 import me.azz_9.flex_hud.platform.Services;
 
 /** What to do again when the resource packs or the language change. */

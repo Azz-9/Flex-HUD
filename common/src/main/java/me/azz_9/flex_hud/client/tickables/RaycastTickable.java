@@ -13,7 +13,7 @@ public class RaycastTickable implements Tickable {
 
 	@Override
 	public boolean shouldTick() {
-		return Modules.getInstance().signReader.enabled.getValue() || Modules.getInstance().distance.isEnabled();
+		return Modules.getInstance().signReader.isEnabled() || Modules.getInstance().distance.isEnabled();
 	}
 
 	@Override

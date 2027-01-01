@@ -9,35 +9,37 @@ import org.junit.jupiter.api.Test;
 
 import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_hud.client.modules.Modules;
-import me.azz_9.flex_hud.client.modules.hud.custom.Compass;
 import me.azz_9.flex_hud.testing.FakeMinecraft;
 import me.azz_9.flex_lib.config.ConfigEntry;
 
 /** They are all registered when the game starts: those that cost something only work for a module that shows them. */
 class TickablesTest {
 
-	private Compass compass;
+	private ConfigEntry<Boolean> compass;
+	private ConfigEntry<Boolean> mobs;
 	private ConfigEntry<Boolean> memoryUsage;
 
 	@BeforeEach
 	void turnTheModulesOff() {
 		FakeMinecraft.install(640, 360);
-		compass = Modules.getInstance(false).compass;
-		memoryUsage = enabled("memory_usage");
-		compass.enabled.setValue(false);
+		Modules.getInstance(false);
+		compass = option("compass", "enabled");
+		mobs = option("compass", "showMobs");
+		memoryUsage = option("memory_usage", "enabled");
+		compass.setValue(false);
 		memoryUsage.setValue(false);
 	}
 
 	@AfterEach
 	void restoreTheDefaultValues() {
-		compass.enabled.setToDefault();
-		compass.showMobs.setToDefault();
+		compass.resetToDefault();
+		mobs.resetToDefault();
 		memoryUsage.resetToDefault();
 	}
 
 	@SuppressWarnings("unchecked")
-	private static ConfigEntry<Boolean> enabled(String module) {
-		return (ConfigEntry<Boolean>) FlexHudConfig.FILE.group(module).entries().get("enabled");
+	private static ConfigEntry<Boolean> option(String module, String option) {
+		return (ConfigEntry<Boolean>) FlexHudConfig.FILE.group(module).entries().get(option);
 	}
 
 	@Test
@@ -52,13 +54,13 @@ class TickablesTest {
 	@Test
 	void theMobsAreLookedForWhenTheCompassShowsThem() {
 		LivingEntitiesTickable tickable = new LivingEntitiesTickable();
-		compass.showMobs.setValue(true);
+		mobs.setValue(true);
 		assertFalse(tickable.shouldTick());
 
-		compass.enabled.setValue(true);
+		compass.setValue(true);
 		assertTrue(tickable.shouldTick());
 
-		compass.showMobs.setValue(false);
+		mobs.setValue(false);
 		assertFalse(tickable.shouldTick());
 	}
 }

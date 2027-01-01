@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import me.azz_9.flex_hud.client.modules.Modules;
-import me.azz_9.flex_hud.client.modules.hud.custom.Compass;
 import me.azz_9.flex_hud.client.tickables.Tickable;
+import me.azz_9.flex_hud.module.hud.strip.Compass;
 import me.azz_9.flex_lib.platform.FlexMods;
 import xaero.common.minimap.waypoints.Waypoint;
 import xaero.hud.minimap.BuiltInHudModules;
@@ -50,11 +50,11 @@ public class XaeroWaypointCollector extends Collector<Compass.XaeroWaypoint> imp
 			Iterable<WaypointSet> sets = minimapWorld.getIterableWaypointSets();
 			for (WaypointSet set : sets) {
 				for (Waypoint waypoint : set.getWaypoints()) {
+					if (waypoint.isDisabled()) continue;
 					waypoints.add(new Compass.XaeroWaypoint(
-							waypoint.getX(),
-							waypoint.getZ(),
+							waypoint.getX() + 0.5,
+							waypoint.getZ() + 0.5,
 							waypoint.getWaypointColor().getHex(),
-							waypoint.isDisabled(),
 							waypoint.getInitials()
 					));
 				}
@@ -82,7 +82,6 @@ public class XaeroWaypointCollector extends Collector<Compass.XaeroWaypoint> imp
 	@Override
 	public boolean shouldTick() {
 		return FlexMods.isXaeroMinimapLoaded() &&
-				Modules.getInstance().compass.isEnabled() &&
-				Modules.getInstance().compass.showXaerosMapWaypoints.getValue();
+				Modules.getInstance().compass.needsXaeroWaypoints();
 	}
 }

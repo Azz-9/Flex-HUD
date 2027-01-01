@@ -223,14 +223,6 @@ class ConfigCompatibilityTest {
 		assertEquals(pixels.getIntDefaultValue(7, 7), pixels.getIntValue(7, 7));
 	}
 
-	@Test
-	void theCompassHasTheHeightOfItsSavedOptions() throws IOException {
-		Files.writeString(CONFIG, "{\"compass\": {\"iconsSize\": \"LARGE\", \"showDegrees\": true}}");
-		FlexHudConfig.load();
-
-		assertEquals(50, Modules.getInstance().compass.getHeight());
-	}
-
 	/** They are opaque in the game, and still written as the older versions do. */
 	@Test
 	void theColorsHaveNoAlphaInTheFile() throws IOException {

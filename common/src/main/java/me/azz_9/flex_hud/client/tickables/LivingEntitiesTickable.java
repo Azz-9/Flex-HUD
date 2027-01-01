@@ -32,7 +32,6 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import me.azz_9.flex_hud.client.gui.render.QuadBatch;
 import me.azz_9.flex_hud.client.modules.Modules;
-import me.azz_9.flex_hud.client.modules.hud.custom.Compass;
 
 public class LivingEntitiesTickable implements Tickable {
 	private static final List<EntityTexture> tamedEntitiesTextures = new ArrayList<>();
@@ -44,8 +43,7 @@ public class LivingEntitiesTickable implements Tickable {
 
 	@Override
 	public boolean shouldTick() {
-		Compass compass = Modules.getInstance().compass;
-		return compass.isEnabled() && (compass.showMobs.getValue() || compass.showTamedEntitiesPoint.getValue());
+		return Modules.getInstance().compass.needsMobs();
 	}
 
 	static Identifier spriteResource(Identifier sprite) {
