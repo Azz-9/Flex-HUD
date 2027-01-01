@@ -18,6 +18,9 @@ dependencies {
 		}
 	}
 
+	// the options of the modules are over its config entries
+	compileOnly("me.azz_9:flex_lib-common:${project.flex_lib_version}")
+
 	compileOnly("net.fabricmc:sponge-mixin:${mixin_version}") {
 		// Same as in common: older NeoForm versions pin ASM to 9.6, while this artifact declares ASM 9.8
 		transitive = false
