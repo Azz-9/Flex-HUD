@@ -82,7 +82,7 @@ public final class ResourcePack extends TextHudModule implements TickableModule 
 	public void tick() {
 		Pack topPack = null;
 		for (Pack pack : MINECRAFT.getResourcePackRepository().getSelectedPacks()) {
-			if (!pack.isRequired() || pack.getId().equals("vanilla")) topPack = pack;
+			if (isChosen(pack.getId(), pack.isRequired())) topPack = pack;
 		}
 		if (topPack == shownPack) return;
 		shownPack = topPack;
@@ -91,6 +91,13 @@ public final class ResourcePack extends TextHudModule implements TickableModule 
 		icon.setTexture(loadIcon(topPack));
 		title.setText(topPack.getTitle());
 		description.setText(topPack.getDescription());
+	}
+
+	/** Whether the player can have put this pack there. The one of the game is shown when there is no other. */
+	static boolean isChosen(String id, boolean required) {
+		if (id.equals("vanilla")) return true;
+		// "mod/<id>" holds the resources of NeoForge or of a mod, "mod/<id>:<path>" is a pack that a mod offers
+		return !required && (!id.startsWith("mod/") || id.contains(":"));
 	}
 
 	private Identifier loadIcon(Pack pack) {
