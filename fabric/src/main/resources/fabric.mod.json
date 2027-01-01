@@ -17,6 +17,9 @@
 	"entrypoints": {
 		"main": [
 			"me.azz_9.flex_hud.FlexHud"
+		],
+		"journeymap": [
+			"me.azz_9.flex_hud.compat.waypointsCollectors.JourneyMapIntegration"
 		]
 	},
 	"mixins": [
