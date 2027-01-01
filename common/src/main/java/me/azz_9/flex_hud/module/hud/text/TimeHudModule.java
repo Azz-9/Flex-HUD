@@ -4,8 +4,6 @@ import com.mojang.serialization.Codec;
 
 import net.minecraft.network.chat.Component;
 
-import org.jspecify.annotations.Nullable;
-
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.Locale;
@@ -25,7 +23,10 @@ abstract class TimeHudModule extends LineHudModule {
 	private final ConfigEntry<String> textFormat;
 	private final ConfigEntry<Boolean> twentyFourHours = config().boolEntry("isTwentyFourHourFormat", ClockUtils.is24HourFormat(Locale.getDefault()));
 
-	private @Nullable Shown shown;
+	/** What the text was made from. */
+	private int shownSecond = -1;
+	private String shownFormat = "";
+	private boolean shownTwentyFourHours;
 	private String text = "";
 
 	TimeHudModule(String id, HudPlacement defaultPlacement, String defaultFormat) {
@@ -39,16 +40,14 @@ abstract class TimeHudModule extends LineHudModule {
 
 	@Override
 	protected final String text(HudContext context) {
-		Shown newShown = new Shown(time(context).truncatedTo(ChronoUnit.SECONDS), textFormat.value(), twentyFourHours.value());
-		if (!newShown.equals(shown)) {
-			shown = newShown;
-			text = ClockUtils.format(newShown.time, newShown.format, newShown.twentyFourHours);
+		LocalTime time = time(context);
+		if (time.toSecondOfDay() != shownSecond || twentyFourHours.value() != shownTwentyFourHours || !textFormat.value().equals(shownFormat)) {
+			shownSecond = time.toSecondOfDay();
+			shownFormat = textFormat.value();
+			shownTwentyFourHours = twentyFourHours.value();
+			text = ClockUtils.format(time.truncatedTo(ChronoUnit.SECONDS), shownFormat, shownTwentyFourHours);
 		}
 		return text;
-	}
-
-	/** What decides the text. */
-	private record Shown(LocalTime time, String format, boolean twentyFourHours) {
 	}
 
 	@Override

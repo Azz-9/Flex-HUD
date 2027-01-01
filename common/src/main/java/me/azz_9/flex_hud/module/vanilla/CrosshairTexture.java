@@ -191,7 +191,10 @@ public final class CrosshairTexture {
 	}
 
 	public static int[][] copyOf(int[][] texture) {
-		return Arrays.stream(texture).map(int[]::clone).toArray(int[][]::new);
+		// without a stream: the config gives a copy each time it is read, which is at each frame
+		int[][] copy = new int[texture.length][];
+		for (int y = 0; y < texture.length; y++) copy[y] = texture[y].clone();
+		return copy;
 	}
 
 	/** Without the pixels that are out of a crosshair, and with those of the first preset for the missing ones. */
@@ -220,10 +223,10 @@ public final class CrosshairTexture {
 	public static void draw(QuadBatch shapes, int[][] texture, int left, int top, int pixelSize, float opacity) {
 		for (int y = 0; y < SIZE; y++) {
 			for (int x = 0; x < SIZE; x++) {
+				if (ARGB.alpha(texture[y][x]) == 0) continue;
 				int color = ARGB.multiplyAlpha(texture[y][x], opacity);
 				int pixelLeft = left + x * pixelSize;
 				int pixelTop = top + y * pixelSize;
-				// the batch leaves out the transparent ones
 				shapes.rect(pixelLeft, pixelTop, pixelLeft + pixelSize, pixelTop + pixelSize, color, false, 0, 0);
 			}
 		}

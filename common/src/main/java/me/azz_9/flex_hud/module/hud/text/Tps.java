@@ -22,6 +22,10 @@ public final class Tps extends LineHudModule {
 	private final ConfigEntry<Integer> digits = config().intEntry("digits", 1, 0, 16);
 	private final ConfigEntry<Boolean> dynamicColor = config().boolEntry("dynamicColor", true);
 
+	private double shownTps = Double.NaN;
+	private int shownDigits;
+	private String text = "";
+
 	public Tps() {
 		super("tps", HudPlacement.at(200, 12, START, START));
 	}
@@ -32,7 +36,13 @@ public final class Tps extends LineHudModule {
 
 	@Override
 	protected String text(HudContext context) {
-		return String.format("%." + digits.value() + "f TPS", tps(context));
+		double tps = tps(context);
+		if (tps != shownTps || digits.value() != shownDigits) {
+			shownTps = tps;
+			shownDigits = digits.value();
+			text = String.format("%." + shownDigits + "f TPS", tps);
+		}
+		return text;
 	}
 
 	@Override

@@ -64,7 +64,7 @@ public abstract class TextHudModule extends BackgroundHudModule {
 	@Override
 	protected void applyLook(HudBox box, HudContext context) {
 		super.applyLook(box, context);
-		HudText.applyColor(box.content().declaredStyle(), textColor(context), look.hasShadow());
+		box.setTextColor(textColor(context), look.hasShadow());
 		box.setOpacity(opacity(context));
 	}
 

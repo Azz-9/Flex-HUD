@@ -18,6 +18,8 @@ public final class Playtime extends LineHudModule implements TickableModule {
 
 	private final ConfigEntry<Boolean> showPrefix = config().boolEntry("showPrefix", true);
 
+	private long shownSeconds = -1;
+	private boolean shownPrefix;
 	private String playtime = "";
 
 	public Playtime() {
@@ -26,12 +28,15 @@ public final class Playtime extends LineHudModule implements TickableModule {
 
 	@Override
 	public void tick() {
-		String elapsed = format(System.currentTimeMillis() - CommonClass.getLaunchTime());
+		long seconds = (System.currentTimeMillis() - CommonClass.getLaunchTime()) / 1000;
+		if (seconds == shownSeconds && showPrefix.value() == shownPrefix) return;
+		shownSeconds = seconds;
+		shownPrefix = showPrefix.value();
+		String elapsed = format(seconds);
 		playtime = showPrefix.value() ? Component.translatable("flex_hud.playtime.hud.format", elapsed).getString() : elapsed;
 	}
 
-	static String format(long millis) {
-		long seconds = millis / 1000;
+	static String format(long seconds) {
 		return String.format("%d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60);
 	}
 

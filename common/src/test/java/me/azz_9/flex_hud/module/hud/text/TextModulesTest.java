@@ -73,9 +73,9 @@ class TextModulesTest {
 	}
 
 	@ParameterizedTest
-	@CsvSource({"0, 0:00:00", "59999, 0:00:59", "3600000, 1:00:00", "90061000, 25:01:01"})
-	void thePlaytimeHasNoDays(long millis, String expected) {
-		assertEquals(expected, Playtime.format(millis));
+	@CsvSource({"0, 0:00:00", "59, 0:00:59", "3600, 1:00:00", "90061, 25:01:01"})
+	void thePlaytimeHasNoDays(long seconds, String expected) {
+		assertEquals(expected, Playtime.format(seconds));
 	}
 
 	@ParameterizedTest

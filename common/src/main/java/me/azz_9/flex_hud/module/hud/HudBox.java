@@ -19,8 +19,11 @@ public final class HudBox extends MovableBox {
 
 	private final FlexOverlay overlay = new FlexOverlay();
 	private final Div content = new Div();
+	private final AppliedColor textColor = new AppliedColor(content.declaredStyle());
+	// what the style has, not to look for it at each frame
+	private int background = FlexColors.TRANSPARENT;
+	private float opacity = 1;
 	private int fontState;
-	private boolean visible = true;
 
 	HudBox(ConfigGroup config, String keySuffix, HudPlacement defaultPlacement) {
 		super(config, keySuffix, defaultPlacement);
@@ -43,12 +46,20 @@ public final class HudBox extends MovableBox {
 
 	/** Fills the box, and a little around it. {@link FlexColors#TRANSPARENT} for no background. */
 	public void setBackground(int argb) {
+		if (argb == background) return;
+		background = argb;
 		content.declaredStyle().set(StyleProperties.BACKGROUND_COLOR, argb);
 	}
 
-	public void setOpacity(float opacity) {
-		content.declaredStyle().set(StyleProperties.OPACITY, opacity);
-		visible = opacity > 0;
+	/** The color of the texts that have none of their own. */
+	void setTextColor(int argb, boolean withShadow) {
+		textColor.set(argb, withShadow);
+	}
+
+	public void setOpacity(float newOpacity) {
+		if (newOpacity == opacity) return;
+		opacity = newOpacity;
+		content.declaredStyle().set(StyleProperties.OPACITY, newOpacity);
 	}
 
 	/** Gives the box the size of its content, without drawing it. */
@@ -68,7 +79,7 @@ public final class HudBox extends MovableBox {
 		}
 		// before the drawing: the anchors need the size
 		layout(graphics.guiWidth(), graphics.guiHeight());
-		if (!visible || getWidth() == 0 || getHeight() == 0) return;
+		if (opacity <= 0 || getWidth() == 0 || getHeight() == 0) return;
 
 		pushPose(graphics);
 		overlay.render(graphics, graphics.guiWidth(), graphics.guiHeight());

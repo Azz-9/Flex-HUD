@@ -44,7 +44,8 @@ public final class ArmorStatus extends TextHudModule {
 
 	private static final int ITEM_GAP = 1;
 	private static final int VERTICAL_GAP = 1;
-	private static final int HORIZONTAL_GAP = 4;
+	private static final Length COLUMN_GAP = Length.px(VERTICAL_GAP);
+	private static final Length ROW_GAP = Length.px(4);
 
 	private final ConfigEntry<Boolean> showHelmet = config().boolEntry("showHelmet", true);
 	private final ConfigEntry<Boolean> showChestplate = config().boolEntry("showChestplate", true);
@@ -174,9 +175,10 @@ public final class ArmorStatus extends TextHudModule {
 				.set(StyleProperties.DISPLAY, Display.FLEX)
 				.set(StyleProperties.FLEX_DIRECTION, vertical ? FlexDirection.COLUMN : FlexDirection.ROW)
 				.set(StyleProperties.ALIGN_ITEMS, vertical ? alignment.value().toAlignItems(box().getAnchorX()) : AlignItems.START)
-				.set(StyleProperties.GAP, Length.px(vertical ? VERTICAL_GAP : HORIZONTAL_GAP));
+				.set(StyleProperties.GAP, vertical ? COLUMN_GAP : ROW_GAP);
+		boolean itemAfterText = vertical && isInRightHalf(box());
 		for (int i = 0; i < lines.size(); i++) {
-			lines.get(i).setItemAfterText(vertical && isInRightHalf(boxes().get(apart ? i : 0)));
+			lines.get(i).setItemAfterText(apart ? isInRightHalf(boxes().get(i)) : itemAfterText);
 		}
 	}
 
