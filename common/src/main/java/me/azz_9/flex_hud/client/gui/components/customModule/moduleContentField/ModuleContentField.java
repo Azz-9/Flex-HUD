@@ -27,13 +27,13 @@ import java.util.regex.Pattern;
 
 import me.azz_9.flex_hud.client.gui.Cursors;
 import me.azz_9.flex_hud.client.gui.components.TrackableChange;
-import me.azz_9.flex_hud.client.gui.components.customModule.ModuleContentEditorModel;
 import me.azz_9.flex_hud.client.modules.customModules.Variable;
 import me.azz_9.flex_hud.client.modules.customModules.Variables;
 import me.azz_9.flex_hud.client.modules.customModules.modifiers.Modifier;
 import me.azz_9.flex_hud.client.modules.customModules.modifiers.Modifiers;
 import me.azz_9.flex_hud.client.modules.customModules.text.CustomCondition;
 import me.azz_9.flex_hud.client.tickables.ChromaColorTickable;
+import me.azz_9.flex_hud.screen.custom.ContentModel;
 
 public class ModuleContentField extends AbstractWidget implements TrackableChange {
 
@@ -97,7 +97,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	private boolean plainTextInputEnabled = true;
 	private boolean renderOverlaysInline = true;
 
-	ModuleContentEditorModel model;
+	ContentModel model;
 	private String rawText;
 	private int maxLength = 200;
 	private Consumer<String> changedListener = _ -> {
@@ -125,7 +125,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		super(x, y, width, height, Component.empty());
 		this.initialContent = initialContent;
 		this.rawText = initialContent == null ? "" : initialContent;
-		this.model = ModuleContentEditorModel.parse(rawText);
+		this.model = ContentModel.parse(rawText);
 		this.caretIndex = model.size();
 		this.selectionAnchor = caretIndex;
 		rebuildLayout();
@@ -865,8 +865,8 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 			return false;
 		}
 
-		ModuleContentEditorModel.InlineElement element = model.get(index);
-		return element instanceof ModuleContentEditorModel.TextElement textElement
+		ContentModel.InlineElement element = model.get(index);
+		return element instanceof ContentModel.TextElement textElement
 				&& !textElement.text().isEmpty()
 				&& Character.isWhitespace(textElement.text().charAt(0));
 	}
@@ -965,8 +965,8 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	}
 
 	public void insertText(String text) {
-		ModuleContentEditorModel.StyleState insertionStyle = model.getInsertionStyle(Math.min(caretIndex, selectionAnchor));
-		ModuleContentEditorModel fragment = ModuleContentEditorModel.parse(text, insertionStyle);
+		ContentModel.StyleState insertionStyle = model.getInsertionStyle(Math.min(caretIndex, selectionAnchor));
+		ContentModel fragment = ContentModel.parse(text, insertionStyle);
 		if (!canInsertFragment(fragment)) {
 			return;
 		}
@@ -998,9 +998,9 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 			return;
 		}
 
-		ModuleContentEditorModel.StyleState insertionStyle = model.getInsertionStyle(Math.min(caretIndex, selectionAnchor));
+		ContentModel.StyleState insertionStyle = model.getInsertionStyle(Math.min(caretIndex, selectionAnchor));
 		CustomCondition.Condition condition = CustomCondition.defaultCondition(variable);
-		ModuleContentEditorModel content = ModuleContentEditorModel.empty();
+		ContentModel content = ContentModel.empty();
 		int[] insertedIndex = new int[]{Math.min(caretIndex, selectionAnchor)};
 
 		applyMutation(() -> {
@@ -1033,7 +1033,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	}
 
 	private void applyMutation(Runnable mutation) {
-		ModuleContentEditorModel before = model.copy();
+		ContentModel before = model.copy();
 		int beforeCaret = caretIndex;
 		int beforeAnchor = selectionAnchor;
 		String beforeRaw = rawText;
@@ -1090,26 +1090,26 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	}
 
 	private void rebuildLayout() {
-		List<ModuleContentEditorModel.InlineElement> elements = model.elements();
-		Map<ModuleContentEditorModel.GradientColorLayer, GradientRegion> gradientRegions = new LinkedHashMap<>();
+		List<ContentModel.InlineElement> elements = model.elements();
+		Map<ContentModel.GradientColorLayer, GradientRegion> gradientRegions = new LinkedHashMap<>();
 		displayItems = new ArrayList<>(elements.size());
 		caretPositions = new int[elements.size() + 1];
 		caretPositions[0] = 0;
 
 		int x = 0;
 		for (int index = 0; index < elements.size(); index++) {
-			ModuleContentEditorModel.InlineElement element = elements.get(index);
+			ContentModel.InlineElement element = elements.get(index);
 			int resolvedColor = resolveColor(element, index, elements, gradientRegions);
 			Style style = toMinecraftStyle(element.style(), resolvedColor);
 
 			DisplayItem displayItem;
-			if (element instanceof ModuleContentEditorModel.TextElement textElement) {
+			if (element instanceof ContentModel.TextElement textElement) {
 				int width = MINECRAFT.font.width(Component.literal(textElement.text()).setStyle(style));
 				displayItem = new TextDisplayItem(index, x, Math.max(width, 1), MINECRAFT.font.lineHeight, textElement.text(), resolvedColor);
-			} else if (element instanceof ModuleContentEditorModel.VariableElement variableElement) {
+			} else if (element instanceof ContentModel.VariableElement variableElement) {
 				displayItem = buildVariableDisplayItem(index, x, variableElement, style, resolvedColor);
 			} else {
-				displayItem = buildConditionDisplayItem(index, x, (ModuleContentEditorModel.ConditionElement) element, style, resolvedColor);
+				displayItem = buildConditionDisplayItem(index, x, (ContentModel.ConditionElement) element, style, resolvedColor);
 			}
 
 			displayItems.add(displayItem);
@@ -1123,40 +1123,40 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		refreshOverlayLayout();
 	}
 
-	private int resolveColor(ModuleContentEditorModel.InlineElement element,
+	private int resolveColor(ContentModel.InlineElement element,
 	                         int index,
-	                         List<ModuleContentEditorModel.InlineElement> elements,
-	                         Map<ModuleContentEditorModel.GradientColorLayer, GradientRegion> gradientRegions) {
-		List<ModuleContentEditorModel.ColorLayer> colorLayers = element.style().colorLayers();
+	                         List<ContentModel.InlineElement> elements,
+	                         Map<ContentModel.GradientColorLayer, GradientRegion> gradientRegions) {
+		List<ContentModel.ColorLayer> colorLayers = element.style().colorLayers();
 		if (colorLayers.isEmpty()) {
 			return TEXT_COLOR;
 		}
 
-		ModuleContentEditorModel.ColorLayer topLayer = colorLayers.getLast();
-		if (topLayer instanceof ModuleContentEditorModel.StaticColorLayer(int rgb)) {
+		ContentModel.ColorLayer topLayer = colorLayers.getLast();
+		if (topLayer instanceof ContentModel.StaticColorLayer(int rgb)) {
 			return 0xff000000 | rgb;
 		}
-		if (topLayer == ModuleContentEditorModel.ChromaColorLayer.INSTANCE) {
+		if (topLayer == ContentModel.ChromaColorLayer.INSTANCE) {
 			return ChromaColorTickable.getColor();
 		}
 
-		ModuleContentEditorModel.GradientColorLayer gradientColorLayer = (ModuleContentEditorModel.GradientColorLayer) topLayer;
+		ContentModel.GradientColorLayer gradientColorLayer = (ContentModel.GradientColorLayer) topLayer;
 		GradientRegion region = gradientRegions.computeIfAbsent(gradientColorLayer, layer -> GradientRegion.create(layer, elements, this::measureElementWidth));
 		return 0xff000000 | region.colorAt(index);
 	}
 
-	private int measureElementWidth(ModuleContentEditorModel.InlineElement element) {
+	private int measureElementWidth(ContentModel.InlineElement element) {
 		Style style = toMinecraftStyle(element.style(), TEXT_COLOR);
-		if (element instanceof ModuleContentEditorModel.TextElement textElement) {
+		if (element instanceof ContentModel.TextElement textElement) {
 			return Math.max(1, MINECRAFT.font.width(Component.literal(textElement.text()).setStyle(style)));
 		}
-		if (element instanceof ModuleContentEditorModel.VariableElement variableElement) {
+		if (element instanceof ContentModel.VariableElement variableElement) {
 			return buildVariableDisplayItem(0, 0, variableElement, style, TEXT_COLOR).width();
 		}
-		return buildConditionDisplayItem(0, 0, (ModuleContentEditorModel.ConditionElement) element, style, TEXT_COLOR).width();
+		return buildConditionDisplayItem(0, 0, (ContentModel.ConditionElement) element, style, TEXT_COLOR).width();
 	}
 
-	private VariableDisplayItem buildVariableDisplayItem(int modelIndex, int x, ModuleContentEditorModel.VariableElement variableElement, Style style, int color) {
+	private VariableDisplayItem buildVariableDisplayItem(int modelIndex, int x, ContentModel.VariableElement variableElement, Style style, int color) {
 		String name = variableElement.variable().getName().getString();
 		int nameWidth = MINECRAFT.font.width(Component.literal(name).setStyle(style));
 
@@ -1189,7 +1189,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		return new VariableDisplayItem(modelIndex, x, width, height, color, variableElement, name, nameWidth, List.copyOf(modifiers), plusX);
 	}
 
-	private ConditionDisplayItem buildConditionDisplayItem(int modelIndex, int x, ModuleContentEditorModel.ConditionElement conditionElement, Style style, int color) {
+	private ConditionDisplayItem buildConditionDisplayItem(int modelIndex, int x, ContentModel.ConditionElement conditionElement, Style style, int color) {
 		String displayText = Component.translatable("flex_hud.create_module_screen.editor.condition_chip").getString()
 				+ " " + conditionDisplayText(conditionElement.condition())
 				+ " -> " + conditionElement.content().visibleText();
@@ -1207,7 +1207,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		return condition.displayText(connector -> conditionConnectorLabel(connector).getString());
 	}
 
-	private Style toMinecraftStyle(ModuleContentEditorModel.StyleState style, int color) {
+	private Style toMinecraftStyle(ContentModel.StyleState style, int color) {
 		return Style.EMPTY
 				.withBold(style.bold())
 				.withItalic(style.italic())
@@ -1288,7 +1288,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 			return List.of();
 		}
 
-		ModuleContentEditorModel.SelectionSummary summary = model.summarize(Math.min(caretIndex, selectionAnchor), Math.max(caretIndex, selectionAnchor));
+		ContentModel.SelectionSummary summary = model.summarize(Math.min(caretIndex, selectionAnchor), Math.max(caretIndex, selectionAnchor));
 		List<ToolbarButton> buttons = new ArrayList<>();
 		int width = TOOLBAR_BUTTON_WIDTH * 5 + TOOLBAR_ICON_BUTTON_WIDTH * 2 + POPUP_GAP * 6 + POPUP_PADDING * 2;
 		int x = clampX(bounds.centerX() - width / 2, width);
@@ -1313,13 +1313,13 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		cursorX += TOOLBAR_BUTTON_WIDTH + POPUP_GAP;
 		buttons.add(new ToolbarButton(ToolbarAction.OBFUSCATED, new Bounds(cursorX, buttonY, TOOLBAR_BUTTON_WIDTH, BUTTON_HEIGHT), Component.literal("O"), Component.translatable("flex_hud.create_module_screen.editor.toolbar.obfuscated"), triStateToButtonState(summary.obfuscated()), null));
 		cursorX += TOOLBAR_BUTTON_WIDTH + POPUP_GAP;
-		buttons.add(new ToolbarButton(ToolbarAction.COLOR, new Bounds(cursorX, buttonY, TOOLBAR_ICON_BUTTON_WIDTH, BUTTON_HEIGHT), Component.translatable("flex_hud.create_module_screen.editor.toolbar.color_short"), Component.translatable("flex_hud.create_module_screen.editor.toolbar.color"), buttonState(summary.colorSummary().kind() == ModuleContentEditorModel.ColorSummaryKind.STATIC || summary.colorSummary().kind() == ModuleContentEditorModel.ColorSummaryKind.CHROMA, summary.colorSummary().kind() == ModuleContentEditorModel.ColorSummaryKind.MIXED), summary.colorSummary()));
+		buttons.add(new ToolbarButton(ToolbarAction.COLOR, new Bounds(cursorX, buttonY, TOOLBAR_ICON_BUTTON_WIDTH, BUTTON_HEIGHT), Component.translatable("flex_hud.create_module_screen.editor.toolbar.color_short"), Component.translatable("flex_hud.create_module_screen.editor.toolbar.color"), buttonState(summary.colorSummary().kind() == ContentModel.ColorSummaryKind.STATIC || summary.colorSummary().kind() == ContentModel.ColorSummaryKind.CHROMA, summary.colorSummary().kind() == ContentModel.ColorSummaryKind.MIXED), summary.colorSummary()));
 		cursorX += TOOLBAR_ICON_BUTTON_WIDTH + POPUP_GAP;
-		buttons.add(new ToolbarButton(ToolbarAction.GRADIENT, new Bounds(cursorX, buttonY, TOOLBAR_ICON_BUTTON_WIDTH, BUTTON_HEIGHT), Component.translatable("flex_hud.create_module_screen.editor.toolbar.gradient_short"), Component.translatable("flex_hud.create_module_screen.editor.toolbar.gradient"), buttonState(summary.colorSummary().kind() == ModuleContentEditorModel.ColorSummaryKind.GRADIENT, summary.colorSummary().kind() == ModuleContentEditorModel.ColorSummaryKind.MIXED), summary.colorSummary()));
+		buttons.add(new ToolbarButton(ToolbarAction.GRADIENT, new Bounds(cursorX, buttonY, TOOLBAR_ICON_BUTTON_WIDTH, BUTTON_HEIGHT), Component.translatable("flex_hud.create_module_screen.editor.toolbar.gradient_short"), Component.translatable("flex_hud.create_module_screen.editor.toolbar.gradient"), buttonState(summary.colorSummary().kind() == ContentModel.ColorSummaryKind.GRADIENT, summary.colorSummary().kind() == ContentModel.ColorSummaryKind.MIXED), summary.colorSummary()));
 		return List.copyOf(buttons);
 	}
 
-	private ButtonState triStateToButtonState(ModuleContentEditorModel.TriState state) {
+	private ButtonState triStateToButtonState(ContentModel.TriState state) {
 		return switch (state) {
 			case ON -> ButtonState.ACTIVE;
 			case MIXED -> ButtonState.MIXED;
@@ -1346,11 +1346,11 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 
 	private void handleToolbarAction(ToolbarAction action) {
 		switch (action) {
-			case BOLD -> toggleSelectionStyle(ModuleContentEditorModel.StyleFlag.BOLD);
-			case ITALIC -> toggleSelectionStyle(ModuleContentEditorModel.StyleFlag.ITALIC);
-			case UNDERLINE -> toggleSelectionStyle(ModuleContentEditorModel.StyleFlag.UNDERLINE);
-			case STRIKETHROUGH -> toggleSelectionStyle(ModuleContentEditorModel.StyleFlag.STRIKETHROUGH);
-			case OBFUSCATED -> toggleSelectionStyle(ModuleContentEditorModel.StyleFlag.OBFUSCATED);
+			case BOLD -> toggleSelectionStyle(ContentModel.StyleFlag.BOLD);
+			case ITALIC -> toggleSelectionStyle(ContentModel.StyleFlag.ITALIC);
+			case UNDERLINE -> toggleSelectionStyle(ContentModel.StyleFlag.UNDERLINE);
+			case STRIKETHROUGH -> toggleSelectionStyle(ContentModel.StyleFlag.STRIKETHROUGH);
+			case OBFUSCATED -> toggleSelectionStyle(ContentModel.StyleFlag.OBFUSCATED);
 			case COLOR -> toggleColorPopup();
 			case GRADIENT -> toggleGradientPopup();
 			case NONE -> {
@@ -1358,20 +1358,20 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		}
 	}
 
-	private void toggleSelectionStyle(ModuleContentEditorModel.StyleFlag styleFlag) {
+	private void toggleSelectionStyle(ContentModel.StyleFlag styleFlag) {
 		if (!hasSelection()) {
 			return;
 		}
 
 		int start = Math.min(caretIndex, selectionAnchor);
 		int end = Math.max(caretIndex, selectionAnchor);
-		ModuleContentEditorModel.SelectionSummary summary = model.summarize(start, end);
+		ContentModel.SelectionSummary summary = model.summarize(start, end);
 		boolean enable = switch (styleFlag) {
-			case BOLD -> summary.bold() != ModuleContentEditorModel.TriState.ON;
-			case ITALIC -> summary.italic() != ModuleContentEditorModel.TriState.ON;
-			case UNDERLINE -> summary.underline() != ModuleContentEditorModel.TriState.ON;
-			case STRIKETHROUGH -> summary.strikethrough() != ModuleContentEditorModel.TriState.ON;
-			case OBFUSCATED -> summary.obfuscated() != ModuleContentEditorModel.TriState.ON;
+			case BOLD -> summary.bold() != ContentModel.TriState.ON;
+			case ITALIC -> summary.italic() != ContentModel.TriState.ON;
+			case UNDERLINE -> summary.underline() != ContentModel.TriState.ON;
+			case STRIKETHROUGH -> summary.strikethrough() != ContentModel.TriState.ON;
+			case OBFUSCATED -> summary.obfuscated() != ContentModel.TriState.ON;
 		};
 
 		applyMutation(() -> model.setStyleFlag(start, end, styleFlag, enable));
@@ -1390,7 +1390,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		closeGradientPopup();
 		int selectionStart = Math.min(caretIndex, selectionAnchor);
 		int selectionEnd = Math.max(caretIndex, selectionAnchor);
-		ModuleContentEditorModel.ColorSummary colorSummary = model.summarize(selectionStart, selectionEnd).colorSummary();
+		ContentModel.ColorSummary colorSummary = model.summarize(selectionStart, selectionEnd).colorSummary();
 		int initialColor = colorSummary.primaryColor() != null ? colorSummary.primaryColor() : 0xffffff;
 		colorPopup = new ColorPopup(this, selectionStart, selectionEnd, initialColor);
 		refreshOverlayLayout();
@@ -1409,14 +1409,14 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		closeColorPopup();
 		int selectionStart = Math.min(caretIndex, selectionAnchor);
 		int selectionEnd = Math.max(caretIndex, selectionAnchor);
-		ModuleContentEditorModel.ColorSummary colorSummary = model.summarize(selectionStart, selectionEnd).colorSummary();
+		ContentModel.ColorSummary colorSummary = model.summarize(selectionStart, selectionEnd).colorSummary();
 		int startColor = colorSummary.primaryColor() != null ? colorSummary.primaryColor() : 0xffffff;
 		int endColor = colorSummary.secondaryColor() != null ? colorSummary.secondaryColor() : 0x55ffff;
 		gradientPopup = new GradientPopup(this, selectionStart, selectionEnd, startColor, endColor);
 		refreshOverlayLayout();
 	}
 
-	void applySelectionColorLayers(int selectionStart, int selectionEnd, List<ModuleContentEditorModel.ColorLayer> colorLayers) {
+	void applySelectionColorLayers(int selectionStart, int selectionEnd, List<ContentModel.ColorLayer> colorLayers) {
 		if (selectionStart >= selectionEnd) {
 			return;
 		}
@@ -1651,7 +1651,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		return null;
 	}
 
-	List<Modifier<?, ?>> getCompatibleModifiers(ModuleContentEditorModel.VariableElement variableElement) {
+	List<Modifier<?, ?>> getCompatibleModifiers(ContentModel.VariableElement variableElement) {
 		List<Modifier<?, ?>> compatible = new ArrayList<>();
 		for (Modifier<?, ?> modifier : Modifiers.getAll()) {
 			if (modifier.key().equals("conditional")) {
@@ -1726,7 +1726,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	}
 
 	void applyModifierChange(int elementIndex, @Nullable Integer modifierIndex, Modifiers.@Nullable ResolvedModifier<?, ?> newModifier, boolean deleteModifier) {
-		if (!(model.get(elementIndex) instanceof ModuleContentEditorModel.VariableElement variableElement)) {
+		if (!(model.get(elementIndex) instanceof ContentModel.VariableElement variableElement)) {
 			return;
 		}
 
@@ -1755,8 +1755,8 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		modifierEditorPopup = null;
 	}
 
-	void applyConditionChange(int elementIndex, CustomCondition.@Nullable Condition condition, @Nullable ModuleContentEditorModel content, boolean deleteCondition) {
-		if (elementIndex < 0 || elementIndex >= model.size() || !(model.get(elementIndex) instanceof ModuleContentEditorModel.ConditionElement)) {
+	void applyConditionChange(int elementIndex, CustomCondition.@Nullable Condition condition, @Nullable ContentModel content, boolean deleteCondition) {
+		if (elementIndex < 0 || elementIndex >= model.size() || !(model.get(elementIndex) instanceof ContentModel.ConditionElement)) {
 			return;
 		}
 
@@ -1791,7 +1791,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	public void revertChanges() {
 		String restored = initialContent == null ? "" : initialContent;
 		rawText = restored;
-		model = ModuleContentEditorModel.parse(restored);
+		model = ContentModel.parse(restored);
 		caretIndex = model.size();
 		selectionAnchor = caretIndex;
 		closeTransientPopups();
@@ -1805,7 +1805,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 
 	public void setText(String text) {
 		rawText = text == null ? "" : text;
-		model = ModuleContentEditorModel.parse(rawText);
+		model = ContentModel.parse(rawText);
 		caretIndex = model.size();
 		selectionAnchor = caretIndex;
 		horizontalScroll = 0;
@@ -1839,13 +1839,13 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 		refreshOverlayLayout();
 	}
 
-	private boolean canInsertFragment(ModuleContentEditorModel fragment) {
+	private boolean canInsertFragment(ContentModel fragment) {
 		if (plainTextInputEnabled) {
 			return true;
 		}
 
-		for (ModuleContentEditorModel.InlineElement element : fragment.elements()) {
-			if (!(element instanceof ModuleContentEditorModel.VariableElement)) {
+		for (ContentModel.InlineElement element : fragment.elements()) {
+			if (!(element instanceof ContentModel.VariableElement)) {
 				return false;
 			}
 		}
@@ -1874,7 +1874,7 @@ public class ModuleContentField extends AbstractWidget implements TrackableChang
 	                             Component label,
 	                             Component tooltip,
 	                             ButtonState state,
-	                             ModuleContentEditorModel.@Nullable ColorSummary colorSummary) {
+	                             ContentModel.@Nullable ColorSummary colorSummary) {
 		private int backgroundColor(int mouseX, int mouseY) {
 			boolean hovered = bounds.contains(mouseX, mouseY);
 			if (action == ToolbarAction.NONE) {

@@ -10,6 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.Options;
+import net.minecraft.client.User;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GlyphSource;
 import net.minecraft.client.gui.Gui;
@@ -27,6 +28,8 @@ import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
 
 import java.lang.reflect.Field;
+import java.util.Optional;
+import java.util.UUID;
 
 import me.azz_9.flex_hud.CommonClass;
 import sun.misc.Unsafe;
@@ -99,6 +102,11 @@ public final class FakeMinecraft extends Minecraft {
 	@Override
 	public Window getWindow() {
 		return window;
+	}
+
+	@Override
+	public User getUser() {
+		return new User("Player", UUID.randomUUID(), "", Optional.empty(), Optional.empty());
 	}
 
 	@Override

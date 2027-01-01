@@ -12,7 +12,7 @@ import java.util.List;
 
 import me.azz_9.flex_hud.client.gui.components.config.colorPicker.ColorBindable;
 import me.azz_9.flex_hud.client.gui.components.config.colorPicker.ColorPicker;
-import me.azz_9.flex_hud.client.gui.components.customModule.ModuleContentEditorModel;
+import me.azz_9.flex_hud.screen.custom.ContentModel;
 
 final class ColorPopup {
 	private final ModuleContentField host;
@@ -89,7 +89,7 @@ final class ColorPopup {
 			return true;
 		}
 		if (chromaBounds.contains(event.x(), event.y())) {
-			host.applySelectionColorLayers(selectionStart, selectionEnd, List.of(ModuleContentEditorModel.ChromaColorLayer.INSTANCE));
+			host.applySelectionColorLayers(selectionStart, selectionEnd, List.of(ContentModel.ChromaColorLayer.INSTANCE));
 			host.closeColorPopup();
 			return true;
 		}
@@ -138,7 +138,7 @@ final class ColorPopup {
 		@Override
 		public void onReceiveColor(int color) {
 			this.color = color;
-			host.applySelectionColorLayers(selectionStart, selectionEnd, List.of(new ModuleContentEditorModel.StaticColorLayer(color)));
+			host.applySelectionColorLayers(selectionStart, selectionEnd, List.of(new ContentModel.StaticColorLayer(color)));
 		}
 
 		@Override

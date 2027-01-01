@@ -4,9 +4,9 @@ import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
-import me.azz_9.flex_hud.client.gui.components.customModule.ModuleContentEditorModel;
 import me.azz_9.flex_hud.client.modules.customModules.modifiers.Modifier;
 import me.azz_9.flex_hud.client.modules.customModules.template.CompiledCustomText;
+import me.azz_9.flex_hud.screen.custom.ContentModel;
 
 sealed interface DisplayItem permits TextDisplayItem, VariableDisplayItem, ConditionDisplayItem {
 	int modelIndex();
@@ -30,7 +30,7 @@ record VariableDisplayItem(int modelIndex,
                            int width,
                            int height,
                            int color,
-                           ModuleContentEditorModel.VariableElement element,
+                           ContentModel.VariableElement element,
                            String name,
                            int nameWidth,
                            List<ModifierPart> modifiers,
@@ -42,7 +42,7 @@ record ConditionDisplayItem(int modelIndex,
                             int width,
                             int height,
                             int color,
-                            ModuleContentEditorModel.ConditionElement element,
+                            ContentModel.ConditionElement element,
                             String displayText) implements DisplayItem {
 }
 
@@ -84,14 +84,14 @@ record VariableHit(VariableHitKind kind, VariableDisplayItem variableItem, int m
 record ModifierPickerEntry(Modifier<?, ?> modifier, Bounds bounds, Component tooltip) {
 }
 
-record GradientRegion(ModuleContentEditorModel.GradientColorLayer gradient,
+record GradientRegion(ContentModel.GradientColorLayer gradient,
                       int startIndex,
                       int endIndex,
                       int totalWidth,
                       int[] elementWidths) {
-	static GradientRegion create(ModuleContentEditorModel.GradientColorLayer gradient,
-	                             List<ModuleContentEditorModel.InlineElement> elements,
-	                             java.util.function.ToIntFunction<ModuleContentEditorModel.InlineElement> widthMeasurer) {
+	static GradientRegion create(ContentModel.GradientColorLayer gradient,
+	                             List<ContentModel.InlineElement> elements,
+	                             java.util.function.ToIntFunction<ContentModel.InlineElement> widthMeasurer) {
 		int first = -1;
 		int last = -1;
 		for (int index = 0; index < elements.size(); index++) {

@@ -17,9 +17,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
 
-import me.azz_9.flex_hud.client.gui.components.customModule.ModuleContentEditorModel;
 import me.azz_9.flex_hud.client.modules.customModules.modifiers.Modifier;
 import me.azz_9.flex_hud.client.modules.customModules.modifiers.Modifiers;
+import me.azz_9.flex_hud.screen.custom.ContentModel;
 
 final class ModifierEditorPopup {
 	private static final int FIELD_HEIGHT = 18;
@@ -54,7 +54,7 @@ final class ModifierEditorPopup {
 		this.host = host;
 		this.elementIndex = elementIndex;
 		this.modifierIndex = modifierIndex;
-		ModuleContentEditorModel.VariableElement variableElement = (ModuleContentEditorModel.VariableElement) host.model.get(elementIndex);
+		ContentModel.VariableElement variableElement = (ContentModel.VariableElement) host.model.get(elementIndex);
 		Modifiers.ResolvedModifier<?, ?> resolvedModifier = variableElement.modifiers().get(modifierIndex);
 		this.modifier = resolvedModifier.modifier();
 		buildFields(resolvedModifier.arguments());

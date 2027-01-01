@@ -17,10 +17,10 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-import me.azz_9.flex_hud.client.gui.components.customModule.ModuleContentEditorModel;
 import me.azz_9.flex_hud.client.modules.customModules.Variable;
 import me.azz_9.flex_hud.client.modules.customModules.Variables;
 import me.azz_9.flex_hud.client.modules.customModules.text.CustomCondition;
+import me.azz_9.flex_hud.screen.custom.ContentModel;
 
 final class ConditionEditorPopup {
 	private static final int FIELD_HEIGHT = 18;
@@ -62,7 +62,7 @@ final class ConditionEditorPopup {
 	ConditionEditorPopup(ModuleContentField host, int elementIndex) {
 		this.host = host;
 		this.elementIndex = elementIndex;
-		ModuleContentEditorModel.ConditionElement conditionElement = (ModuleContentEditorModel.ConditionElement) host.model.get(elementIndex);
+		ContentModel.ConditionElement conditionElement = (ContentModel.ConditionElement) host.model.get(elementIndex);
 		for (CustomCondition.Term term : conditionElement.condition().terms()) {
 			CustomCondition.Clause clause = term.clause();
 			rows.add(new ConditionRow(term.connector(), clause.operand().format(), clause.operator(), clause.threshold()));
@@ -323,7 +323,7 @@ final class ConditionEditorPopup {
 			return;
 		}
 
-		ModuleContentEditorModel content = ModuleContentEditorModel.parse(contentField.getText());
+		ContentModel content = ContentModel.parse(contentField.getText());
 		host.applyConditionChange(elementIndex, condition, content, false);
 	}
 

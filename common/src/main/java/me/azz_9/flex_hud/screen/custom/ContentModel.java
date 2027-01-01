@@ -1,4 +1,4 @@
-package me.azz_9.flex_hud.client.gui.components.customModule;
+package me.azz_9.flex_hud.screen.custom;
 
 import static java.util.Objects.requireNonNull;
 
@@ -15,30 +15,37 @@ import me.azz_9.flex_hud.client.modules.customModules.modifiers.Modifiers;
 import me.azz_9.flex_hud.client.modules.customModules.text.CustomCondition;
 import me.azz_9.flex_hud.client.modules.customModules.text.CustomTextParser;
 
-public final class ModuleContentEditorModel {
+public final class ContentModel {
 
 	private final List<InlineElement> elements;
 
-	private ModuleContentEditorModel(List<InlineElement> elements) {
+	private ContentModel(List<InlineElement> elements) {
 		this.elements = elements;
 	}
 
-	public static ModuleContentEditorModel empty() {
-		return new ModuleContentEditorModel(new ArrayList<>());
+	public static ContentModel empty() {
+		return new ContentModel(new ArrayList<>());
 	}
 
-	public static ModuleContentEditorModel parse(String rawText) {
+	public static ContentModel parse(String rawText) {
 		return parse(rawText, StyleState.EMPTY);
 	}
 
-	public static ModuleContentEditorModel parse(String rawText, StyleState initialStyle) {
-		return fromSequence(CustomTextParser.parse(rawText, Variables::get).root(), initialStyle);
+	public static ContentModel parse(String rawText, StyleState initialStyle) {
+		return fromSequence(CustomTextParser.parse(rawText, ContentModel::variable).root(), initialStyle);
 	}
 
-	private static ModuleContentEditorModel fromSequence(CustomTextParser.SequenceNode sequence, StyleState initialStyle) {
+	/** The variable with its value, that tells its type: those that nothing uses have none yet. */
+	static @Nullable Variable<?> variable(String key) {
+		Variable<?> variable = Variables.get(key);
+		if (variable != null && variable.getValue() == null) variable.updateValue();
+		return variable;
+	}
+
+	private static ContentModel fromSequence(CustomTextParser.SequenceNode sequence, StyleState initialStyle) {
 		List<InlineElement> elements = new ArrayList<>();
 		appendSequence(sequence, initialStyle, elements);
-		return new ModuleContentEditorModel(elements);
+		return new ContentModel(elements);
 	}
 
 	private static StyleState appendSequence(CustomTextParser.SequenceNode sequence, StyleState style, List<InlineElement> output) {
@@ -104,12 +111,12 @@ public final class ModuleContentEditorModel {
 		};
 	}
 
-	public ModuleContentEditorModel copy() {
+	public ContentModel copy() {
 		List<InlineElement> copies = new ArrayList<>(elements.size());
 		for (InlineElement element : elements) {
 			copies.add(element.copy());
 		}
-		return new ModuleContentEditorModel(copies);
+		return new ContentModel(copies);
 	}
 
 	public int size() {
@@ -128,7 +135,7 @@ public final class ModuleContentEditorModel {
 		return List.copyOf(elements);
 	}
 
-	public void insertModel(int index, ModuleContentEditorModel model) {
+	public void insertModel(int index, ContentModel model) {
 		int insertionIndex = Math.clamp(index, 0, elements.size());
 		for (InlineElement element : model.elements) {
 			elements.add(insertionIndex++, element.copy());
@@ -149,7 +156,7 @@ public final class ModuleContentEditorModel {
 		elements.add(Math.clamp(index, 0, elements.size()), new VariableElement(variable.getKey(), variable, new ArrayList<>(), style));
 	}
 
-	public void insertCondition(int index, CustomCondition.Condition condition, ModuleContentEditorModel content, StyleState style) {
+	public void insertCondition(int index, CustomCondition.Condition condition, ContentModel content, StyleState style) {
 		elements.add(Math.clamp(index, 0, elements.size()), new ConditionElement(condition, content.copy(), style));
 	}
 
@@ -161,14 +168,14 @@ public final class ModuleContentEditorModel {
 		elements.subList(Math.clamp(start, 0, elements.size()), Math.clamp(end, 0, elements.size())).clear();
 	}
 
-	public ModuleContentEditorModel copyRange(int start, int end) {
+	public ContentModel copyRange(int start, int end) {
 		int clampedStart = Math.clamp(start, 0, elements.size());
 		int clampedEnd = Math.clamp(end, clampedStart, elements.size());
 		List<InlineElement> copies = new ArrayList<>(clampedEnd - clampedStart);
 		for (int index = clampedStart; index < clampedEnd; index++) {
 			copies.add(elements.get(index).copy());
 		}
-		return new ModuleContentEditorModel(copies);
+		return new ContentModel(copies);
 	}
 
 	public StyleState getInsertionStyle(int index) {
@@ -196,7 +203,7 @@ public final class ModuleContentEditorModel {
 		}
 	}
 
-	public void updateCondition(int elementIndex, CustomCondition.Condition condition, ModuleContentEditorModel content) {
+	public void updateCondition(int elementIndex, CustomCondition.Condition condition, ContentModel content) {
 		if (0 <= elementIndex && elementIndex < elements.size() && elements.get(elementIndex) instanceof ConditionElement conditionElement) {
 			conditionElement.setCondition(condition);
 			conditionElement.setContent(content);
@@ -319,7 +326,8 @@ public final class ModuleContentEditorModel {
 		StringBuilder builder = new StringBuilder();
 		appendStyleToggle(builder, from.bold(), to.bold(), "bold");
 		appendStyleToggle(builder, from.italic(), to.italic(), "italic");
-		appendStyleToggle(builder, from.underline(), to.underline(), "underline");
+		// not "underline": a "d" that follows would be a part of it
+		appendStyleToggle(builder, from.underline(), to.underline(), "underlined");
 		appendStyleToggle(builder, from.strikethrough(), to.strikethrough(), "strikethrough");
 		appendStyleToggle(builder, from.obfuscated(), to.obfuscated(), "obfuscated");
 		return builder.toString();
@@ -337,7 +345,10 @@ public final class ModuleContentEditorModel {
 		}
 
 		if (element instanceof ConditionElement conditionElement) {
-			return "{" + CustomCondition.PREFIX + conditionElement.condition().format() + "|" + conditionElement.content().serialize() + "}";
+			String content = conditionElement.content().serialize();
+			// two bars would be an "or"
+			String separator = content.startsWith("|") ? "|\\" : "|";
+			return "{" + CustomCondition.PREFIX + conditionElement.condition().format() + separator + content + "}";
 		}
 
 		VariableElement variableElement = (VariableElement) element;
@@ -587,9 +598,9 @@ public final class ModuleContentEditorModel {
 
 	public static final class ConditionElement extends InlineElement {
 		private CustomCondition.Condition condition;
-		private ModuleContentEditorModel content;
+		private ContentModel content;
 
-		public ConditionElement(CustomCondition.Condition condition, ModuleContentEditorModel content, StyleState style) {
+		public ConditionElement(CustomCondition.Condition condition, ContentModel content, StyleState style) {
 			super(style);
 			this.condition = requireNonNull(condition, "condition");
 			this.content = requireNonNull(content, "content").copy();
@@ -599,7 +610,7 @@ public final class ModuleContentEditorModel {
 			return condition;
 		}
 
-		public ModuleContentEditorModel content() {
+		public ContentModel content() {
 			return content.copy();
 		}
 
@@ -607,7 +618,7 @@ public final class ModuleContentEditorModel {
 			this.condition = requireNonNull(condition, "condition");
 		}
 
-		public void setContent(ModuleContentEditorModel content) {
+		public void setContent(ContentModel content) {
 			this.content = requireNonNull(content, "content").copy();
 		}
 

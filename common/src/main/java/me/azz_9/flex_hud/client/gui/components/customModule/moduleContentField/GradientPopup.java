@@ -12,7 +12,7 @@ import java.util.List;
 
 import me.azz_9.flex_hud.client.gui.components.config.colorPicker.ColorBindable;
 import me.azz_9.flex_hud.client.gui.components.config.colorPicker.ColorPicker;
-import me.azz_9.flex_hud.client.gui.components.customModule.ModuleContentEditorModel;
+import me.azz_9.flex_hud.screen.custom.ContentModel;
 
 final class GradientPopup {
 	private static final int START_END_BUTTON_WIDTH = 48;
@@ -158,7 +158,7 @@ final class GradientPopup {
 	}
 
 	private void applyGradient() {
-		host.applySelectionColorLayers(selectionStart, selectionEnd, List.of(new ModuleContentEditorModel.GradientColorLayer(startColor, endColor)));
+		host.applySelectionColorLayers(selectionStart, selectionEnd, List.of(new ContentModel.GradientColorLayer(startColor, endColor)));
 	}
 
 	private void rebuildSelector() {
