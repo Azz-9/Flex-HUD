@@ -175,8 +175,8 @@
 	"flex_hud.compass.config.override_locator_bar": "Remplacer la barre de localisation",
 	"flex_hud.compass.config.show_mobs": "Afficher toutes les créatures",
 	"flex_hud.compass.config.show_tamed_entities_point": "Afficher les entités apprivoisées",
-	"flex_hud.compass.config.show_only_pets": "Afficher que les animaux de compagnie",
-	"flex_hud.compass.config.icons_size": "Taille des icones",
+	"flex_hud.compass.config.show_only_pets": "N'afficher que les animaux de compagnie",
+	"flex_hud.compass.config.icons_size": "Taille des icônes",
 
 	"flex_hud.durability_ping": "Ping de durabilité",
 	"flex_hud.durability_ping.config_screen_message": "Le module Ping de durabilité est maintenant disponible dans un mod séparé, vous pouvez le télécharger sur %s ou %s.",
