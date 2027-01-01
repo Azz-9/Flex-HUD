@@ -396,7 +396,7 @@ public final class Compass extends TextHudModule {
 				if (!AngleStrip.isVisible(difference)) return;
 
 				float position = AngleStrip.position(difference, WIDTH);
-				float x = position - ICON_SIZE / 2f;
+				float x = position - size / 2;
 				int alpha = AngleStrip.alpha(position, WIDTH);
 
 				Waypoint.Icon icon = waypoint.icon();
