@@ -1,7 +1,7 @@
 {
 	"required": true,
 	"minVersion": "0.8",
-	"package": "me.Azz_9.flex_hud.mixin",
+	"package": "me.azz_9.flex_hud.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 	],
@@ -10,12 +10,16 @@
 		"ClientLevelDataMixin",
 		"ClientLevelMixin",
 		"ClientPacketListenerMixin",
-		"GuiCrosshairMixin",
+		"CrosshairMixin",
+		"EffectsMixin",
+		"HotbarMixin",
 		"GuiMixin",
 		"KeyboardHandlerMixin",
 		"MinecraftMixin",
 		"MouseHandlerMixin",
-		"MultiPlayerGameModeMixin"
+		"MultiPlayerGameModeMixin",
+		"ScoreboardMixin",
+		"TitleMixin"
 	],
 	"server": [],
 	"injectors": {

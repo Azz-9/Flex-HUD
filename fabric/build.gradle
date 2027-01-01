@@ -24,7 +24,6 @@ dependencies {
 	modImplementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
 	modImplementation("net.fabricmc.fabric-api:fabric-api:${fabric_version}")
 
-	modCompileOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
 	modCompileOnly "xaero.minimap:xaerominimap-fabric-${project.xaero_minimap_version}"
 	modCompileOnly "info.journeymap:journeymap-api-fabric:${project.journeymap_api_version}"
 	modCompileOnly "maven.modrinth:jade:${project.jade_version_fabric}+fabric"
@@ -40,6 +39,10 @@ dependencies {
 	if (includeJade) {
 		modLocalRuntime "maven.modrinth:jade:${project.jade_version_fabric}+fabric"
 	}
+
+	// Shipped in the jar, the players have nothing to download
+	modImplementation("me.azz_9:flex_lib-fabric:${project.flex_lib_version}")
+	include("me.azz_9:flex_lib-fabric:${project.flex_lib_version}")
 }
 
 loom {

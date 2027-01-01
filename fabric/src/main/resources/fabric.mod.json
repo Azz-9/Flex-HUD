@@ -16,10 +16,10 @@
 	"environment": "client",
 	"entrypoints": {
 		"main": [
-			"me.Azz_9.flex_hud.FlexHud"
+			"me.azz_9.flex_hud.FlexHud"
 		],
-		"modmenu": [
-			"me.Azz_9.flex_hud.compat.ModMenuCompat"
+		"journeymap": [
+			"me.azz_9.flex_hud.compat.waypointsCollectors.JourneyMapIntegration"
 		]
 	},
 	"mixins": [
@@ -31,6 +31,7 @@
 	"depends": {
 		"fabricloader": ">=${fabric_loader_version}",
 		"fabric-api": "*",
+		"flex_lib": "${flex_lib_fabric_range}",
 		"minecraft": "${minecraft_compatibility}",
 		"java": ">=${java_version}"
 	}
