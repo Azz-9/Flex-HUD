@@ -16,7 +16,7 @@ public abstract class KeyboardHandlerMixin {
 
 	@Inject(method = "keyPress", at = @At(value = "HEAD"))
 	private void keyPress(long handle, int action, KeyEvent event, CallbackInfo ci) {
-		if (Modules.getInstance().isEnabled.getValue()) {
+		if (Modules.getInstance().isEnabled.value()) {
 			KeyHandler.onKey(event.key(), action);
 		}
 	}

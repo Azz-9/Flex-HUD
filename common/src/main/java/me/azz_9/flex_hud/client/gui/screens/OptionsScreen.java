@@ -69,7 +69,7 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 				null,
 				14, 14,
 				(btn) -> {
-					Modules.getInstance().isEnabled.setValue(!Modules.getInstance().isEnabled.getValue());
+					Modules.getInstance().isEnabled.setValue(!Modules.getInstance().isEnabled.value());
 					updateEnableButton();
 				});
 		updateEnableButton();
@@ -122,7 +122,7 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 	}
 
 	private void updateEnableButton() {
-		if (Modules.getInstance().isEnabled.getValue()) {
+		if (Modules.getInstance().isEnabled.value()) {
 			enableModButton.setTooltip(Tooltip.create(Component.translatable("flex_hud.options_screen.disable.tooltip")));
 			enableModButton.setSprite(ENABLED_SPRITE);
 		} else {
@@ -164,7 +164,7 @@ public class OptionsScreen extends AbstractBackNavigableScreen {
 
 		matrices.popMatrix();
 
-		if (!Modules.getInstance().isEnabled.getValue()) {
+		if (!Modules.getInstance().isEnabled.value()) {
 			graphics.centeredText(
 					MINECRAFT.font,
 					Component.translatable("flex_hud.options_screen.mod_is_disabled_warning").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC),

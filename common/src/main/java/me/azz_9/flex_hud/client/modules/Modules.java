@@ -1,34 +1,32 @@
 package me.azz_9.flex_hud.client.modules;
 
-import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
-
-import net.minecraft.client.Camera;
-
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import me.azz_9.flex_hud.client.config.ConfigRegistry;
 import me.azz_9.flex_hud.client.config.Configurable;
 import me.azz_9.flex_hud.client.config.FlexHudConfig;
-import me.azz_9.flex_hud.client.config.option.ConfigBoolean;
-import me.azz_9.flex_hud.client.config.option.ConfigInteger;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModule;
 import me.azz_9.flex_hud.client.modules.hud.HudElement;
 import me.azz_9.flex_hud.client.modules.hud.MovableHud;
-import me.azz_9.flex_hud.client.modules.notHud.DurabilityPing;
-import me.azz_9.flex_hud.client.modules.notHud.TimeChanger;
-import me.azz_9.flex_hud.client.modules.notHud.TntCountdown;
-import me.azz_9.flex_hud.client.modules.notHud.WeatherChanger;
 import me.azz_9.flex_hud.module.hud.item.*;
 import me.azz_9.flex_hud.module.hud.strip.Compass;
 import me.azz_9.flex_hud.module.hud.strip.PitchDisplay;
 import me.azz_9.flex_hud.module.hud.text.*;
+import me.azz_9.flex_hud.module.other.*;
 import me.azz_9.flex_hud.module.vanilla.*;
+import me.azz_9.flex_lib.config.ConfigEntry;
+import me.azz_9.flex_lib.config.ConfigGroup;
 
 public class Modules {
-	public ConfigBoolean isEnabled = new ConfigBoolean(true);
+	private static final ConfigGroup GLOBAL = FlexHudConfig.FILE.group("global");
+
+	/** Whether the whole mod is on. */
+	public final ConfigEntry<Boolean> isEnabled = GLOBAL.boolEntry("enabled", true);
+	/** In the list of the modules. */
+	public final ConfigEntry<Integer> numberOfColumns = GLOBAL.intEntry("numberOfColumns", 2);
+
 	//hud
 	public ArmorStatus armorStatus = new ArmorStatus();
 	public Cps cps = new Cps();
@@ -74,9 +72,6 @@ public class Modules {
 	public DurabilityPing durabilityPing = new DurabilityPing();
 	public TntCountdown tntCountdown = new TntCountdown();
 
-	//number of columns
-	public ConfigInteger numberOfColumns = new ConfigInteger(2);
-
 	static @Nullable Modules INSTANCE;
 
 	private List<HudElement> hudElements;
@@ -87,8 +82,6 @@ public class Modules {
 
 	@SuppressWarnings("NullAway.Init") // the lists are filled by init()
 	public Modules() {
-		ConfigRegistry.register("global", "enabled", isEnabled);
-		ConfigRegistry.register("global", "numberOfColumns", numberOfColumns);
 	}
 
 	private void init() {
@@ -210,17 +203,5 @@ public class Modules {
 
 	public static List<CustomModule> getCustomModules() {
 		return getInstance().customModules;
-	}
-
-	public static void onTimeOrWeatherUpdate() {
-		if (MINECRAFT.level != null) {
-			MINECRAFT.level.environmentAttributes().invalidateTickCache();
-
-			Camera camera = MINECRAFT.gameRenderer.mainCamera();
-			// 2 ticks are needed to make the sun/moon move to the right place and
-			// the sky have the right color based on the weather for whatever reason
-			camera.attributeProbe().tick(MINECRAFT.level, camera.position());
-			camera.attributeProbe().tick(MINECRAFT.level, camera.position());
-		}
 	}
 }

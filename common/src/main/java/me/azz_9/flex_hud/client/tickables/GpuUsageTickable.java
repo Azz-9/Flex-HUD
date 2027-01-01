@@ -48,7 +48,7 @@ public class GpuUsageTickable implements Tickable {
 	 * Vanilla only measures the GPU utilization when its debug entry is displayed, see MinecraftMixin
 	 */
 	public static boolean isMeasuring() {
-		return measuring && Modules.getInstance().isEnabled.getValue();
+		return measuring && Modules.getInstance().isEnabled.value();
 	}
 
 	/**

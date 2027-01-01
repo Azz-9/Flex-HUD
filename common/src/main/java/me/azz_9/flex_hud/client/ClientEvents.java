@@ -92,7 +92,7 @@ public final class ClientEvents {
 	}
 
 	private static void onEndTick() {
-		if (!Modules.getInstance().isEnabled.getValue()) return;
+		if (!Modules.getInstance().isEnabled.value()) return;
 
 		Variables.tick();
 

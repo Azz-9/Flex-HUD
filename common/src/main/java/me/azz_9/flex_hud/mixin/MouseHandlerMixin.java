@@ -16,7 +16,7 @@ public abstract class MouseHandlerMixin {
 
 	@Inject(method = "onButton", at = @At(value = "HEAD"))
 	private void onMouseButton(long handle, MouseButtonInfo rawButtonInfo, int action, CallbackInfo ci) {
-		if (Modules.getInstance().isEnabled.getValue()) {
+		if (Modules.getInstance().isEnabled.value()) {
 			KeyHandler.onKey(rawButtonInfo.button(), action);
 		}
 	}

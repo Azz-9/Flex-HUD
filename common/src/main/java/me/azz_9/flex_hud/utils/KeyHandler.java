@@ -12,7 +12,7 @@ public class KeyHandler {
 
 	public static void onKey(int button, int action) {
 
-		if (!Modules.getInstance().isEnabled.getValue()) {
+		if (!Modules.getInstance().isEnabled.value()) {
 			isAttackKeyPressed = false;
 			isUseKeyPressed = false;
 			return;

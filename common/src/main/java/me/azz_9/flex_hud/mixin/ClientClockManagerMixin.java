@@ -8,22 +8,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import me.azz_9.flex_hud.client.modules.Modules;
-import me.azz_9.flex_hud.client.modules.notHud.TimeChanger;
+import me.azz_9.flex_hud.module.other.TimeChanger;
 
 @Mixin(ClientClockManager.ClientClockInstance.class)
 public abstract class ClientClockManagerMixin {
 
 	@Inject(method = "totalTicks", at = @At("RETURN"), cancellable = true)
 	private void getTotalTicks(CallbackInfoReturnable<Long> cir) {
-		if (Modules.getInstance().timeChanger.isActive()) {
-
-			if (Modules.getInstance().timeChanger.selectedTime.getValue() >= 0 && !Modules.getInstance().timeChanger.useRealTime.getValue()) {
-				cir.setReturnValue((long) Modules.getInstance().timeChanger.selectedTime.getValue());
-
-			} else if (Modules.getInstance().timeChanger.useRealTime.getValue()) {
-				cir.setReturnValue(TimeChanger.getRealTimeAsMinecraftTime());
-			}
-
-		} else cir.cancel();
+		TimeChanger timeChanger = Modules.getInstance().timeChanger;
+		if (timeChanger.isActive()) cir.setReturnValue(timeChanger.time());
 	}
 }

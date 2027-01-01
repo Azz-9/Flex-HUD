@@ -11,8 +11,7 @@ import me.azz_9.flex_lib.config.ConfigGroup;
 import me.azz_9.flex_lib.config.ModConfig;
 
 /**
- * The config file of the mod: one group per module. The modules declare their options in it, or in {@link ConfigRegistry}
- * for those that are not ported yet.
+ * The config file of the mod: one group per module, that declares its options in it.
  */
 public final class FlexHudConfig {
 	public static final ModConfig FILE = ModConfig.create(MOD_ID, MOD_ID + "/" + MOD_ID + ".json")
@@ -27,13 +26,10 @@ public final class FlexHudConfig {
 
 	/** Gives every option its saved value. */
 	public static void load() {
-		ConfigRegistry.bindAll();
 		FILE.tryLoad();
-		ConfigRegistry.refreshAll();
 	}
 
 	public static void save() {
-		ConfigRegistry.bindAll();
 		FILE.trySave();
 	}
 

@@ -60,7 +60,7 @@ public final class WeatherDisplay extends BackgroundHudModule {
 
 	@Override
 	public @Nullable Tooltip getTooltip() {
-		if (!Modules.getInstance().weatherChanger.enabled.getValue()) return null;
+		if (!Modules.getInstance().weatherChanger.isEnabled()) return null;
 		return Tooltip.create(Component.translatable(
 				"flex_hud.configuration_screen.module_compatibility_warning",
 				Component.translatable("flex_hud.weather_changer")

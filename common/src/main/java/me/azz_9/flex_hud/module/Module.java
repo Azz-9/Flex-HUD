@@ -64,7 +64,7 @@ public abstract class Module implements Configurable {
 
 	/** Whether the player turned on both the mod and this module, even if the module has nothing to show. */
 	public final boolean isActive() {
-		return Modules.getInstance().isEnabled.getValue() && enabled.value();
+		return Modules.getInstance().isEnabled.value() && enabled.value();
 	}
 
 	/** Adds the options of the config screen, after the one that turns the module on. */

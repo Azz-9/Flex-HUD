@@ -49,7 +49,7 @@ public class ModulesListScreen extends AbstractBackNavigableScreen {
 		final int ICON_WIDTH_HEIGHT = 64;
 		final int PADDING = 10;
 		final int MAX_COLUMNS = Math.min((this.width - 30) / (BUTTON_WIDTH + PADDING), MODULES_LIST.size());
-		int columns = Math.clamp(Modules.getInstance().numberOfColumns.getValue(), 1, MAX_COLUMNS);
+		int columns = Math.clamp(Modules.getInstance().numberOfColumns.value(), 1, MAX_COLUMNS);
 
 		// Initialisation de la barre de recherche
 		this.searchBar = new CustomEditBox(this.font, this.width / 2 - 100, 20, 200, 20, Component.empty());

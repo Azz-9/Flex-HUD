@@ -17,6 +17,8 @@ public final class ModuleOptions {
 	private final ConfigSession session = new ConfigSession(FlexHudConfig.FILE);
 	private final ConfigTab.Builder rows = ConfigTab.builder("");
 	private final BooleanOption enabled;
+	private Runnable onChange = () -> {
+	};
 
 	ModuleOptions(ConfigEntry<Boolean> enabled, String label) {
 		this.enabled = show(BooleanOption.builder(enabled).label(label));
@@ -30,9 +32,15 @@ public final class ModuleOptions {
 
 	private <T, O extends ConfigOption<T>> O show(ConfigOption.Builder<T, O, ?> builder) {
 		O option = builder.buildLive();
+		option.addWorkingValueListener(value -> onChange.run());
 		session.add(option);
 		rows.option(option);
 		return option;
+	}
+
+	/** What to do each time an option has another value, the one that turns the module on included, and when they are undone. */
+	public void onChange(Runnable action) {
+		onChange = action;
 	}
 
 	/** What an option changes besides its own value, to undo with it. */
