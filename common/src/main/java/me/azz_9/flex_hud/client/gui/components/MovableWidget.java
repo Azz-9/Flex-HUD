@@ -13,8 +13,10 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 import org.joml.Matrix3x2fStack;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import me.azz_9.flex_hud.client.gui.Colors;
@@ -26,6 +28,7 @@ import me.azz_9.flex_hud.client.modules.hud.MovableModule;
 import me.azz_9.flex_hud.module.hud.AnchorMode;
 import me.azz_9.flex_hud.module.hud.AnchorPosition;
 import me.azz_9.flex_hud.module.hud.HudPlacement;
+import me.azz_9.flex_hud.screen.layout.AxisSnap;
 
 public class MovableWidget extends AbstractWidget.WithInactiveMessage implements TrackableChange {
 	private final EditLayoutScreen PARENT;
@@ -43,12 +46,8 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 	private final AnchorPosition INITIAL_ANCHOR_X, INITIAL_ANCHOR_Y;
 
 	// snap
-	private static final int SNAP_DISTANCE = 3;
-	private static final int CENTERED_LINES_SNAP_DISTANCE = 10;
-	private int snapLineX = 0;
-	private int snapLineY = 0;
-	private boolean shouldDrawVerticalSnapLine = false;
-	private boolean shouldDrawHorizontalSnapLine = false;
+	private @Nullable Integer snapLineX;
+	private @Nullable Integer snapLineY;
 
 	// scale
 	public static final float MAX_SCALE = 3.0f;
@@ -114,10 +113,10 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 
 		graphics.outline(getX(), getY(), getWidth(), getHeight(), color);
 
-		if (shouldDrawHorizontalSnapLine) {
+		if (snapLineY != null) {
 			graphics.horizontalLine(0, graphics.guiWidth(), snapLineY, 0x7fff0000);
 		}
-		if (shouldDrawVerticalSnapLine) {
+		if (snapLineX != null) {
 			graphics.verticalLine(snapLineX, 0, graphics.guiHeight(), 0x7fff0000);
 		}
 
@@ -297,8 +296,8 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 			isMoving = false;
 		}
 
-		shouldDrawHorizontalSnapLine = false;
-		shouldDrawVerticalSnapLine = false;
+		snapLineX = null;
+		snapLineY = null;
 	}
 
 	@Override
@@ -349,129 +348,20 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 	}
 
 	private void snapElement(double x, double y) {
-		int screenW = MINECRAFT.getWindow().getGuiScaledWidth();
-		int screenH = MINECRAFT.getWindow().getGuiScaledHeight();
+		AxisSnap.Targets targets = AxisSnap.Targets.WINDOW_AND_BOXES;
+		if (MINECRAFT.hasControlDown()) targets = AxisSnap.Targets.WINDOW;
+		if (MINECRAFT.hasShiftDown()) targets = AxisSnap.Targets.NONE;
 
-		x = Math.clamp(x, 0, screenW - this.getWidth());
-		y = Math.clamp(y, 0, screenH - this.getHeight());
+		List<MovableWidget> others = PARENT.getMovableWidgets().stream().filter(widget -> widget != this).toList();
+		AxisSnap snapX = AxisSnap.of(x, HUD_ELEMENT.getScaledWidth(), MINECRAFT.getWindow().getGuiScaledWidth(), targets,
+				others.stream().map(widget -> new AxisSnap.Span(widget.getX(), widget.getRight())).toList());
+		AxisSnap snapY = AxisSnap.of(y, HUD_ELEMENT.getScaledHeight(), MINECRAFT.getWindow().getGuiScaledHeight(), targets,
+				others.stream().map(widget -> new AxisSnap.Span(widget.getY(), widget.getBottom())).toList());
 
-		double centerX = screenW / 2.0;
-		double centerY = screenH / 2.0;
-
-		shouldDrawHorizontalSnapLine = false;
-		shouldDrawVerticalSnapLine = false;
-
-		double snappedX = x;
-		double snappedY = y;
-
-		double minXDistance = SNAP_DISTANCE;
-		double minYDistance = SNAP_DISTANCE;
-
-		// These are the GUIDELINE coordinates (aligned edge), not the element's top-left
-		Integer guideX = null;
-		Integer guideY = null;
-
-		// Use scaled sizes to match getX()/getY() coordinate space
-		double thisW = this.HUD_ELEMENT.getScaledWidth();
-		double thisH = this.HUD_ELEMENT.getScaledHeight();
-
-		if (!MINECRAFT.hasShiftDown()) {
-			// ---- Center snapping (screen center) ----
-			double dxCenter = Math.abs((x + thisW / 2.0) - centerX);
-			if (dxCenter < CENTERED_LINES_SNAP_DISTANCE) {
-				snappedX = centerX - thisW / 2.0;   // position (left of current) to center it
-				guideX = (int) Math.round(centerX); // guideline at the center line
-				shouldDrawVerticalSnapLine = true;
-				minXDistance = dxCenter;
-			}
-
-			double dyCenter = Math.abs((y + thisH / 2.0) - centerY);
-			if (dyCenter < CENTERED_LINES_SNAP_DISTANCE) {
-				snappedY = centerY - thisH / 2.0;
-				guideY = (int) Math.round(centerY);
-				shouldDrawHorizontalSnapLine = true;
-				minYDistance = dyCenter;
-			}
-
-			// ---------- Screen edge snapping (NO guideline) ----------
-			double[] screenXEdges = new double[]{0, screenW - thisW};
-
-			for (double posX : screenXEdges) {
-				double dx = Math.abs(x - posX);
-				if (dx < minXDistance && dx < SNAP_DISTANCE) {
-					minXDistance = dx;
-					snappedX = posX;
-				}
-			}
-
-			double[] screenYEdges = new double[]{0, screenH - thisH};
-
-			for (double posY : screenYEdges) {
-				double dy = Math.abs(y - posY);
-				if (dy < minYDistance && dy < SNAP_DISTANCE) {
-					minYDistance = dy;
-					snappedY = posY;
-				}
-			}
-
-			if (!MINECRAFT.hasControlDown()) {
-				for (MovableWidget widget : PARENT.getMovableWidgets()) {
-					if (widget.HUD_ELEMENT != this.HUD_ELEMENT) {
-						double otherX = widget.getX();
-						double otherY = widget.getY();
-						double otherRight = widget.getRight();
-						double otherBottom = widget.getBottom();
-
-						// ---------- Horizontal snapping (align tops/bottoms) ----------
-						// Build candidate pairs: (posYToApply, guideLineYToDraw)
-						double[][] yPairs = new double[][]{
-								{otherY, otherY},          // top-to-top
-								{otherBottom, otherBottom},      // top-to-bottom
-								{otherY - thisH, otherY},           // bottom(current)-to-top(other)
-								{otherBottom - thisH, otherBottom}       // bottom-to-bottom
-						};
-						for (double[] pair : yPairs) {
-							double posY = pair[0];
-							double lineY = pair[1];
-							double dy = Math.abs(y - posY); // distance in top-left space
-							if (dy < minYDistance && dy < SNAP_DISTANCE) {
-								minYDistance = dy;
-								snappedY = posY;                 // apply position
-								guideY = (int) Math.round(lineY); // draw line at aligned edge
-								shouldDrawHorizontalSnapLine = true;
-							}
-						}
-
-						// ---------- Vertical snapping (align lefts/rights) ----------
-						// Build candidate pairs: (posXToApply, guideLineXToDraw)
-						double[][] xPairs = new double[][]{
-								{otherX, otherX},                 // left-to-left
-								{otherRight, otherRight},            // left-to-right
-								{otherX - thisW, otherX},                // right(current)-to-left(other)
-								{otherRight - thisW, otherRight}             // right-to-right
-						};
-						for (double[] pair : xPairs) {
-							double posX = pair[0];
-							double lineX = pair[1];
-							double dx = Math.abs(x - posX);
-							if (dx < minXDistance && dx < SNAP_DISTANCE) {
-								minXDistance = dx;
-								snappedX = posX;                 // apply position
-								guideX = (int) Math.round(lineX); // draw line at aligned edge
-								shouldDrawVerticalSnapLine = true;
-							}
-						}
-					}
-				}
-			}
-		}
-
-		if (guideX != null) snapLineX = guideX;
-		if (guideY != null) snapLineY = guideY;
-
-		moveTo(snappedX, snappedY);
+		snapLineX = snapX.guide();
+		snapLineY = snapY.guide();
+		moveTo(snapX.position(), snapY.position());
 	}
-
 
 	public void moveTo(double x, double y) {
 		x = Math.clamp(x, 0, MINECRAFT.getWindow().getGuiScaledWidth() - this.getWidth());
