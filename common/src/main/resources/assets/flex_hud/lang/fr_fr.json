@@ -121,7 +121,7 @@
 	"flex_hud.armor_status.config.show_durability": "Afficher la durabilité",
 	"flex_hud.armor_status.config.orientation": "Orientation",
 	"flex_hud.armor_status.config.alignment": "Alignement",
-	"flex_hud.armor_status.config.move_each_pieces_independently": "Bouger les objets indépendaments",
+	"flex_hud.armor_status.config.move_each_pieces_independently": "Bouger les objets indépendamment",
 	"flex_hud.armor_status.config.text_position": "Position du texte",
 	"flex_hud.armor_status.piece.helmet": "Casque",
 	"flex_hud.armor_status.piece.chestplate": "Plastron",
@@ -249,7 +249,7 @@
 	"flex_hud.potion_effect": "Effet de potion",
 	"flex_hud.potion_effect.config.enable": "Afficher les effets de potion",
 	"flex_hud.potion_effect.config.alignment": "Alignement",
-	"flex_hud.potion_effect.config.icon_placement": "Placement des icones",
+	"flex_hud.potion_effect.config.icon_placement": "Placement des icônes",
 
 	"flex_hud.tnt_countdown": "Compte à rebours TNT",
 	"flex_hud.tnt_countdown.config.enable": "Activer le compte à rebours TNT",
@@ -322,7 +322,7 @@
 
 	"flex_hud.inventory_display": "Inventaire",
 	"flex_hud.inventory_display.config.enable": "Afficher l'inventaire",
-	"flex_hud.inventory_display.config.background_opacity": "Opactité du fond",
+	"flex_hud.inventory_display.config.background_opacity": "Opacité du fond",
 
 	"flex_hud.titles": "Titres",
 	"flex_hud.titles.config.enable": "Activé les titres customisés",
