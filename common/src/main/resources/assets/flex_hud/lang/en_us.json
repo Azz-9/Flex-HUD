@@ -238,9 +238,9 @@
 	"flex_hud.crosshair.config.custom_texture": "Custom texture",
 	"flex_hud.crosshair.config.disable_blending": "Disable blending",
 
-	"flex_hud.bossbar": "Boss bar",
-	"flex_hud.bossbar.config.enable": "Enable custom bossbar",
-	"flex_hud.bossbar.config.show_bossbar": "Show boss bar",
+	"flex_hud.boss_bar": "Boss bar",
+	"flex_hud.boss_bar.config.enable": "Enable custom bossbar",
+	"flex_hud.boss_bar.config.show_bossbar": "Show boss bar",
 
 	"flex_hud.resource_pack": "Resource pack",
 	"flex_hud.resource_pack.config.enable": "Show resource pack",

@@ -6,7 +6,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 import me.azz_9.flex_hud.client.modules.Modules;
-import me.azz_9.flex_hud.client.modules.hud.vanilla.BossBar;
+import me.azz_9.flex_hud.module.hud.VanillaBox;
+import me.azz_9.flex_hud.module.vanilla.BossBar;
 import snownee.jade.api.ui.Rect2f;
 import snownee.jade.impl.ui.BoxElementImpl;
 
@@ -27,15 +28,16 @@ public abstract class BoxElementImplMixin {
 			return original;
 		}
 
-		if (!bossBar.showBossBar.getValue()) {
+		if (bossBar.isHidden()) {
 			return new Rect2f();
 		}
 
+		VanillaBox box = bossBar.box();
 		return new Rect2f(
-				bossBar.getRoundedX(),
-				bossBar.getRoundedY(),
-				bossBar.getWidth() * bossBar.getScale(),
-				bossBar.getHeight() * bossBar.getScale()
+				box.getRoundedX(),
+				box.getRoundedY(),
+				box.getWidth() * box.getScale(),
+				box.getHeight() * box.getScale()
 		);
 	}
 }

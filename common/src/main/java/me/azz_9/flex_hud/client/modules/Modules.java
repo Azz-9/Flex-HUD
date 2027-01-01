@@ -1,7 +1,6 @@
 package me.azz_9.flex_hud.client.modules;
 
 import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
-import static me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition.*;
 
 import net.minecraft.client.Camera;
 
@@ -18,7 +17,6 @@ import me.azz_9.flex_hud.client.config.option.ConfigInteger;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModule;
 import me.azz_9.flex_hud.client.modules.hud.HudElement;
 import me.azz_9.flex_hud.client.modules.hud.MovableHud;
-import me.azz_9.flex_hud.client.modules.hud.vanilla.*;
 import me.azz_9.flex_hud.client.modules.notHud.DurabilityPing;
 import me.azz_9.flex_hud.client.modules.notHud.TimeChanger;
 import me.azz_9.flex_hud.client.modules.notHud.TntCountdown;
@@ -27,6 +25,7 @@ import me.azz_9.flex_hud.module.hud.item.*;
 import me.azz_9.flex_hud.module.hud.strip.Compass;
 import me.azz_9.flex_hud.module.hud.strip.PitchDisplay;
 import me.azz_9.flex_hud.module.hud.text.*;
+import me.azz_9.flex_hud.module.vanilla.*;
 
 public class Modules {
 	public ConfigBoolean isEnabled = new ConfigBoolean(true);
@@ -52,7 +51,7 @@ public class Modules {
 	public ResourcePack resourcePack = new ResourcePack();
 	public PotionEffect potionEffect = new PotionEffect();
 	public Crosshair crosshair = new Crosshair();
-	public BossBar bossBar = new BossBar(0, 35, CENTER, START);
+	public BossBar bossBar = new BossBar();
 	public WeatherDisplay weatherDisplay = new WeatherDisplay();
 	public KeyStrokes keyStrokes = new KeyStrokes();
 	public SignReader signReader = new SignReader();
@@ -64,12 +63,11 @@ public class Modules {
 	public EntityCount entityCount = new EntityCount();
 	public ToggleSprint toggleSprint = new ToggleSprint();
 	public ToggleSneak toggleSneak = new ToggleSneak();
-	public Scoreboard scoreboard = new Scoreboard(0, 0, END, CENTER);
+	public Scoreboard scoreboard = new Scoreboard();
 	public InventoryDisplay inventoryDisplay = new InventoryDisplay();
-	public Titles titles = new Titles(0, -22.5, CENTER, CENTER);
+	public Titles titles = new Titles();
 	public Tps tps = new Tps();
-	// -0.5 to be rounded to the same pixel as the vanilla hotbar when the screen width is odd
-	public Hotbar hotbar = new Hotbar(-0.5, 0, CENTER, END);
+	public Hotbar hotbar = new Hotbar();
 	//others
 	public WeatherChanger weatherChanger = new WeatherChanger();
 	public TimeChanger timeChanger = new TimeChanger();
@@ -81,7 +79,6 @@ public class Modules {
 
 	static @Nullable Modules INSTANCE;
 
-	private List<AbstractModule> modules;
 	private List<HudElement> hudElements;
 	private List<MovableHud> movableModules;
 	private List<Configurable> configurables;
@@ -97,7 +94,6 @@ public class Modules {
 	private void init() {
 		hudElements = new ArrayList<>();
 		movableModules = new ArrayList<>();
-		modules = new ArrayList<>();
 		tickableModules = new ArrayList<>();
 		customModules = new ArrayList<>();
 
@@ -147,7 +143,6 @@ public class Modules {
 		));
 
 		for (Configurable module : configurables) {
-			if (module instanceof AbstractModule oldModule) modules.add(oldModule);
 			if (module instanceof HudElement hudElement) hudElements.add(hudElement);
 			if (module instanceof MovableHud movableModule) movableModules.add(movableModule);
 			if (module instanceof TickableModule tickableModule) tickableModules.add(tickableModule);
@@ -195,11 +190,6 @@ public class Modules {
 			instance.init();
 		}
 		return instance;
-	}
-
-	/** Those that are not ported to {@link me.azz_9.flex_hud.module.Module} yet. */
-	public static List<AbstractModule> getModules() {
-		return getInstance().modules;
 	}
 
 	public static List<HudElement> getHudElements() {

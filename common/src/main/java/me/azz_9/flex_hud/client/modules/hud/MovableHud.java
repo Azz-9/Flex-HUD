@@ -2,7 +2,7 @@ package me.azz_9.flex_hud.client.modules.hud;
 
 import java.util.List;
 
-import me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorMode;
+import me.azz_9.flex_hud.module.hud.AnchorMode;
 
 /** A module of the HUD whose boxes are moved in the layout editor. */
 public interface MovableHud extends HudElement {

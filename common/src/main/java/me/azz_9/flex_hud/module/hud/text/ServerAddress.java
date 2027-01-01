@@ -2,7 +2,7 @@ package me.azz_9.flex_hud.module.hud.text;
 
 import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
 import static me.azz_9.flex_hud.Constants.MOD_ID;
-import static me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition.START;
+import static me.azz_9.flex_hud.module.hud.AnchorPosition.START;
 
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.resources.Identifier;

@@ -2,7 +2,7 @@ package me.azz_9.flex_hud.module.hud.item;
 
 import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
 import static me.azz_9.flex_hud.Constants.MOD_ID;
-import static me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition.END;
+import static me.azz_9.flex_hud.module.hud.AnchorPosition.END;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.Tooltip;

@@ -3,6 +3,8 @@ package me.azz_9.flex_hud.client.modules.hud;
 import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
 
 import me.azz_9.flex_hud.client.gui.components.MovableWidget;
+import me.azz_9.flex_hud.module.hud.AnchorMode;
+import me.azz_9.flex_hud.module.hud.AnchorPosition;
 import me.azz_9.flex_hud.module.hud.HudPlacement;
 
 public interface MovableModule {
@@ -22,9 +24,9 @@ public interface MovableModule {
 
 	double getOffsetY();
 
-	AbstractMovableModule.AnchorPosition getAnchorX();
+	AnchorPosition getAnchorX();
 
-	AbstractMovableModule.AnchorPosition getAnchorY();
+	AnchorPosition getAnchorY();
 
 	default float getX() {
 		return HudPlacement.clampedPosition(getOffsetX(), getAnchorX(), getScaledWidth(), MINECRAFT.getWindow().getGuiScaledWidth());
@@ -34,18 +36,18 @@ public interface MovableModule {
 		return HudPlacement.clampedPosition(getOffsetY(), getAnchorY(), getScaledHeight(), MINECRAFT.getWindow().getGuiScaledHeight());
 	}
 
-	default void setX(double x, AbstractMovableModule.AnchorMode modeX) {
+	default void setX(double x, AnchorMode modeX) {
 		int screenWidth = MINECRAFT.getWindow().getGuiScaledWidth();
-		AbstractMovableModule.AnchorPosition anchor = modeX.isFixed()
+		AnchorPosition anchor = modeX.isFixed()
 				? modeX.toAnchorPosition()
 				: HudPlacement.closestAnchor(x, getScaledWidth(), screenWidth);
 
 		setPos(HudPlacement.offsetOf(x, anchor, getScaledWidth(), screenWidth), getOffsetY(), anchor, getAnchorY());
 	}
 
-	default void setY(double y, AbstractMovableModule.AnchorMode modeY) {
+	default void setY(double y, AnchorMode modeY) {
 		int screenHeight = MINECRAFT.getWindow().getGuiScaledHeight();
-		AbstractMovableModule.AnchorPosition anchor = modeY.isFixed()
+		AnchorPosition anchor = modeY.isFixed()
 				? modeY.toAnchorPosition()
 				: HudPlacement.closestAnchor(y, getScaledHeight(), screenHeight);
 
@@ -60,7 +62,7 @@ public interface MovableModule {
 		return Math.round(getY());
 	}
 
-	void setPos(double offsetX, double offsetY, AbstractMovableModule.AnchorPosition anchorX, AbstractMovableModule.AnchorPosition anchorY);
+	void setPos(double offsetX, double offsetY, AnchorPosition anchorX, AnchorPosition anchorY);
 
 	float getScale();
 

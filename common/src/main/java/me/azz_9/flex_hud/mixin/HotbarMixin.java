@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
 
 import me.azz_9.flex_hud.client.modules.Modules;
-import me.azz_9.flex_hud.client.modules.hud.vanilla.Hotbar;
+import me.azz_9.flex_hud.module.vanilla.Hotbar;
 
 @Mixin(Hud.class)
 public abstract class HotbarMixin {
@@ -28,20 +28,18 @@ public abstract class HotbarMixin {
 			return;
 		}
 
-		if (!hotbar.showHotbar.getValue() || hotbar.shouldNotRender()) {
+		if (hotbar.isHidden()) {
 			return;
 		}
 
 		Matrix3x2fStack matrices = graphics.pose();
-		matrices.pushMatrix();
-		matrices.translate(hotbar.getRoundedX(), hotbar.getRoundedY());
-		matrices.scale(hotbar.getScale());
+		hotbar.box().pushPose(graphics);
 
 		// move the top left corner of the vanilla hotbar to the origin
 		matrices.pushMatrix();
 		matrices.translate(
-				Hotbar.HOTBAR_WIDTH / 2 - graphics.guiWidth() / 2,
-				Hotbar.HOTBAR_HEIGHT - graphics.guiHeight()
+				Hotbar.WIDTH / 2 - graphics.guiWidth() / 2,
+				Hotbar.HEIGHT - graphics.guiHeight()
 		);
 		original.call(graphics);
 		matrices.popMatrix();

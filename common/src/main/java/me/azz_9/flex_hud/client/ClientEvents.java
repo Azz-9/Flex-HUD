@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import me.azz_9.flex_hud.CommonClass;
-import me.azz_9.flex_hud.client.modules.AbstractModule;
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.TickableModule;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModuleFiles;
@@ -88,10 +87,6 @@ public final class ClientEvents {
 		started = true;
 
 		UpdateChecker.checkForUpdate();
-
-		for (AbstractModule module : Modules.getModules()) {
-			module.init();
-		}
 
 		CustomModuleFiles.load();
 	}

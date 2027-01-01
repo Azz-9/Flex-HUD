@@ -2,7 +2,7 @@ package me.azz_9.flex_hud.module.hud.text;
 
 import static java.util.Map.entry;
 import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
-import static me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition.START;
+import static me.azz_9.flex_hud.module.hud.AnchorPosition.START;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;

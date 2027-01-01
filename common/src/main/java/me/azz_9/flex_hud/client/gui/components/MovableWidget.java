@@ -22,8 +22,9 @@ import me.azz_9.flex_hud.client.gui.Cursors;
 import me.azz_9.flex_hud.client.gui.screens.EditLayoutScreen;
 import me.azz_9.flex_hud.client.gui.undoManager.MoveAction;
 import me.azz_9.flex_hud.client.gui.undoManager.ScaleAction;
-import me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule;
 import me.azz_9.flex_hud.client.modules.hud.MovableModule;
+import me.azz_9.flex_hud.module.hud.AnchorMode;
+import me.azz_9.flex_hud.module.hud.AnchorPosition;
 import me.azz_9.flex_hud.module.hud.HudPlacement;
 
 public class MovableWidget extends AbstractWidget.WithInactiveMessage implements TrackableChange {
@@ -39,7 +40,7 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 	private static final float SCALE_EPSILON = 0.0001f;
 	private final float INITIAL_SCALE;
 	private final double INITIAL_OFFSET_X, INITIAL_OFFSET_Y;
-	private final AbstractMovableModule.AnchorPosition INITIAL_ANCHOR_X, INITIAL_ANCHOR_Y;
+	private final AnchorPosition INITIAL_ANCHOR_X, INITIAL_ANCHOR_Y;
 
 	// snap
 	private static final int SNAP_DISTANCE = 3;
@@ -66,9 +67,9 @@ public class MovableWidget extends AbstractWidget.WithInactiveMessage implements
 	private boolean shouldDrawScaleValue = false;
 	private final float STEP = 0.25f;
 
-	private final AbstractMovableModule.AnchorMode anchorModeX, anchorModeY;
+	private final AnchorMode anchorModeX, anchorModeY;
 
-	public MovableWidget(MovableModule hudElement, AbstractMovableModule.AnchorMode anchorModeX, AbstractMovableModule.AnchorMode anchorModeY, EditLayoutScreen parent) {
+	public MovableWidget(MovableModule hudElement, AnchorMode anchorModeX, AnchorMode anchorModeY, EditLayoutScreen parent) {
 		super(
 				hudElement.getRoundedX(),
 				hudElement.getRoundedY(),

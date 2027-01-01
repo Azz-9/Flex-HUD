@@ -2,11 +2,7 @@ package me.azz_9.flex_hud.module.hud;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
-import org.joml.Matrix3x2fStack;
-
 import me.azz_9.flex_hud.client.gui.render.FontState;
-import me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition;
-import me.azz_9.flex_hud.client.modules.hud.MovableModule;
 import me.azz_9.flex_lib.client.FlexColors;
 import me.azz_9.flex_lib.client.component.Div;
 import me.azz_9.flex_lib.client.component.FlexRoot;
@@ -16,35 +12,18 @@ import me.azz_9.flex_lib.client.style.StyleProperties;
 import me.azz_9.flex_lib.client.style.length.Length;
 import me.azz_9.flex_lib.client.style.property.AlignItems;
 import me.azz_9.flex_lib.client.style.property.Display;
-import me.azz_9.flex_lib.config.ConfigEntry;
 import me.azz_9.flex_lib.config.ConfigGroup;
 
-/**
- * A box of the HUD that the player can move and resize: a tree of elements, as large as what is in it, and its place in
- * the config.
- */
-public final class HudBox implements MovableModule {
-
-	private static final int BACKGROUND_PADDING = 2;
-
-	private final ConfigEntry<Double> offsetX;
-	private final ConfigEntry<Double> offsetY;
-	private final ConfigEntry<AnchorPosition> anchorX;
-	private final ConfigEntry<AnchorPosition> anchorY;
-	private final ConfigEntry<Float> scale;
+/** A box that holds a tree of elements, and is as large as what is in it. */
+public final class HudBox extends MovableBox {
 
 	private final FlexOverlay overlay = new FlexOverlay();
 	private final Div content = new Div();
 	private int fontState;
 	private boolean visible = true;
 
-	/** @param keySuffix what the keys of this box end with in the config, for a module that has several */
 	HudBox(ConfigGroup config, String keySuffix, HudPlacement defaultPlacement) {
-		offsetX = config.doubleEntry("offsetX" + keySuffix, defaultPlacement.offsetX());
-		offsetY = config.doubleEntry("offsetY" + keySuffix, defaultPlacement.offsetY());
-		anchorX = config.enumEntry("anchorX" + keySuffix, defaultPlacement.anchorX());
-		anchorY = config.enumEntry("anchorY" + keySuffix, defaultPlacement.anchorY());
-		scale = config.floatEntry("scale" + keySuffix, defaultPlacement.scale());
+		super(config, keySuffix, defaultPlacement);
 
 		overlay.root().declaredStyle()
 				.set(StyleProperties.DISPLAY, Display.FLEX)
@@ -52,8 +31,8 @@ public final class HudBox implements MovableModule {
 		// the background goes around the box: it does not move what is in it
 		content.declaredStyle()
 				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.PADDING, Sides.of(Length.px(BACKGROUND_PADDING)))
-				.set(StyleProperties.MARGIN, Sides.of(Length.px(-BACKGROUND_PADDING)));
+				.set(StyleProperties.PADDING, Sides.of(Length.px(BackgroundLook.PADDING)))
+				.set(StyleProperties.MARGIN, Sides.of(Length.px(-BackgroundLook.PADDING)));
 		overlay.root().add(content);
 	}
 
@@ -91,21 +70,9 @@ public final class HudBox implements MovableModule {
 		layout(graphics.guiWidth(), graphics.guiHeight());
 		if (!visible || getWidth() == 0 || getHeight() == 0) return;
 
-		Matrix3x2fStack pose = graphics.pose();
-		pose.pushMatrix();
-		pose.translate(getRoundedX(), getRoundedY());
-		pose.scale(getScale());
+		pushPose(graphics);
 		overlay.render(graphics, graphics.guiWidth(), graphics.guiHeight());
-		pose.popMatrix();
-	}
-
-	public HudPlacement placement() {
-		return new HudPlacement(getOffsetX(), getOffsetY(), getAnchorX(), getAnchorY(), getScale());
-	}
-
-	public void setPlacement(HudPlacement placement) {
-		setPos(placement.offsetX(), placement.offsetY(), placement.anchorX(), placement.anchorY());
-		setScale(placement.scale());
+		graphics.pose().popMatrix();
 	}
 
 	@Override
@@ -116,43 +83,5 @@ public final class HudBox implements MovableModule {
 	@Override
 	public int getHeight() {
 		return Math.round(content.contentBox().height());
-	}
-
-	@Override
-	public double getOffsetX() {
-		return offsetX.value();
-	}
-
-	@Override
-	public double getOffsetY() {
-		return offsetY.value();
-	}
-
-	@Override
-	public AnchorPosition getAnchorX() {
-		return anchorX.value();
-	}
-
-	@Override
-	public AnchorPosition getAnchorY() {
-		return anchorY.value();
-	}
-
-	@Override
-	public void setPos(double offsetX, double offsetY, AnchorPosition anchorX, AnchorPosition anchorY) {
-		this.offsetX.setValue(offsetX);
-		this.offsetY.setValue(offsetY);
-		this.anchorX.setValue(anchorX);
-		this.anchorY.setValue(anchorY);
-	}
-
-	@Override
-	public float getScale() {
-		return scale.value();
-	}
-
-	@Override
-	public void setScale(float scale) {
-		this.scale.setValue(scale);
 	}
 }

@@ -26,7 +26,6 @@ import me.azz_9.flex_lib.client.style.Transition;
 import me.azz_9.flex_lib.client.style.length.Length;
 import me.azz_9.flex_lib.client.style.property.AlignItems;
 import me.azz_9.flex_lib.client.style.property.BackgroundImage;
-import me.azz_9.flex_lib.client.style.property.BoxShadow;
 import me.azz_9.flex_lib.client.style.property.Cursor;
 import me.azz_9.flex_lib.client.style.property.Display;
 import me.azz_9.flex_lib.client.style.property.Overflow;
@@ -34,15 +33,12 @@ import me.azz_9.flex_lib.client.style.property.Overflow;
 /** The look of the options of a module: a label, its control and a button to reset it, on a line as high as a button. */
 final class ModuleConfigTheme {
 
-	static final int BUTTON_SIZE = 20;
-
 	private static final int CONTROL_WIDTH = 80;
 	private static final int LABEL_PADDING = 6;
 	private static final int GAP = 8;
 	private static final int LABEL_COLOR_DISABLED = 0xffafafaf;
 	private static final int HOVER_COLOR = 0x55c5c5c5;
 	private static final long HOVER_DURATION = 300;
-	private static final float DISABLED_OPACITY = 0.35f;
 
 	private static final Identifier RESET = sprite("reset/unfocused");
 	private static final Identifier RESET_HOVERED = sprite("reset/focused");
@@ -80,8 +76,8 @@ final class ModuleConfigTheme {
 				.set(StyleProperties.COLUMN_GAP, Length.px(GAP))
 				.set(StyleProperties.PADDING_LEFT, Length.px(LABEL_PADDING));
 		main.addAll(label, control);
-		if (control instanceof ToggleButton toggle) {
-			extendToRow(toggle, main);
+		if (control instanceof RowButton button) {
+			extendToRow(button, main);
 		} else {
 			control.declaredStyle().set(StyleProperties.WIDTH, Length.px(CONTROL_WIDTH));
 		}
@@ -113,11 +109,11 @@ final class ModuleConfigTheme {
 		return option.isValid() ? Colors.WHITE : Colors.RED;
 	}
 
-	/** The label of a switch can be clicked too, and the two light up together. */
-	private static void extendToRow(ToggleButton toggle, Div main) {
+	/** The label can be clicked too, and the row lights up. */
+	private static void extendToRow(RowButton button, Div main) {
 		main.events().addEventListener(MouseDownEvent.class, event -> {
-			// a press on the switch itself comes here too
-			if (event.leftClick() && event.target() != toggle) toggle.activate();
+			// a press on the button itself comes here too
+			if (event.leftClick() && event.target() != button) button.press();
 		});
 		main.declaredStyle()
 				.set(StyleProperties.CURSOR, Cursor.POINTER)
@@ -130,21 +126,9 @@ final class ModuleConfigTheme {
 
 	private static FlexClickableDiv iconButton(Identifier sprite, Identifier hoveredSprite) {
 		FlexClickableDiv button = new FlexClickableDiv();
-		styleIconButton(button);
+		RowButton.applyStyle(button);
 		setSprites(button, sprite, hoveredSprite);
 		return button;
-	}
-
-	private static void styleIconButton(FlexClickableDiv button) {
-		button.declaredStyle()
-				.set(StyleProperties.WIDTH, Length.px(BUTTON_SIZE))
-				.set(StyleProperties.HEIGHT, Length.px(BUTTON_SIZE))
-				.set(StyleProperties.FLEX_SHRINK, 0f)
-				.set(StyleProperties.CURSOR, Cursor.POINTER);
-		button.declaredStyle().on(PseudoState.FOCUS_VISIBLE).set(StyleProperties.BOX_SHADOW, new BoxShadow(0, 0, 0, 1, Colors.WHITE));
-		button.declaredStyle().on(PseudoState.DISABLED)
-				.set(StyleProperties.CURSOR, Cursor.NOT_ALLOWED)
-				.set(StyleProperties.OPACITY, DISABLED_OPACITY);
 	}
 
 	private static void setSprites(FlexClickableDiv button, Identifier sprite, Identifier hoveredSprite) {
@@ -173,7 +157,7 @@ final class ModuleConfigTheme {
 	}
 
 	/** A check mark or a cross. */
-	private static final class ToggleButton extends FlexClickableDiv {
+	private static final class ToggleButton extends RowButton {
 
 		private static final Identifier ON = sprite("toggle/unfocused_enabled");
 		private static final Identifier ON_HOVERED = sprite("toggle/focused_enabled");
@@ -185,7 +169,6 @@ final class ModuleConfigTheme {
 		private boolean on;
 
 		private ToggleButton(boolean on) {
-			styleIconButton(this);
 			show(on);
 		}
 

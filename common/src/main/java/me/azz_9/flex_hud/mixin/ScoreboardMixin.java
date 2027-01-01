@@ -17,15 +17,14 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.scores.Objective;
 
-import org.joml.Matrix3x2fStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import me.azz_9.flex_hud.CommonClass;
 import me.azz_9.flex_hud.client.modules.Modules;
-import me.azz_9.flex_hud.client.modules.hud.vanilla.Scoreboard;
+import me.azz_9.flex_hud.module.hud.VanillaBox;
+import me.azz_9.flex_hud.module.vanilla.Scoreboard;
 
 @Mixin(Hud.class)
 public abstract class ScoreboardMixin {
@@ -35,10 +34,7 @@ public abstract class ScoreboardMixin {
 
 	@Inject(method = "extractScoreboardSidebar", at = @At("HEAD"), cancellable = true)
 	private void extractScoreboardSidebar(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-		Scoreboard scoreboard = Modules.getInstance().scoreboard;
-		if (scoreboard.isActive()
-				&& (!scoreboard.showScoreboard.getValue()
-				|| scoreboard.hideInF3.getValue() && MINECRAFT.debugEntries.isOverlayVisible())) {
+		if (Modules.getInstance().scoreboard.isHidden()) {
 			ci.cancel();
 		}
 	}
@@ -49,8 +45,8 @@ public abstract class ScoreboardMixin {
 			name = "displayObjective"
 	)
 	private Objective modifyDisplayedObjective(Objective displayObjective) {
-		if (Modules.getInstance().scoreboard.shouldShowInEditLayoutScreen() && CommonClass.isEditingLayout) {
-			return Scoreboard.placeholderObjective;
+		if (Modules.getInstance().scoreboard.isExample()) {
+			return Modules.getInstance().scoreboard.example();
 		}
 		return displayObjective;
 	}
@@ -64,7 +60,7 @@ public abstract class ScoreboardMixin {
 	)
 	private MutableComponent modifyScoreString(MutableComponent original) {
 		if (Modules.getInstance().scoreboard.isActive()
-				&& !Modules.getInstance().scoreboard.showScore.getValue()) {
+				&& !Modules.getInstance().scoreboard.showsScore()) {
 			return Component.empty();
 		}
 		return original;
@@ -79,7 +75,7 @@ public abstract class ScoreboardMixin {
 	)
 	private int modifyScoreWidth(int original) {
 		if (Modules.getInstance().scoreboard.isActive()
-				&& !Modules.getInstance().scoreboard.showScore.getValue()) {
+				&& !Modules.getInstance().scoreboard.showsScore()) {
 			return 0;
 		}
 		return original;
@@ -108,21 +104,18 @@ public abstract class ScoreboardMixin {
 			return headerY;
 		}
 
-		scoreboard.setWidth(biggestWidth + flex_hud$SCOREBOARD_PADDING * 2);
-		scoreboard.setHeight(MINECRAFT.font.lineHeight + 1 + height);
+		VanillaBox box = scoreboard.box();
+		box.setSize(biggestWidth + flex_hud$SCOREBOARD_PADDING * 2, MINECRAFT.font.lineHeight + 1 + height);
 
-		bottom.set(scoreboard.getHeight());
+		bottom.set(box.getHeight());
 		left.set(flex_hud$SCOREBOARD_PADDING);
-		right.set(scoreboard.getWidth());
-		backgroundColor.set(ARGB.color(0.3f, scoreboard.backgroundColor.getValue()));
-		headerBackgroundColor.set(ARGB.color(0.4f, scoreboard.backgroundColor.getValue()));
+		right.set(box.getWidth());
+		backgroundColor.set(scoreboard.backgroundColor());
+		headerBackgroundColor.set(scoreboard.headerBackgroundColor());
 
-		Matrix3x2fStack matrices = graphics.pose();
-		matrices.pushMatrix();
-		matrices.translate(scoreboard.getRoundedX(), scoreboard.getRoundedY());
-		matrices.scale(scoreboard.getScale());
+		box.pushPose(graphics);
 
-		return scoreboard.getHeight() - height;
+		return box.getHeight() - height;
 	}
 
 	@WrapWithCondition(
@@ -133,8 +126,7 @@ public abstract class ScoreboardMixin {
 			)
 	)
 	private boolean conditionBackground(GuiGraphicsExtractor instance, int x0, int y0, int x1, int y1, int col) {
-		return !Modules.getInstance().scoreboard.isActive()
-				|| Modules.getInstance().scoreboard.drawBackground.getValue();
+		return !Modules.getInstance().scoreboard.isActive() || ARGB.alpha(col) != 0;
 	}
 
 	@WrapOperation(
@@ -146,7 +138,7 @@ public abstract class ScoreboardMixin {
 	)
 	private void textShadow(GuiGraphicsExtractor instance, Font font, Component str, int x, int y, int color, boolean dropShadow, Operation<Void> original) {
 		if (Modules.getInstance().scoreboard.isActive()) {
-			original.call(instance, font, str, x, y, color, Modules.getInstance().scoreboard.shadow.getValue());
+			original.call(instance, font, str, x, y, color, Modules.getInstance().scoreboard.hasShadow());
 		} else {
 			original.call(instance, font, str, x, y, color, dropShadow);
 		}

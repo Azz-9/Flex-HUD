@@ -1,4 +1,4 @@
 @NullMarked
-package me.azz_9.flex_hud.client.modules.hud.vanilla;
+package me.azz_9.flex_hud.screen.crosshair;
 
 import org.jspecify.annotations.NullMarked;

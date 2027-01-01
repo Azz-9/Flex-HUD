@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 
 import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_hud.client.modules.Modules;
-import me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition;
+import me.azz_9.flex_hud.module.hud.AnchorPosition;
 import me.azz_9.flex_hud.module.hud.HudBox;
 import me.azz_9.flex_hud.module.hud.HudPlacement;
 import me.azz_9.flex_hud.testing.FakeMinecraft;

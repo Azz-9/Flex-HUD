@@ -1,8 +1,8 @@
 package me.azz_9.flex_hud.module.hud.strip;
 
 import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
-import static me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition.CENTER;
-import static me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition.END;
+import static me.azz_9.flex_hud.module.hud.AnchorPosition.CENTER;
+import static me.azz_9.flex_hud.module.hud.AnchorPosition.END;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;

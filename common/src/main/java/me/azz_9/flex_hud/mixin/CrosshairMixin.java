@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.*;
 import me.azz_9.flex_hud.Constants;
 import me.azz_9.flex_hud.client.debug.PerfTester;
 import me.azz_9.flex_hud.client.modules.Modules;
-import me.azz_9.flex_hud.client.modules.hud.vanilla.Crosshair;
+import me.azz_9.flex_hud.module.vanilla.Crosshair;
 
 @Mixin(Hud.class)
 public abstract class CrosshairMixin {
@@ -42,7 +42,7 @@ public abstract class CrosshairMixin {
 	) {
 		Crosshair crosshair = Modules.getInstance().crosshair;
 
-		if (crosshair.shouldReplaceVanillaCrosshair()) {
+		if (crosshair.isActive()) {
 			if (Constants.DEBUG) {
 				PerfTester.testFrame(crosshair.getID(), () -> crosshair.render(graphics));
 			} else {
@@ -94,7 +94,7 @@ public abstract class CrosshairMixin {
 	@Unique
 	private static GuiPipeline flex_hud$getAttackIndicatorPipeline(GuiPipeline original) {
 		Crosshair crosshair = Modules.getInstance().crosshair;
-		if (crosshair.shouldReplaceVanillaCrosshair() && crosshair.disableBlending.getValue()) {
+		if (crosshair.isActive() && crosshair.isBlendingDisabled()) {
 			return GuiPipeline.TEXTURED;
 		}
 

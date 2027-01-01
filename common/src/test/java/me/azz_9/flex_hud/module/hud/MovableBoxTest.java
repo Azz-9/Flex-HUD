@@ -1,24 +1,34 @@
-package me.azz_9.flex_hud.client.modules.hud;
+package me.azz_9.flex_hud.module.hud;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorMode;
-import me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition;
+import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_hud.testing.FakeMinecraft;
+import me.azz_9.flex_lib.config.ConfigGroup;
 
 /** Where a box of the HUD is, in a window of 640x360. */
-class MovableModuleTest {
+class MovableBoxTest {
 
 	private static final float DELTA = 0.001f;
+
+	private ConfigGroup config;
+	private int boxCount;
 
 	@BeforeEach
 	void openAWindow() {
 		FakeMinecraft.install(640, 360);
+		config = FlexHudConfig.FILE.group("test_box");
+	}
+
+	@AfterEach
+	void removeConfig() {
+		config.remove();
 	}
 
 	@ParameterizedTest
@@ -42,7 +52,7 @@ class MovableModuleTest {
 			"END,    -10, 7,   0,   210"
 	})
 	void theAnchorPlacesTheBox(AnchorPosition anchor, double offset, float scale, float x, float y) {
-		DimensionHud box = box(offset, anchor, scale);
+		VanillaBox box = box(offset, anchor, scale);
 
 		assertEquals(x, box.getX(), DELTA);
 		assertEquals(y, box.getY(), DELTA);
@@ -50,8 +60,8 @@ class MovableModuleTest {
 
 	@Test
 	void theBoxFollowsTheSizeOfTheWindow() {
-		DimensionHud center = box(10, AnchorPosition.CENTER, 1);
-		DimensionHud end = box(-10, AnchorPosition.END, 1);
+		VanillaBox center = box(10, AnchorPosition.CENTER, 1);
+		VanillaBox end = box(-10, AnchorPosition.END, 1);
 		FakeMinecraft.install(320, 240);
 
 		assertEquals(120, center.getX(), DELTA);
@@ -63,9 +73,8 @@ class MovableModuleTest {
 	/** Half a pixel goes to the right and down. */
 	@Test
 	void thePositionIsRounded() {
-		DimensionHud box = box(0, AnchorPosition.CENTER, 1);
-		box.setWidth(101);
-		box.setHeight(21);
+		VanillaBox box = box(0, AnchorPosition.CENTER, 1);
+		box.setSize(101, 21);
 
 		assertEquals(269.5f, box.getX(), DELTA);
 		assertEquals(270, box.getRoundedX());
@@ -75,7 +84,7 @@ class MovableModuleTest {
 	@ParameterizedTest
 	@CsvSource({"START, 200, 100", "CENTER, -70, -70", "END, -340, -240"})
 	void movingTheBoxKeepsAFixedAnchor(AnchorMode mode, double offsetX, double offsetY) {
-		DimensionHud box = box(0, AnchorPosition.START, 1);
+		VanillaBox box = box(0, AnchorPosition.START, 1);
 		box.setX(200, mode);
 		box.setY(100, mode);
 
@@ -97,7 +106,7 @@ class MovableModuleTest {
 			"431, 261, END,    END"
 	})
 	void theAutomaticAnchorIsTheClosestOne(double x, double y, AnchorPosition anchorX, AnchorPosition anchorY) {
-		DimensionHud box = box(0, AnchorPosition.START, 1);
+		VanillaBox box = box(0, AnchorPosition.START, 1);
 		box.setX(x, AnchorMode.AUTO);
 		box.setY(y, AnchorMode.AUTO);
 
@@ -123,17 +132,16 @@ class MovableModuleTest {
 
 	@Test
 	void theHeightLimitsTheScaleToo() {
-		DimensionHud box = box(0, AnchorPosition.START, 1);
-		box.setHeight(180);
+		VanillaBox box = box(0, AnchorPosition.START, 1);
+		box.setSize(100, 180);
 
 		assertEquals(2, box.computeMaxScale(), DELTA);
 	}
 
-	private static DimensionHud box(double offset, AnchorPosition anchor, float scale) {
-		DimensionHud box = new DimensionHud(offset, offset, anchor, anchor);
-		box.setWidth(100);
-		box.setHeight(20);
-		box.setScale(scale);
+	/** One more of 100x20. */
+	private VanillaBox box(double offset, AnchorPosition anchor, float scale) {
+		VanillaBox box = new VanillaBox(config, "-" + boxCount++, new HudPlacement(offset, offset, anchor, anchor, scale));
+		box.setSize(100, 20);
 		return box;
 	}
 }

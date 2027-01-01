@@ -1,6 +1,6 @@
 package me.azz_9.flex_hud.module.hud.item;
 
-import me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition;
+import me.azz_9.flex_hud.module.hud.AnchorPosition;
 import me.azz_9.flex_lib.client.ITranslatable;
 import me.azz_9.flex_lib.client.style.property.AlignItems;
 

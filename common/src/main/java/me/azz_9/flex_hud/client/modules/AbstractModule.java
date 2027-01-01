@@ -38,7 +38,4 @@ public abstract class AbstractModule implements Configurable {
 	public void setId(String id) {
 		this.id = id;
 	}
-
-	public void init() {
-	}
 }

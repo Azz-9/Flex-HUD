@@ -1,8 +1,8 @@
 package me.azz_9.flex_hud.module.hud;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition.END;
-import static me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition.START;
+import static me.azz_9.flex_hud.module.hud.AnchorPosition.END;
+import static me.azz_9.flex_hud.module.hud.AnchorPosition.START;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

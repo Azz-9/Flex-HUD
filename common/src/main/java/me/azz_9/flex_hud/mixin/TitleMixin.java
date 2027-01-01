@@ -1,6 +1,5 @@
 package me.azz_9.flex_hud.mixin;
 
-import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -10,7 +9,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.ARGB;
 
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,9 +18,9 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
-import me.azz_9.flex_hud.CommonClass;
 import me.azz_9.flex_hud.client.modules.Modules;
-import me.azz_9.flex_hud.client.modules.hud.vanilla.Titles;
+import me.azz_9.flex_hud.module.hud.VanillaBox;
+import me.azz_9.flex_hud.module.vanilla.Titles;
 
 @Mixin(Hud.class)
 public abstract class TitleMixin {
@@ -80,21 +78,16 @@ public abstract class TitleMixin {
 		float vanillaScaleX = args.get(0);
 		float vanillaScaleY = args.get(1);
 
+		VanillaBox box = titles.titleBox();
 		if (title != null) {
-			titles.setWidth(0, Math.round(getFont().width(title) * vanillaScaleX));
-			titles.setHeight(0, Math.round(getFont().lineHeight * vanillaScaleY));
+			box.setSize(Math.round(getFont().width(title) * vanillaScaleX), Math.round(getFont().lineHeight * vanillaScaleY));
 		} else {
-			titles.setWidth(0, 0);
-			titles.setHeight(0, 0);
+			box.setSize(0, 0);
 		}
 
-		graphics.pose().translate(
-				titles.getRoundedX(0),
-				titles.getRoundedY(0)
-		);
-
-		args.set(0, vanillaScaleX * titles.getScale(0));
-		args.set(1, vanillaScaleY * titles.getScale(0));
+		graphics.pose().translate(box.getRoundedX(), box.getRoundedY());
+		args.set(0, vanillaScaleX * box.getScale());
+		args.set(1, vanillaScaleY * box.getScale());
 	}
 
 	@WrapOperation(
@@ -118,9 +111,8 @@ public abstract class TitleMixin {
 	) {
 		Titles titles = Modules.getInstance().titles;
 		if (titles.isActive()) {
-			if (titles.showTitle.getValue()) {
-				titles.drawBackground(0, instance, textWidth, getFont().lineHeight, alpha / 255.0f);
-				instance.text(font, str, 0, 0, ARGB.color(alpha, titles.getColor()), titles.shadow.getValue());
+			if (titles.showsTitle()) {
+				titles.renderText(instance, font, str, textWidth, alpha);
 			}
 		} else {
 			original.call(instance, font, str, textX, textY, textWidth, textColor);
@@ -147,21 +139,16 @@ public abstract class TitleMixin {
 		float vanillaScaleX = args.get(0);
 		float vanillaScaleY = args.get(1);
 
+		VanillaBox box = titles.subtitleBox();
 		if (subtitle != null) {
-			titles.setWidth(1, Math.round(getFont().width(subtitle) * vanillaScaleX));
-			titles.setHeight(1, Math.round(getFont().lineHeight * vanillaScaleY));
+			box.setSize(Math.round(getFont().width(subtitle) * vanillaScaleX), Math.round(getFont().lineHeight * vanillaScaleY));
 		} else {
-			titles.setWidth(1, 0);
-			titles.setHeight(1, 0);
+			box.setSize(0, 0);
 		}
 
-		graphics.pose().translate(
-				titles.getRoundedX(1),
-				titles.getRoundedY(1)
-		);
-
-		args.set(0, vanillaScaleX * titles.getScale(1));
-		args.set(1, vanillaScaleY * titles.getScale(1));
+		graphics.pose().translate(box.getRoundedX(), box.getRoundedY());
+		args.set(0, vanillaScaleX * box.getScale());
+		args.set(1, vanillaScaleY * box.getScale());
 	}
 
 	@WrapOperation(
@@ -185,27 +172,24 @@ public abstract class TitleMixin {
 	) {
 		Titles titles = Modules.getInstance().titles;
 		if (titles.isActive()) {
-			if (titles.showSubtitle.getValue()) {
-				titles.drawBackground(1, instance, textWidth, getFont().lineHeight, alpha / 255.0f);
-				instance.text(font, str, 0, 0, ARGB.color(alpha, titles.getColor()), titles.shadow.getValue());
+			if (titles.showsSubtitle()) {
+				titles.renderText(instance, font, str, textWidth, alpha);
 			}
 		} else {
 			original.call(instance, font, str, textX, textY, textWidth, textColor);
 		}
 	}
 
-	// placeholder
+	// the example of the layout editor
 	@Inject(method = "extractTitle", at = @At("HEAD"), cancellable = true)
 	private void beforeExtractTitle(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		Titles titles = Modules.getInstance().titles;
-		if (titles.isActive()
-				&& (!titles.showTitle.getValue() && !titles.showSubtitle.getValue()
-				|| titles.hideInF3.getValue() && MINECRAFT.debugEntries.isOverlayVisible())) {
+		if (titles.isHidden()) {
 			ci.cancel();
 			return;
 		}
 
-		if (titles.shouldShowInEditLayoutScreen() && CommonClass.isEditingLayout) {
+		if (titles.isExample()) {
 			flex_hud$savedTitleState = new TitleState(
 					title,
 					subtitle,
@@ -215,8 +199,8 @@ public abstract class TitleMixin {
 					titleFadeOutTime
 			);
 
-			title = Titles.placeholderTitle;
-			subtitle = Titles.placeholderSubtitle;
+			title = Titles.EXAMPLE_TITLE;
+			subtitle = Titles.EXAMPLE_SUBTITLE;
 
 			titleFadeInTime = 0;
 			titleStayTime = Integer.MAX_VALUE;

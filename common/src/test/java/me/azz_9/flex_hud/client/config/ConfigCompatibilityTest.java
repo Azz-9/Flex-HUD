@@ -21,7 +21,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
-import me.azz_9.flex_hud.client.config.option.ConfigIntGrid;
 import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModule;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModuleFiles;
@@ -198,17 +197,21 @@ class ConfigCompatibilityTest {
 		assertEquals(content, Files.readString(CONFIG.resolveSibling("flex_hud.json.broken")));
 	}
 
+	/** The arrays that are given and returned are copies. */
 	@Test
 	void theCrosshairGoesBackToItsDefault() {
-		ConfigIntGrid pixels = Modules.getInstance().crosshair.pixels;
-		int color = pixels.getIntValue(0, 0);
-		pixels.setIntValue(0, 0, 123);
-		assertEquals(123, pixels.getIntValue(0, 0));
-		assertEquals(color, pixels.getIntDefaultValue(0, 0));
+		ConfigEntry<int[][]> pixels = crosshairPixels();
+		int[][] drawn = pixels.value();
+		drawn[0][0] = 123;
+		assertEquals(0, pixels.value()[0][0]);
 
-		pixels.setToDefault();
+		pixels.setValue(drawn);
+		assertEquals(123, pixels.value()[0][0]);
+		assertEquals(0, pixels.defaultValue()[0][0]);
 
-		assertEquals(color, pixels.getIntValue(0, 0));
+		pixels.resetToDefault();
+
+		assertEquals(0, pixels.value()[0][0]);
 	}
 
 	@Test
@@ -216,11 +219,16 @@ class ConfigCompatibilityTest {
 		Files.writeString(CONFIG, "{\"crosshair\": {\"pixels\": [[5, 6], []]}}");
 		FlexHudConfig.load();
 
-		ConfigIntGrid pixels = Modules.getInstance().crosshair.pixels;
-		assertEquals(15, pixels.getLength());
-		assertEquals(15, pixels.getRowLength(0));
-		assertEquals(6, pixels.getIntValue(1, 0));
-		assertEquals(pixels.getIntDefaultValue(7, 7), pixels.getIntValue(7, 7));
+		int[][] pixels = crosshairPixels().value();
+		assertEquals(15, pixels.length);
+		assertEquals(15, pixels[0].length);
+		assertEquals(6, pixels[0][1]);
+		assertEquals(0xffffffff, pixels[7][7]);
+	}
+
+	@SuppressWarnings("unchecked")
+	private static ConfigEntry<int[][]> crosshairPixels() {
+		return (ConfigEntry<int[][]>) FlexHudConfig.FILE.group("crosshair").entries().get("pixels");
 	}
 
 	/** They are opaque in the game, and still written as the older versions do. */

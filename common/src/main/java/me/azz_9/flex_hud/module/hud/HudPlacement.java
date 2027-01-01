@@ -1,6 +1,5 @@
 package me.azz_9.flex_hud.module.hud;
 
-import me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition;
 
 /**
  * Where a box of the HUD is: the side of the window each axis is measured from, the distance to it, and the scale. The

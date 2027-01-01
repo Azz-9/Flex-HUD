@@ -1,6 +1,5 @@
 package me.azz_9.flex_hud.mixin;
 
-import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -9,9 +8,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.BossHealthOverlay;
 import net.minecraft.client.gui.components.LerpingBossEvent;
 
-import org.joml.Matrix3x2fStack;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -20,25 +17,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.Collection;
 import java.util.List;
 
-import me.azz_9.flex_hud.CommonClass;
 import me.azz_9.flex_hud.client.modules.Modules;
-import me.azz_9.flex_hud.client.modules.hud.vanilla.BossBar;
+import me.azz_9.flex_hud.module.vanilla.BossBar;
 
 @Mixin(BossHealthOverlay.class)
 public abstract class BossHealthOverlayMixin {
 
-	@Unique
-	private int flex_hud$previousHeight;
-
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
 	private void cancelRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-		BossBar bossBar = Modules.getInstance().bossBar;
-		// keep the previous frame's height: the position depends on it for center/end anchors
-		flex_hud$previousHeight = bossBar.getHeight();
-		bossBar.setHeight(0);
-		if (bossBar.isActive()
-				&& (!bossBar.showBossBar.getValue()
-				|| bossBar.hideInF3.getValue() && MINECRAFT.debugEntries.isOverlayVisible())) {
+		if (Modules.getInstance().bossBar.isHidden()) {
 			ci.cancel();
 		}
 	}
@@ -53,13 +40,8 @@ public abstract class BossHealthOverlayMixin {
 	private void beforeRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		BossBar bossBar = Modules.getInstance().bossBar;
 		if (bossBar.isActive()) {
-			Matrix3x2fStack matrices = graphics.pose();
-			matrices.pushMatrix();
-			int currentHeight = bossBar.getHeight();
-			bossBar.setHeight(flex_hud$previousHeight);
-			matrices.translate(bossBar.getRoundedX(), bossBar.getRoundedY());
-			bossBar.setHeight(currentHeight);
-			matrices.scale(bossBar.getScale());
+			// the height is still that of the previous frame: the number of bars is only known at the end
+			bossBar.box().pushPose(graphics);
 		}
 	}
 
@@ -70,14 +52,14 @@ public abstract class BossHealthOverlayMixin {
 	)
 	private int modifyScreenWidth(int screenWidth) {
 		if (Modules.getInstance().bossBar.isActive()) {
-			return Modules.getInstance().bossBar.getWidth();
+			return Modules.getInstance().bossBar.box().getWidth();
 		}
 		return screenWidth;
 	}
 
 	@Inject(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;III)V"))
 	private void updateBossBarHeight(GuiGraphicsExtractor graphics, CallbackInfo ci, @Local(name = "yOffset") int yOffset) {
-		Modules.getInstance().bossBar.setHeight(yOffset + BossBar.BOSS_BAR_GAP);
+		Modules.getInstance().bossBar.fitLastBar(yOffset);
 	}
 
 	@Inject(
@@ -93,7 +75,7 @@ public abstract class BossHealthOverlayMixin {
 		}
 	}
 
-	// placeholder
+	// the example of the layout editor
 	@ModifyExpressionValue(
 			method = "extractRenderState",
 			at = @At(
@@ -102,7 +84,7 @@ public abstract class BossHealthOverlayMixin {
 			)
 	)
 	private boolean modifyIsEmpty(boolean original) {
-		if (Modules.getInstance().bossBar.shouldShowInEditLayoutScreen() && CommonClass.isEditingLayout) {
+		if (Modules.getInstance().bossBar.isExample()) {
 			return false;
 		}
 		return original;
@@ -116,8 +98,8 @@ public abstract class BossHealthOverlayMixin {
 			)
 	)
 	private Collection<LerpingBossEvent> modifyEvents(Collection<LerpingBossEvent> original) {
-		if (Modules.getInstance().bossBar.shouldShowInEditLayoutScreen() && CommonClass.isEditingLayout) {
-			return List.of(BossBar.placeholderEvent);
+		if (Modules.getInstance().bossBar.isExample()) {
+			return List.of(Modules.getInstance().bossBar.example());
 		}
 
 		return original;

@@ -1,9 +1,9 @@
 package me.azz_9.flex_hud.module.hud;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition.CENTER;
-import static me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition.END;
-import static me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorPosition.START;
+import static me.azz_9.flex_hud.module.hud.AnchorPosition.CENTER;
+import static me.azz_9.flex_hud.module.hud.AnchorPosition.END;
+import static me.azz_9.flex_hud.module.hud.AnchorPosition.START;
 
 import net.minecraft.SharedConstants;
 import net.minecraft.core.component.DataComponentMap;
@@ -24,7 +24,6 @@ import java.util.stream.IntStream;
 
 import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_hud.client.modules.Modules;
-import me.azz_9.flex_hud.client.modules.hud.AbstractMovableModule.AnchorMode;
 import me.azz_9.flex_hud.client.modules.hud.DisplayMode;
 import me.azz_9.flex_hud.screen.ModuleConfigScreen;
 import me.azz_9.flex_hud.testing.FakeMinecraft;
