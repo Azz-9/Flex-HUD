@@ -1,0 +1,51 @@
+package me.azz_9.flex_hud.client;
+
+import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
+import static me.azz_9.flex_hud.Constants.DEBUG;
+
+import com.mojang.blaze3d.platform.InputConstants;
+
+import net.minecraft.client.KeyMapping;
+
+import org.jspecify.annotations.Nullable;
+
+import me.azz_9.flex_hud.client.debug.PerfTester;
+import me.azz_9.flex_hud.screen.OptionsScreen;
+import me.azz_9.flex_lib.client.FlexKeybinds;
+
+/** The keybinds of the mod, in the controls of the game. */
+public final class Keybinds {
+
+	@SuppressWarnings("NullAway.Init") // set by register()
+	private static KeyMapping openMenu;
+	private static @Nullable KeyMapping printPerfTesterTimes;
+
+	private Keybinds() {
+	}
+
+	public static void register() {
+		String category = "key.category.flex_hud.flex-hud";
+
+		openMenu = FlexKeybinds.register(new KeyMapping("flex_hud.controls.open_menu", InputConstants.Type.KEYSYM, InputConstants.KEY_RSHIFT, category));
+		if (DEBUG) {
+			printPerfTesterTimes = FlexKeybinds.register(new KeyMapping("Perf tester", InputConstants.Type.KEYSYM, InputConstants.KEY_I, category));
+		}
+	}
+
+	/** Called when the game handles its own keybinds, see MinecraftMixin. */
+	public static void handle() {
+		while (openMenu.consumeClick()) {
+			MINECRAFT.setScreen(new OptionsScreen());
+		}
+
+		if (printPerfTesterTimes != null) {
+			while (printPerfTesterTimes.consumeClick()) {
+				PerfTester.print();
+			}
+		}
+	}
+
+	public static KeyMapping openMenu() {
+		return openMenu;
+	}
+}
