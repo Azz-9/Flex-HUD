@@ -156,6 +156,8 @@ if (curseforge_project_id && curseforge_project_slug && modrinth_project_id) {
 
 			commitish = providers.gradleProperty("github_commitish")
 			tagName = providers.gradleProperty("github_tag_name")
+			// The title of the release: alpha1.0, beta1.0, or 1.0 when stable
+			displayName = (version_type == "stable" ? "" : version_type) + simpleModVersion
 			type = STABLE
 
 			// All the JARs are given as additional files.
