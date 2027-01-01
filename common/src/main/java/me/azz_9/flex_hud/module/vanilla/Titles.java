@@ -88,12 +88,11 @@ public final class Titles extends VanillaHudModule {
 		MINECRAFT.gui.hud.extractTitle(graphics);
 	}
 
-	/** The color of the texts is only in the config file. */
 	@Override
 	protected void addOptions(ModuleOptions options) {
 		options.add(BooleanOption.builder(showTitle).label(label("show_title")));
 		options.add(BooleanOption.builder(showSubtitle).label(label("show_subtitle")));
-		look.addShadowOption(options);
+		look.addOptions(options);
 		background.addOptions(options);
 		super.addOptions(options);
 	}

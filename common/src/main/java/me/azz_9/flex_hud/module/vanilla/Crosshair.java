@@ -15,12 +15,15 @@ import me.azz_9.flex_hud.module.Module;
 import me.azz_9.flex_hud.module.ModuleOptions;
 import me.azz_9.flex_hud.screen.crosshair.CrosshairOption;
 import me.azz_9.flex_lib.client.config.options.BooleanOption;
+import me.azz_9.flex_lib.client.config.options.DecimalSliderOption;
 import me.azz_9.flex_lib.config.ConfigEntry;
 
 /** A crosshair drawn by the player, that CrosshairMixin puts in the place of the one of the game. */
 public final class Crosshair extends Module {
 
-	/** Only in the config file. */
+	private static final float MIN_SCALE = 0.25f;
+	private static final float MAX_SCALE = 5;
+
 	private final ConfigEntry<Float> scale = config().floatEntry("scale", 1);
 	private final ConfigEntry<int[][]> texture = CrosshairTexture.entry(config(), "pixels");
 	private final ConfigEntry<Boolean> disableBlending = config().boolEntry("disableBlending", false);
@@ -51,6 +54,7 @@ public final class Crosshair extends Module {
 	@Override
 	protected void addOptions(ModuleOptions options) {
 		options.add(CrosshairOption.builder(texture).label(label("custom_texture")));
+		options.add(DecimalSliderOption.builder(scale, MIN_SCALE, MAX_SCALE).step(MIN_SCALE).label(label("scale")));
 		options.add(BooleanOption.builder(disableBlending).label(label("disable_blending")));
 	}
 

@@ -231,11 +231,12 @@
 
 	"flex_hud.weather_changer": "Changeur de météo",
 	"flex_hud.weather_changer.config.enable": "Activer le changeur de météo",
-	"flex_hud.weather_changer.config.selected_weather": "Météo sélectionné",
+	"flex_hud.weather_changer.config.selected_weather": "Météo sélectionnée",
 
 	"flex_hud.crosshair": "Viseur",
 	"flex_hud.crosshair.config.enable": "Activer le viseur customisé",
 	"flex_hud.crosshair.config.custom_texture": "Texture customisée",
+	"flex_hud.crosshair.config.scale": "Taille",
 	"flex_hud.crosshair.config.disable_blending": "Désactiver le fondu",
 
 	"flex_hud.boss_bar": "Barre de boss",

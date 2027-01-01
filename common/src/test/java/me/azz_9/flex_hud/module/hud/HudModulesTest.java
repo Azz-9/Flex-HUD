@@ -25,7 +25,6 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 import java.util.stream.Stream;
 
 import me.azz_9.flex_hud.CommonClass;
@@ -43,8 +42,6 @@ import me.azz_9.flex_lib.client.config.ConfigOption;
 class HudModulesTest {
 
 	private static final HudContext PREVIEW = new HudContext(true);
-	/** The options that no screen ever showed. */
-	private static final Set<String> ONLY_IN_THE_FILE = Set.of("titles.color", "titles.chroma_color");
 
 	/** The sound of the buttons is in a registry. */
 	@BeforeAll
@@ -121,8 +118,7 @@ class HudModulesTest {
 		List<ConfigOption<?>> options = screen.session().options();
 		// the place of the box is chosen in the layout editor
 		long inConfig = FlexHudConfig.FILE.group(module.getID()).entries().keySet().stream()
-				.filter(key -> !key.matches("(offsetX|offsetY|anchorX|anchorY|scale)(-\\d)?"))
-				.filter(key -> !ONLY_IN_THE_FILE.contains(module.getID() + "." + key))
+				.filter(key -> !(module instanceof BoxedHudModule<?>) || !key.matches("(offsetX|offsetY|anchorX|anchorY|scale)(-\\d)?"))
 				.count();
 		assertEquals(inConfig, options.size());
 	}
