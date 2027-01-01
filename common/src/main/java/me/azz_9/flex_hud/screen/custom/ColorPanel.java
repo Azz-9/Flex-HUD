@@ -1,5 +1,7 @@
 package me.azz_9.flex_hud.screen.custom;
 
+import com.demonwav.mcdev.annotations.Translatable;
+
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -118,7 +120,7 @@ final class ColorPanel extends Div {
 			private final Div swatch = new Div();
 			private int color;
 
-			private End(String label, int color) {
+			private End(@Translatable String label, int color) {
 				button = new EditorButton(label, () -> edit(this));
 				swatch.declaredStyle()
 						.set(StyleProperties.POSITION, Position.ABSOLUTE)

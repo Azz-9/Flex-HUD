@@ -2,6 +2,8 @@ package me.azz_9.flex_hud.module.hud.text;
 
 import static me.azz_9.flex_hud.module.hud.AnchorPosition.START;
 
+import com.demonwav.mcdev.annotations.Translatable;
+
 import me.azz_9.flex_hud.client.tickables.CpuUsageTickable;
 import me.azz_9.flex_hud.module.ModuleOptions;
 import me.azz_9.flex_hud.module.hud.HudContext;
@@ -46,7 +48,7 @@ public final class CpuUsage extends LineHudModule {
 
 		private final String translationKey;
 
-		CpuSource(String translationKey) {
+		CpuSource(@Translatable String translationKey) {
 			this.translationKey = translationKey;
 		}
 

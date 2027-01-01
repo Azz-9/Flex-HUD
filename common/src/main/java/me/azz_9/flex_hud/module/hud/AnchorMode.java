@@ -1,5 +1,7 @@
 package me.azz_9.flex_hud.module.hud;
 
+import com.demonwav.mcdev.annotations.Translatable;
+
 import me.azz_9.flex_lib.client.ITranslatable;
 
 /** How the {@link AnchorPosition} of a box that is moved is chosen: the closest one, or always the same. */
@@ -11,7 +13,7 @@ public enum AnchorMode implements ITranslatable {
 
 	private final String translationKey;
 
-	AnchorMode(String translationKey) {
+	AnchorMode(@Translatable String translationKey) {
 		this.translationKey = translationKey;
 	}
 

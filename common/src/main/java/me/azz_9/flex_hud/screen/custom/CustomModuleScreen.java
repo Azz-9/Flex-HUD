@@ -1,5 +1,7 @@
 package me.azz_9.flex_hud.screen.custom;
 
+import com.demonwav.mcdev.annotations.Translatable;
+
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -127,7 +129,7 @@ public final class CustomModuleScreen extends SavableScreen {
 		parent.add(columns);
 	}
 
-	private static Div createLine(String label) {
+	private static Div createLine(@Translatable String label) {
 		Div line = new Div();
 		line.addText(label);
 		line.declaredStyle()

@@ -1,5 +1,7 @@
 package me.azz_9.flex_hud.screen.custom;
 
+import com.demonwav.mcdev.annotations.Translatable;
+
 import net.minecraft.network.chat.Component;
 
 import me.azz_9.flex_hud.client.gui.Colors;
@@ -45,7 +47,7 @@ final class EditorButton extends FlexClickableDiv {
 		declaredStyle().on(PseudoState.FOCUS_VISIBLE).set(StyleProperties.BORDER_COLOR, Sides.of(Colors.WHITE));
 	}
 
-	EditorButton(String label, Runnable action) {
+	EditorButton(@Translatable String label, Runnable action) {
 		this(Component.translatable(label), action);
 	}
 

@@ -1,5 +1,7 @@
 package me.azz_9.flex_hud.module.other;
 
+import com.demonwav.mcdev.annotations.Translatable;
+
 import me.azz_9.flex_hud.module.Module;
 import me.azz_9.flex_hud.module.ModuleOptions;
 import me.azz_9.flex_lib.client.ITranslatable;
@@ -36,7 +38,7 @@ public final class WeatherChanger extends Module {
 
 		private final String translationKey;
 
-		Weather(String translationKey) {
+		Weather(@Translatable String translationKey) {
 			this.translationKey = translationKey;
 		}
 

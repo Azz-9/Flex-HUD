@@ -1,5 +1,6 @@
 package me.azz_9.flex_hud.screen.custom;
 
+import com.demonwav.mcdev.annotations.Translatable;
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.minecraft.client.Minecraft;
@@ -144,7 +145,7 @@ final class ContentField extends FlexElement {
 	}
 
 	/** Shown while it is empty. */
-	void setHint(String translationKey) {
+	void setHint(@Translatable String translationKey) {
 		hint = translationKey;
 	}
 

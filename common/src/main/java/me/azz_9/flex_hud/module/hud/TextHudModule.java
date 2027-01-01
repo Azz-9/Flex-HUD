@@ -1,5 +1,7 @@
 package me.azz_9.flex_hud.module.hud;
 
+import com.demonwav.mcdev.annotations.Translatable;
+
 import net.minecraft.locale.Language;
 
 import java.util.List;
@@ -37,7 +39,7 @@ public abstract class TextHudModule extends BackgroundHudModule {
 	 * The text of {@code key} in the language of the player, without arguments. To call at each frame: unlike a component,
 	 * that is parsed each time, it is only looked for.
 	 */
-	protected static String translate(String key) {
+	protected static String translate(@Translatable String key) {
 		return Language.getInstance().getOrDefault(key);
 	}
 

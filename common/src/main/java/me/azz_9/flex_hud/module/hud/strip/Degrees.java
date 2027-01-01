@@ -1,5 +1,7 @@
 package me.azz_9.flex_hud.module.hud.strip;
 
+import com.demonwav.mcdev.annotations.Translatable;
+
 import me.azz_9.flex_hud.client.gui.render.CachedLabel;
 import me.azz_9.flex_hud.client.gui.render.CachedNumberLabel;
 import me.azz_9.flex_hud.module.ModuleOptions;
@@ -31,7 +33,7 @@ final class Degrees {
 		return label.get(degrees, decimals.value());
 	}
 
-	void addOptions(ModuleOptions options, String shownLabel, String decimalsLabel) {
+	void addOptions(ModuleOptions options, @Translatable String shownLabel, @Translatable String decimalsLabel) {
 		BooleanOption shownOption = options.add(BooleanOption.builder(shown).label(shownLabel));
 		options.add(IntFieldOption.builder(decimals).label(decimalsLabel).dependsOn(shownOption));
 	}

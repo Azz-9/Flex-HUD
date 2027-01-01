@@ -2,6 +2,8 @@ package me.azz_9.flex_hud.screen;
 
 import static me.azz_9.flex_hud.Constants.MOD_ID;
 
+import com.demonwav.mcdev.annotations.Translatable;
+
 import net.minecraft.resources.Identifier;
 
 import me.azz_9.flex_hud.client.config.Configurable;
@@ -71,7 +73,7 @@ final class ModuleCell extends Div {
 		addButton(DELETE_SPRITE, "flex_hud.configuration_screen.delete_module", action);
 	}
 
-	private void addButton(Identifier sprite, String tooltipKey, Runnable action) {
+	private void addButton(Identifier sprite, @Translatable String tooltipKey, Runnable action) {
 		IconButton button = new IconButton(sprite);
 		button.setTooltip(tooltipKey);
 		Clicks.onPress(button, action);

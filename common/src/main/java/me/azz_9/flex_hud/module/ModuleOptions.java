@@ -1,5 +1,7 @@
 package me.azz_9.flex_hud.module;
 
+import com.demonwav.mcdev.annotations.Translatable;
+
 import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_lib.client.config.ConfigOption;
 import me.azz_9.flex_lib.client.config.ConfigSession;
@@ -20,7 +22,7 @@ public final class ModuleOptions {
 	private Runnable onChange = () -> {
 	};
 
-	ModuleOptions(ConfigEntry<Boolean> enabled, String label) {
+	ModuleOptions(ConfigEntry<Boolean> enabled, @Translatable String label) {
 		this.enabled = show(BooleanOption.builder(enabled).label(label));
 	}
 

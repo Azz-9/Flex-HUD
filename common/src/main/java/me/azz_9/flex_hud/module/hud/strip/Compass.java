@@ -5,6 +5,8 @@ import static me.azz_9.flex_hud.Constants.MOD_ID;
 import static me.azz_9.flex_hud.module.hud.AnchorPosition.CENTER;
 import static me.azz_9.flex_hud.module.hud.AnchorPosition.START;
 
+import com.demonwav.mcdev.annotations.Translatable;
+
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Font;
@@ -197,7 +199,7 @@ public final class Compass extends TextHudModule {
 		private final IconsPlace xaero;
 		private final IconsPlace journeyMap;
 
-		IconsSize(String translationKey, int addedHeight, IconsPlace mobs, IconsPlace locatorBar, IconsPlace xaero, IconsPlace journeyMap) {
+		IconsSize(@Translatable String translationKey, int addedHeight, IconsPlace mobs, IconsPlace locatorBar, IconsPlace xaero, IconsPlace journeyMap) {
 			this.translationKey = translationKey;
 			this.addedHeight = addedHeight;
 			this.mobs = mobs;

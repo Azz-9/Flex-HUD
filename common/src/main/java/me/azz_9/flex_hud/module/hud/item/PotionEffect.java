@@ -4,6 +4,7 @@ import static me.azz_9.flex_hud.CommonClass.MINECRAFT;
 import static me.azz_9.flex_hud.module.hud.AnchorPosition.END;
 import static me.azz_9.flex_hud.module.hud.AnchorPosition.START;
 
+import com.demonwav.mcdev.annotations.Translatable;
 import com.google.common.collect.Ordering;
 
 import net.minecraft.client.gui.Hud;
@@ -192,7 +193,7 @@ public final class PotionEffect extends TextHudModule {
 		private final String translationKey;
 		private final FlexDirection direction;
 
-		IconPlacement(String translationKey, FlexDirection direction) {
+		IconPlacement(@Translatable String translationKey, FlexDirection direction) {
 			this.translationKey = translationKey;
 			this.direction = direction;
 		}

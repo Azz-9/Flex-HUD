@@ -2,6 +2,8 @@ package me.azz_9.flex_hud.screen;
 
 import static me.azz_9.flex_hud.Constants.MOD_ID;
 
+import com.demonwav.mcdev.annotations.Translatable;
+
 import net.minecraft.resources.Identifier;
 
 import me.azz_9.flex_hud.client.gui.Colors;
@@ -34,7 +36,7 @@ public final class HelpButton extends FlexClickableDiv {
 	private final String[] lineKeys;
 
 	/** @param lineKeys the translation key of each line */
-	public HelpButton(String... lineKeys) {
+	public HelpButton(@Translatable String... lineKeys) {
 		this.lineKeys = lineKeys;
 		setNarrationLabel("flex_hud.help_widget");
 		declaredStyle()

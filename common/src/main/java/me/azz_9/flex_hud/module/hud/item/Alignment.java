@@ -1,5 +1,7 @@
 package me.azz_9.flex_hud.module.hud.item;
 
+import com.demonwav.mcdev.annotations.Translatable;
+
 import me.azz_9.flex_hud.module.hud.AnchorPosition;
 import me.azz_9.flex_lib.client.ITranslatable;
 import me.azz_9.flex_lib.client.style.property.AlignItems;
@@ -13,7 +15,7 @@ enum Alignment implements ITranslatable {
 
 	private final String translationKey;
 
-	Alignment(String translationKey) {
+	Alignment(@Translatable String translationKey) {
 		this.translationKey = translationKey;
 	}
 
