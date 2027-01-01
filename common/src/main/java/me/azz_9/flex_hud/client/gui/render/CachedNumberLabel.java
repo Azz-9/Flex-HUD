@@ -16,15 +16,15 @@ public final class CachedNumberLabel {
 
 	public CachedLabel get(float value, int decimals) {
 		long roundedValue = Math.round(Math.abs((double) value) * Math.pow(10, decimals));
-		// the sign is kept apart so "-0" and "0" are not confused
-		boolean negative = Float.floatToRawIntBits(value) < 0;
+		// a value too small to be seen has no sign: "0", not "-0"
+		boolean negative = value < 0 && roundedValue != 0;
 
 		if (label == null || roundedValue != this.roundedValue || negative != this.negative || decimals != this.decimals) {
 			this.roundedValue = roundedValue;
 			this.negative = negative;
 			this.decimals = decimals;
 			String format = "%." + decimals + "f";
-			label = new CachedLabel(Component.literal(String.format(format, value)));
+			label = new CachedLabel(Component.literal(String.format(format, roundedValue == 0 ? 0 : value)));
 		}
 		return label;
 	}
