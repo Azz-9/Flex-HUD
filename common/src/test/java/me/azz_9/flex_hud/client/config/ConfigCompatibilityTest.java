@@ -3,6 +3,7 @@ package me.azz_9.flex_hud.client.config;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -25,6 +26,8 @@ import me.azz_9.flex_hud.client.modules.Modules;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModule;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModuleFiles;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModuleRegistry;
+import me.azz_9.flex_hud.client.profiles.Profile;
+import me.azz_9.flex_hud.client.profiles.Profiles;
 import me.azz_9.flex_hud.testing.FakeFlexPlatform;
 import me.azz_9.flex_hud.testing.FakeMinecraft;
 import me.azz_9.flex_lib.config.ConfigEntry;
@@ -37,10 +40,15 @@ import me.azz_9.flex_lib.config.ConfigEntry;
 class ConfigCompatibilityTest {
 
 	private static final Path REFERENCES = Path.of("src", "test", "resources", "config");
-	private static final Path CONFIG = FakeFlexPlatform.CONFIG_DIRECTORY.resolve("flex_hud").resolve("flex_hud.json");
-	private static final Path OLD_LOCATION = FakeFlexPlatform.CONFIG_DIRECTORY.resolve("flex_hud.json");
+	private static final Path MOD_DIRECTORY = FakeFlexPlatform.CONFIG_DIRECTORY.resolve("flex_hud");
+	/** Where the versions without profiles had it. */
+	private static final Path OLD_CONFIG = MOD_DIRECTORY.resolve("flex_hud.json");
+	private static final Path OLDEST_CONFIG = FakeFlexPlatform.CONFIG_DIRECTORY.resolve("flex_hud.json");
+	private static final Path GLOBAL_CONFIG = MOD_DIRECTORY.resolve("global.json");
+	private static final Path CONFIG = MOD_DIRECTORY.resolve("profiles").resolve("default").resolve("flex_hud.json");
 	private static final String CUSTOM_MODULE = "custom_module-my_cpu.json";
 	private static final Path CUSTOM_MODULES = CONFIG.resolveSibling("custom_modules");
+	private static final Path OLD_CUSTOM_MODULES = OLD_CONFIG.resolveSibling("custom_modules");
 
 	private static JsonObject defaults;
 
@@ -50,16 +58,26 @@ class ConfigCompatibilityTest {
 		Modules.getInstance(false);
 
 		deleteConfigDirectory();
-		FlexHudConfig.save();
+		Profiles.load();
 		defaults = read(CONFIG);
 	}
 
 	@BeforeEach
 	void emptyTheConfigDirectory() throws IOException {
 		deleteConfigDirectory();
-		Files.createDirectories(CUSTOM_MODULES);
-		Files.copy(REFERENCES.resolve("custom_modules").resolve(CUSTOM_MODULE), CUSTOM_MODULES.resolve(CUSTOM_MODULE));
-		CustomModuleFiles.load();
+		Files.createDirectories(OLD_CUSTOM_MODULES);
+		Files.copy(REFERENCES.resolve("custom_modules").resolve(CUSTOM_MODULE), OLD_CUSTOM_MODULES.resolve(CUSTOM_MODULE));
+	}
+
+	/** In the order of the game. */
+	private static void start() {
+		Profiles.load();
+		CustomModuleFiles.load(CUSTOM_MODULES);
+	}
+
+	private static void startWith(String reference) throws IOException {
+		Files.copy(REFERENCES.resolve(reference), OLD_CONFIG);
+		start();
 	}
 
 	/** The modules are the same for all the tests. */
@@ -67,17 +85,51 @@ class ConfigCompatibilityTest {
 	void restoreTheDefaultValues() throws IOException {
 		for (CustomModule module : List.copyOf(Modules.getCustomModules())) CustomModuleRegistry.unregister(module);
 		FlexHudConfig.FILE.allEntries().forEach(ConfigEntry::resetToDefault);
+		GlobalConfig.ENABLED.resetToDefault();
+		GlobalConfig.NUMBER_OF_COLUMNS.resetToDefault();
 		deleteConfigDirectory();
 	}
 
 	@Test
-	void aConfigOfThe14IsWrittenBackTheSame() throws IOException {
-		Files.copy(REFERENCES.resolve("1.4.json"), CONFIG);
-		FlexHudConfig.load();
+	void aConfigOfThe14BecomesTheFirstProfile() throws IOException {
+		startWith("1.4.json");
 		Files.delete(CONFIG);
 		FlexHudConfig.save();
 
-		assertSameValues(reference("1.4.json"), read(CONFIG));
+		JsonObject expected = reference("1.4.json");
+		JsonObject global = expected.remove("global").getAsJsonObject();
+		assertSameValues(expected, read(CONFIG));
+		global.addProperty("activeProfile", "default");
+		assertSameValues(global, read(GLOBAL_CONFIG));
+		assertEquals(List.of("Default"), Profiles.all().stream().map(Profile::name).toList());
+	}
+
+	/** For the players who go back to an older version. */
+	@Test
+	void theFilesOfThe14AreLeftAsTheyWere() throws IOException {
+		startWith("1.4.json");
+		CustomModuleRegistry.unregister(customModule());
+		CustomModuleFiles.save();
+		FlexHudConfig.save();
+
+		assertEquals(Files.readString(REFERENCES.resolve("1.4.json")), Files.readString(OLD_CONFIG));
+		assertEquals(reference("custom_modules/" + CUSTOM_MODULE), read(OLD_CUSTOM_MODULES.resolve(CUSTOM_MODULE)));
+	}
+
+	@Test
+	void theFilesOfThe14AreReadOnlyOnce() throws IOException {
+		startWith("1.4.json");
+		GlobalConfig.ENABLED.setValue(true);
+		FlexHudConfig.FILE.allEntries().forEach(ConfigEntry::resetToDefault);
+		FlexHudConfig.save();
+		CustomModuleRegistry.unregister(customModule());
+		CustomModuleFiles.save();
+
+		start();
+
+		assertTrue(GlobalConfig.ENABLED.value());
+		assertEquals(defaults.get("fps"), read(CONFIG).get("fps"));
+		assertEquals(List.of(), Modules.getCustomModules());
 	}
 
 	@Test
@@ -96,6 +148,7 @@ class ConfigCompatibilityTest {
 
 	@Test
 	void aCustomModuleIsWrittenBackTheSame() throws IOException {
+		start();
 		Files.delete(CUSTOM_MODULES.resolve(CUSTOM_MODULE));
 		CustomModuleFiles.save();
 
@@ -104,8 +157,7 @@ class ConfigCompatibilityTest {
 
 	@Test
 	void theKeyRenamedInThe14KeepsItsValue() throws IOException {
-		Files.copy(REFERENCES.resolve("1.3.1-renamed-key.json"), CONFIG);
-		FlexHudConfig.load();
+		startWith("1.3.1-renamed-key.json");
 		FlexHudConfig.save();
 
 		assertSameValues(reference("1.4.json").getAsJsonObject("coordinates"), read(CONFIG).getAsJsonObject("coordinates"));
@@ -113,13 +165,15 @@ class ConfigCompatibilityTest {
 
 	/** The first format of the file, with the translation keys, where it was then. */
 	@Test
-	void theOldFormatIsConvertedAndMoved() throws IOException {
-		Files.copy(REFERENCES.resolve("old-format.json"), OLD_LOCATION);
-		FlexHudConfig.load();
+	void theOldFormatIsConverted() throws IOException {
+		Files.copy(REFERENCES.resolve("old-format.json"), OLDEST_CONFIG);
+		start();
 		FlexHudConfig.save();
 
-		assertFalse(Files.exists(OLD_LOCATION));
+		assertTrue(Files.exists(OLDEST_CONFIG));
 		JsonObject saved = read(CONFIG);
+		assertFalse(saved.has("global"));
+		saved.add("global", read(GLOBAL_CONFIG));
 		for (Map.Entry<String, JsonElement> module : reference("old-format-expected.json").entrySet()) {
 			for (Map.Entry<String, JsonElement> value : module.getValue().getAsJsonObject().entrySet()) {
 				String name = module.getKey() + "." + value.getKey();
@@ -128,23 +182,9 @@ class ConfigCompatibilityTest {
 		}
 	}
 
-	/** The game reads the custom modules after the config. */
-	@Test
-	void aCustomModuleTakesItsOptionsFromTheConfigAlreadyRead() throws IOException {
-		CustomModuleRegistry.unregister(customModule());
-		Files.copy(REFERENCES.resolve("1.4.json"), CONFIG);
-
-		FlexHudConfig.load();
-		CustomModuleFiles.load();
-		FlexHudConfig.save();
-
-		assertSameValues(reference("1.4.json"), read(CONFIG));
-	}
-
 	@Test
 	void aRenamedCustomModuleKeepsItsOptions() throws IOException {
-		Files.copy(REFERENCES.resolve("1.4.json"), CONFIG);
-		FlexHudConfig.load();
+		startWith("1.4.json");
 		JsonElement options = read(CONFIG).get(customModule().getID());
 
 		CustomModuleRegistry.update(customModule(), "Other name", "text");
@@ -158,8 +198,7 @@ class ConfigCompatibilityTest {
 
 	@Test
 	void aDeletedCustomModuleLeavesNothing() throws IOException {
-		Files.copy(REFERENCES.resolve("1.4.json"), CONFIG);
-		FlexHudConfig.load();
+		startWith("1.4.json");
 
 		CustomModuleRegistry.unregister(customModule());
 		CustomModuleFiles.save();
@@ -171,12 +210,11 @@ class ConfigCompatibilityTest {
 
 	@Test
 	void aCustomModuleThatCannotBeReadIsLeftInPlace() throws IOException {
-		CustomModuleRegistry.unregister(customModule());
 		// no name, and a second module with the same name
-		Files.writeString(CUSTOM_MODULES.resolve("nameless.json"), "{\"text\": \"a\"}");
-		Files.copy(REFERENCES.resolve("custom_modules").resolve(CUSTOM_MODULE), CUSTOM_MODULES.resolve("z_copy.json"));
+		Files.writeString(OLD_CUSTOM_MODULES.resolve("nameless.json"), "{\"text\": \"a\"}");
+		Files.copy(REFERENCES.resolve("custom_modules").resolve(CUSTOM_MODULE), OLD_CUSTOM_MODULES.resolve("z_copy.json"));
 
-		CustomModuleFiles.load();
+		start();
 		CustomModuleFiles.save();
 
 		assertEquals(1, Modules.getCustomModules().size());
@@ -186,15 +224,15 @@ class ConfigCompatibilityTest {
 	@Test
 	void anInvalidValueIsReplacedByTheDefaultAndTheFileIsCopied() throws IOException {
 		String content = "{\"coordinates\": {\"numberOfDigits\": \"many\", \"showY\": false}, \"clock\": 3}";
-		Files.writeString(CONFIG, content);
-		FlexHudConfig.load();
+		Files.writeString(OLD_CONFIG, content);
+		start();
 		FlexHudConfig.save();
 
 		JsonObject coordinates = read(CONFIG).getAsJsonObject("coordinates");
 		assertEquals(defaults.getAsJsonObject("coordinates").get("numberOfDigits"), coordinates.get("numberOfDigits"));
 		assertFalse(coordinates.get("showY").getAsBoolean());
 		assertEquals(defaults.get("clock"), read(CONFIG).get("clock"));
-		assertEquals(content, Files.readString(CONFIG.resolveSibling("flex_hud.json.broken")));
+		assertEquals(JsonParser.parseString(content), read(CONFIG.resolveSibling("flex_hud.json.broken")));
 	}
 
 	/** The arrays that are given and returned are copies. */
@@ -216,8 +254,8 @@ class ConfigCompatibilityTest {
 
 	@Test
 	void aCrosshairOfAnotherSizeIsCompleted() throws IOException {
-		Files.writeString(CONFIG, "{\"crosshair\": {\"pixels\": [[5, 6], []]}}");
-		FlexHudConfig.load();
+		Files.writeString(OLD_CONFIG, "{\"crosshair\": {\"pixels\": [[5, 6], []]}}");
+		start();
 
 		int[][] pixels = crosshairPixels().value();
 		assertEquals(15, pixels.length);
@@ -234,6 +272,7 @@ class ConfigCompatibilityTest {
 	/** They are opaque in the game, and still written as the older versions do. */
 	@Test
 	void theColorsHaveNoAlphaInTheFile() throws IOException {
+		start();
 		FlexHudConfig.save();
 
 		assertEquals(0xffffff, read(CONFIG).getAsJsonObject("fps").get("color").getAsInt());
@@ -243,11 +282,13 @@ class ConfigCompatibilityTest {
 	/** Another module is still saved when the name of one cannot be the name of a file. */
 	@Test
 	void aNameThatCannotBeAFileDoesNotPreventTheOthersFromBeingSaved() throws IOException {
+		start();
 		assertFalse(CustomModuleRegistry.isValidName("cpu/gpu?"));
 		CustomModuleRegistry.register(CustomModule.fromText("cpu/gpu?", "a"));
 		CustomModuleRegistry.register(CustomModule.fromText("Last", "b"));
 
-		CustomModuleFiles.save();
+		// another profile can still be used
+		assertTrue(CustomModuleFiles.save());
 
 		assertEquals(List.of("custom_module-last.json", CUSTOM_MODULE), customModuleFiles());
 	}
