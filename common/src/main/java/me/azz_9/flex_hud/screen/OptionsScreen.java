@@ -18,6 +18,7 @@ import me.azz_9.flex_hud.client.Keybinds;
 import me.azz_9.flex_hud.client.config.FlexHudConfig;
 import me.azz_9.flex_hud.client.gui.Colors;
 import me.azz_9.flex_hud.client.modules.Modules;
+import me.azz_9.flex_hud.client.profiles.Profiles;
 import me.azz_9.flex_hud.screen.layout.EditLayoutScreen;
 import me.azz_9.flex_hud.utils.UpdateChecker;
 import me.azz_9.flex_lib.client.animation.Ease;
@@ -38,7 +39,7 @@ import me.azz_9.flex_lib.client.style.property.Position;
 import me.azz_9.flex_lib.client.style.property.TextAlign;
 import me.azz_9.flex_lib.client.style.property.Transform;
 
-/** The menu of the mod: to turn it off, to go to the modules or to the layout editor. */
+/** The menu of the mod: to turn it off, to go to the modules, to the profiles or to the layout editor. */
 public final class OptionsScreen extends FlexScreen {
 
 	private static final Identifier ENABLED_SPRITE = sprite("options_screen/enabled");
@@ -50,8 +51,8 @@ public final class OptionsScreen extends FlexScreen {
 	private static final int BUTTON_GAP = 10;
 	private static final int LOGO_SIZE = 64;
 	private static final int LOGO_GAP = 9;
-	private static final int WARNING_GAP = 10;
-	private static final int UPDATE_GAP = 25;
+	private static final int WARNING_GAP = 40;
+	private static final int UPDATE_GAP = 55;
 
 	private static final long OPENING_DURATION = 500;
 	/** How much the logo goes up while the menu opens. */
@@ -92,6 +93,10 @@ public final class OptionsScreen extends FlexScreen {
 
 	private void openModules() {
 		minecraft.gui.setScreen(new ModulesListScreen(this));
+	}
+
+	private void openProfiles() {
+		minecraft.gui.setScreen(new ProfilesScreen(this));
 	}
 
 	private void openLayoutEditor() {
@@ -167,6 +172,12 @@ public final class OptionsScreen extends FlexScreen {
 			layoutButton.setNarrationLabel("flex_hud.edit_layout_screen");
 			Clicks.onPress(layoutButton, OptionsScreen.this::openLayoutEditor);
 
+			FlexButton profilesButton = new FlexButton();
+			profilesButton.addTextLiteral(Component.translatable("flex_hud.options_screen.profile", Profiles.active().name()).getString());
+			profilesButton.setDisabled(!Profiles.areAvailable());
+			placeBelow(profilesButton, BUTTON_GAP);
+			Clicks.onPress(profilesButton, OptionsScreen.this::openProfiles);
+
 			disabledWarning.addText("flex_hud.options_screen.mod_is_disabled_warning");
 			disabledWarning.declaredStyle()
 				.set(StyleProperties.MINECRAFT_COLOR, Colors.RED)
@@ -181,7 +192,7 @@ public final class OptionsScreen extends FlexScreen {
 				.set(StyleProperties.WIDTH, Length.px(MAIN_BUTTON_WIDTH));
 			Clicks.onPress(updateButton, OptionsScreen.this::openUpdate);
 
-			addAll(logo, enableButton, modulesButton, layoutButton, disabledWarning, updateButton);
+			addAll(logo, enableButton, modulesButton, layoutButton, profilesButton, disabledWarning, updateButton);
 			showUpdate(false);
 			showState();
 		}
