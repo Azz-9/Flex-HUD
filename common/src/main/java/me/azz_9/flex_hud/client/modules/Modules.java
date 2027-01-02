@@ -6,10 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import me.azz_9.flex_hud.client.config.Configurable;
-import me.azz_9.flex_hud.client.config.FlexHudConfig;
+import me.azz_9.flex_hud.client.config.GlobalConfig;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModule;
 import me.azz_9.flex_hud.client.modules.hud.HudElement;
 import me.azz_9.flex_hud.client.modules.hud.MovableHud;
+import me.azz_9.flex_hud.client.profiles.Profiles;
 import me.azz_9.flex_hud.module.hud.item.ArmorStatus;
 import me.azz_9.flex_hud.module.hud.item.HeldItem;
 import me.azz_9.flex_hud.module.hud.item.InventoryDisplay;
@@ -53,15 +54,12 @@ import me.azz_9.flex_hud.module.vanilla.Hotbar;
 import me.azz_9.flex_hud.module.vanilla.Scoreboard;
 import me.azz_9.flex_hud.module.vanilla.Titles;
 import me.azz_9.flex_lib.config.ConfigEntry;
-import me.azz_9.flex_lib.config.ConfigGroup;
 
 public class Modules {
-	private static final ConfigGroup GLOBAL = FlexHudConfig.FILE.group("global");
-
 	/** Whether the whole mod is on. */
-	public final ConfigEntry<Boolean> isEnabled = GLOBAL.boolEntry("enabled", true);
+	public final ConfigEntry<Boolean> isEnabled = GlobalConfig.ENABLED;
 	/** In the list of the modules. */
-	public final ConfigEntry<Integer> numberOfColumns = GLOBAL.intEntry("numberOfColumns", 2);
+	public final ConfigEntry<Integer> numberOfColumns = GlobalConfig.NUMBER_OF_COLUMNS;
 
 	//hud
 	public ArmorStatus armorStatus = new ArmorStatus();
@@ -213,7 +211,7 @@ public class Modules {
 			// before the config, that asks for it
 			INSTANCE = instance;
 			if (loadConfig) {
-				FlexHudConfig.load();
+				Profiles.load();
 			}
 			instance.init();
 		}
