@@ -10,7 +10,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /** Keeps the values saved by the previous versions of the mod. */
-final class ConfigMigrations {
+public final class ConfigMigrations {
 
 	private static final List<RenamedKey> RENAMED_KEYS = List.of(
 		// one position per piece of armor since 1.3
@@ -45,7 +45,7 @@ final class ConfigMigrations {
 	 * Converts the first format of the file, where an option was an object with its value, its default value and its
 	 * translation key, and where the modules were in camelCase. Returns null if the file is not in this format.
 	 */
-	static @Nullable JsonObject convertOldFormat(JsonObject oldRoot) {
+	public static @Nullable JsonObject convertOldFormat(JsonObject oldRoot) {
 		if (!hasTranslationKeys(oldRoot)) return null;
 
 		JsonObject newRoot = new JsonObject();
