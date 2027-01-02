@@ -24,10 +24,24 @@
 	"flex_hud.options_screen.enable.tooltip": "Enable Flex HUD",
 	"flex_hud.options_screen.disable.tooltip": "Disable Flex HUD",
 	"flex_hud.options_screen.mod_is_disabled_warning": "⚠ The mod is disabled !",
+	"flex_hud.options_screen.profile": "Profile: %s",
 	"flex_hud.options_screen.update": "Update available",
 
 
 
+
+	"flex_hud.profiles_screen": "Profiles",
+	"flex_hud.profiles_screen.create": "Create a profile",
+	"flex_hud.profiles_screen.activate": "Use this profile",
+	"flex_hud.profiles_screen.active": "Profile in use",
+	"flex_hud.profiles_screen.rename": "Rename",
+	"flex_hud.profiles_screen.duplicate": "Duplicate",
+	"flex_hud.profiles_screen.delete": "Delete",
+	"flex_hud.profiles_screen.delete.confirmation": "Delete the profile \"%s\"? Its options and its custom modules will be lost.",
+	"flex_hud.profiles_screen.name": "Profile name",
+	"flex_hud.profiles_screen.name.copy": "%s (copy)",
+	"flex_hud.profiles_screen.name.already_used": "Another profile has this name",
+	"flex_hud.profiles_screen.error": "A file could not be read or written, see the log of the game",
 
 	"flex_hud.crosshair_editor": "Crosshair editor",
 	"flex_hud.crosshair_editor.color": "Color",
