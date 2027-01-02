@@ -14,6 +14,7 @@ import me.azz_9.flex_hud.client.modules.TickableModule;
 import me.azz_9.flex_hud.client.modules.customModules.CustomModuleFiles;
 import me.azz_9.flex_hud.client.modules.customModules.Variables;
 import me.azz_9.flex_hud.client.modules.customModules.modifiers.Modifiers;
+import me.azz_9.flex_hud.client.profiles.Profiles;
 import me.azz_9.flex_hud.client.tickables.ChromaColorTickable;
 import me.azz_9.flex_hud.client.tickables.CpuUsageTickable;
 import me.azz_9.flex_hud.client.tickables.GpuUsageTickable;
@@ -90,7 +91,7 @@ public final class ClientEvents {
 
 		UpdateChecker.checkForUpdate();
 
-		CustomModuleFiles.load();
+		CustomModuleFiles.load(Profiles.active().customModulesDirectory());
 	}
 
 	private static void onEndTick() {
