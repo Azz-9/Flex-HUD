@@ -226,4 +226,26 @@ class MenuScreensTest {
 		press(menu, button);
 		assertTrue(Modules.getInstance().isEnabled.value());
 	}
+
+	@Test
+	void theMenuIsWholeInTheSmallestWindow() {
+		Modules.getInstance().isEnabled.setValue(false);
+		OptionsScreen menu = new OptionsScreen();
+		menu.init(SMALL_WIDTH, SMALL_HEIGHT);
+		menu.root().updateLayout();
+
+		List<FlexButton> buttons = all(FlexButton.class, menu.root());
+		// to turn the mod off, the modules, the layout, the profiles, and the update that is hidden
+		assertEquals(5, buttons.size());
+		for (FlexButton button : buttons) {
+			Rect rect = bounds(button);
+			assertTrue(rect.left() >= 0 && rect.right() <= SMALL_WIDTH && rect.top() >= 0 && rect.bottom() <= SMALL_HEIGHT, rect::toString);
+			for (FlexButton other : buttons) {
+				if (other == button) continue;
+				Rect otherRect = bounds(other);
+				assertTrue(rect.right() <= otherRect.left() || otherRect.right() <= rect.left()
+					|| rect.bottom() <= otherRect.top() || otherRect.bottom() <= rect.top(), () -> rect + " " + otherRect);
+			}
+		}
+	}
 }
